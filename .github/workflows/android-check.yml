@@ -18,7 +18,8 @@ jobs:
         with:
           distribution: temurin
           java-version: 21
-      - uses: android-actions/setup-android@v3
+      # The runner image already has the Android SDK (ANDROID_HOME); setup-android@v3 fails on it.
+      - run: echo "sdk.dir=$ANDROID_HOME" && ls "$ANDROID_HOME/platforms"
       - run: npm ci
       - run: npm run build:mobile
       - run: npx cap sync android
