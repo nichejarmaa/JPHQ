@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>Japanese HQ</title>
+<style>
+  :root { color-scheme: dark; }
+  body { margin: 0; height: 100vh; display: flex; flex-direction: column; justify-content: center; gap: 14px;
+         padding: 0 28px; box-sizing: border-box; background: #1b1a18; color: #f4efe6;
+         font: 14px/1.45 "Segoe UI", system-ui, sans-serif; -webkit-user-select: none; user-select: none; }
+  h1 { margin: 0; font-size: 17px; font-weight: 600; }
+  p { margin: 0; color: #bdb5a8; }
+  .bar { height: 8px; border-radius: 4px; background: #34312d; overflow: hidden; }
+  .fill { height: 100%; width: 0; background: #c8402d; transition: width .15s; }
+  .indeterminate .fill { width: 30%; animation: slide 1.2s ease-in-out infinite; }
+  @keyframes slide { from { margin-left: -30%; } to { margin-left: 100%; } }
+  .row { display: flex; gap: 8px; justify-content: flex-end; }
+  button { font: inherit; padding: 6px 16px; border-radius: 6px; border: 1px solid #4a463f; background: #2a2825; color: inherit; cursor: pointer; }
+  button.primary { background: #c8402d; border-color: #c8402d; }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+  <h1 id="title">Setting up Japanese HQ</h1>
+  <p id="text">Looking for the dictionary data…</p>
+  <div class="bar indeterminate" id="bar"><div class="fill" id="fill"></div></div>
+  <div class="row" id="buttons" hidden>
+    <button id="quit">Quit</button>
+    <button id="retry" class="primary">Try again</button>
+  </div>
+<script>
+  const $ = (id) => document.getElementById(id);
+  const mb = (n) => (n / 1048576).toFixed(0);
+  $("retry").onclick = () => window.jhq.retry();
+  $("quit").onclick = () => window.jhq.quit();
+  window.jhq.onState((s) => {
+    const error = s.phase === "error";
+    $("buttons").hidden = !error;
+    $("bar").hidden = error;
+    $("title").textContent = error ? "Couldn't download the dictionary data" : "Setting up Japanese HQ";
+    $("bar").classList.toggle("indeterminate", !(s.phase === "downloading" && s.total));
+    if (s.phase === "checking") $("text").textContent = "Looking for the dictionary data…";
+    if (s.phase === "downloading") {
+      $("text").textContent = s.total
+        ? `Downloading the dictionary data (first start only): ${mb(s.received)} of ${mb(s.total)} MB`
+        : `Downloading the dictionary data (first start only): ${mb(s.received)} MB`;
+      $("fill").style.width = s.total ? `${Math.min(100, (100 * s.received) / s.total).toFixed(1)}%` : "";
+    }
+    if (s.phase === "starting") $("text").textContent = "Opening…";
+    if (error) $("text").textContent = s.message;
+  });
+</script>
+</body>
+</html>

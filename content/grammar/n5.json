@@ -1,0 +1,1104 @@
+[
+  {
+    "id": "n5-wa",
+    "level": 5,
+    "pattern": "〜は",
+    "meaning": "topic marker: as for X; (contrast) X, at least",
+    "formation": [
+      "N + は",
+      "N + に/で/と/から/まで + は"
+    ],
+    "explanation": "は presents the topic: what the sentence is about, usually something already known or assumed in the conversation, and the rest of the sentence says something about it. It can also mark contrast (this one, as opposed to others), especially when attached after other particles (日本では, 私には) or in negative sentences. Because it frames rather than identifies, は is not used on question words (誰は is wrong; use 誰が). It is written は but pronounced 'wa'.",
+    "register": "neutral; all registers",
+    "mistakes": [
+      "Putting は on a question-word subject (誰は来ましたか ✗ → 誰が来ましたか)",
+      "Using は inside a relative clause for its subject (私は買った本 ✗ → 私が/私の買った本)",
+      "Assuming は always marks the grammatical subject: the topic can be an object, a time or a place"
+    ],
+    "similar": [
+      "n5-ga",
+      "n5-mo"
+    ],
+    "contrasts": [
+      {
+        "with": "n5-ga",
+        "difference": "は sets up a known topic and puts the focus on what follows it; が marks the subject itself as the focus, e.g. new information or the answer to 'who/what'."
+      }
+    ],
+    "match": null
+  },
+  {
+    "id": "n5-ga",
+    "level": 5,
+    "pattern": "〜が",
+    "meaning": "subject marker (often new or focused information)",
+    "formation": [
+      "N + が"
+    ],
+    "explanation": "が marks the grammatical subject, and is the normal choice when the subject is new information, answers a question word (誰が来た？ is answered with 田中さんが), describes something you just noticed, or sits inside a subordinate clause (relative clauses, とき/から clauses). It can carry an exhaustive nuance ('it is X (and not others) that ...'). が also marks the object of some predicates such as 好き and わかる (see n5-ga-object).",
+    "register": "neutral; all registers",
+    "mistakes": [
+      "Using は where the subject is the new information or the answer to a question word",
+      "Using は for the subject of a relative clause (subject becomes が or の there)",
+      "Confusing subject が with the conjunction が meaning 'but'"
+    ],
+    "similar": [
+      "n5-wa",
+      "n5-ga-object",
+      "n5-aru-iru"
+    ],
+    "contrasts": [
+      {
+        "with": "n5-wa",
+        "difference": "が identifies/focuses the subject; は presents something as a topic and focuses on the comment. Question words take が, the answer usually keeps が, and later mentions switch to は."
+      }
+    ],
+    "match": null
+  },
+  {
+    "id": "n5-wo",
+    "level": 5,
+    "pattern": "〜を",
+    "meaning": "direct object marker; path of movement; point left",
+    "formation": [
+      "N + を + 他動詞",
+      "N(place) + を + 移動動詞 (歩く/渡る/通る/出る)"
+    ],
+    "explanation": "を marks the direct object of a transitive verb. With verbs of motion it marks the space moved through (公園を散歩する, 道を渡る) or the place one leaves (家を出る, 電車を降りる). It is written を but pronounced 'o'.",
+    "register": "neutral; を is often dropped in casual speech",
+    "mistakes": [
+      "Using を with ある, 好き, わかる, できる, ほしい (these take が)",
+      "Using を for the place where an action happens (図書館を勉強する ✗ → 図書館で)",
+      "Using に for the place one leaves (家に出る ✗ → 家を出る)"
+    ],
+    "similar": [
+      "n5-ga-object",
+      "n5-de"
+    ],
+    "contrasts": [
+      {
+        "with": "n5-ga-object",
+        "difference": "を marks objects of ordinary transitive verbs; が marks the 'object' of state predicates like 好き, わかる, できる and ほしい."
+      }
+    ],
+    "match": null
+  },
+  {
+    "id": "n5-ni",
+    "level": 5,
+    "pattern": "〜に",
+    "meaning": "at (time); to (destination); in/at (existence); to (recipient)",
+    "formation": [
+      "N(time) + に",
+      "N(place) + に + 行く/来る/いる/ある",
+      "N(person) + に + あげる/言う 等"
+    ],
+    "explanation": "に marks a point that something is attached to: a specific time (3時に), a destination or arrival point (駅に着く), the location where something exists (部屋にいる), the recipient or target of an action (友達に電話する), and the purpose in 〜に行く. It is not used with relative time words such as 今日, 明日, 毎日, 来週.",
+    "register": "neutral",
+    "mistakes": [
+      "Adding に to relative time words (明日に ✗ → 明日)",
+      "Using に for where an action takes place (公園に遊ぶ ✗ → 公園で)",
+      "Using を for the destination of 行く/来る"
+    ],
+    "similar": [
+      "n5-de",
+      "n5-he"
+    ],
+    "contrasts": [
+      {
+        "with": "n5-de",
+        "difference": "に marks where something exists or arrives; で marks where an action is performed (部屋にいる vs 部屋で勉強する)."
+      },
+      {
+        "with": "n5-he",
+        "difference": "With 行く/来る both work; に focuses on the arrival point, へ on the direction. Only へ can take の directly (友達への手紙)."
+      }
+    ],
+    "match": null
+  },
+  {
+    "id": "n5-de",
+    "level": 5,
+    "pattern": "〜で",
+    "meaning": "at/in (place of action); by/with (means); because of; within (scope)",
+    "formation": [
+      "N + で"
+    ],
+    "explanation": "で marks the place where an action happens (図書館で勉強する), the means or tool (バスで行く, 箸で食べる), material, a cause (病気で休む), the scope of a superlative (日本で一番), and a total or limit (三つで百円, 一人で). Do not confuse it with the て-form of the copula, also で (学生で、...).",
+    "register": "neutral",
+    "mistakes": [
+      "Using で with existence verbs いる/ある (部屋でいる ✗ → 部屋にいる)",
+      "Using で for a destination (学校で行く ✗)"
+    ],
+    "similar": [
+      "n5-ni"
+    ],
+    "contrasts": [
+      {
+        "with": "n5-ni",
+        "difference": "で = where an action takes place or what it is done with; に = where something is, or where it goes/arrives."
+      }
+    ],
+    "match": null
+  },
+  {
+    "id": "n5-he",
+    "level": 5,
+    "pattern": "〜へ",
+    "meaning": "toward; to (direction)",
+    "formation": [
+      "N(place) + へ + 行く/来る/帰る/向かう"
+    ],
+    "explanation": "へ marks the direction of movement. With 行く/来る/帰る it is usually interchangeable with に, but へ puts the emphasis on heading toward a place rather than arriving at it. Unlike に, へ can be followed directly by の to modify a noun (日本への旅行). Written へ, pronounced 'e'.",
+    "register": "neutral",
+    "mistakes": [
+      "Reading it 'he'",
+      "Writing にの instead of への before a noun"
+    ],
+    "similar": [
+      "n5-ni"
+    ],
+    "contrasts": [
+      {
+        "with": "n5-ni",
+        "difference": "へ = direction/heading; に = destination/arrival point (and many non-motion uses)."
+      }
+    ],
+    "match": "へ(?:行|い[くきっかけ]|来|き[まてた]|く[るれ]|帰|かえ|戻|向|の[^み])"
+  },
+  {
+    "id": "n5-mo",
+    "level": 5,
+    "pattern": "〜も",
+    "meaning": "also, too; (with negative + question word) not any; (with amounts) as many as",
+    "formation": [
+      "N + も",
+      "N + に/で/と/から + も",
+      "疑問詞 + も + 否定",
+      "数量 + も"
+    ],
+    "explanation": "も means 'also' and replaces は, が or を rather than being added to them (私もが ✗), but it follows other particles (日本にも, 彼とも). After a question word with a negative it means 'not any' (何も食べない, 誰もいない). After a quantity it stresses that the amount is large (3時間も待った).",
+    "register": "neutral",
+    "mistakes": [
+      "Stacking も after が/を (がも, をも ✗ in ordinary speech)",
+      "Using 何も with a positive verb to mean 'everything' (use 全部 / 何でも)"
+    ],
+    "similar": [
+      "n5-wa"
+    ],
+    "contrasts": [
+      {
+        "with": "n5-wa",
+        "difference": "は singles out a topic (often in contrast to others); も adds the item to something already said ('this one too')."
+      }
+    ],
+    "match": null
+  },
+  {
+    "id": "n5-no",
+    "level": 5,
+    "pattern": "〜の",
+    "meaning": "possessive/linking: X's, X of; the one",
+    "formation": [
+      "N1 + の + N2",
+      "イA/V普通形 + の (= one)"
+    ],
+    "explanation": "の links two nouns so that the first describes the second: possession (私の本), origin, material, affiliation or attribute (日本の車, 会社の人). It can also stand in for a noun already understood ('the one'): 赤いのがいい. The nominalising の that turns a clause into a noun is a separate point (n4-no-nominalizer).",
+    "register": "neutral",
+    "mistakes": [
+      "Putting の between an い-adjective and a noun (高いの本 ✗ → 高い本)",
+      "Using の after a な-adjective before a noun (きれいの花 ✗ → きれいな花)"
+    ],
+    "similar": [
+      "n4-no-nominalizer"
+    ],
+    "contrasts": [],
+    "match": null
+  },
+  {
+    "id": "n5-to",
+    "level": 5,
+    "pattern": "〜と (and / with)",
+    "meaning": "and (complete list); with (together)",
+    "formation": [
+      "N1 + と + N2",
+      "N(person) + と + V"
+    ],
+    "explanation": "と joins nouns into a complete list: 'A and B (and that's all)'. It also marks the partner you do something with (友達と行く) or the other party in reciprocal verbs (彼と結婚する, 兄とけんかする). It only joins nouns, not clauses or adjectives.",
+    "register": "neutral",
+    "mistakes": [
+      "Using と to join verbs, adjectives or sentences ('and' between clauses is the て-form or そして)",
+      "Using と when the list is only examples (use や)"
+    ],
+    "similar": [
+      "n5-ya"
+    ],
+    "contrasts": [
+      {
+        "with": "n5-ya",
+        "difference": "と gives the complete list; や gives a few examples out of more (often with など)."
+      }
+    ],
+    "match": null
+  },
+  {
+    "id": "n5-ya",
+    "level": 5,
+    "pattern": "〜や〜(など)",
+    "meaning": "A and B (among others)",
+    "formation": [
+      "N1 + や + N2 (+ など)"
+    ],
+    "explanation": "や lists nouns as representative examples, implying there are other things too. It is often closed with など ('and so on'). Like と, it only connects nouns.",
+    "register": "neutral",
+    "mistakes": [
+      "Using や for a complete list",
+      "Using や to connect verbs or adjectives (use 〜たり〜たり or 〜し)"
+    ],
+    "similar": [
+      "n5-to",
+      "n5-tari"
+    ],
+    "contrasts": [
+      {
+        "with": "n5-to",
+        "difference": "や = non-exhaustive examples; と = exhaustive list."
+      }
+    ],
+    "match": null
+  },
+  {
+    "id": "n5-kara-made",
+    "level": 5,
+    "pattern": "〜から〜まで",
+    "meaning": "from ... to/until ...",
+    "formation": [
+      "N(time/place) + から",
+      "N(time/place) + まで"
+    ],
+    "explanation": "から marks a starting point in time or space and まで an end point or limit. They are used together or separately (9時から, 駅まで). まで marks the limit up to which something continues; for a deadline by which something happens once, use までに.",
+    "register": "neutral",
+    "mistakes": [
+      "Using まで for a deadline (5時まで出してください ✗ → 5時までに)",
+      "Confusing this から with から 'because' (which follows a clause, not a noun)"
+    ],
+    "similar": [
+      "n4-made-ni",
+      "n5-kara-reason"
+    ],
+    "contrasts": [
+      {
+        "with": "n4-made-ni",
+        "difference": "まで = an action/state continues up to that point; までに = something happens at some point before that deadline."
+      }
+    ],
+    "match": "から[^。、]{0,12}まで"
+  },
+  {
+    "id": "n5-ka",
+    "level": 5,
+    "pattern": "〜か (question)",
+    "meaning": "question marker; or",
+    "formation": [
+      "丁寧形 + か",
+      "N1 + か + N2 (or)"
+    ],
+    "explanation": "Sentence-final か turns a statement into a question. In polite speech it attaches to です/ます. In casual speech a question is usually made just with rising intonation (or の); plain form + か can sound blunt or masculine. Between nouns か means 'or' (コーヒーか紅茶).",
+    "register": "neutral in polite speech; plain + か is blunt/masculine in casual speech",
+    "mistakes": [
+      "Adding だ before か in casual questions (学生だか ✗)",
+      "Adding a question mark alone in polite writing — か already marks the question"
+    ],
+    "similar": [
+      "n4-ka-dou-ka",
+      "n5-yo-ne"
+    ],
+    "contrasts": [],
+    "match": "(?:です|ます|ません|でした|ました|ましょう)か(?![らな])"
+  },
+  {
+    "id": "n5-yo-ne",
+    "level": 5,
+    "pattern": "〜よ / 〜ね / 〜よね",
+    "meaning": "sentence-final: よ = I'm telling you; ね = isn't it / right?",
+    "formation": [
+      "文 + よ",
+      "文 + ね",
+      "文 + よね"
+    ],
+    "explanation": "よ marks information the speaker assumes the listener does not have, adding assertion or emphasis. ね marks information the speaker assumes is shared, seeking agreement or softening the statement. よね checks that the listener agrees with something the speaker believes. Overusing よ can sound pushy; leaving out ね can sound cold.",
+    "register": "conversational; used in polite and casual speech, rare in formal writing",
+    "mistakes": [
+      "Using よ when the listener obviously already knows (sounds like correcting them)",
+      "Using ね to tell someone new information"
+    ],
+    "similar": [
+      "n5-ka"
+    ],
+    "contrasts": [],
+    "match": "(?:よね|よ|ね)[！!？?]?。?$"
+  },
+  {
+    "id": "n5-da-desu",
+    "level": 5,
+    "pattern": "〜だ / 〜です",
+    "meaning": "is/am/are (copula)",
+    "formation": [
+      "N/ナA + だ/です",
+      "イA + です (no だ)"
+    ],
+    "explanation": "だ (plain) and です (polite) link a subject to a noun or な-adjective predicate. Past forms are だった/でした and negatives じゃない (ではない)/じゃありません (ではありません). After an い-adjective, です only adds politeness and has no plain equivalent: 高いです, but never 高いだ.",
+    "register": "です polite; だ plain (can sound assertive or masculine at sentence end in speech)",
+    "mistakes": [
+      "高いだ / 高いでした ✗ (→ 高い / 高かったです)",
+      "きれいくない ✗ (→ きれいじゃない; きれい is a な-adjective)"
+    ],
+    "similar": [
+      "n5-masu"
+    ],
+    "contrasts": [],
+    "match": "です|でした"
+  },
+  {
+    "id": "n5-masu",
+    "level": 5,
+    "pattern": "〜ます",
+    "meaning": "polite verb ending (non-past / negative / past)",
+    "formation": [
+      "Vます形 + ます / ません / ました / ませんでした"
+    ],
+    "explanation": "ます turns a verb into polite (丁寧語) form, the default when talking to strangers, colleagues and superiors. ます/ません cover present habit and future; ました/ませんでした are past. Inside subordinate clauses (relative clauses, とき, から etc.) the plain form is normally used even in polite speech.",
+    "register": "polite",
+    "mistakes": [
+      "Using ます forms inside relative clauses (私が買いました本 ✗)",
+      "Mixing plain and polite forms at sentence ends in the same conversation"
+    ],
+    "similar": [
+      "n5-da-desu",
+      "n5-mashou",
+      "n5-masen-ka"
+    ],
+    "contrasts": [],
+    "match": "ま(?:す|した|せん)(?!ます)"
+  },
+  {
+    "id": "n5-masen-ka",
+    "level": 5,
+    "pattern": "〜ませんか",
+    "meaning": "won't you ...? / would you like to ...? (invitation)",
+    "formation": [
+      "Vます形 + ませんか"
+    ],
+    "explanation": "A negative question used as a polite invitation: it leaves the listener room to decline, so it is softer than ましょう. 一緒に is often added. Plain casual version: 〜ない？ with rising intonation.",
+    "register": "polite",
+    "mistakes": [
+      "Reading it literally as a negative question about facts",
+      "Using 〜たいですか as an invitation (sounds like asking about desires directly)"
+    ],
+    "similar": [
+      "n5-mashou"
+    ],
+    "contrasts": [
+      {
+        "with": "n5-mashou",
+        "difference": "ましょう proposes doing it together and assumes agreement; ませんか asks whether the listener would like to, so it is more deferential."
+      }
+    ],
+    "match": "ませんか"
+  },
+  {
+    "id": "n5-mashou",
+    "level": 5,
+    "pattern": "〜ましょう / 〜ましょうか",
+    "meaning": "let's ...; shall I/we ...?",
+    "formation": [
+      "Vます形 + ましょう",
+      "Vます形 + ましょうか"
+    ],
+    "explanation": "ましょう is the polite volitional: 'let's (do it)'. With か it becomes an offer ('shall I ...?') or a suggestion ('shall we ...?'). The plain equivalent is the volitional form (行こう, 食べよう).",
+    "register": "polite; plain equivalent 〜う/〜よう",
+    "mistakes": [
+      "Using ましょう to invite someone who hasn't agreed yet, which can sound presumptuous (ませんか is softer)"
+    ],
+    "similar": [
+      "n5-masen-ka",
+      "n4-you-to-omou"
+    ],
+    "contrasts": [
+      {
+        "with": "n5-masen-ka",
+        "difference": "ましょう = 'let's' (agreement assumed); ませんか = 'won't you?' (asks)."
+      }
+    ],
+    "match": "ましょう"
+  },
+  {
+    "id": "n5-tai",
+    "level": 5,
+    "pattern": "〜たい",
+    "meaning": "want to (do)",
+    "formation": [
+      "Vます形 + たい"
+    ],
+    "explanation": "たい expresses the speaker's own desire to do something and conjugates like an い-adjective (たくない, たかった). The object can take を or が (水が飲みたい). Because Japanese does not state other people's feelings directly, for a third person use 〜たがる, 〜たいと言っている or 〜たいそうだ. Asking a superior 〜たいですか is direct; offers are usually phrased differently (いかがですか).",
+    "register": "neutral",
+    "mistakes": [
+      "Stating a third person's desire with plain たい (彼は行きたい ✗ as a statement)",
+      "Using たい for wanting a thing (use ほしい)"
+    ],
+    "similar": [
+      "n5-hoshii",
+      "n4-garu",
+      "n4-te-hoshii"
+    ],
+    "contrasts": [
+      {
+        "with": "n5-hoshii",
+        "difference": "たい = want to DO (attaches to verbs); ほしい = want a THING (Nがほしい)."
+      }
+    ],
+    "match": "(?<![冷重眠固硬堅平煮めがっかあ]|ありが|めで|(?<![てで])み)た(?:い(?!へん|せつ|てい|して|した)|かった|く(?:な|て))"
+  },
+  {
+    "id": "n5-hoshii",
+    "level": 5,
+    "pattern": "〜がほしい",
+    "meaning": "want (a thing)",
+    "formation": [
+      "N + が + ほしい"
+    ],
+    "explanation": "ほしい is an い-adjective meaning the speaker wants an object; the thing wanted is marked with が (を is heard but が is standard). Like たい it describes the speaker's own desire; for others use ほしがる. Wanting someone else to do something is a different pattern, 〜てほしい.",
+    "register": "neutral; 欲しい in kanji is common",
+    "mistakes": [
+      "Using ほしい with a verb to mean 'want to do' (use たい)",
+      "Saying 彼はほしい as a plain statement about someone else (→ ほしがっている)"
+    ],
+    "similar": [
+      "n5-tai",
+      "n4-te-hoshii",
+      "n4-garu"
+    ],
+    "contrasts": [
+      {
+        "with": "n5-tai",
+        "difference": "ほしい takes a noun; たい attaches to a verb."
+      }
+    ],
+    "match": "(?<![てで])(?:ほし|欲し)(?:い|く|かっ)"
+  },
+  {
+    "id": "n5-te-kudasai",
+    "level": 5,
+    "pattern": "〜てください",
+    "meaning": "please (do)",
+    "formation": [
+      "Vて形 + ください"
+    ],
+    "explanation": "てください is a polite request, but it is still a directive: it is natural for instructions, from staff to customers, or among equals. When asking a favour of a superior, softer forms such as 〜てくださいませんか or 〜ていただけませんか are preferred. Casual: 〜て alone or 〜てくれ (rough).",
+    "register": "polite directive",
+    "mistakes": [
+      "Using it for big favours to superiors (sounds like an order)",
+      "Confusing with Nをください ('please give me N')"
+    ],
+    "similar": [
+      "n5-naide-kudasai",
+      "n4-te-kureru"
+    ],
+    "contrasts": [],
+    "match": "[てで](?:ください|下さい)"
+  },
+  {
+    "id": "n5-te-iru",
+    "level": 5,
+    "pattern": "〜ている",
+    "variants": [
+      "〜てる"
+    ],
+    "meaning": "is doing (ongoing); is in the state of having done; does habitually",
+    "formation": [
+      "Vて形 + いる"
+    ],
+    "explanation": "With action verbs (食べる, 読む) ている expresses an action in progress or a habit. With change-of-state verbs (結婚する, 来る, 死ぬ, 知る) it expresses the state that results from the change: 結婚している = is married, 来ている = has come and is here. 知る is special: 'I know' is 知っている, but 'I don't know' is 知らない. In speech い often drops: 食べてる.",
+    "register": "neutral; 〜てる casual",
+    "mistakes": [
+      "知っていない for 'don't know' (→ 知らない)",
+      "Reading 結婚している as 'is getting married'",
+      "Using ている for one-off future actions"
+    ],
+    "similar": [
+      "n4-te-aru",
+      "n4-te-oku"
+    ],
+    "contrasts": [
+      {
+        "with": "n4-te-aru",
+        "difference": "ている with an intransitive verb describes a state (窓が開いている); てある with a transitive verb describes a state someone deliberately brought about (窓が開けてある)."
+      }
+    ],
+    "match": "[てで](?:いる|います|いた|いない|いません|いました|いて)|(?:[っいし]て|んで)る(?=[。、よねのんか]|$)"
+  },
+  {
+    "id": "n5-te-mo-ii",
+    "level": 5,
+    "pattern": "〜てもいい",
+    "meaning": "may; it's okay to",
+    "formation": [
+      "Vて形 + もいい",
+      "イAくて + もいい",
+      "ナA/N + でもいい"
+    ],
+    "explanation": "てもいい grants or asks permission: 〜てもいいですか 'may I ...?'. It also expresses that something is acceptable ('it's fine even if ...'). More formal versions are 〜てもよろしいですか and 〜ても構いません.",
+    "register": "neutral; よろしい/構わない are more formal",
+    "mistakes": [
+      "Answering a permission request with いいです (ambiguous: can mean 'no thanks'); use どうぞ or はい、いいですよ",
+      "Confusing with 〜なくてもいい (don't have to)"
+    ],
+    "similar": [
+      "n5-te-wa-ikenai",
+      "n4-nakute-mo-ii",
+      "n4-te-mo"
+    ],
+    "contrasts": [
+      {
+        "with": "n5-te-wa-ikenai",
+        "difference": "てもいい gives permission; てはいけない forbids."
+      }
+    ],
+    "match": "(?<!な)(?:て|[んい]で)も(?:いい|良い|よい|よろし|構わ|かまわ)"
+  },
+  {
+    "id": "n5-te-wa-ikenai",
+    "level": 5,
+    "pattern": "〜てはいけない",
+    "variants": [
+      "〜ちゃいけない",
+      "〜じゃいけない",
+      "〜てはだめ",
+      "〜ちゃだめ"
+    ],
+    "meaning": "must not; may not",
+    "formation": [
+      "Vて形 + はいけない"
+    ],
+    "explanation": "てはいけない prohibits an action, typically rules or advice from someone with authority. てはならない is a more formal/written version (laws, strong moral rules). In casual speech ては contracts to ちゃ (でわ → じゃ): 食べちゃだめ.",
+    "register": "neutral; ちゃ/じゃ casual; てはならない formal/written",
+    "mistakes": [
+      "Using it to refuse a request politely (sounds like a rule)",
+      "Confusing じゃいけない (prohibition, from では) with the copula じゃない"
+    ],
+    "similar": [
+      "n5-te-mo-ii",
+      "n5-nakereba-naranai",
+      "n5-naide-kudasai"
+    ],
+    "contrasts": [
+      {
+        "with": "n5-te-mo-ii",
+        "difference": "Opposites: prohibition vs permission."
+      }
+    ],
+    "match": "(?<!なく)[てで]は(?:いけ|なら|だめ|駄目)|(?<!なく)[ちじ]ゃ(?:いけ|だめ|駄目)"
+  },
+  {
+    "id": "n5-te-kara",
+    "level": 5,
+    "pattern": "〜てから",
+    "meaning": "after doing; (ever) since",
+    "formation": [
+      "Vて形 + から"
+    ],
+    "explanation": "てから says that one action happens after another is completed, emphasising the order (do A first, then B). It is also used for 'since' a point in time (日本に来てから三年). The subject of both clauses can differ.",
+    "register": "neutral",
+    "mistakes": [
+      "Confusing with から 'because' (which follows plain/polite form, not て-form)"
+    ],
+    "similar": [
+      "n5-ta-ato-de",
+      "n3-te-kara-de-nai-to"
+    ],
+    "contrasts": [
+      {
+        "with": "n5-ta-ato-de",
+        "difference": "てから stresses sequence (A first, then B, often as a precondition); たあとで simply places B at some time after A."
+      }
+    ],
+    "match": "[てで]から"
+  },
+  {
+    "id": "n5-mae-ni",
+    "level": 5,
+    "pattern": "〜まえに",
+    "meaning": "before (doing)",
+    "formation": [
+      "V辞書形 + まえに",
+      "Nの + まえに"
+    ],
+    "explanation": "まえに places an action before another one. The verb before まえに is always in dictionary form, even when the whole sentence is about the past (寝る前に本を読んだ). With nouns it is Nの前に (食事の前に). 前に after a length of time means 'ago' (三年前に).",
+    "register": "neutral",
+    "mistakes": [
+      "Using the past tense before 前に (寝た前に ✗)",
+      "Confusing the spatial meaning 'in front of' with the temporal one"
+    ],
+    "similar": [
+      "n5-ta-ato-de",
+      "n4-toki"
+    ],
+    "contrasts": [
+      {
+        "with": "n5-ta-ato-de",
+        "difference": "前に takes dictionary form; あとで takes た-form, whatever the tense of the main clause."
+      }
+    ],
+    "match": "[るうくすつぬむぶぐ](?:前|まえ)に|の(?:前|まえ)に"
+  },
+  {
+    "id": "n5-ta-ato-de",
+    "level": 5,
+    "pattern": "〜たあとで",
+    "meaning": "after (doing)",
+    "formation": [
+      "Vた形 + あとで",
+      "Nの + あとで"
+    ],
+    "explanation": "あとで places an event after another; the verb before it is always in た-form, even for future events (食べた後で行きます). あとに (without で) can also appear, with a slight nuance that what follows is a state or a single event at that point; あとは 'after that, the rest'. あとで on its own means 'later'.",
+    "register": "neutral",
+    "mistakes": [
+      "Using dictionary form before あとで (食べる後で ✗)"
+    ],
+    "similar": [
+      "n5-te-kara",
+      "n5-mae-ni"
+    ],
+    "contrasts": [
+      {
+        "with": "n5-te-kara",
+        "difference": "てから emphasises the order and the first action being done first; あとで just places the second event in time after the first."
+      }
+    ],
+    "match": "[ただ](?:後|あと)で|の(?:後|あと)で"
+  },
+  {
+    "id": "n5-tari",
+    "level": 5,
+    "pattern": "〜たり〜たりする",
+    "meaning": "do things like A and B; sometimes A, sometimes B",
+    "formation": [
+      "Vた形 + り + Vた形 + り + する",
+      "イAかったり / ナA・Nだったり"
+    ],
+    "explanation": "たり lists actions as representative examples ('things like A and B'), implying there are others. It can also express alternation between opposites (行ったり来たり, 上がったり下がったり). In standard usage the list ends with する in the appropriate form (ending with です/だ instead is common in casual speech but avoided in careful writing); a single たり is also used to soften by giving one example.",
+    "register": "neutral; a single たり is common in conversation",
+    "mistakes": [
+      "Dropping the final する in careful/written Japanese (〜たり〜たりです is colloquial)",
+      "Using て-form lists when only examples are meant (て-form implies sequence)"
+    ],
+    "similar": [
+      "n5-ya",
+      "n4-shi"
+    ],
+    "contrasts": [
+      {
+        "with": "n5-te-sequence",
+        "difference": "て-form links actions in order; たり〜たり gives examples of actions in no particular order."
+      }
+    ],
+    "match": "(?<!ぴっ|ばっ|ゆっ|ぐっ|あ|ば|ぴ|わ|当|行き当)[ただ]り(?:する|して|した|します|しま|しない|しなけ)"
+  },
+  {
+    "id": "n5-naide-kudasai",
+    "level": 5,
+    "pattern": "〜ないでください",
+    "meaning": "please don't (do)",
+    "formation": [
+      "Vない形 + ないでください"
+    ],
+    "explanation": "The negative request: ない-form + で + ください. As with てください, it is polite but directive; casual speech uses 〜ないで alone. 〜ないで also means 'without doing' when it links two clauses (n3-zu-ni).",
+    "register": "polite directive; 〜ないで casual",
+    "mistakes": [
+      "Using なくてください ✗ (the negative て-form for requests is ないで)"
+    ],
+    "similar": [
+      "n5-te-kudasai",
+      "n5-te-wa-ikenai",
+      "n3-zu-ni"
+    ],
+    "contrasts": [],
+    "match": "ないで(?:ください|下さい)"
+  },
+  {
+    "id": "n5-nakereba-naranai",
+    "level": 5,
+    "pattern": "〜なければならない",
+    "variants": [
+      "〜なくてはいけない",
+      "〜なくてはならない",
+      "〜ないといけない",
+      "〜なきゃ",
+      "〜なくちゃ"
+    ],
+    "meaning": "must; have to",
+    "formation": [
+      "Vない形(−い) + ければならない / くてはいけない",
+      "Vない形 + といけない"
+    ],
+    "explanation": "All of these are double negatives ('if you don't do it, it won't do') expressing obligation. なければならない is the most formal/general; ないといけない and なくてはいけない are common in speech; なきゃ and なくちゃ are casual contractions, often with the second half dropped (行かなきゃ). Some textbooks say ならない is for general/social obligation and いけない for individual circumstances, but in practice they overlap a lot. Lists put it at N5 or N4.",
+    "register": "なければならない neutral-formal; なきゃ/なくちゃ casual",
+    "mistakes": [
+      "Combining wrong halves (なければいけない is fine, but なくてはならない ≠ なくてもいい)",
+      "Using it for 'must not' (that is てはいけない)"
+    ],
+    "similar": [
+      "n4-nakute-mo-ii",
+      "n5-te-wa-ikenai",
+      "n3-beki"
+    ],
+    "contrasts": [
+      {
+        "with": "n4-nakute-mo-ii",
+        "difference": "なければならない = must; なくてもいい = don't have to."
+      }
+    ],
+    "match": "なければ(?:なら|いけ|だめ)|なくては(?:なら|いけ|だめ)|なくちゃ|なきゃ|ないと(?:いけ|だめ)"
+  },
+  {
+    "id": "n5-ku-naru",
+    "level": 5,
+    "pattern": "〜くなる / 〜になる",
+    "meaning": "become; get (change of state)",
+    "formation": [
+      "イA(−い) + くなる",
+      "ナA/N + になる"
+    ],
+    "explanation": "なる expresses a change into a new state: 寒くなる 'get cold', 元気になる 'get well', 先生になる 'become a teacher'. い-adjectives use the adverbial く-form and な-adjectives/nouns use に. The transitive counterpart, making something change, is 〜くする/〜にする.",
+    "register": "neutral",
+    "mistakes": [
+      "寒いになる ✗ (→ 寒くなる)",
+      "Using なる when someone deliberately changes something (→ する: 部屋をきれいにする)"
+    ],
+    "similar": [
+      "n4-you-ni-naru",
+      "n4-koto-ni-naru"
+    ],
+    "contrasts": [],
+    "match": "く(?:なる|なっ|なり|なら|なれ)|に(?:なる|なっ|なり|なら|なれ)"
+  },
+  {
+    "id": "n5-aru-iru",
+    "level": 5,
+    "pattern": "〜がある / 〜がいる",
+    "meaning": "there is / exists; have",
+    "formation": [
+      "N(place) + に + N + が + ある/いる",
+      "N + は + N(place) + に + ある/いる"
+    ],
+    "explanation": "ある is used for inanimate things and plants, いる for people and animals. The location is marked with に. They also express possession (兄弟がいる, 時間がある) and ある can mean an event takes place (会議がある, in which case the place takes で).",
+    "register": "neutral; polite あります/います; humble ございます/おります",
+    "mistakes": [
+      "Using ある for people/animals",
+      "Using で for the location of existence (except for events: 会議が東京である)",
+      "Negative of ある is ない, not あらない"
+    ],
+    "similar": [
+      "n5-ga"
+    ],
+    "contrasts": [],
+    "match": "が(?:ある|あり|あった|いる|います|いた|いまし)"
+  },
+  {
+    "id": "n5-kara-reason",
+    "level": 5,
+    "pattern": "〜から (because)",
+    "meaning": "because; so",
+    "formation": [
+      "普通形 / 丁寧形 + から",
+      "ナA/N + だから"
+    ],
+    "explanation": "から gives a reason from the speaker's own point of view and can be followed by requests, commands, invitations or opinions. It may attach to polite forms (ですから). It can end a sentence to give a reason after the fact (〜からです) or, in speech, to imply the consequence. Compared with ので it sounds more subjective and direct.",
+    "register": "neutral; can sound blunt or self-justifying in polite requests (ので is softer)",
+    "mistakes": [
+      "Forgetting だ after nouns/な-adjectives (学生から ✗ → 学生だから)",
+      "Confusing with から 'from' after nouns"
+    ],
+    "similar": [
+      "n4-node",
+      "n4-shi"
+    ],
+    "contrasts": [
+      {
+        "with": "n4-node",
+        "difference": "から = subjective reason, fine before commands and opinions; ので = presents the cause as an objective fact, sounds softer and more polite."
+      }
+    ],
+    "match": "(?:だ|です|ます|た|い|ない|る|く|す|む|ぶ|ぐ)から(?![来出始見だ])"
+  },
+  {
+    "id": "n5-kedo",
+    "level": 5,
+    "pattern": "〜けど / 〜が (but)",
+    "variants": [
+      "〜けれど",
+      "〜けれども"
+    ],
+    "meaning": "but; although; (softening) ..., and",
+    "formation": [
+      "普通形 / 丁寧形 + けど/が"
+    ],
+    "explanation": "Both connect contrasting clauses. が is more formal and common in writing; けど is conversational, けれども more careful. Both are also used without real contrast to introduce a topic or soften a request (すみませんが、/ 行きたいんですけど…), often leaving the main clause unsaid.",
+    "register": "が formal/written; けど casual; けれども polite spoken",
+    "mistakes": [
+      "Confusing conjunction が with subject marker が",
+      "Starting a sentence with が alone (use でも / しかし / だけど)"
+    ],
+    "similar": [
+      "n4-noni"
+    ],
+    "contrasts": [
+      {
+        "with": "n4-noni",
+        "difference": "けど/が just contrast; のに adds surprise, frustration or regret that the result went against expectation."
+      }
+    ],
+    "match": "けど|けれど|(?:です|ます|でした|ました|ません|だ|た)が、"
+  },
+  {
+    "id": "n5-deshou",
+    "level": 5,
+    "pattern": "〜でしょう / 〜だろう",
+    "meaning": "probably; I suppose; (rising) right?",
+    "formation": [
+      "普通形 + でしょう/だろう",
+      "ナA/N (−だ) + でしょう/だろう"
+    ],
+    "explanation": "でしょう (plain だろう) expresses the speaker's conjecture, e.g. weather forecasts. With rising intonation it asks for confirmation ('…, right?'). でしょうか is a polite way to ask a question or wonder. だ is dropped before it after nouns and な-adjectives.",
+    "register": "でしょう polite; だろう plain (more common in writing and male speech)",
+    "mistakes": [
+      "Keeping だ before でしょう (学生だでしょう ✗)",
+      "Using でしょう for something you are sure about"
+    ],
+    "similar": [
+      "n4-kamoshirenai",
+      "n4-hazu"
+    ],
+    "contrasts": [
+      {
+        "with": "n4-kamoshirenai",
+        "difference": "でしょう = 'probably' (fairly likely); かもしれない = 'maybe' (lower certainty)."
+      }
+    ],
+    "match": "でしょう|だろう"
+  },
+  {
+    "id": "n5-yori-hou-ga",
+    "level": 5,
+    "pattern": "〜より〜のほうが",
+    "meaning": "X is more ... than Y",
+    "formation": [
+      "N1 + は + N2 + より + Adj",
+      "N1 + の + ほうが + N2 + より + Adj",
+      "N1 と N2 と どちらが + Adj か"
+    ],
+    "explanation": "より marks the item being compared against ('than'); のほうが marks the item that has more of the quality. A comparison question is 〜と〜とどちらが〜ですか, answered with 〜のほうが. Japanese adjectives do not change form for comparison.",
+    "register": "neutral",
+    "mistakes": [
+      "Putting より on the item that wins (reverse of English 'more ... than' order)",
+      "Using 何 instead of どちら for two-way choices"
+    ],
+    "similar": [
+      "n5-ichiban",
+      "n3-ni-kurabete",
+      "n3-hodo"
+    ],
+    "contrasts": [],
+    "match": "より(?!も?先)|(?<![あこそど])の(?:ほう|方)が"
+  },
+  {
+    "id": "n5-ichiban",
+    "level": 5,
+    "pattern": "〜(の中)で一番",
+    "meaning": "the most; number one",
+    "formation": [
+      "N(group) + の中で + N + が + 一番 + Adj",
+      "N(scope) + で + 一番"
+    ],
+    "explanation": "The superlative is made by putting 一番 before an adjective; the group or scope is marked with で or の中で. Questions use 何/誰/どこ + が一番. 一番 also simply means 'number one / first'.",
+    "register": "neutral",
+    "mistakes": [
+      "Using に for the scope (日本に一番 ✗ → 日本で一番)"
+    ],
+    "similar": [
+      "n5-yori-hou-ga"
+    ],
+    "contrasts": [],
+    "match": "一番|いちばん"
+  },
+  {
+    "id": "n5-ni-iku",
+    "level": 5,
+    "pattern": "〜に行く / 〜に来る",
+    "meaning": "go/come (in order) to do",
+    "formation": [
+      "Vます形 + に + 行く/来る/帰る",
+      "N(する-verb) + に + 行く"
+    ],
+    "explanation": "When a verb of motion is combined with a purpose, the purpose is the verb stem + に: 買いに行く 'go to buy', 遊びに来る 'come to visit'. With する-nouns the noun alone can be used (買い物に行く). For purposes other than motion, use ために.",
+    "register": "neutral",
+    "mistakes": [
+      "Using the dictionary form (買うに行く ✗)",
+      "Using this with non-motion verbs (勉強しに日本語を習う ✗ → ために)"
+    ],
+    "similar": [
+      "n4-tame-ni"
+    ],
+    "contrasts": [
+      {
+        "with": "n4-tame-ni",
+        "difference": "Vます形に is only for purposes of 行く/来る/帰る; ために is general purpose with any main verb."
+      }
+    ],
+    "match": "[いきしちにひみりぎじびえけせてねめれべげ]に(?:行|い[くきっかけ]|来|き[まてた]|く[るれ]|帰)"
+  },
+  {
+    "id": "n5-ga-object",
+    "level": 5,
+    "pattern": "〜が好き / 〜がわかる / 〜ができる",
+    "meaning": "が marking the object of likes, ability, understanding, desire",
+    "formation": [
+      "N + が + 好き/嫌い/上手/下手/わかる/できる/ほしい"
+    ],
+    "explanation": "Predicates that describe a state rather than an action — 好き, 嫌い, 上手, 下手, わかる, できる, ほしい, and potential verbs — mark their target with が, not を. The person who likes/understands is usually the topic (私は日本語がわかる). を with potentials and たい also occurs in modern speech, but が is the standard choice for these adjectives.",
+    "register": "neutral",
+    "mistakes": [
+      "日本語をわかる / 犬を好き ✗",
+      "Thinking the が-marked noun is the one doing the liking"
+    ],
+    "similar": [
+      "n5-ga",
+      "n5-wo",
+      "n4-potential"
+    ],
+    "contrasts": [
+      {
+        "with": "n5-wo",
+        "difference": "を marks objects of action verbs; が marks the target of state predicates like 好き and わかる."
+      }
+    ],
+    "match": "が(?:好き|すき|嫌い|きらい|上手|下手|得意|苦手|わか|分か|でき|出来)"
+  },
+  {
+    "id": "n5-te-sequence",
+    "level": 5,
+    "pattern": "〜て、〜 / 〜くて / 〜で (connecting)",
+    "meaning": "and (then); and; so (loose cause)",
+    "formation": [
+      "Vて形, ...",
+      "イA(−い) + くて",
+      "ナA/N + で"
+    ],
+    "explanation": "The て-form links clauses: with verbs it usually shows actions in sequence or the manner of doing (歩いて行く); with adjectives and nouns it joins descriptions (安くておいしい). It can also show a loose cause, especially with emotions or states (遅れてすみません), but then the second clause cannot be a request or volitional expression.",
+    "register": "neutral",
+    "mistakes": [
+      "Using と to join adjectives (安いとおいしい ✗)",
+      "Joining a positive and negative quality with て (good and bad: use が/けど)",
+      "Following a cause-て with a request or command (暑くて〜てください ✗ → 暑いから〜てください)"
+    ],
+    "similar": [
+      "n5-tari",
+      "n5-kara-reason"
+    ],
+    "contrasts": [
+      {
+        "with": "n5-tari",
+        "difference": "て links actions in sequence; たり lists example actions without order."
+      }
+    ],
+    "match": "(?<!そし|すべ|決し|改め|初め|始め|なん|によっ|に対し|につい|にとっ|とし|に関し|におい|に従っ|にわたっ|に沿っ|に当たっ|にあたっ|に際し|に応じ|に反し|に向かっ|を通し|をめぐっ|を除い|に基づい|に比べ|に加え|につれ|に限っ|にし|をもっ|によっ)(?:くて|て|んで)、"
+  },
+  {
+    "id": "n5-dake",
+    "level": 5,
+    "pattern": "〜だけ",
+    "meaning": "only; just",
+    "formation": [
+      "N + だけ",
+      "普通形 + だけ (ナA な / Nである)"
+    ],
+    "explanation": "だけ limits something to the stated amount or item, neutrally and with a positive or negative predicate. It can replace は/が/を or combine with other particles (日本にだけ / 日本だけに, both used with slight differences). It also means 'as much as' in phrases like できるだけ, 好きなだけ.",
+    "register": "neutral",
+    "mistakes": [
+      "Confusing with しか, which needs a negative verb",
+      "Confusing だけ 'only' with だけど 'but'"
+    ],
+    "similar": [
+      "n5-shika-nai",
+      "n3-bakari",
+      "n3-dake-de-naku"
+    ],
+    "contrasts": [
+      {
+        "with": "n5-shika-nai",
+        "difference": "だけ is neutral and goes with any verb; しか〜ない needs a negative and stresses that it is less than expected or wanted."
+      },
+      {
+        "with": "n3-bakari",
+        "difference": "だけ = only that and nothing else (limit); ばかり = mostly/always that, too much of it (often critical)."
+      }
+    ],
+    "match": "だけ(?!ど|れど)"
+  },
+  {
+    "id": "n5-shika-nai",
+    "level": 5,
+    "pattern": "〜しか〜ない",
+    "meaning": "nothing but; only (and not enough)",
+    "formation": [
+      "N (+ particle) + しか + V否定形"
+    ],
+    "explanation": "しか must be used with a negative predicate; together they mean 'only', with the feeling that the amount is small or insufficient (千円しかない 'I only have 1000 yen'). It replaces は/が/を but follows other particles (東京にしか, 彼とだけ/彼としか). Lists put it at N5 or N4.",
+    "register": "neutral",
+    "mistakes": [
+      "Using しか with a positive verb (しかある ✗)",
+      "Using しか when you are happy about the amount (use だけ)"
+    ],
+    "similar": [
+      "n5-dake",
+      "n3-shika-nai"
+    ],
+    "contrasts": [
+      {
+        "with": "n5-dake",
+        "difference": "しか〜ない = 'only (and that's not much)', negative verb required; だけ = neutral 'only'."
+      }
+    ],
+    "match": "(?<![たむかやらおいなさ])しか(?!し|た|っ|も|る|け|り|と)[^。]{0,20}(?:ない|ません|なかっ|ず|なく)"
+  },
+  {
+    "id": "n5-n-desu",
+    "level": 5,
+    "pattern": "〜んです / 〜のです",
+    "variants": [
+      "〜んだ",
+      "〜の (casual question)"
+    ],
+    "meaning": "explanatory: it's that ...; (question) is it that ...?",
+    "formation": [
+      "普通形 + んです/のです",
+      "ナA/N + な + んです"
+    ],
+    "explanation": "んです presents a statement as an explanation or as background tied to the situation: giving a reason, asking for an explanation (どうしたんですか), or introducing a topic before a request (〜たいんですが…). It sounds engaged and personal; overusing it, or using it for plain facts nobody asked about, can sound emphatic or pushy. のです is the written/formal form; in casual speech んだ and question の. Lists put it at N5 or N4.",
+    "register": "んです spoken polite; のです formal/written; んだ/の casual",
+    "mistakes": [
+      "Forgetting な after nouns/な-adjectives (学生んです ✗ → 学生なんです)",
+      "Using it for every sentence (sounds like constant justification)"
+    ],
+    "similar": [
+      "n3-wake-da"
+    ],
+    "contrasts": [
+      {
+        "with": "n3-wake-da",
+        "difference": "んです gives a personal explanation or background; わけだ draws a logical conclusion ('so that's why / naturally')."
+      }
+    ],
+    "match": "(?:ん|(?<!も)の)(?:です|でしょう)|(?<!も)のだ(?![けろっ])"
+  }
+]

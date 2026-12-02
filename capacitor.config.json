@@ -1,0 +1,16 @@
+{
+  "appId": "io.github.nichejarmaa.jphq",
+  "appName": "Japanese HQ",
+  "webDir": "mobile/www",
+  "backgroundColor": "#151413",
+  "android": {
+    "path": "mobile/android",
+    "allowMixedContent": false
+  },
+  "plugins": {
+    "SystemBars": {
+      "insetsHandling": "native",
+      "initialViewportFitValueHint": "cover"
+    }
+  }
+}

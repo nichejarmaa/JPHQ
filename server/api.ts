@@ -1,0 +1,264 @@
+// HTTP API used by the web app. All learning logic lives in the domain modules; this file only
+// validates input and shapes responses.
+import { Hono } from "hono";
+import { getCookie, setCookie } from "hono/cookie";
+import { z } from "zod";
+import type { DB } from "./core/db.ts";
+import {
+  addItem, queue, submitReview, weakCards, setCardStatus, removeItem, previewIntervals, mastery, itemCards,
+  HttpError, type QueueCard,
+} from "./srs.ts";
+import { kanjiDetail, listKanji, graphFor, recommend } from "./kanji.ts";
+import { search, getWord, wordSummaries, wordDetail } from "./dict.ts";
+import { dashboard } from "./stats.ts";
+import { readerRoutes } from "./routes/reader.ts";
+import { jlptRoutes } from "./routes/jlpt.ts";
+import { studyRoutes } from "./routes/study.ts";
+import { userdictRoutes } from "./routes/userdict.ts";
+import { inboxRoutes } from "./routes/inbox.ts";
+import { kanaRoutes } from "./routes/kana.ts";
+import { basicsRoutes } from "./routes/basics.ts";
+import { progressRoutes } from "./routes/progress.ts";
+import { syncRoutes } from "./routes/sync.ts";
+import { grammarCardContent, grammarDetail, listGrammar } from "./grammar.ts";
+import { studyKanji, studyWord, nextWords, addNextWords, coverage } from "./learn.ts";
+import { getSettings, updateSettings } from "./settings.ts";
+import { exportLearnerData, reviewLogCsv, backup } from "./export.ts";
+import { DIMENSIONS, type Dimension } from "../shared/model.ts";
+import { kanaInfo } from "../shared/kana.ts";
+
+const dimension = z.enum(Object.keys(DIMENSIONS) as [Dimension, ...Dimension[]]);
+const kind = z.enum(["kanji", "vocab", "grammar", "kana"]);
+const review = z.object({
+  id: z.string().min(8).max(64),
+  cardId: z.number().int().positive(),
+  rating: z.union([z.literal(1), z.literal(2), z.literal(3), z.literal(4)]),
+  reviewedAt: z.number().int().positive(),
+  durationMs: z.number().int().min(0).max(3_600_000).optional(),
+  mode: z.enum(["scheduled", "practice"]).optional(),
+});
+
+export function api(db: DB, token?: string) {
+  const app = new Hono();
+
+  app.onError((err, c) => {
+    if (err instanceof HttpError) return c.json({ error: err.message }, err.status as 400);
+    if (err instanceof z.ZodError) return c.json({ error: "Invalid input", issues: err.issues }, 400);
+    console.error(err);
+    return c.json({ error: err.message }, 500);
+  });
+
+  // Optional shared-secret auth for use beyond localhost (phone over LAN/Tailscale).
+  if (token) {
+    app.post("/login", async (c) => {
+      const body = await c.req.json<{ token?: string }>();
+      if (body.token !== token) return c.json({ error: "Wrong token" }, 401);
+      setCookie(c, "jhq_token", token, { httpOnly: true, sameSite: "Strict", maxAge: 60 * 60 * 24 * 365, path: "/" });
+      return c.json({ ok: true });
+    });
+    app.use("*", async (c, next) => {
+      const given = getCookie(c, "jhq_token") ?? c.req.header("authorization")?.replace(/^Bearer /, "");
+      if (given !== token) return c.json({ error: "Not signed in" }, 401);
+      await next();
+    });
+  }
+
+  app.get("/dashboard", (c) => {
+    const { dueTotal, newAvailable } = queue(db, { limit: 0 });
+    return c.json({ ...dashboard(db), queue: { dueTotal, newAvailable }, recommended: recommend(db, 6), path: nextWords(db, { limit: 8 }), coverage: coverage(db) });
+  });
+
+  // ----- Review -----
+  app.get("/review/queue", (c) => {
+    const dims = c.req.query("dims")?.split(",").filter(Boolean).map((d) => dimension.parse(d));
+    const k = c.req.query("kind") ? kind.parse(c.req.query("kind")) : undefined;
+    const q = queue(db, { kind: k, dimensions: dims, limit: Number(c.req.query("limit") ?? 50) });
+    const cards = q.cards.map((card) => withContent(db, card));
+    const ready = cards.filter((x) => x !== null);
+    return c.json({ ...q, cards: ready, unavailable: cards.length - ready.length });
+  });
+  app.get("/review/weak", (c) => c.json({
+    cards: weakCards(db, Number(c.req.query("limit") ?? 30)).flatMap((card) => {
+      const content = withContent(db, card);
+      return content ? [{ ...content, agains: card.agains, reviews: card.reviews, intervals: previewIntervals(card.fsrs) }] : [];
+    }),
+  }));
+  // Accepts one review or {reviews: [...]} (the offline outbox). Each is idempotent by id.
+  app.post("/review", async (c) => {
+    const body = await c.req.json();
+    const list = z.array(review).max(1000).parse(Array.isArray(body?.reviews) ? body.reviews : [body]);
+    const results = list.sort((a, b) => a.reviewedAt - b.reviewedAt).map((r) => {
+      try { return { id: r.id, ok: true, ...submitReview(db, r) }; }
+      catch (e) { return { id: r.id, ok: false, error: (e as Error).message }; }
+    });
+    return c.json({ results });
+  });
+
+  // ----- Items and cards -----
+  app.post("/items", async (c) => {
+    const b = z.object({
+      kind, ref: z.string().min(1).max(32), dimensions: z.array(dimension).optional(), skip: z.array(dimension).optional(),
+    }).parse(await c.req.json());
+    checkRef(db, b.kind, b.ref);
+    let addedKanji: string[] = [];
+    if (b.kind === "kanji") studyKanji(db, b.ref, { dimensions: b.dimensions });
+    else if (b.kind === "vocab") addedKanji = studyWord(db, Number(b.ref), { dimensions: b.dimensions }).addedKanji;
+    else addItem(db, "grammar", b.ref, { dimensions: b.dimensions });
+    return c.json({ addedKanji, cards: itemCards(db, b.kind, b.ref).map((x) => ({ id: x.id, dimension: x.dimension, mastery: mastery(x) })) });
+  });
+  app.post("/items/bulk", async (c) => {
+    const b = z.object({ kind: z.literal("kanji"), refs: z.array(z.string().min(1).max(4)).max(500) }).parse(await c.req.json());
+    let added = 0;
+    for (const ref of b.refs) {
+      if (!db.prepare(`SELECT 1 FROM kanji WHERE literal = ?`).get(ref)) continue;
+      studyKanji(db, ref);
+      added++;
+    }
+    return c.json({ added });
+  });
+  // Opt in to a kanji's readings (or any other skill) for every kanji you study at once.
+  app.post("/items/kanji/all-cards", async (c) => {
+    const b = z.object({ dimensions: z.array(z.enum(["kanji_onyomi", "kanji_kunyomi", "kanji_writing"])).min(1) }).parse(await c.req.json());
+    const refs = (db.prepare(`SELECT ref FROM items WHERE kind = 'kanji'`).all() as { ref: string }[]).map((r) => r.ref);
+    for (const ref of refs) studyKanji(db, ref, { dimensions: b.dimensions });
+    return c.json({ kanji: refs.length });
+  });
+  // Same for words: e.g. turn on listening or in-a-sentence cards for every word you study.
+  app.post("/items/vocab/all-cards", async (c) => {
+    const b = z.object({ dimensions: z.array(z.enum(["vocab_recall", "vocab_listening", "vocab_cloze", "vocab_context"])).min(1) }).parse(await c.req.json());
+    const refs = (db.prepare(`SELECT ref FROM items WHERE kind = 'vocab'`).all() as { ref: string }[]).map((r) => r.ref);
+    for (const ref of refs) addItem(db, "vocab", ref, { dimensions: b.dimensions });
+    return c.json({ words: refs.length });
+  });
+
+  // ----- Word path (word-first learning) -----
+  app.get("/path/next", (c) => c.json(nextWords(db, {
+    level: Number(c.req.query("level")) || undefined, limit: Number(c.req.query("limit") ?? 20), offset: Number(c.req.query("offset") ?? 0),
+  })));
+  app.post("/path/add", async (c) => {
+    const b = z.object({ count: z.number().int().min(1).max(100), level: z.number().int().min(1).max(5).optional() }).parse(await c.req.json());
+    return c.json(addNextWords(db, b.count, { level: b.level }));
+  });
+  app.get("/path/coverage", (c) => c.json(coverage(db)));
+  app.patch("/items/:kind/:ref", async (c) => {
+    const b = z.object({ notes: z.string().max(20000) }).parse(await c.req.json());
+    const r = db.prepare(`UPDATE items SET notes = ? WHERE kind = ? AND ref = ?`).run(b.notes, kind.parse(c.req.param("kind")), c.req.param("ref"));
+    if (!r.changes) throw new HttpError(404, "Not studying this item");
+    return c.json({ ok: true });
+  });
+  app.delete("/items/:kind/:ref", (c) => {
+    removeItem(db, kind.parse(c.req.param("kind")), c.req.param("ref"));
+    return c.json({ ok: true });
+  });
+  app.patch("/cards/:id", async (c) => {
+    const b = z.object({ status: z.enum(["active", "suspended", "known"]) }).parse(await c.req.json());
+    setCardStatus(db, Number(c.req.param("id")), b.status);
+    return c.json({ ok: true });
+  });
+  // Add one more dimension (e.g. writing) to an item already being studied.
+  app.post("/items/:kind/:ref/cards", async (c) => {
+    const b = z.object({ dimension }).parse(await c.req.json());
+    const k = kind.parse(c.req.param("kind"));
+    checkRef(db, k, c.req.param("ref"));
+    addItem(db, k, c.req.param("ref"), { dimensions: [b.dimension] });
+    return c.json({ ok: true });
+  });
+
+  // ----- Kanji -----
+  app.get("/kanji", (c) => c.json(listKanji(db, {
+    filter: c.req.query("filter") as never, value: Number(c.req.query("value")) || undefined, q: c.req.query("q"),
+    limit: Number(c.req.query("limit") ?? 120), offset: Number(c.req.query("offset") ?? 0),
+  })));
+  app.get("/kanji/recommend", (c) => c.json(recommend(db, Number(c.req.query("limit") ?? 12))));
+  app.get("/kanji/:literal", (c) => {
+    const d = kanjiDetail(db, c.req.param("literal"));
+    return d ? c.json(d) : c.json({ error: "Unknown kanji" }, 404);
+  });
+  app.get("/graph/:literal", (c) => c.json(graphFor(db, c.req.param("literal"), { words: c.req.query("words") === "1" })));
+
+  // ----- Dictionary and vocabulary -----
+  app.get("/dict/search", (c) => c.json(search(db, c.req.query("q") ?? "", Number(c.req.query("limit") ?? 30))));
+  app.get("/words/:id", (c) => {
+    const id = Number(c.req.param("id"));
+    const w = getWord(db, id);
+    if (!w) return c.json({ error: "Unknown word" }, 404);
+    return c.json(wordDetail(db, id, w.word, w.common));
+  });
+  app.get("/vocab", (c) => {
+    const ids = (db.prepare(`SELECT ref FROM items WHERE kind = 'vocab' ORDER BY created_at DESC LIMIT 2000`).all() as { ref: string }[])
+      .map((r) => Number(r.ref));
+    return c.json(wordSummaries(db, ids));
+  });
+
+  // ----- Grammar -----
+  app.get("/grammar", (c) => c.json(listGrammar(db, Number(c.req.query("level")) || undefined)));
+  app.get("/grammar/:id", (c) => {
+    const g = grammarDetail(db, c.req.param("id"));
+    return g ? c.json(g) : c.json({ error: "Unknown grammar point" }, 404);
+  });
+
+  // ----- Feature modules (one file each under server/routes) -----
+  app.route("/reader", readerRoutes(db));
+  app.route("/jlpt", jlptRoutes(db));
+  app.route("/study", studyRoutes(db));
+  app.route("/userdict", userdictRoutes(db));
+  app.route("/inbox", inboxRoutes(db));
+  app.route("/kana", kanaRoutes(db));
+  app.route("/basics", basicsRoutes(db));
+  app.route("/progress", progressRoutes(db));
+  app.route("/sync", syncRoutes(db));
+
+  // ----- Settings, data -----
+  app.get("/settings", (c) => c.json(getSettings(db)));
+  app.patch("/settings", async (c) => {
+    try { return c.json(updateSettings(db, await c.req.json())); }
+    catch (e) { throw new HttpError(400, (e as Error).message); }
+  });
+  app.get("/audit", (c) => c.json((db.prepare(`SELECT * FROM audit_log ORDER BY id DESC LIMIT 100`).all() as { payload: string }[])
+    .map((r) => ({ ...r, payload: JSON.parse(r.payload) }))));
+  app.get("/sources", (c) => c.json(db.prepare(`SELECT * FROM sources ORDER BY id`).all()));
+  app.get("/export", (c) => {
+    c.header("Content-Disposition", `attachment; filename="japanese-hq-${new Date().toISOString().slice(0, 10)}.json"`);
+    return c.json(exportLearnerData(db));
+  });
+  app.get("/export/reviews.csv", (c) => {
+    c.header("Content-Type", "text/csv; charset=utf-8");
+    c.header("Content-Disposition", `attachment; filename="japanese-hq-reviews.csv"`);
+    return c.body(reviewLogCsv(db));
+  });
+  app.post("/backup", (c) => c.json({ file: backup(db) }));
+
+  return app;
+}
+
+export function checkRef(db: DB, k: "kanji" | "vocab" | "grammar" | "kana", ref: string) {
+  const ok = k === "kanji"
+    ? db.prepare(`SELECT 1 FROM kanji WHERE literal = ?`).get(ref)
+    : k === "grammar"
+      ? db.prepare(`SELECT 1 FROM grammar_points WHERE id = ?`).get(ref)
+      : k === "kana"
+        ? kanaInfo(ref)
+        : /^\d+$/.test(ref) && db.prepare(`SELECT 1 FROM dict_entries WHERE id = ?`).get(Number(ref));
+  if (!ok) throw new HttpError(404, `Unknown ${k} ${ref}`);
+}
+
+// What a review card needs to render its prompt and answer.
+function withContent(db: DB, card: QueueCard & { intervals?: Record<number, number> }) {
+  const base = { id: card.id, dimension: card.dimension, kind: card.kind, ref: card.ref, state: card.state, dueAt: card.due_at, intervals: card.intervals };
+  if (card.kind === "kanji") {
+    const d = kanjiDetail(db, card.ref);
+    if (!d) return null;
+    return { ...base, kanji: { literal: d.literal, meanings: d.meanings, on: d.on, kun: d.kun, strokes: d.strokes,
+      elements: d.elements, notes: d.notes, words: d.words.filter((w) => w.common).slice(0, 4),
+      readings: d.readings.map((r) => ({ ...r, words: r.words.slice(0, 3) })), strokePaths: d.strokePaths,
+      lookalikes: d.lookalikes.map((l) => ({ literal: l.literal, meanings: l.meanings.slice(0, 2) })) } };
+  }
+  if (card.kind === "grammar") return { ...base, grammar: grammarCardContent(db, card.ref) };
+  if (card.kind === "kana") return base; // rendered client-side from shared/kana.ts
+  // A word synced from another device can be missing from this device's dictionary (the phone
+  // keeps a smaller one): such cards are skipped here and reviewed where the word exists.
+  const w = getWord(db, Number(card.ref));
+  if (!w) return null;
+  return { ...base, word: wordDetail(db, Number(card.ref), w.word, w.common) };
+}
+

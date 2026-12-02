@@ -1,0 +1,237 @@
+// Timed reading drill (not SRS): kana appear one after another, type the romaji. A right answer moves
+// on by itself; a wrong one shows the reading until Enter. Every answer goes to practice_log ('kana').
+import { useEffect, useRef, useState } from "react";
+import { useSearchParams } from "react-router-dom";
+import { api, useApi } from "../../lib/api.ts";
+import { Button, Section, cx } from "../../components/ui.tsx";
+import { BASIC_ROWS, COMBO_ROWS, VOICED_ROWS, couldContinue, kanaOf, shuffle } from "../../components/kana/logic.ts";
+import type { KanaProgress } from "../../components/kana/KanaExamples.tsx";
+import { kanaAnswerOk, kanaInfo, type KanaGroup, type KanaScript } from "../../../shared/kana.ts";
+
+interface Answer { kana: string; typed: string; correct: boolean; ms: number }
+
+const ALL_GROUPS: KanaGroup[] = ["basic", "voiced", "combo", "extended"];
+const GROUP_LABEL: Record<KanaGroup, string> = { basic: "Basic", voiced: "Voiced", combo: "Combinations", extended: "Extended" };
+const ROWS: Record<KanaGroup, string[]> = { basic: BASIC_ROWS, voiced: VOICED_ROWS, combo: COMBO_ROWS, extended: [] };
+
+// n kana from the pool, shuffled, repeating the pool if needed but never the same kana twice in a row.
+function deck(pool: string[], n: number): string[] {
+  const out: string[] = [];
+  while (out.length < n && pool.length) {
+    const round = shuffle(pool);
+    if (out.length && round[0] === out.at(-1) && round.length > 1) round.push(round.shift()!);
+    out.push(...round);
+  }
+  return out.slice(0, n);
+}
+
+export function SpeedDrill() {
+  const [params] = useSearchParams();
+  const [script, setScript] = useState<KanaScript>(params.get("script") === "katakana" ? "katakana" : "hiragana");
+  const [groups, setGroups] = useState<KanaGroup[]>(() => {
+    const g = (params.get("groups") ?? "basic").split(",").filter((x): x is KanaGroup => ALL_GROUPS.includes(x as KanaGroup));
+    return g.length ? g : ["basic"];
+  });
+  const [rows, setRows] = useState<string[]>(() => params.get("rows")?.split(",").filter(Boolean) ?? []);
+  const [count, setCount] = useState(20);
+  const [queue, setQueue] = useState<string[] | null>(null);
+  const [answers, setAnswers] = useState<Answer[]>([]);
+  const { data: progress, reload } = useApi<KanaProgress>("/kana/progress");
+
+  const usable = groups.filter((g) => script === "katakana" || g !== "extended");
+  const pool = kanaOf(script, usable, rows.length ? rows : undefined).map((k) => k.kana);
+  const weak = (progress?.weak ?? []).filter((w) => kanaInfo(w.kana)?.script === script);
+
+  const start = (list: string[], n = count) => { setAnswers([]); setQueue(deck(list, n)); };
+
+  if (queue && answers.length < queue.length) {
+    return <Run queue={queue} answers={answers} onAnswer={(a) => setAnswers((x) => [...x, a])} onStop={() => setQueue(queue.slice(0, answers.length))} />;
+  }
+  if (queue && answers.length) {
+    return <Summary answers={answers} onAgain={() => start(queue, queue.length)} onMisses={(list) => start(list, Math.max(list.length * 2, 10))}
+      onDone={() => { setQueue(null); void reload(); }} />;
+  }
+
+  const toggle = <T,>(list: T[], x: T) => (list.includes(x) ? list.filter((y) => y !== x) : [...list, x]);
+  const rowChoices = usable.flatMap((g) => ROWS[g].map((r) => ({ g, r })));
+  return (
+    <div className="grid gap-4 md:grid-cols-[minmax(0,1fr)_280px]">
+      <Section title="Speed drill">
+        <div className="space-y-4">
+          <p className="text-sm text-ink-soft">Kana appear one after another: type the reading in romaji. A right answer moves on by itself; Enter submits. Not part of your review schedule.</p>
+          <div className="flex rounded-md border border-line bg-paper p-0.5 w-fit">
+            {(["hiragana", "katakana"] as const).map((s) => (
+              <button key={s} onClick={() => setScript(s)} className={cx("px-3 h-8 rounded text-sm", script === s ? "bg-ink text-paper font-medium" : "text-ink-soft")}>
+                {s === "hiragana" ? "Hiragana" : "Katakana"}
+              </button>
+            ))}
+          </div>
+          <div className="flex flex-wrap gap-2">
+            {ALL_GROUPS.filter((g) => script === "katakana" || g !== "extended").map((g) => (
+              <label key={g} className="flex items-center gap-1.5 text-sm">
+                <input type="checkbox" checked={groups.includes(g)} onChange={() => { setGroups(toggle(groups, g)); setRows([]); }} />{GROUP_LABEL[g]}
+              </label>
+            ))}
+          </div>
+          {rowChoices.length > 0 && (
+            <div>
+              <p className="text-xs text-ink-faint mb-1">Rows {rows.length ? "" : "(all)"}</p>
+              <div className="flex flex-wrap gap-1">
+                {rowChoices.map(({ g, r }) => {
+                  const first = kanaOf(script, [g], [r])[0];
+                  return (
+                    <button key={`${g}${r}`} onClick={() => setRows(toggle(rows, r))}
+                      className={cx("h-8 min-w-10 px-2 rounded-md border text-sm jp", rows.includes(r) ? "border-accent bg-accent-soft" : "border-line bg-panel")}>
+                      {first?.kana}<span className="text-[10px] text-ink-faint ml-0.5 font-sans">{r === "n'" ? "n" : r}</span>
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+          )}
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="text-sm text-ink-soft">Length</span>
+            {[20, 50, 100].map((n) => (
+              <button key={n} onClick={() => setCount(n)} className={cx("h-8 px-3 rounded-md border text-sm", count === n ? "border-ink bg-ink text-paper" : "border-line bg-panel")}>{n}</button>
+            ))}
+          </div>
+          <Button variant="primary" className="h-10 px-5" disabled={!pool.length} onClick={() => start(pool)}>
+            Start · {pool.length} kana
+          </Button>
+        </div>
+      </Section>
+      <Section title="Weak kana · 30 days">
+        {weak.length ? (
+          <>
+            <ul className="grid grid-cols-3 gap-1.5 mb-3">
+              {weak.map((w) => (
+                <li key={w.kana} className="rounded-md border border-line px-2 py-1 text-center">
+                  <span lang="ja" className="jp text-xl">{w.kana}</span>
+                  <span className="block text-[10px] text-ink-faint tabular-nums">{w.correct}/{w.n} · {w.avgMs ? `${(w.avgMs / 1000).toFixed(1)}s` : "—"}</span>
+                </li>
+              ))}
+            </ul>
+            <Button onClick={() => start(weak.map((w) => w.kana), Math.max(weak.length * 2, 10))}>Drill these</Button>
+          </>
+        ) : <p className="text-sm text-ink-faint">Kana you miss or read slowly (over 2.5 s) show up here.</p>}
+      </Section>
+    </div>
+  );
+}
+
+function Run({ queue, answers, onAnswer, onStop }: { queue: string[]; answers: Answer[]; onAnswer: (a: Answer) => void; onStop: () => void }) {
+  const i = answers.length;
+  const kana = queue[i];
+  const [typed, setTyped] = useState("");
+  const [wrong, setWrong] = useState<Answer | null>(null);
+  const [flash, setFlash] = useState(false);
+  const shownAt = useRef(Date.now());
+  const input = useRef<HTMLInputElement>(null);
+
+  useEffect(() => { shownAt.current = Date.now(); setTyped(""); input.current?.focus(); }, [i]);
+
+  const record = (value: string, correct: boolean) => {
+    const a = { kana, typed: value, correct, ms: Date.now() - shownAt.current };
+    void api("/kana/log", { body: { drill: "kana", key: kana, correct, answer: value.slice(0, 64), expected: kanaInfo(kana)?.romaji, ms: a.ms } }).catch(() => {});
+    return a;
+  };
+  const next = (a: Answer) => { setWrong(null); onAnswer(a); };
+
+  const change = (v: string) => {
+    if (wrong || flash) return;
+    setTyped(v);
+    if (kanaAnswerOk(kana, v) && !couldContinue(kana, v)) {
+      const a = record(v, true);
+      setFlash(true);
+      setTimeout(() => { setFlash(false); next(a); }, 120);
+    }
+  };
+  const submit = () => {
+    if (wrong) return next(wrong);
+    if (flash) return;
+    const ok = kanaAnswerOk(kana, typed);
+    const a = record(typed, ok);
+    if (ok) next(a);
+    else setWrong(a);
+  };
+
+  const done = answers.filter((a) => a.correct).length;
+  return (
+    <div className="max-w-md mx-auto text-center space-y-5 py-4">
+      <div className="flex items-center justify-between text-xs text-ink-faint tabular-nums">
+        <span>{i + 1} / {queue.length}</span>
+        <span>{done} right</span>
+        <button onClick={onStop} className="hover:text-ink">Stop</button>
+      </div>
+      <div className="h-1 rounded bg-line overflow-hidden"><div className="h-full bg-accent transition-all" style={{ width: `${(i / queue.length) * 100}%` }} /></div>
+      <div lang="ja" className={cx("jp text-8xl md:text-9xl leading-none py-4 transition-colors", flash && "text-m-mature", wrong && "text-accent")}>{kana}</div>
+      <input
+          ref={input}
+          value={typed}
+          onChange={(e) => change(e.target.value)}
+          onKeyDown={(e) => { if (e.key === "Enter") { e.preventDefault(); submit(); } }}
+          readOnly={!!wrong}
+          autoComplete="off" autoCapitalize="off" autoCorrect="off" spellCheck={false}
+          aria-label="Reading in romaji"
+          placeholder="romaji"
+          className={cx("w-full max-w-xs h-12 rounded-md border bg-panel text-center text-xl outline-none",
+            wrong ? "border-accent" : flash ? "border-m-mature" : "border-line focus:border-ink-faint")}
+      />
+      <div className="h-12">
+        {wrong && (
+          <p className="text-sm">
+            <span className="text-accent">{wrong.typed ? `“${wrong.typed}” — ` : ""}it's </span>
+            <span className="text-xl font-semibold">{kanaInfo(kana)?.romaji}</span>
+            <span className="block text-xs text-ink-faint">Enter to continue</span>
+          </p>
+        )}
+      </div>
+    </div>
+  );
+}
+
+function Summary({ answers, onAgain, onMisses, onDone }: { answers: Answer[]; onAgain: () => void; onMisses: (list: string[]) => void; onDone: () => void }) {
+  const right = answers.filter((a) => a.correct).length;
+  const avg = answers.reduce((s, a) => s + a.ms, 0) / answers.length;
+  // Per kana: misses first, then the slowest.
+  const per = new Map<string, { n: number; miss: number; ms: number; typed: string[] }>();
+  for (const a of answers) {
+    const p = per.get(a.kana) ?? { n: 0, miss: 0, ms: 0, typed: [] };
+    p.n++; p.ms += a.ms;
+    if (!a.correct) { p.miss++; if (a.typed) p.typed.push(a.typed); }
+    per.set(a.kana, p);
+  }
+  const weak = [...per.entries()].map(([kana, p]) => ({ kana, ...p, avg: p.ms / p.n }))
+    .filter((p) => p.miss > 0 || p.avg > 2500)
+    .sort((a, b) => b.miss - a.miss || b.avg - a.avg);
+  return (
+    <div className="max-w-lg mx-auto space-y-4">
+      <Section title="Drill done">
+        <div className="grid grid-cols-3 gap-3 text-center">
+          <div><p className="text-3xl font-semibold tabular-nums">{Math.round((right / answers.length) * 100)}%</p><p className="text-xs text-ink-faint">accuracy ({right}/{answers.length})</p></div>
+          <div><p className="text-3xl font-semibold tabular-nums">{(avg / 1000).toFixed(1)}s</p><p className="text-xs text-ink-faint">average per kana</p></div>
+          <div><p className="text-3xl font-semibold tabular-nums">{weak.length}</p><p className="text-xs text-ink-faint">to work on</p></div>
+        </div>
+      </Section>
+      {weak.length > 0 && (
+        <Section title="Missed or slow">
+          <ul className="divide-y divide-line">
+            {weak.map((w) => (
+              <li key={w.kana} className="flex items-baseline gap-3 py-1.5 text-sm">
+                <span lang="ja" className="jp text-2xl w-10">{w.kana}</span>
+                <span className="font-medium w-12">{kanaInfo(w.kana)?.romaji}</span>
+                <span className="text-ink-soft flex-1">{w.miss ? `missed ${w.miss}×${w.typed.length ? ` (typed ${w.typed.join(", ")})` : ""}` : "right"}</span>
+                <span className="text-ink-faint tabular-nums">{(w.avg / 1000).toFixed(1)}s</span>
+              </li>
+            ))}
+          </ul>
+        </Section>
+      )}
+      <div className="flex flex-wrap gap-2">
+        {weak.length > 0 && <Button variant="primary" onClick={() => onMisses(weak.map((w) => w.kana))}>Drill missed and slow</Button>}
+        <Button onClick={onAgain}>Same drill again</Button>
+        <Button variant="ghost" onClick={onDone}>New drill</Button>
+      </div>
+    </div>
+  );
+}

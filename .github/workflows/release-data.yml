@@ -1,0 +1,48 @@
+name: data
+on:
+  push:
+    tags: ["v*"]
+permissions:
+  contents: write
+jobs:
+  reference:
+    if: github.repository == 'nichejarmaa/JPHQ'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run fetch-data
+      - name: Build reference databases
+        run: |
+          mkdir -p out
+          node --disable-warning=ExperimentalWarning server/import/run.ts --out out/reference.db
+          node --disable-warning=ExperimentalWarning scripts/build-mobile-ref.ts out/reference.db out/reference-mobile.db
+      - name: Compress and describe
+        run: |
+          cd out
+          gzip -9 -k reference.db reference-mobile.db
+          node -e '
+            const { createHash } = require("node:crypto"); const fs = require("node:fs");
+            const { DatabaseSync } = require("node:sqlite");
+            const meta = Object.fromEntries(new DatabaseSync("reference.db", { readOnly: true }).prepare("SELECT key, value FROM ref_meta").all().map((r) => [r.key, r.value]));
+            const info = (f) => ({ file: f + ".gz", size: fs.statSync(f).size, gzSize: fs.statSync(f + ".gz").size,
+              sha256: createHash("sha256").update(fs.readFileSync(f)).digest("hex") });
+            fs.writeFileSync("reference.json", JSON.stringify({ schemaVersion: Number(meta.schema_version), builtAt: meta.built_at,
+              full: info("reference.db"), mobile: info("reference-mobile.db") }, null, 2));'
+      # Unlabeled release (empty notes). Other workflows may create it at the same moment: retry.
+      - name: Upload to the release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          for i in 1 2 3 4 5; do
+            gh release view "$TAG" >/dev/null 2>&1 || gh release create "$TAG" --title "$TAG" --notes "" || true
+            gh release upload "$TAG" out/reference.db.gz out/reference-mobile.db.gz out/reference.json --clobber && exit 0
+            sleep $((i * 10))
+          done
+          exit 1

@@ -1,0 +1,96 @@
+// What to study next, and what gets created when you start studying something.
+// Word-first: the path is JLPT-listed words (N5 → N1) ordered by real-world frequency. Adding a word
+// also adds the meaning card of each of its kanji you aren't studying yet, created just before the
+// word so the kanji is introduced first and you meet it again immediately inside the word.
+import { json, tx, type DB } from "./core/db.ts";
+import { addItem, HttpError } from "./srs.ts";
+import { getSettings } from "./settings.ts";
+import { wordSummaries, headword } from "./dict.ts";
+import { isKanji } from "./import/components.ts";
+import type { Dimension, JmdictWord, KanjiData } from "../shared/model.ts";
+
+export function studyKanji(db: DB, literal: string, o: { origin?: string; now?: number; dimensions?: Dimension[] } = {}) {
+  const row = db.prepare(`SELECT data FROM kanji WHERE literal = ?`).get(literal) as { data: string } | undefined;
+  if (!row) throw new HttpError(404, `Unknown kanji ${literal}`);
+  const k = json<KanjiData>(row.data);
+  const s = getSettings(db);
+  const dims: Dimension[] = o.dimensions ?? ["kanji_meaning", ...(s.kanjiReadingCards ? (["kanji_onyomi", "kanji_kunyomi"] as Dimension[]) : [])];
+  const skip: Dimension[] = [];
+  if (!k.on.length) skip.push("kanji_onyomi");
+  if (!k.kun.length) skip.push("kanji_kunyomi");
+  return addItem(db, "kanji", literal, { dimensions: dims, skip, origin: o.origin, now: o.now });
+}
+
+export function studyWord(db: DB, id: number, o: { origin?: string; now?: number; dimensions?: Dimension[]; withKanji?: boolean } = {}) {
+  const row = db.prepare(`SELECT data FROM dict_entries WHERE id = ?`).get(id) as { data: string } | undefined;
+  if (!row) throw new HttpError(404, `Unknown word ${id}`);
+  const w = json<JmdictWord>(row.data);
+  const now = o.now ?? Date.now();
+  const addedKanji: string[] = [];
+  return tx(db, () => {
+    if (o.withKanji ?? getSettings(db).autoAddKanji) {
+      const studied = db.prepare(`SELECT 1 FROM items WHERE kind = 'kanji' AND ref = ?`);
+      // Only kanji of the spelling actually used (none for words usually written in kana).
+      const chars = [...new Set([...headword(w)].filter(isKanji))];
+      for (const ch of chars) {
+        if (studied.get(ch) || !db.prepare(`SELECT 1 FROM kanji WHERE literal = ?`).get(ch)) continue;
+        studyKanji(db, ch, { origin: o.origin, now: now - 1 });
+        addedKanji.push(ch);
+      }
+    }
+    const skip: Dimension[] = [...headword(w)].some(isKanji) ? [] : ["vocab_reading"]; // nothing to read in kana
+    const itemId = addItem(db, "vocab", String(id), { dimensions: o.dimensions, skip, origin: o.origin, now });
+    return { itemId, addedKanji };
+  });
+}
+
+// ---------- The path ----------
+
+export function nextWords(db: DB, o: { level?: number; limit?: number; offset?: number } = {}) {
+  const limit = Math.min(o.limit ?? 20, 200);
+  const known = knownKanji(db);
+  const rows = db.prepare(
+    `SELECT e.id, e.jlpt, e.freq_rank, e.data FROM dict_entries e
+     WHERE e.jlpt IS NOT NULL ${o.level ? "AND e.jlpt = ?" : ""}
+       AND NOT EXISTS (SELECT 1 FROM items i WHERE i.kind = 'vocab' AND i.ref = CAST(e.id AS TEXT))
+     ORDER BY e.jlpt DESC, e.freq_rank IS NULL, e.freq_rank, e.id LIMIT ? OFFSET ?`,
+  ).all(...(o.level ? [o.level] : []), limit, o.offset ?? 0) as { id: number; jlpt: number; freq_rank: number | null; data: string }[];
+  const summaries = new Map(wordSummaries(db, rows.map((r) => r.id)).map((s) => [s.id, s]));
+  return rows.map((r) => {
+    const chars = [...new Set([...headword(json<JmdictWord>(r.data))].filter(isKanji))];
+    return {
+      ...summaries.get(r.id)!,
+      jlpt: r.jlpt,
+      freqRank: r.freq_rank,
+      newKanji: chars.filter((c) => !known.has(c)),
+    };
+  });
+}
+
+// Kanji whose meaning card exists (any state) or was marked known: these are "on your list".
+function knownKanji(db: DB) {
+  return new Set((db.prepare(`SELECT ref FROM items WHERE kind = 'kanji'`).all() as { ref: string }[]).map((r) => r.ref));
+}
+
+// How much of each JLPT list you have covered. "Known" = the word's meaning card has graduated to
+// review (or was marked known); it is coverage, not an exam-readiness score.
+export function coverage(db: DB) {
+  const rows = db.prepare(
+    `SELECT e.jlpt level, count(*) total,
+       sum(EXISTS (SELECT 1 FROM items i WHERE i.kind = 'vocab' AND i.ref = CAST(e.id AS TEXT))) studying,
+       sum(EXISTS (SELECT 1 FROM items i JOIN cards c ON c.item_id = i.id
+                   WHERE i.kind = 'vocab' AND i.ref = CAST(e.id AS TEXT) AND c.dimension = 'vocab_meaning'
+                     AND (c.status = 'known' OR c.state = 2))) known
+     FROM dict_entries e WHERE e.jlpt IS NOT NULL GROUP BY e.jlpt ORDER BY e.jlpt DESC`,
+  ).all() as { level: number; total: number; studying: number; known: number }[];
+  return rows;
+}
+
+export function addNextWords(db: DB, count: number, o: { level?: number; origin?: string } = {}) {
+  const words = nextWords(db, { level: o.level, limit: count });
+  const now = Date.now();
+  const kanji: string[] = [];
+  // Space the creation times so introduction order follows the path order.
+  words.forEach((w, i) => kanji.push(...studyWord(db, w.id, { origin: o.origin, now: now + i * 10 }).addedKanji));
+  return { words: words.map((w) => w.text), kanji };
+}

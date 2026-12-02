@@ -1,0 +1,9 @@
+/* Phone app only. The WebView draws edge-to-edge (viewport-fit=cover): keep the app below the
+   status bar, whose area then shows the page's own background, so it follows the light/dark theme. */
+#root {
+  padding-top: env(safe-area-inset-top);
+  box-sizing: border-box;
+}
+html, body {
+  overscroll-behavior: none;
+}

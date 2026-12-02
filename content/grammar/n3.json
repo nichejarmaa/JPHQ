@@ -1,0 +1,2010 @@
+[
+  {
+    "id": "n3-wake-da",
+    "level": 3,
+    "pattern": "〜わけだ",
+    "meaning": "that's why; no wonder; so it means that",
+    "formation": [
+      "普通形 + わけだ",
+      "ナA + な + わけだ",
+      "N + の/である + わけだ"
+    ],
+    "explanation": "わけだ presents a conclusion that follows naturally from facts already known: 'so that's why / it makes sense that'. It is often paired with どうりで ('no wonder') or follows a reason clause. It can also restate or summarise something in other words ('in other words, ...').",
+    "register": "neutral; common in explanations",
+    "mistakes": [
+      "Using it for guesses about the future (→ はず/だろう)",
+      "Overusing it like んです for any explanation"
+    ],
+    "similar": [
+      "n3-wake-ga-nai",
+      "n3-wake-dewa-nai",
+      "n2-wake-ni-wa-ikanai",
+      "n5-n-desu",
+      "n4-hazu"
+    ],
+    "contrasts": [
+      {
+        "with": "n4-hazu",
+        "difference": "はず = what should be true based on reasoning (not yet confirmed); わけだ = a conclusion that makes sense of facts already confirmed."
+      }
+    ],
+    "match": "(?:わけ|(?<![通翻言誤対和英内])訳)(?:だ|です|である|なん|なの)(?!けど)"
+  },
+  {
+    "id": "n3-wake-ga-nai",
+    "level": 3,
+    "pattern": "〜わけがない",
+    "variants": [
+      "〜わけない"
+    ],
+    "meaning": "there's no way that; cannot possibly",
+    "formation": [
+      "普通形 + わけがない",
+      "ナA + な + わけがない",
+      "N + の/である + わけがない"
+    ],
+    "explanation": "わけがない flatly denies that something could be true or happen, based on the speaker's reasoning. It is close to はずがない but sounds more subjective and emphatic. In speech が is often dropped (わけない).",
+    "register": "neutral; わけない casual",
+    "mistakes": [
+      "Confusing it with わけではない (partial negation)",
+      "Using it for something merely unlikely (it means impossible)"
+    ],
+    "similar": [
+      "n3-hazu-ga-nai",
+      "n3-wake-dewa-nai",
+      "n3-wake-da"
+    ],
+    "contrasts": [
+      {
+        "with": "n3-hazu-ga-nai",
+        "difference": "Nearly synonymous; はずがない rests on knowledge/expectation, わけがない sounds more emotional and absolute."
+      },
+      {
+        "with": "n3-wake-dewa-nai",
+        "difference": "わけがない = impossible; わけではない = it's not (necessarily) the case."
+      }
+    ],
+    "match": "(?<!申し)(?:わけ|訳)が?(?:ない|な[くか]|ありません|あるか|あろう)"
+  },
+  {
+    "id": "n3-wake-dewa-nai",
+    "level": 3,
+    "pattern": "〜わけではない",
+    "variants": [
+      "〜わけじゃない",
+      "〜わけでもない"
+    ],
+    "meaning": "it's not that; it doesn't (necessarily) mean that",
+    "formation": [
+      "普通形 + わけではない",
+      "ナA + な + わけではない",
+      "N + の/である + わけではない"
+    ],
+    "explanation": "わけではない denies a conclusion the listener might draw, often partially: 嫌いなわけではない 'it's not that I dislike it'. It softens a statement or corrects a misunderstanding, often followed by が/けど and a fuller explanation. With 全部/いつも/必ず it gives partial negation ('not all / not always').",
+    "register": "neutral; じゃない casual",
+    "mistakes": [
+      "Reading it as a strong denial (it is a softener/correction)",
+      "Confusing with わけがない"
+    ],
+    "similar": [
+      "n3-wake-ga-nai",
+      "n2-to-wa-kagiranai",
+      "n2-nai-koto-wa-nai"
+    ],
+    "contrasts": [
+      {
+        "with": "n2-to-wa-kagiranai",
+        "difference": "わけではない corrects an inference about a specific case; とは限らない says a generalisation isn't always true."
+      }
+    ],
+    "match": "(?:わけ|訳)(?:では|じゃ|でも)(?:ない|な[くか]|ありません)"
+  },
+  {
+    "id": "n3-bakari",
+    "level": 3,
+    "pattern": "〜ばかり",
+    "variants": [
+      "〜ばっかり",
+      "〜てばかりいる"
+    ],
+    "meaning": "nothing but; only; always (doing); (with numbers) about",
+    "formation": [
+      "N + ばかり",
+      "Vて形 + ばかりいる"
+    ],
+    "explanation": "ばかり says that something is the only or overwhelming thing, often with a critical or exasperated tone: 肉ばかり食べる, 遊んでばかりいる 'does nothing but play'. Unlike だけ, it does not set a strict limit but describes excess. After quantities it means 'about' (一週間ばかり), a slightly literary use. Other ばかり patterns: たばかり (just did), ばかりに, ばかりか, ばかりだ.",
+    "register": "neutral; ばっかり casual",
+    "mistakes": [
+      "Using ばかり as a neutral 'only' (→ だけ)",
+      "Putting ばかり after the verb with いる missing (遊ぶばかりいる ✗)"
+    ],
+    "similar": [
+      "n5-dake",
+      "n4-ta-bakari",
+      "n2-bakari-ni",
+      "n2-bakari-ka",
+      "n2-bakari-da"
+    ],
+    "contrasts": [
+      {
+        "with": "n5-dake",
+        "difference": "だけ = only (exact limit, neutral); ばかり = mostly/always that (excess, often critical)."
+      }
+    ],
+    "match": "(?<![ただん])(?:ばかり|ばっかり)(?!に|か|で(?:な|は))"
+  },
+  {
+    "id": "n3-hazu-ga-nai",
+    "level": 3,
+    "pattern": "〜はずがない",
+    "variants": [
+      "〜はずはない"
+    ],
+    "meaning": "can't possibly be; there's no reason to expect",
+    "formation": [
+      "普通形 + はずがない",
+      "ナA + な + はずがない",
+      "N + の + はずがない"
+    ],
+    "explanation": "はずがない denies a possibility based on knowledge or logic: 'it can't be so'. It is the negation of the expectation expressed by はず. はずはない puts slightly more contrastive emphasis.",
+    "register": "neutral",
+    "mistakes": [
+      "Using ないはずだ when you mean impossibility (ないはずだ = 'should not be the case', weaker)"
+    ],
+    "similar": [
+      "n4-hazu",
+      "n3-wake-ga-nai"
+    ],
+    "contrasts": [
+      {
+        "with": "n3-wake-ga-nai",
+        "difference": "はずがない is grounded in reasoning; わけがない is more subjective and emphatic."
+      }
+    ],
+    "match": "(?:はず|筈)(?:が|は)(?:ない|な[くか]|ありません)"
+  },
+  {
+    "id": "n3-you-ni-iu",
+    "level": 3,
+    "pattern": "〜ように言う",
+    "meaning": "tell (someone) to do; ask (someone) to",
+    "formation": [
+      "V辞書形 / Vない形 + ように + 言う/頼む/注意する/伝える"
+    ],
+    "explanation": "ように reports an instruction, request or warning indirectly: 来るように言われた 'I was told to come early'. The verb before ように is in dictionary or ない form, not imperative. Verbs like 頼む, 注意する, 伝える, お願いする are also used.",
+    "register": "neutral",
+    "mistakes": [
+      "Using the imperative in indirect speech (来いように ✗)",
+      "Confusing with ようにする / ようになる"
+    ],
+    "similar": [
+      "n4-you-ni",
+      "n4-to-iu"
+    ],
+    "contrasts": [],
+    "match": "(?<![どこそあ次]の|た)ように(?:言|いう|いわ|いっ|頼|注意|伝え|命じ|お願い|求め|指示|勧め|忠告|警告)"
+  },
+  {
+    "id": "n3-mama",
+    "level": 3,
+    "pattern": "〜まま",
+    "meaning": "as it is; unchanged; leaving (it) as",
+    "formation": [
+      "Vた形 + まま",
+      "Vない形 + まま",
+      "N + の + まま",
+      "イA / ナAな + まま"
+    ],
+    "explanation": "まま describes a state that stays unchanged while something else happens, often a state that would normally change: 靴をはいたまま 'enter the room with shoes on', 窓を開けたまま寝た. このまま/そのまま mean 'as is'. The state is usually one that is unusual or not expected to continue.",
+    "register": "neutral",
+    "mistakes": [
+      "Using the dictionary form for a continuing state (開けるまま ✗ → 開けたまま)",
+      "Using まま for an ongoing action (→ ながら)"
+    ],
+    "similar": [
+      "n2-ppanashi",
+      "n4-te-oku"
+    ],
+    "contrasts": [
+      {
+        "with": "n2-ppanashi",
+        "difference": "まま = state left unchanged (neutral); っぱなし = left in that state or continuing, usually with criticism of negligence."
+      }
+    ],
+    "match": "(?<!わが|我)(?:まま|儘)(?!ごと)"
+  },
+  {
+    "id": "n3-uchi-ni",
+    "level": 3,
+    "pattern": "〜うちに",
+    "meaning": "while (still); before (it changes); in the course of",
+    "formation": [
+      "V辞書形 / Vている / Vない形 + うちに",
+      "イA / ナAな / Nの + うちに"
+    ],
+    "explanation": "うちに has two main uses. (1) Do something while a state lasts, before it changes: 熱いうちに食べて, 忘れないうちに. (2) While something is going on, an unplanned change happens: 話しているうちに. The focus is on the time limit set by a changing state.",
+    "register": "neutral",
+    "mistakes": [
+      "Using 前に where the nuance is 'while you still can' (both possible, but うちに stresses the opportunity)",
+      "Using うちに for a fixed period with clear limits (→ 間に)"
+    ],
+    "similar": [
+      "n4-aida",
+      "n2-ka-nai-ka-no-uchi-ni"
+    ],
+    "contrasts": [
+      {
+        "with": "n4-aida",
+        "difference": "間に = within a clearly bounded period; うちに = while a state lasts, before it changes, or a gradual unnoticed change."
+      }
+    ],
+    "match": "(?:[るいな]|の|ない|ている)うちに(?!(?:帰|来|遊|泊|おいで|いらっしゃ|寄))"
+  },
+  {
+    "id": "n3-tame-cause",
+    "level": 3,
+    "pattern": "〜ため(に) (because)",
+    "meaning": "because of; due to",
+    "formation": [
+      "普通形 + ため(に)",
+      "ナA + な + ため",
+      "N + の + ため"
+    ],
+    "explanation": "ため also expresses cause, in a formal, objective tone typical of news, notices and writing: 大雨のため. It is usually distinguished from purpose ため by context and verb type: cause often follows past/state predicates and non-volitional events. The main clause is a factual result, not a request or intention.",
+    "register": "formal/written",
+    "mistakes": [
+      "Following it with a request or volition",
+      "Confusing with purpose ために (dictionary form of a volitional verb)"
+    ],
+    "similar": [
+      "n4-tame-ni",
+      "n4-node",
+      "n3-okage-de",
+      "n3-sei-de"
+    ],
+    "contrasts": [
+      {
+        "with": "n4-node",
+        "difference": "Both objective; ため(に) is more formal and written."
+      },
+      {
+        "with": "n4-tame-ni",
+        "difference": "Purpose ため: volitional V辞書形 (勝つために練習する); cause ため: past/state/non-volitional (負けたため) or N causing an event."
+      }
+    ],
+    "match": "(?:[たい]|ある|いる|な)(?:ため|為)(?:に|、|だ|で|か)"
+  },
+  {
+    "id": "n3-okage-de",
+    "level": 3,
+    "pattern": "〜おかげで",
+    "meaning": "thanks to",
+    "formation": [
+      "普通形 + おかげで",
+      "ナA + な + おかげで",
+      "N + の + おかげで"
+    ],
+    "explanation": "おかげで attributes a good outcome to a cause, with gratitude (先生のおかげで). It is sometimes used sarcastically for a bad result (あなたのおかげで). おかげさまで is a set polite phrase.",
+    "register": "neutral",
+    "mistakes": [
+      "Using it neutrally for bad outcomes without intending sarcasm (→ せいで)"
+    ],
+    "similar": [
+      "n3-sei-de",
+      "n3-tame-cause"
+    ],
+    "contrasts": [
+      {
+        "with": "n3-sei-de",
+        "difference": "おかげで = good result (thanks to); せいで = bad result (blame)."
+      }
+    ],
+    "match": "おかげ|お陰|お蔭"
+  },
+  {
+    "id": "n3-sei-de",
+    "level": 3,
+    "pattern": "〜せいで",
+    "variants": [
+      "〜せいだ",
+      "〜せいか"
+    ],
+    "meaning": "because of (blame); due to (bad result)",
+    "formation": [
+      "普通形 + せいで",
+      "ナA + な + せいで",
+      "N + の + せいで"
+    ],
+    "explanation": "せい attributes a negative result to a cause, putting blame on it: 雨のせいで. せいだ ends a sentence ('it's X's fault'), and せいか means 'perhaps because' when the speaker is unsure of the cause.",
+    "register": "neutral",
+    "mistakes": [
+      "Using it for positive outcomes (→ おかげで)"
+    ],
+    "similar": [
+      "n3-okage-de",
+      "n3-tame-cause"
+    ],
+    "contrasts": [
+      {
+        "with": "n3-okage-de",
+        "difference": "せい = negative result, blame; おかげ = positive result, gratitude."
+      }
+    ],
+    "match": "(?<=[のたいな])せい(?:で|だ|か|に|です)"
+  },
+  {
+    "id": "n3-ni-yoru-to",
+    "level": 3,
+    "pattern": "〜によると",
+    "variants": [
+      "〜によれば"
+    ],
+    "meaning": "according to (a source)",
+    "formation": [
+      "N + によると / によれば"
+    ],
+    "explanation": "によると names the source of information, and the sentence usually ends with a hearsay expression such as そうだ, らしい, ということだ or とのことだ: 天気予報によると…そうだ.",
+    "register": "neutral",
+    "mistakes": [
+      "Ending the sentence with a plain statement as if it were the speaker's own knowledge",
+      "Confusing it with によって (means/agent)"
+    ],
+    "similar": [
+      "n3-ni-yotte",
+      "n4-sou-hearsay",
+      "n3-to-iu-koto-da"
+    ],
+    "contrasts": [
+      {
+        "with": "n3-ni-yotte",
+        "difference": "によると = source of information; によって = means, agent, cause, or 'depending on'."
+      }
+    ],
+    "match": "に(?:よ|拠)(?:ると|れば)"
+  },
+  {
+    "id": "n3-ni-yotte",
+    "level": 3,
+    "pattern": "〜によって",
+    "variants": [
+      "〜により",
+      "〜による N"
+    ],
+    "meaning": "by (means/agent); depending on; due to",
+    "formation": [
+      "N + によって / により / による + N"
+    ],
+    "explanation": "によって has several uses: the means or method (話し合いによって), the agent of a passive, especially creators (ピカソによって描かれた), variation 'depending on' (人によって違う), and cause (事故によって). により is the more formal written form, and による modifies nouns.",
+    "register": "neutral to formal; により formal/written",
+    "mistakes": [
+      "Using によって for the agent of everyday passives (→ に)",
+      "Confusing with によると"
+    ],
+    "similar": [
+      "n3-ni-yoru-to",
+      "n2-ni-oujite",
+      "n4-passive"
+    ],
+    "contrasts": [
+      {
+        "with": "n2-ni-oujite",
+        "difference": "によって (違う) notes variation according to X; に応じて means deliberately adjusting to match X."
+      }
+    ],
+    "match": "に(?:よっ|よる|より|拠っ|因っ|依っ|因る|よります)(?!と|ますと|ば)"
+  },
+  {
+    "id": "n3-ni-tsuite",
+    "level": 3,
+    "pattern": "〜について",
+    "variants": [
+      "〜についての N",
+      "〜につき (formal)"
+    ],
+    "meaning": "about; concerning; regarding",
+    "formation": [
+      "N + について",
+      "N + についての + N"
+    ],
+    "explanation": "について marks the topic of verbs of speaking, thinking, writing, researching etc.: 歴史について調べる. Before a noun it becomes についての (についての質問).",
+    "register": "neutral",
+    "mistakes": [
+      "Using について for the target of feelings or actions (→ に対して)",
+      "Using について directly before a noun without の"
+    ],
+    "similar": [
+      "n3-ni-kanshite",
+      "n3-ni-taishite"
+    ],
+    "contrasts": [
+      {
+        "with": "n3-ni-taishite",
+        "difference": "について = the topic of discussion/thought; に対して = the target of an action or attitude."
+      },
+      {
+        "with": "n3-ni-kanshite",
+        "difference": "に関して is more formal and slightly broader ('in connection with')."
+      }
+    ],
+    "match": "に(?:つい|就い)て"
+  },
+  {
+    "id": "n3-ni-taishite",
+    "level": 3,
+    "pattern": "〜に対して",
+    "variants": [
+      "〜に対し",
+      "〜に対する N"
+    ],
+    "meaning": "toward; against; in contrast to; per",
+    "formation": [
+      "N + に対して",
+      "普通形 + の + に対して (contrast)",
+      "N + に対する + N"
+    ],
+    "explanation": "に対して marks the target of an action, attitude or feeling (先生に対して失礼だ, 質問に対して答える). After a clause with の it contrasts two facts (〜のに対して). It can also mean 'per' with numbers (学生10人に対して先生1人).",
+    "register": "neutral to formal",
+    "mistakes": [
+      "Using it for the topic of a discussion (→ について)"
+    ],
+    "similar": [
+      "n3-ni-tsuite",
+      "n3-ni-totte",
+      "n2-ni-hanshite"
+    ],
+    "contrasts": [
+      {
+        "with": "n3-ni-totte",
+        "difference": "に対して = toward someone (action/attitude); にとって = from someone's standpoint (evaluation)."
+      }
+    ],
+    "match": "に(?:対し|たいし|対す)"
+  },
+  {
+    "id": "n3-ni-kanshite",
+    "level": 3,
+    "pattern": "〜に関して",
+    "variants": [
+      "〜に関し",
+      "〜に関する N"
+    ],
+    "meaning": "regarding; in connection with",
+    "formation": [
+      "N + に関して",
+      "N + に関する + N"
+    ],
+    "explanation": "A more formal equivalent of について, common in business, academic and official language: 事故に関して調査する. に関する modifies nouns directly (環境に関する問題).",
+    "register": "formal",
+    "mistakes": [
+      "Using に関して in casual conversation where について sounds more natural"
+    ],
+    "similar": [
+      "n3-ni-tsuite"
+    ],
+    "contrasts": [
+      {
+        "with": "n3-ni-tsuite",
+        "difference": "Same core meaning; に関して is more formal and can cover things loosely related to the topic."
+      }
+    ],
+    "match": "に(?:関し|関す|かんし|かんす)"
+  },
+  {
+    "id": "n3-to-shite",
+    "level": 3,
+    "pattern": "〜として",
+    "variants": [
+      "〜としては",
+      "〜としての N"
+    ],
+    "meaning": "as (a role, status, capacity)",
+    "formation": [
+      "N + として"
+    ],
+    "explanation": "として states the role, capacity or status in which something is done or regarded: 留学生として来日した, 趣味として始めた. としては means 'for/as far as X is concerned'. Do not confuse it with として after the volitional (ようとして, 'trying to') or としても 'even if'.",
+    "register": "neutral",
+    "mistakes": [
+      "Confusing として with にとって",
+      "Confusing N+として with Vようとして"
+    ],
+    "similar": [
+      "n3-ni-totte"
+    ],
+    "contrasts": [
+      {
+        "with": "n3-ni-totte",
+        "difference": "として = in the role of X; にとって = from X's standpoint (for X)."
+      }
+    ],
+    "match": "(?<=[一-龯ァ-ヴー])(?<!何)と(?:して|しては|しての)(?!も)"
+  },
+  {
+    "id": "n3-ni-totte",
+    "level": 3,
+    "pattern": "〜にとって",
+    "variants": [
+      "〜にとっては",
+      "〜にとっての N"
+    ],
+    "meaning": "for; to (from the standpoint of)",
+    "formation": [
+      "N + にとって"
+    ],
+    "explanation": "にとって introduces the person or group from whose point of view an evaluation is made: 私にとって大切だ. The predicate is an evaluation (大切, 難しい, 問題だ), not an action or attitude toward someone.",
+    "register": "neutral",
+    "mistakes": [
+      "Using it with actions/attitudes (学生にとって親切だ ✗ → 学生に対して親切だ)",
+      "Using it for the beneficiary of an action (→ のために)"
+    ],
+    "similar": [
+      "n3-to-shite",
+      "n3-ni-taishite"
+    ],
+    "contrasts": [
+      {
+        "with": "n3-ni-taishite",
+        "difference": "にとって = from X's point of view; に対して = directed at X."
+      }
+    ],
+    "match": "に(?:とっ|取っ)て(?!代|かわ)"
+  },
+  {
+    "id": "n3-ni-kurabete",
+    "level": 3,
+    "pattern": "〜に比べて",
+    "variants": [
+      "〜に比べ",
+      "〜と比べて"
+    ],
+    "meaning": "compared with",
+    "formation": [
+      "N + に比べて",
+      "普通形 + の + に比べて"
+    ],
+    "explanation": "に比べて sets up a comparison standard, usually followed by a statement of difference in degree: 去年に比べて. に比べ is the written form. In sentences like this, the main clause is usually a comparative judgment, not an action.",
+    "register": "neutral; に比べ written",
+    "mistakes": [
+      "Using it to compare unrelated categories without a common scale"
+    ],
+    "similar": [
+      "n5-yori-hou-ga",
+      "n3-hodo"
+    ],
+    "contrasts": [],
+    "match": "[にと](?:比べ|くらべ)"
+  },
+  {
+    "id": "n3-ni-tsurete",
+    "level": 3,
+    "pattern": "〜につれて",
+    "variants": [
+      "〜につれ"
+    ],
+    "meaning": "as (X changes), (Y changes accordingly)",
+    "formation": [
+      "V辞書形 + につれて",
+      "N(change) + につれて"
+    ],
+    "explanation": "につれて describes a proportional change: as one thing changes, another changes along with it (年をとるにつれて). Both clauses describe gradual change; the main clause is not a one-off action or a volitional act. Some lists put it at N2.",
+    "register": "neutral; につれ written",
+    "mistakes": [
+      "Using it with one-time events or volitional actions in the main clause",
+      "Using a non-change verb before it"
+    ],
+    "similar": [
+      "n3-ni-shitagatte",
+      "n3-to-tomo-ni",
+      "n2-ni-tomonatte",
+      "n3-ba-hodo"
+    ],
+    "contrasts": [
+      {
+        "with": "n3-ni-shitagatte",
+        "difference": "Both mean 'as X, Y'; にしたがって also means 'in accordance with (rules/instructions)' and is slightly more formal."
+      }
+    ],
+    "match": "につれ"
+  },
+  {
+    "id": "n3-ni-shitagatte",
+    "level": 3,
+    "pattern": "〜にしたがって",
+    "variants": [
+      "〜にしたがい",
+      "〜に従って"
+    ],
+    "meaning": "as (X changes, so does Y); in accordance with",
+    "formation": [
+      "V辞書形 + にしたがって",
+      "N + にしたがって"
+    ],
+    "explanation": "にしたがって has two uses: proportional change, like につれて (登るにしたがって), and following rules, instructions or someone's guidance (指示に従って行動する). The second use is close to the verb 従う 'obey'. Some lists put it at N2.",
+    "register": "neutral to formal",
+    "mistakes": [
+      "Using it for one-off events in the main clause"
+    ],
+    "similar": [
+      "n3-ni-tsurete",
+      "n2-ni-tomonatte",
+      "n2-ni-motozuite"
+    ],
+    "contrasts": [
+      {
+        "with": "n3-ni-tsurete",
+        "difference": "につれて is only proportional change; にしたがって also covers following rules or directions."
+      }
+    ],
+    "match": "に(?:従っ|したがっ|従い|したがい)"
+  },
+  {
+    "id": "n3-to-tomo-ni",
+    "level": 3,
+    "pattern": "〜とともに",
+    "variants": [
+      "〜と共に"
+    ],
+    "meaning": "together with; at the same time as; as (X changes)",
+    "formation": [
+      "N + とともに",
+      "V辞書形 + とともに"
+    ],
+    "explanation": "とともに is a formal 'with': doing something together with someone (家族とともに暮らす), two things happening at the same time (卒業するとともに), or change in parallel (時代とともに変わる). Some lists put it at N2.",
+    "register": "formal/written",
+    "mistakes": [
+      "Using it in casual speech where と一緒に is natural"
+    ],
+    "similar": [
+      "n3-ni-tsurete",
+      "n2-ni-tomonatte"
+    ],
+    "contrasts": [
+      {
+        "with": "n2-ni-tomonatte",
+        "difference": "に伴って focuses on change caused by or accompanying another change; とともに is broader (together with / simultaneously)."
+      }
+    ],
+    "match": "と(?:とも|共)に"
+  },
+  {
+    "id": "n3-rashii-typical",
+    "level": 3,
+    "pattern": "N + らしい (typical)",
+    "meaning": "typical of; befitting; like a true N",
+    "formation": [
+      "N + らしい",
+      "N + らしく(ない)"
+    ],
+    "explanation": "Noun + らしい describes having the qualities expected of that noun: 男らしい 'manly', 春らしい天気 'real spring weather', 彼らしい 'just like him'. らしくない means acting unlike oneself or not as expected of that category. This is different from the hearsay/inference らしい.",
+    "register": "neutral",
+    "mistakes": [
+      "Confusing it with っぽい (resembling something one isn't)",
+      "Confusing it with hearsay らしい"
+    ],
+    "similar": [
+      "n4-rashii",
+      "n3-ppoi"
+    ],
+    "contrasts": [
+      {
+        "with": "n3-ppoi",
+        "difference": "らしい = has the proper qualities of what it is (a man who is manly); っぽい = resembles something it isn't, or tends to (an adult who is childish)."
+      }
+    ],
+    "match": "(?:男|女|子供|子ども|学生|先生|人間|大人|日本人|自分|春|秋|夏|冬|彼|彼女|君|あなた|私|僕|母親|父親|女の子|男の子|紳士|淑女|人)らし(?:い|く|さ)"
+  },
+  {
+    "id": "n3-ppoi",
+    "level": 3,
+    "pattern": "〜っぽい",
+    "meaning": "-ish; -like; tends to",
+    "formation": [
+      "N + っぽい",
+      "Vます形 + っぽい",
+      "イA(−い) + っぽい"
+    ],
+    "explanation": "っぽい is a casual suffix meaning 'having the feel of' (子供っぽい, 白っぽい) or 'easily/often does' (忘れっぽい, 怒りっぽい). In current casual speech it is also used like みたい to mean 'seems' (風邪っぽい).",
+    "register": "casual",
+    "mistakes": [
+      "Using っぽい in formal writing",
+      "Using it to praise someone for having proper qualities (→ らしい)"
+    ],
+    "similar": [
+      "n3-rashii-typical",
+      "n4-mitai",
+      "n3-gachi",
+      "n2-kimi"
+    ],
+    "contrasts": [
+      {
+        "with": "n3-gachi",
+        "difference": "っぽい (Vます) describes a personality tendency (忘れっぽい); がち describes a frequent tendency or state, often of things/situations (曇りがち)."
+      }
+    ],
+    "match": "(?<!空|から|し|尻)っぽ(?:い|く|さ|かっ)"
+  },
+  {
+    "id": "n3-kke",
+    "level": 3,
+    "pattern": "〜っけ",
+    "meaning": "was it ...?; did I ...? (trying to recall)",
+    "formation": [
+      "普通形(た) + っけ",
+      "N/ナA + だっけ / でしたっけ"
+    ],
+    "explanation": "っけ at the end of a sentence shows the speaker is trying to remember something or checking information they once knew: 会議は何時だっけ？ It is used with past or だ forms, and can be addressed to oneself or the listener.",
+    "register": "casual (でしたっけ is mildly polite)",
+    "mistakes": [
+      "Using it for information you never knew"
+    ],
+    "similar": [
+      "n5-ka"
+    ],
+    "contrasts": [],
+    "match": "(?:だ|た)っけ"
+  },
+  {
+    "id": "n3-tte",
+    "level": 3,
+    "pattern": "〜って",
+    "meaning": "(casual) quotation 'says/said'; hearsay 'I heard'; topic 'as for'",
+    "formation": [
+      "普通形 + って",
+      "N + って"
+    ],
+    "explanation": "って is the colloquial version of quotation と / という / と言っている. It quotes (行くって言った), reports hearsay at the end of a sentence (明日休みだって), and marks a topic being defined or asked about (Nって何？ = Nというのは何ですか).",
+    "register": "casual",
+    "mistakes": [
+      "Using って in formal writing",
+      "Confusing it with the て-form of verbs ending in っ (言って, 行って)"
+    ],
+    "similar": [
+      "n4-to-iu",
+      "n4-sou-hearsay",
+      "n3-to-iu-koto-da"
+    ],
+    "contrasts": [],
+    "match": "[一-龯ァ-ヴー]って(?:何|なに|いう|言う|どう)|(?:る|だ|ない|しい|たい)って(?:言|いう|いっ|聞|、|。|$)"
+  },
+  {
+    "id": "n3-to-iu-koto-da",
+    "level": 3,
+    "pattern": "〜ということだ",
+    "variants": [
+      "〜とのことだ"
+    ],
+    "meaning": "I hear that; it means that",
+    "formation": [
+      "普通形 + ということだ"
+    ],
+    "explanation": "ということだ has two uses: reporting hearsay in a fairly formal way (休校だということだ; とのことだ is more formal still), and drawing a conclusion or giving the meaning of something ('that means ...').",
+    "register": "neutral to formal",
+    "mistakes": [
+      "Confusing the hearsay use with the speaker's own claim"
+    ],
+    "similar": [
+      "n4-sou-hearsay",
+      "n3-tte",
+      "n3-wake-da"
+    ],
+    "contrasts": [
+      {
+        "with": "n4-sou-hearsay",
+        "difference": "Both report hearsay; ということだ is more formal and can also mean 'that means'."
+      }
+    ],
+    "match": "ということ(?:だ|です|である|らしい)|とのこと"
+  },
+  {
+    "id": "n3-to-iu-yori",
+    "level": 3,
+    "pattern": "〜というより",
+    "meaning": "rather than (saying) X, (it's more) Y",
+    "formation": [
+      "普通形 / N + というより (むしろ)"
+    ],
+    "explanation": "というより corrects or refines a description: 'it's not so much X as Y'. むしろ often follows (寒いというより痛い).",
+    "register": "neutral",
+    "mistakes": [
+      "Using it for comparisons of degree between two things (→ より)"
+    ],
+    "similar": [
+      "n5-yori-hou-ga"
+    ],
+    "contrasts": [],
+    "match": "(?:という|と言う|っていう)より"
+  },
+  {
+    "id": "n3-kawari-ni",
+    "level": 3,
+    "pattern": "〜かわりに",
+    "variants": [
+      "〜代わりに"
+    ],
+    "meaning": "instead of; in exchange for; on behalf of",
+    "formation": [
+      "V辞書形 + かわりに",
+      "N + の + かわりに"
+    ],
+    "explanation": "かわりに has three related uses: substitution (パンのかわりに 'rice instead of bread'), exchange/compensation (作るかわりに), and acting on someone's behalf (母のかわりに行く). It also notes a trade-off (遠いかわりに安い).",
+    "register": "neutral",
+    "mistakes": [
+      "Confusing with に代わって (more formal 'on behalf of / replacing')"
+    ],
+    "similar": [
+      "n3-ni-kawatte"
+    ],
+    "contrasts": [
+      {
+        "with": "n3-ni-kawatte",
+        "difference": "Nのかわりに is everyday 'instead of / on behalf of'; Nに代わって is more formal, typically 'in place of (a person/thing that used to do it)'."
+      }
+    ],
+    "match": "(?:かわり|代わり|替わり|代り)に"
+  },
+  {
+    "id": "n3-ni-kawatte",
+    "level": 3,
+    "pattern": "〜に代わって",
+    "variants": [
+      "〜に代わり"
+    ],
+    "meaning": "in place of; on behalf of",
+    "formation": [
+      "N + に代わって"
+    ],
+    "explanation": "に代わって means something or someone takes over a role from another (部長に代わって), or one thing replaces another over time (手紙に代わって). It is more formal than のかわりに.",
+    "register": "formal",
+    "mistakes": [
+      "Using 変わって (change) instead of 代わって (replace)"
+    ],
+    "similar": [
+      "n3-kawari-ni"
+    ],
+    "contrasts": [
+      {
+        "with": "n3-kawari-ni",
+        "difference": "に代わって is formal and implies taking over a role; のかわりに is everyday substitution."
+      }
+    ],
+    "match": "(?<![急更])に(?:代わ|かわ|替わ)(?:っ|り)(?!に)"
+  },
+  {
+    "id": "n3-koto-ni-shite-iru",
+    "level": 3,
+    "pattern": "〜ことにしている",
+    "meaning": "make it a rule to; make a point of",
+    "formation": [
+      "V辞書形 / Vない形 + ことにしている"
+    ],
+    "explanation": "ことにしている describes a personal rule or habit that the speaker decided on and keeps (走ることにしている). It comes from ことにする 'decide' and emphasises self-determination.",
+    "register": "neutral",
+    "mistakes": [
+      "Using it for rules set by others (→ ことになっている)"
+    ],
+    "similar": [
+      "n4-koto-ni-suru",
+      "n3-koto-ni-natte-iru",
+      "n4-you-ni-suru"
+    ],
+    "contrasts": [
+      {
+        "with": "n3-koto-ni-natte-iru",
+        "difference": "ことにしている = my own rule; ことになっている = an external rule or arrangement."
+      }
+    ],
+    "match": "ことにして(?:いる|います|いた|る|おり)"
+  },
+  {
+    "id": "n3-koto-ni-natte-iru",
+    "level": 3,
+    "pattern": "〜ことになっている",
+    "meaning": "it is the rule that; is scheduled to; is supposed to",
+    "formation": [
+      "V辞書形 / Vない形 + ことになっている"
+    ],
+    "explanation": "ことになっている describes rules, customs or schedules decided by others or by an organisation: 脱ぐことになっている, 始まることになっている.",
+    "register": "neutral",
+    "mistakes": [
+      "Using it for personal habits (→ ことにしている)"
+    ],
+    "similar": [
+      "n4-koto-ni-naru",
+      "n3-koto-ni-shite-iru"
+    ],
+    "contrasts": [
+      {
+        "with": "n3-koto-ni-shite-iru",
+        "difference": "External rule/arrangement vs personal rule."
+      }
+    ],
+    "match": "ことになって(?:いる|います|いた|る|おり)"
+  },
+  {
+    "id": "n3-koto-instruction",
+    "level": 3,
+    "pattern": "〜こと (instruction)",
+    "meaning": "(written rule/instruction) must; do not",
+    "formation": [
+      "V辞書形 / Vない形 + こと。"
+    ],
+    "explanation": "Ending a sentence with こと gives a rule or instruction, typical of written notices, school rules and memos: 廊下を走らないこと, 9時までに集まること. It is impersonal and firm.",
+    "register": "written instructions",
+    "mistakes": [
+      "Using it in conversation to give a polite request"
+    ],
+    "similar": [
+      "n4-nasai",
+      "n3-koto-da"
+    ],
+    "contrasts": [],
+    "match": "(?:[るうくすつぬむぶぐ]|ない)こと[。！]"
+  },
+  {
+    "id": "n3-mono-da",
+    "level": 3,
+    "pattern": "〜ものだ",
+    "variants": [
+      "〜もんだ"
+    ],
+    "meaning": "it's natural that; (past) used to; one should",
+    "formation": [
+      "V辞書形 / イA / ナAな + ものだ",
+      "Vた形 + ものだ (nostalgia)"
+    ],
+    "explanation": "ものだ comments on the nature of things: (1) general truth or human nature ('that's just how it is': 早いものだ), (2) nostalgic recollection of past habits with たものだ ('used to': よく遊んだものだ), (3) social norms and advice ('one should': 最後まで聞くものだ), (4) exclamation or deep feeling (よく頑張ったものだ). The negative norm is ものではない.",
+    "register": "neutral; もんだ casual",
+    "mistakes": [
+      "Using たものだ for a single past event (it means a repeated past habit)",
+      "Confusing advice ものだ with personal opinion べき"
+    ],
+    "similar": [
+      "n3-beki",
+      "n3-mono-dakara",
+      "n3-koto-da"
+    ],
+    "contrasts": [
+      {
+        "with": "n3-beki",
+        "difference": "ものだ = what is generally considered right/natural; べき = the speaker's judgment of what ought to be done."
+      },
+      {
+        "with": "n3-koto-da",
+        "difference": "ものだ states a general norm; ことだ gives specific advice to the listener."
+      }
+    ],
+    "match": "(?<=[るたいな])(?:もの|もん)(?:だ|です|である)(?!から|が|けど)"
+  },
+  {
+    "id": "n3-mono-dakara",
+    "level": 3,
+    "pattern": "〜ものだから",
+    "variants": [
+      "〜もんだから",
+      "〜もの / 〜もん (sentence-final)"
+    ],
+    "meaning": "because (excuse/justification)",
+    "formation": [
+      "普通形 + ものだから",
+      "ナA / N + な + ものだから"
+    ],
+    "explanation": "ものだから gives a reason in a personal, explanatory way, often as an excuse for something undesirable (混んでいたものだから). It is conversational. Sentence-final もの/もん gives a reason in a sulky or childish way (知らなかったもん). It is not followed by commands or requests.",
+    "register": "conversational; もん casual",
+    "mistakes": [
+      "Following it with a request",
+      "Using it for neutral, objective causes (→ ので/ため)"
+    ],
+    "similar": [
+      "n4-node",
+      "n5-kara-reason",
+      "n3-mono-da"
+    ],
+    "contrasts": [
+      {
+        "with": "n4-node",
+        "difference": "ので = neutral reason; ものだから = personal justification or excuse."
+      }
+    ],
+    "match": "(?:もの|もん)(?:だから|ですから)"
+  },
+  {
+    "id": "n3-ba-yokatta",
+    "level": 3,
+    "pattern": "〜ばよかった",
+    "variants": [
+      "〜たらよかった",
+      "〜ばよかったのに"
+    ],
+    "meaning": "I should have; it would have been good if",
+    "formation": [
+      "Vば形 + よかった",
+      "Vない形(−い) + ければよかった"
+    ],
+    "explanation": "ばよかった expresses regret about something not done (or done: 言わなければよかった). Adding のに strengthens the regret, and when used about another person it becomes a reproach ('you should have'). The present 〜ばいい gives advice: 'all you need to do is'.",
+    "register": "neutral",
+    "mistakes": [
+      "Using the past ば-form (行ったばよかった ✗)"
+    ],
+    "similar": [
+      "n4-ba",
+      "n4-noni"
+    ],
+    "contrasts": [],
+    "match": "[けせてねめれべげえ]ば(?:よかっ|良かっ)た|たら(?:よかっ|良かっ)た|[けせてねめれべげえ]ば(?:いい|よい)のに"
+  },
+  {
+    "id": "n3-ba-hodo",
+    "level": 3,
+    "pattern": "〜ば〜ほど",
+    "meaning": "the more ..., the more ...",
+    "formation": [
+      "Vば + V辞書形 + ほど",
+      "イAければ + イA + ほど",
+      "ナAなら + ナAな + ほど"
+    ],
+    "explanation": "This doubles a predicate to express proportional increase: 考えれば考えるほど 'the more I think, the less I understand'. The ば-part can be omitted: 練習するほど.",
+    "register": "neutral",
+    "mistakes": [
+      "Using different verbs in the two slots",
+      "Forgetting to repeat the verb in the dictionary form"
+    ],
+    "similar": [
+      "n3-hodo",
+      "n3-ni-tsurete"
+    ],
+    "contrasts": [
+      {
+        "with": "n3-ni-tsurete",
+        "difference": "ば〜ほど emphasises degree ('the more ..., the more'); につれて describes parallel change over time."
+      }
+    ],
+    "match": "[えけせてねめれべげ]ば[^。、]{1,8}ほど|ならば?[^。、]{1,6}なほど"
+  },
+  {
+    "id": "n3-hodo",
+    "level": 3,
+    "pattern": "〜ほど",
+    "meaning": "to the extent that; (not) as ... as; about (amount)",
+    "formation": [
+      "普通形 / N + ほど",
+      "N + ほど + 〜ない (comparison)"
+    ],
+    "explanation": "ほど expresses degree. N1はN2ほど〜ない means 'N1 is not as ... as N2'. 〜ほど can describe an extreme degree (死ぬほど疲れた 'tired enough to die'), and after amounts it means 'about' (10分ほど, slightly formal). Nほど〜はない means 'nothing is as ... as N'.",
+    "register": "neutral",
+    "mistakes": [
+      "Using ほど in a positive comparison (AはBほど高い ✗ → AはBより高い)"
+    ],
+    "similar": [
+      "n3-kurai",
+      "n3-ba-hodo",
+      "n5-yori-hou-ga"
+    ],
+    "contrasts": [
+      {
+        "with": "n3-kurai",
+        "difference": "Both express extent/approximation; only ほど is used for 'not as ... as', and くらい can belittle (これくらいできる 'this much is easy')."
+      }
+    ],
+    "match": "(?<!なる|先|後|余|身の|よ)ほど(?!ほど)"
+  },
+  {
+    "id": "n3-kurai",
+    "level": 3,
+    "pattern": "〜くらい / 〜ぐらい",
+    "meaning": "about; to the extent that; at least (this much)",
+    "formation": [
+      "N / 普通形 + くらい/ぐらい"
+    ],
+    "explanation": "くらい/ぐらい marks an approximate amount (1時間ぐらい), an extent (泣きたいくらい痛い), or a minimal/trivial degree: 電話ぐらいしてよ 'at least call', これくらい自分でやれ. Nくらい〜はない means 'nothing is as ... as N'. くらい and ぐらい are largely interchangeable.",
+    "register": "neutral; somewhat more casual than ほど",
+    "mistakes": [
+      "Using くらい for 'not as ... as' (→ ほど〜ない)"
+    ],
+    "similar": [
+      "n3-hodo",
+      "n3-sae"
+    ],
+    "contrasts": [
+      {
+        "with": "n3-hodo",
+        "difference": "くらい can express 'at least / only this much' (minimal); ほど is used in negative comparisons and sounds more formal."
+      }
+    ],
+    "match": "くらい|ぐらい"
+  },
+  {
+    "id": "n3-sae",
+    "level": 3,
+    "pattern": "〜さえ",
+    "variants": [
+      "〜でさえ"
+    ],
+    "meaning": "even (an extreme example)",
+    "formation": [
+      "N (+ particle) + さえ",
+      "N + でさえ"
+    ],
+    "explanation": "さえ picks out an extreme example to imply that others are naturally included: 子供でさえわかる 'even a child understands', 水さえ飲めなかった. It replaces が/を and follows other particles (彼にさえ). With ば it means 'as long as / if only' (n2-sae-ba).",
+    "register": "neutral to formal; でも is the everyday equivalent",
+    "mistakes": [
+      "Using さえ simply to mean 'also'",
+      "Confusing it with さえ〜ば (if only)"
+    ],
+    "similar": [
+      "n2-sae-ba",
+      "n1-sura",
+      "n5-mo"
+    ],
+    "contrasts": [
+      {
+        "with": "n1-sura",
+        "difference": "Both 'even'; すら is more literary and almost always in negative/critical contexts."
+      }
+    ],
+    "match": "(?<![押抑]|おさ|こしら|かか)さえ(?![ぎずるたてな])"
+  },
+  {
+    "id": "n3-tsuide-ni",
+    "level": 3,
+    "pattern": "〜ついでに",
+    "meaning": "while (doing X); on the occasion of",
+    "formation": [
+      "V辞書形 / Vた形 + ついでに",
+      "N + の + ついでに"
+    ],
+    "explanation": "ついでに means taking advantage of doing one thing to do something else as well: 行ったついでに. The first action is the main purpose; the second is an extra.",
+    "register": "neutral",
+    "mistakes": [
+      "Using it when both actions are equally planned purposes"
+    ],
+    "similar": [
+      "n4-nagara"
+    ],
+    "contrasts": [],
+    "match": "ついでに|のついで"
+  },
+  {
+    "id": "n3-tabi-ni",
+    "level": 3,
+    "pattern": "〜たびに",
+    "meaning": "every time; whenever",
+    "formation": [
+      "V辞書形 + たびに",
+      "N + の + たびに"
+    ],
+    "explanation": "たびに means each time the first event happens, the second also happens (often something notable or emotional): 見るたびに. It refers to repeated occasions.",
+    "register": "neutral",
+    "mistakes": [
+      "Using it for one-time events",
+      "Using it for natural, automatic consequences where と is enough"
+    ],
+    "similar": [
+      "n4-to-conditional"
+    ],
+    "contrasts": [
+      {
+        "with": "n4-to-conditional",
+        "difference": "と = natural consequence; たびに = each occasion, with emphasis on repetition."
+      }
+    ],
+    "match": "(?:[るの])(?:たび|度)(?:に|ごと)"
+  },
+  {
+    "id": "n3-ta-tokoro",
+    "level": 3,
+    "pattern": "〜たところ",
+    "variants": [
+      "〜たところが"
+    ],
+    "meaning": "when (I) did X, (I found/it turned out that) Y",
+    "formation": [
+      "Vた形 + ところ"
+    ],
+    "explanation": "たところ introduces an action and then reports what was found or what happened as a result, often unexpectedly: 聞いたところ、〜. The main clause is a past event not controlled by the speaker. It is slightly formal. Do not confuse with たところだ (just did) or たところで (even if, N1). Some lists put it at N2.",
+    "register": "neutral to formal",
+    "mistakes": [
+      "Using a volitional main clause",
+      "Confusing it with たところで"
+    ],
+    "similar": [
+      "n4-tokoro",
+      "n4-tara",
+      "n1-ta-tokoro-de"
+    ],
+    "contrasts": [
+      {
+        "with": "n1-ta-tokoro-de",
+        "difference": "たところ = when I did it, the result was ...; たところで = even if you do it, it's pointless."
+      }
+    ],
+    "match": "[ただ](?:ところ|所)(?:、|が)"
+  },
+  {
+    "id": "n3-to-ieba",
+    "level": 3,
+    "pattern": "〜といえば",
+    "variants": [
+      "〜というと",
+      "〜といったら"
+    ],
+    "meaning": "speaking of; when it comes to",
+    "formation": [
+      "N + といえば"
+    ],
+    "explanation": "といえば picks up a topic just mentioned and introduces what it brings to mind (日本といえば富士山だ), or presents a typical example. というと also asks for clarification ('by X, you mean ...?'). といったら can express strong emotion about something.",
+    "register": "neutral",
+    "mistakes": [
+      "Using it to introduce an unrelated topic (→ ところで)"
+    ],
+    "similar": [
+      "n4-nara"
+    ],
+    "contrasts": [],
+    "match": "と(?:いえば|言えば|いうと|言うと|いったら|言ったら)"
+  },
+  {
+    "id": "n3-ni-chigainai",
+    "level": 3,
+    "pattern": "〜に違いない",
+    "variants": [
+      "〜に相違ない (formal)"
+    ],
+    "meaning": "must be; there's no doubt that",
+    "formation": [
+      "普通形 + に違いない",
+      "ナA / N + に違いない (no だ)"
+    ],
+    "explanation": "に違いない expresses the speaker's strong conviction, often intuitive or emotional: 犯人に違いない. It is more common in writing and narration; in conversation きっと〜と思う or はずだ is often used.",
+    "register": "neutral to written",
+    "mistakes": [
+      "Keeping だ before it (学生だに違いない ✗)"
+    ],
+    "similar": [
+      "n4-hazu",
+      "n2-ni-kimatte-iru"
+    ],
+    "contrasts": [
+      {
+        "with": "n4-hazu",
+        "difference": "はず = logical expectation from facts; に違いない = strong personal conviction."
+      },
+      {
+        "with": "n2-ni-kimatte-iru",
+        "difference": "に決まっている is more conversational and assertive ('obviously')."
+      }
+    ],
+    "match": "に(?:違い|ちがい|相違)(?:ない|な[くかし]|ありません)"
+  },
+  {
+    "id": "n3-ni-suginai",
+    "level": 3,
+    "pattern": "〜にすぎない",
+    "meaning": "merely; nothing more than",
+    "formation": [
+      "N / 普通形 + にすぎない"
+    ],
+    "explanation": "にすぎない stresses that something is no more than what is stated, downplaying its importance or size: それは噂にすぎない 'it's only a rumour', 彼は一社員にすぎない.",
+    "register": "formal/written",
+    "mistakes": [
+      "Using it in casual speech (→ ただの〜だ)"
+    ],
+    "similar": [
+      "n5-dake",
+      "n2-ni-hoka-naranai"
+    ],
+    "contrasts": [
+      {
+        "with": "n2-ni-hoka-naranai",
+        "difference": "にすぎない minimises ('merely X'); にほかならない emphasises ('nothing but X, precisely X')."
+      }
+    ],
+    "match": "に(?:すぎ|過ぎ)(?:ない|な[くかい]|ません|ず)"
+  },
+  {
+    "id": "n3-beki",
+    "level": 3,
+    "pattern": "〜べきだ",
+    "variants": [
+      "〜べきではない"
+    ],
+    "meaning": "should; ought to",
+    "formation": [
+      "V辞書形 + べきだ (する → すべき/するべき)"
+    ],
+    "explanation": "べき expresses what the speaker considers the right thing or a duty: 約束は守るべきだ. べきではない means 'should not'. It sounds strong and judgmental when directed at the listener, especially a superior. It attaches only to the dictionary form (not ない-form).",
+    "register": "neutral to formal; strong",
+    "mistakes": [
+      "Using ないべき ✗ (→ べきではない)",
+      "Using it for gentle advice (→ ほうがいい)"
+    ],
+    "similar": [
+      "n4-hou-ga-ii",
+      "n3-mono-da",
+      "n4-hazu"
+    ],
+    "contrasts": [
+      {
+        "with": "n4-hou-ga-ii",
+        "difference": "ほうがいい = practical suggestion; べき = moral/logical obligation, stronger."
+      }
+    ],
+    "match": "べき"
+  },
+  {
+    "id": "n3-te-tamaranai",
+    "level": 3,
+    "pattern": "〜てたまらない",
+    "meaning": "unbearably; dying to; extremely",
+    "formation": [
+      "イA(−い) + くてたまらない",
+      "ナA + でたまらない",
+      "Vたい → たくてたまらない"
+    ],
+    "explanation": "てたまらない expresses an intense feeling or physical sensation that the speaker can't bear or suppress: 暑くてたまらない, 会いたくてたまらない. It is used for the speaker's own feelings; for others add らしい, ようだ etc.",
+    "register": "neutral; somewhat emotional/conversational",
+    "mistakes": [
+      "Using it with non-feeling predicates (高くてたまらない for a price is odd)",
+      "Stating others' feelings directly"
+    ],
+    "similar": [
+      "n3-te-shikata-ga-nai",
+      "n2-te-naranai"
+    ],
+    "contrasts": [
+      {
+        "with": "n3-te-shikata-ga-nai",
+        "difference": "Very similar; てしかたがない/てしょうがない is more conversational and also used for annoyance."
+      },
+      {
+        "with": "n2-te-naranai",
+        "difference": "てならない is more formal and often describes feelings that well up on their own (気がしてならない)."
+      }
+    ],
+    "match": "[てで](?:たまら|堪ら)(?:ない|なかっ|ず|ん)"
+  },
+  {
+    "id": "n3-te-shikata-ga-nai",
+    "level": 3,
+    "pattern": "〜てしかたがない",
+    "variants": [
+      "〜てしょうがない",
+      "〜て仕方ない"
+    ],
+    "meaning": "extremely; can't help (feeling)",
+    "formation": [
+      "イA(−い) + くてしかたがない",
+      "ナA + でしかたがない",
+      "Vて形 + しかたがない"
+    ],
+    "explanation": "てしかたがない (casual: てしょうがない) says a feeling or condition is so strong the speaker can't control it: 眠くてしかたがない, 気になってしょうがない. Used for the speaker's feelings. Without て, 仕方がない means 'it can't be helped'.",
+    "register": "conversational; しょうがない casual",
+    "mistakes": [
+      "Confusing it with 仕方がない 'it can't be helped'"
+    ],
+    "similar": [
+      "n3-te-tamaranai",
+      "n2-te-naranai"
+    ],
+    "contrasts": [
+      {
+        "with": "n3-te-tamaranai",
+        "difference": "Largely interchangeable; てたまらない is a bit more about unbearable intensity."
+      }
+    ],
+    "match": "(?:て|(?<!ところ)で)(?:仕方|しかた|しょう)が?(?:ない|なかっ|ありません)"
+  },
+  {
+    "id": "n3-zu-ni",
+    "level": 3,
+    "pattern": "〜ずに",
+    "variants": [
+      "〜ず"
+    ],
+    "meaning": "without doing",
+    "formation": [
+      "Vない形(−ない) + ずに (する → せずに)"
+    ],
+    "explanation": "ずに is the written/formal equivalent of ないで 'without doing': 食べずに出かけた. する becomes せずに. ず alone also connects clauses in writing ('not ... and').",
+    "register": "written/formal; ないで in speech",
+    "mistakes": [
+      "しずに ✗ (→ せずに)"
+    ],
+    "similar": [
+      "n5-naide-kudasai",
+      "n2-zu-ni-wa-irarenai",
+      "n2-koto-naku"
+    ],
+    "contrasts": [
+      {
+        "with": "n2-koto-naku",
+        "difference": "ずに = without doing (everyday written); ことなく = without (even once), more formal and emphatic."
+      }
+    ],
+    "match": "(?<![まわう])ずに(?!は)"
+  },
+  {
+    "id": "n3-te-kara-de-nai-to",
+    "level": 3,
+    "pattern": "〜てからでないと",
+    "variants": [
+      "〜てからでなければ"
+    ],
+    "meaning": "not until (after); unless ... first",
+    "formation": [
+      "Vて形 + からでないと + (否定/困難)"
+    ],
+    "explanation": "てからでないと states a prerequisite: Y can't happen unless X is done first. The main clause is negative or expresses difficulty: 確認してからでないと.",
+    "register": "neutral",
+    "mistakes": [
+      "Following it with a positive statement"
+    ],
+    "similar": [
+      "n5-te-kara",
+      "n2-nai-koto-ni-wa"
+    ],
+    "contrasts": [
+      {
+        "with": "n2-nai-koto-ni-wa",
+        "difference": "てからでないと = must do X first; ないことには = unless X happens at all."
+      }
+    ],
+    "match": "[てで]から(?:でないと|でなければ|じゃないと)"
+  },
+  {
+    "id": "n3-dake-de-naku",
+    "level": 3,
+    "pattern": "〜だけでなく",
+    "variants": [
+      "〜だけじゃなく",
+      "〜だけではなく"
+    ],
+    "meaning": "not only ... but also",
+    "formation": [
+      "N / 普通形 + だけでなく (〜も)"
+    ],
+    "explanation": "だけでなく adds something beyond the first item: 英語だけでなく〜も. The second item is usually marked with も.",
+    "register": "neutral",
+    "mistakes": [
+      "Forgetting も on the second item"
+    ],
+    "similar": [
+      "n2-bakari-ka",
+      "n5-dake"
+    ],
+    "contrasts": [
+      {
+        "with": "n2-bakari-ka",
+        "difference": "ばかりか is stronger and more formal, often with an even more surprising second item ('not only..., even ...')."
+      }
+    ],
+    "match": "だけ(?:で|じゃ)(?:なく|はなく)"
+  },
+  {
+    "id": "n3-shika-nai",
+    "level": 3,
+    "pattern": "〜しかない",
+    "variants": [
+      "〜しかありません"
+    ],
+    "meaning": "have no choice but to",
+    "formation": [
+      "V辞書形 + しかない"
+    ],
+    "explanation": "Dictionary form + しかない means there is no option except this one: 歩いて帰るしかない. It expresses resignation or determination.",
+    "register": "neutral",
+    "mistakes": [
+      "Confusing it with Nしかない ('only have N')"
+    ],
+    "similar": [
+      "n5-shika-nai",
+      "n2-yori-hoka-nai",
+      "n2-zaru-wo-enai"
+    ],
+    "contrasts": [
+      {
+        "with": "n2-yori-hoka-nai",
+        "difference": "Same meaning; よりほかない/ほかない is more formal/written."
+      },
+      {
+        "with": "n2-zaru-wo-enai",
+        "difference": "ざるを得ない stresses being forced to act against one's wishes; しかない stresses that no other option exists."
+      }
+    ],
+    "match": "(?<![一二三四五六七八九十]|ひと|ふた|いく)[るうくすつぬむぶぐ]しか(?:ない|なかっ|ありません|あるまい)"
+  },
+  {
+    "id": "n3-nado-nanka",
+    "level": 3,
+    "pattern": "〜など / 〜なんか / 〜なんて",
+    "meaning": "things like; such as; (dismissive) the likes of",
+    "formation": [
+      "N + など/なんか/なんて",
+      "普通形 + なんて"
+    ],
+    "explanation": "など lists examples ('and so on') and can also soften or downplay (お茶などいかがですか). なんか is its casual form and often belittles, including humbly about oneself (私なんか). なんて expresses surprise, contempt or disbelief about something (宿題を忘れるなんて), and quotes casually.",
+    "register": "など neutral; なんか/なんて casual",
+    "mistakes": [
+      "Using なんか about other people's things in polite speech (sounds dismissive)"
+    ],
+    "similar": [
+      "n5-ya"
+    ],
+    "contrasts": [],
+    "match": "など|なんか|なんて"
+  },
+  {
+    "id": "n3-tara-dou",
+    "level": 3,
+    "pattern": "〜たらどう",
+    "variants": [
+      "〜たらどうですか",
+      "〜たらいかがですか",
+      "〜ばどう"
+    ],
+    "meaning": "why don't you ...?",
+    "formation": [
+      "Vた形 + らどう(ですか)"
+    ],
+    "explanation": "たらどう makes a suggestion or recommendation to the listener. たらいかがですか is the polite version. Plain たらどう？ can sound pushy or irritated depending on intonation.",
+    "register": "casual; いかがですか polite",
+    "mistakes": [
+      "Using plain たらどう to superiors"
+    ],
+    "similar": [
+      "n4-tara",
+      "n4-hou-ga-ii"
+    ],
+    "contrasts": [
+      {
+        "with": "n4-hou-ga-ii",
+        "difference": "ほうがいい = advice (it would be better); たらどう = softer suggestion (how about)."
+      }
+    ],
+    "match": "[ただ]ら(?:どう|いかが)(?!な|し|やっ|すれ)"
+  },
+  {
+    "id": "n3-you-to-suru",
+    "level": 3,
+    "pattern": "〜(よ)うとする",
+    "variants": [
+      "〜ようとしない"
+    ],
+    "meaning": "try to; be about to; (negative) refuse to",
+    "formation": [
+      "V意向形 + とする"
+    ],
+    "explanation": "ようとする expresses an attempt, often one that is interrupted or fails (寝ようとしたが), or with non-volitional verbs something on the verge of happening (日が沈もうとしている). ようとしない means someone refuses or won't make an effort (third person).",
+    "register": "neutral",
+    "mistakes": [
+      "Using ようとする where the action was actually done to see the result (→ てみる)"
+    ],
+    "similar": [
+      "n4-te-miru",
+      "n4-you-to-omou"
+    ],
+    "contrasts": [
+      {
+        "with": "n4-te-miru",
+        "difference": "ようとする = attempt (may fail); てみる = actually do it to see what happens."
+      }
+    ],
+    "match": "[おこそとのほもよろごぞどぼ]うと(?:する|した|して|しな|しま|しても|すれ)"
+  },
+  {
+    "id": "n3-gachi",
+    "level": 3,
+    "pattern": "〜がち",
+    "meaning": "tend to; apt to; often (undesirable)",
+    "formation": [
+      "Vます形 + がち",
+      "N + がち"
+    ],
+    "explanation": "がち describes a tendency to fall into an undesirable state or action: 忘れがち, 遅れがち, 病気がち, 曇りがち. It conjugates like a な-adjective (〜がちな人, 〜がちだ). It is mainly used for negative tendencies. Some lists put it at N2.",
+    "register": "neutral",
+    "mistakes": [
+      "Using it for positive tendencies"
+    ],
+    "similar": [
+      "n3-ppoi",
+      "n2-kimi"
+    ],
+    "contrasts": [
+      {
+        "with": "n2-kimi",
+        "difference": "がち = frequent tendency; 気味 = a slight sign of a condition now (風邪気味)."
+      }
+    ],
+    "match": "(?:[一-龯]|[いきしちにひみりぎびえけせてねめれべげじ])がち(?:だ|な|に|で|です|。)"
+  },
+  {
+    "id": "n3-koso",
+    "level": 3,
+    "pattern": "〜こそ",
+    "meaning": "precisely; it is X (and no other) that",
+    "formation": [
+      "N (+ particle) + こそ",
+      "〜からこそ (n2)"
+    ],
+    "explanation": "こそ strongly emphasises the preceding item: 今年こそ合格したい 'this year for sure', こちらこそ 'it's I who (should thank you)'. It typically emphasises something positive or a strong resolve.",
+    "register": "neutral",
+    "mistakes": [
+      "Using こそ for emphasis on negative criticism of others (it usually highlights something positive/decisive)"
+    ],
+    "similar": [
+      "n2-kara-koso"
+    ],
+    "contrasts": [],
+    "match": "(?<!よう|こそ)こそ(?!こそ|っ|だて|ぎ)"
+  },
+  {
+    "id": "n3-saichuu",
+    "level": 3,
+    "pattern": "〜最中に",
+    "meaning": "in the middle of; at the height of",
+    "formation": [
+      "Vている + 最中に",
+      "N + の + 最中に"
+    ],
+    "explanation": "最中に stresses that something (often an interruption) happened right in the middle of an activity: 会議の最中に. 最中だ means 'is in the middle of'.",
+    "register": "neutral",
+    "mistakes": [
+      "Using it for states rather than activities"
+    ],
+    "similar": [
+      "n4-tokoro",
+      "n4-aida"
+    ],
+    "contrasts": [
+      {
+        "with": "n4-tokoro",
+        "difference": "ているところ = in the middle of (neutral); 最中に = right in the middle when something happened, more emphatic."
+      }
+    ],
+    "match": "最中"
+  },
+  {
+    "id": "n3-te-hajimete",
+    "level": 3,
+    "pattern": "〜てはじめて",
+    "variants": [
+      "〜て初めて"
+    ],
+    "meaning": "only after; not until",
+    "formation": [
+      "Vて形 + はじめて"
+    ],
+    "explanation": "てはじめて means a realisation or state comes about only after an experience: 病気になってはじめて. The main clause typically expresses understanding or a new realisation.",
+    "register": "neutral",
+    "mistakes": [
+      "Reading it literally as 'for the first time' only, missing the 'only after' nuance"
+    ],
+    "similar": [
+      "n5-te-kara",
+      "n3-te-kara-de-nai-to"
+    ],
+    "contrasts": [],
+    "match": "(?:て|(?<=[んい])で)(?:はじめ|初め)て"
+  },
+  {
+    "id": "n3-muke",
+    "level": 3,
+    "pattern": "〜向け / 〜向き",
+    "meaning": "intended for; suitable for",
+    "formation": [
+      "N + 向け(の/に)",
+      "N + 向き(の/だ)"
+    ],
+    "explanation": "向け means something is designed or made for a target group (子供向けの番組). 向き means something is suitable for someone, whether or not it was designed for them (初心者向き). 向き also means direction (南向き).",
+    "register": "neutral",
+    "mistakes": [
+      "Using 向き for intended targets and 向け for suitability"
+    ],
+    "similar": [],
+    "contrasts": [],
+    "match": "(?![前後横上下外内南北東西風仰表裏奥一逆])[一-龯ァ-ヴー](?:向け|向き)(?:の|に|だ|です|で)"
+  },
+  {
+    "id": "n3-ue-ni",
+    "level": 3,
+    "pattern": "〜うえに",
+    "variants": [
+      "〜上に"
+    ],
+    "meaning": "besides; in addition to; not only ... but also",
+    "formation": [
+      "普通形 + うえに",
+      "ナA + な + うえに",
+      "N + である + うえに"
+    ],
+    "explanation": "うえに adds a further point in the same direction as the first, both positive or both negative: 安いうえにおいしい. It can't connect contrasting qualities. Not to be confused with spatial の上に 'on top of'. Some lists put it at N2.",
+    "register": "neutral to formal",
+    "mistakes": [
+      "Joining a positive and a negative point",
+      "Following it with a command or request"
+    ],
+    "similar": [
+      "n3-dake-de-naku",
+      "n2-ue-de"
+    ],
+    "contrasts": [
+      {
+        "with": "n2-ue-de",
+        "difference": "うえに = besides; うえで = after/upon doing, or in the process of."
+      }
+    ],
+    "match": "(?:[るたい]|な)(?:上|うえ)に"
+  },
+  {
+    "id": "n3-darake",
+    "level": 3,
+    "pattern": "〜だらけ",
+    "meaning": "full of; covered with (undesirable)",
+    "formation": [
+      "N + だらけ"
+    ],
+    "explanation": "だらけ says something is covered with or full of an unwanted thing: 間違いだらけ, 泥だらけ, 傷だらけ. It conveys a negative judgment about the amount. Some lists put it at N2.",
+    "register": "neutral; somewhat casual",
+    "mistakes": [
+      "Using it for pleasant things (花だらけ sounds odd unless critical)"
+    ],
+    "similar": [
+      "n1-mamire",
+      "n3-ppoi"
+    ],
+    "contrasts": [
+      {
+        "with": "n1-mamire",
+        "difference": "だらけ = full of (any unwanted things, scattered); まみれ = covered all over with something sticky or liquid (sweat, blood, dust), literary."
+      }
+    ],
+    "match": "だらけ"
+  },
+  {
+    "id": "n3-ni-shite-wa",
+    "level": 3,
+    "pattern": "〜にしては",
+    "meaning": "for (considering it's ...); unexpectedly",
+    "formation": [
+      "N / 普通形 + にしては"
+    ],
+    "explanation": "にしては compares a result with what would be expected given X, and finds it surprising: 子供にしては 'for a child, he knows difficult words'. The speaker's evaluation follows.",
+    "register": "neutral",
+    "mistakes": [
+      "Using it with degree adjectives directly (高いにしては is odd; → わりに)"
+    ],
+    "similar": [
+      "n3-wari-ni",
+      "n2-dake-atte"
+    ],
+    "contrasts": [
+      {
+        "with": "n3-wari-ni",
+        "difference": "わりに compares with the degree expected from a scale (年のわりに若い); にしては compares with expectations from a status or fact (プロにしては下手)."
+      }
+    ],
+    "match": "にしては(?!いけ|なら|だめ)"
+  },
+  {
+    "id": "n3-wari-ni",
+    "level": 3,
+    "pattern": "〜わりに",
+    "variants": [
+      "〜わりには"
+    ],
+    "meaning": "considering; for (a given degree)",
+    "formation": [
+      "普通形 + わりに",
+      "ナA + な + わりに",
+      "N + の + わりに"
+    ],
+    "explanation": "わりに says something does not match the degree expected from a certain standard: 値段のわりにおいしい 'tasty for the price', 勉強したわりに. It often follows nouns of degree (年, 値段) or adjectives. わりに on its own is an adverb meaning 'relatively'.",
+    "register": "neutral; somewhat conversational",
+    "mistakes": [
+      "Using it where there is no implied scale"
+    ],
+    "similar": [
+      "n3-ni-shite-wa"
+    ],
+    "contrasts": [
+      {
+        "with": "n3-ni-shite-wa",
+        "difference": "わりに = compared to the expected degree; にしては = compared to what is expected of that status/fact."
+      }
+    ],
+    "match": "(?:[るたいな]|の)(?:わり|割)に"
+  },
+  {
+    "id": "n3-ni-shite-mo",
+    "level": 3,
+    "pattern": "〜にしても",
+    "meaning": "even if; even granting; even for",
+    "formation": [
+      "普通形 / N + にしても"
+    ],
+    "explanation": "にしても accepts a premise and says the conclusion still doesn't follow: 忙しいにしても 'even if you're busy, you could at least call'. It often carries a critical tone. 〜にしても〜にしても means 'whether ... or ...'.",
+    "register": "neutral",
+    "mistakes": [
+      "Confusing it with にしては"
+    ],
+    "similar": [
+      "n4-te-mo",
+      "n2-ni-shiro",
+      "n2-to-shite-mo"
+    ],
+    "contrasts": [
+      {
+        "with": "n2-ni-shiro",
+        "difference": "にしろ/にせよ are more formal/written versions."
+      }
+    ],
+    "match": "にしても(?!ら)"
+  },
+  {
+    "id": "n3-koto-wa-nai",
+    "level": 3,
+    "pattern": "〜ことはない",
+    "meaning": "there's no need to",
+    "formation": [
+      "V辞書形 + ことはない"
+    ],
+    "explanation": "ことはない tells someone there is no need to do something, often to reassure them: 心配することはない. It can sound slightly condescending if used toward superiors.",
+    "register": "neutral",
+    "mistakes": [
+      "Confusing it with たことはない 'have never'"
+    ],
+    "similar": [
+      "n4-nakute-mo-ii"
+    ],
+    "contrasts": [
+      {
+        "with": "n4-nakute-mo-ii",
+        "difference": "なくてもいい gives neutral permission not to; ことはない actively advises or reassures that it's unnecessary."
+      }
+    ],
+    "match": "(?<!とい|とゆ)[るうくすつぬむぶぐ](?:こと|事)は(?:ない|ありません|なかっ)"
+  },
+  {
+    "id": "n3-no-ni-purpose",
+    "level": 3,
+    "pattern": "〜のに (purpose/use)",
+    "meaning": "for (the purpose of); in order to",
+    "formation": [
+      "V辞書形 + のに + 必要だ/使う/便利だ/役立つ/(時間・お金が)かかる"
+    ],
+    "explanation": "Dictionary form + のに expresses the purpose for which something is used, needed or required: 切るのに使う, 買うのに必要だ. It appears with a limited set of predicates (使う, 必要, 便利, いい, 役立つ, かかる). It is a different のに from 'although'.",
+    "register": "neutral",
+    "mistakes": [
+      "Using it with general volitional actions (→ ために)",
+      "Confusing it with のに 'although'"
+    ],
+    "similar": [
+      "n4-tame-ni",
+      "n4-noni"
+    ],
+    "contrasts": [
+      {
+        "with": "n4-noni",
+        "difference": "Purpose のに takes a predicate of use/necessity; 'although' のに links two contrasting facts."
+      }
+    ],
+    "match": "[るうくすつぬむぶぐ]のに(?:は)?(?:必要|使|便利|役|十分|不可欠|時間|お金|かか|苦労|要|適|最適|ちょうど|いい|良い|充分|手間|費|欠か|有効|向|好都合|骨|ふさわし|足り)"
+  },
+  {
+    "id": "n3-kuse-ni",
+    "level": 3,
+    "pattern": "〜くせに",
+    "variants": [
+      "〜くせして"
+    ],
+    "meaning": "even though (criticism); despite",
+    "formation": [
+      "普通形 + くせに",
+      "ナA + な + くせに",
+      "N + の + くせに"
+    ],
+    "explanation": "くせに links two facts and openly criticises the person: 知っているくせに 'he knows, yet he won't tell me'. The subject is the same in both clauses and is usually someone other than the speaker. It is stronger and more emotional than のに. Some lists put it at N2.",
+    "register": "casual; critical",
+    "mistakes": [
+      "Using it about yourself or in polite contexts",
+      "Using it for situations (not people)"
+    ],
+    "similar": [
+      "n4-noni"
+    ],
+    "contrasts": [
+      {
+        "with": "n4-noni",
+        "difference": "のに expresses surprise/disappointment, can be about events; くせに is a direct criticism of a person."
+      }
+    ],
+    "match": "くせ(?:に|して)"
+  },
+  {
+    "id": "n3-ta-totan",
+    "level": 3,
+    "pattern": "〜たとたん(に)",
+    "variants": [
+      "〜た途端"
+    ],
+    "meaning": "just as; the moment (that)",
+    "formation": [
+      "Vた形 + とたん(に)"
+    ],
+    "explanation": "とたん says something happened immediately after, often unexpectedly or beyond the speaker's control: 立ち上がったとたん. The main clause is a past event, not a volitional action or request. Some lists put it at N2.",
+    "register": "neutral",
+    "mistakes": [
+      "Using a volitional main clause (〜たとたん〜しよう ✗)"
+    ],
+    "similar": [
+      "n2-shidai",
+      "n1-ya-ina-ya",
+      "n2-ka-nai-ka-no-uchi-ni"
+    ],
+    "contrasts": [
+      {
+        "with": "n2-shidai",
+        "difference": "とたん = unexpected immediate result (past); 次第 = 'as soon as', with future plans or requests in the main clause."
+      }
+    ],
+    "match": "[ただ](?:とたん|途端)"
+  },
+  {
+    "id": "n3-koto-da",
+    "level": 3,
+    "pattern": "〜ことだ (advice)",
+    "variants": [
+      "〜ないことだ"
+    ],
+    "meaning": "you should; the best thing is to",
+    "formation": [
+      "V辞書形 / Vない形 + ことだ"
+    ],
+    "explanation": "ことだ gives advice or a recommendation, typically from someone in a senior position or as general advice: 毎日練習することだ. ないことだ advises against something. It is not used toward superiors.",
+    "register": "neutral; senior to junior",
+    "mistakes": [
+      "Using it to superiors",
+      "Confusing it with ということだ (hearsay)"
+    ],
+    "similar": [
+      "n3-mono-da",
+      "n4-hou-ga-ii",
+      "n3-beki"
+    ],
+    "contrasts": [
+      {
+        "with": "n3-mono-da",
+        "difference": "ことだ = specific advice for the listener's situation; ものだ = general social norm."
+      }
+    ],
+    "match": "(?<!とい|とゆ)(?:[るうくすつぬむぶぐ]|ない)ことだ(?:[。！]|$|ね|よ|な)"
+  },
+  {
+    "id": "n3-osore-ga-aru",
+    "level": 3,
+    "pattern": "〜おそれがある",
+    "variants": [
+      "〜恐れがある"
+    ],
+    "meaning": "there is a risk/danger that",
+    "formation": [
+      "V辞書形 + おそれがある",
+      "N + の + おそれがある"
+    ],
+    "explanation": "おそれがある warns of the possibility of something bad happening, typical of news, weather forecasts and official notices: 上陸するおそれがある. It is only used for undesirable outcomes. Some lists put it at N2.",
+    "register": "formal/written",
+    "mistakes": [
+      "Using it for good possibilities",
+      "Using it in casual conversation (→ かもしれない)"
+    ],
+    "similar": [
+      "n4-kamoshirenai",
+      "n2-kanenai"
+    ],
+    "contrasts": [
+      {
+        "with": "n2-kanenai",
+        "difference": "おそれがある = objective risk (news style); かねない = it could even lead to (a bad result), more the speaker's judgment."
+      }
+    ],
+    "match": "(?:恐れ|おそれ|虞)が(?:ある|あり|あっ|大き)|(?:恐れ|おそれ)の(?:ある|あっ)"
+  }
+]

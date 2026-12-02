@@ -1,0 +1,16 @@
+node_modules/
+dist/
+data/
+!data/README.md
+*.tsbuildinfo
+.env
+out/
+# Android app: generated web assets (npm run build:mobile) and signing material, which never
+# belongs in the repo (scripts/android-signing-setup.ps1 keeps it outside, see docs/ANDROID.md)
+mobile/www/
+*.jks
+*.keystore
+*.p12
+*.pfx
+keystore.properties
+JPHQ-signing/

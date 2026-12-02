@@ -1,0 +1,194 @@
+// Review card for kind 'kana' (ref = the kana). Rendered entirely from shared/kana.ts:
+//   kana_reading   — big kana → type its romaji (plain input, not converted to kana).
+//   kana_listening — the kana is spoken (synthetic voice, R replays) → pick it from 4 kana of the
+//                    same script, look-alikes and sound-alikes preferred (keys 1–4).
+// The answer decides the suggested grade (Good / Again); any grade can still be chosen.
+import { useEffect, useMemo, useRef, useState } from "react";
+import { KANA, kanaAnswerOk, kanaInfo } from "../../../shared/kana.ts";
+import { DIMENSIONS, RATINGS } from "../../../shared/model.ts";
+import type { ReviewCard } from "../../lib/types.ts";
+import { interval } from "../../lib/format.ts";
+import { speak, voicesReady } from "../../lib/speech.ts";
+import { Button, cx } from "../ui.tsx";
+import { PlayButton } from "../Pitch.tsx";
+import { KanaExamples } from "./KanaExamples.tsx";
+import { listeningOptions, looksAlike } from "./logic.ts";
+
+const MAX_COUNTED_MS = 90_000;
+
+export function KanaReviewCard({ card, practice, onGrade }: { card: ReviewCard; practice: boolean; onGrade: (r: 1 | 2 | 3 | 4, ms: number) => void }) {
+  const kana = card.ref;
+  const info = kanaInfo(kana);
+  const listening = card.dimension === "kana_listening";
+  const [revealed, setRevealed] = useState(false);
+  const [verdict, setVerdict] = useState<boolean | null>(null);
+  const [choice, setChoice] = useState<string | null>(null);
+  const [voice, setVoice] = useState(true);
+  const started = useRef(Date.now());
+  const input = useRef<HTMLInputElement>(null);
+  const options = useMemo(() => (listening ? listeningOptions(kana) : []), [kana, listening]);
+
+  useEffect(() => {
+    if (!listening) { input.current?.focus(); return; }
+    let live = true;
+    void voicesReady().then((ok) => { if (!live) return; setVoice(ok); if (ok) speak(kana); });
+    return () => { live = false; };
+  }, [card.id]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  const reveal = () => {
+    if (revealed) return;
+    if (listening) setVerdict(false); // revealed without choosing: didn't recognise it
+    else {
+      const v = input.current?.value.trim() ?? "";
+      if (v) setVerdict(kanaAnswerOk(kana, v));
+    }
+    setRevealed(true);
+  };
+  const choose = (k: string) => {
+    if (revealed) return;
+    setChoice(k);
+    setVerdict(k === kana);
+    setRevealed(true);
+  };
+  const submit = (r: 1 | 2 | 3 | 4) => onGrade(r, Math.min(Date.now() - started.current, MAX_COUNTED_MS));
+  const suggested = verdict === false ? 1 : 3;
+
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      const inInput = e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement;
+      if ((e.key === "r" || e.key === "R") && !inInput) { e.preventDefault(); speak(kana); return; }
+      if (!revealed) {
+        if (listening && /^[1-4]$/.test(e.key) && !inInput) { e.preventDefault(); const o = options[Number(e.key) - 1]; if (o) choose(o); return; }
+        if (e.key === "Enter" || (e.key === " " && !inInput)) { e.preventDefault(); reveal(); }
+        return;
+      }
+      const r = RATINGS.find((x) => x.key === e.key);
+      if (r) { e.preventDefault(); submit(r.value); }
+      else if (e.key === "Enter" || e.key === " ") { e.preventDefault(); submit(suggested); }
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  });
+
+  if (!info) return <p className="p-6 text-sm text-accent">Unknown kana “{kana}”.</p>;
+  const similar = KANA.filter((k) => k.script === info.script && looksAlike(k.kana, kana)).slice(0, 4);
+
+  return (
+    <div className="flex-1 flex flex-col min-h-0">
+      <div className="flex-1 overflow-y-auto">
+        <div className="max-w-2xl mx-auto px-4 py-6 md:py-10">
+          <div className="flex items-center justify-center gap-2 mb-6 text-xs">
+            <span className={cx("px-2 py-0.5 rounded-full", listening ? "bg-line/60 text-ink-soft" : "bg-reading-soft text-reading")}>
+              {info.script === "hiragana" ? "Hiragana" : "Katakana"} · {DIMENSIONS[card.dimension].label}
+            </span>
+            {card.state === 0 && <span className="px-2 py-0.5 rounded-full bg-accent-soft text-accent">New</span>}
+            {practice && <span className="px-2 py-0.5 rounded-full bg-line/60 text-ink-soft">Practice — schedule unchanged</span>}
+          </div>
+
+          {listening ? (
+            <div className="flex flex-col items-center gap-3">
+              <PlayButton big text={kana} />
+              <p className="text-sm text-ink-faint">Which {info.script} did you hear? <kbd>1</kbd>–<kbd>4</kbd> · <kbd>R</kbd> replays</p>
+              <p className="text-[11px] text-ink-faint">Synthetic voice from your device, not a native recording.</p>
+              {!voice && <p className="text-sm text-accent text-center">No Japanese voice is installed on this device. Add one in your system's speech settings; you can still reveal the answer.</p>}
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 w-full max-w-md mt-2">
+                {options.map((o, i) => (
+                  <button
+                    key={o}
+                    onClick={() => choose(o)}
+                    disabled={revealed}
+                    className={cx(
+                      "relative h-20 rounded-lg border text-4xl jp",
+                      !revealed && "border-line bg-panel hover:border-ink-faint",
+                      revealed && o === kana && "border-m-mature bg-m-mature/10",
+                      revealed && o === choice && o !== kana && "border-accent bg-accent-soft",
+                      revealed && o !== kana && o !== choice && "border-line opacity-50",
+                    )}
+                  >
+                    <span lang="ja">{o}</span>
+                    <kbd className="absolute left-1.5 top-1.5">{i + 1}</kbd>
+                    {revealed && <span className="absolute right-1.5 bottom-1 text-[11px] text-ink-faint font-sans">{kanaInfo(o)?.romaji}</span>}
+                  </button>
+                ))}
+              </div>
+            </div>
+          ) : (
+            <>
+              <div lang="ja" className="jp text-center leading-none text-8xl md:text-9xl">{kana}</div>
+              <div className="mt-6 max-w-xs mx-auto">
+                <input
+                  ref={input}
+                  autoComplete="off"
+                  autoCapitalize="off"
+                  autoCorrect="off"
+                  spellCheck={false}
+                  disabled={revealed}
+                  placeholder="type its reading in romaji"
+                  aria-label="Reading in romaji"
+                  className={cx(
+                    "w-full h-11 rounded-md border bg-panel text-center text-lg outline-none",
+                    verdict === true && "border-m-mature", verdict === false && "border-accent", verdict === null && "border-line focus:border-ink-faint",
+                  )}
+                />
+                {verdict !== null && (
+                  <p className={cx("mt-1 text-center text-sm", verdict ? "text-m-mature" : "text-accent")}>{verdict ? "Correct" : "Not quite"}</p>
+                )}
+              </div>
+            </>
+          )}
+
+          {revealed && (
+            <div className="mt-8 border-t border-line pt-6 space-y-4">
+              <div className="flex flex-wrap items-center justify-center gap-3">
+                {listening && <span lang="ja" className="jp text-5xl">{kana}</span>}
+                <span className="text-3xl font-semibold">{info.romaji === "-" ? "long vowel mark" : info.romaji}</span>
+                {info.alt.length > 0 && <span className="text-sm text-ink-faint">also {info.alt.filter((a) => /^[a-z']+$/.test(a)).join(", ")}</span>}
+                <PlayButton text={kana} />
+              </div>
+              {listening && choice && choice !== kana && (
+                <p className="text-center text-sm text-ink-soft">
+                  You picked <span lang="ja" className="jp text-lg">{choice}</span> ({kanaInfo(choice)?.romaji})
+                </p>
+              )}
+              {similar.length > 0 && (
+                <p className="text-center text-xs text-ink-faint">
+                  Don&apos;t confuse with{" "}
+                  {similar.map((s) => <span key={s.kana} className="mx-1"><span lang="ja" className="jp text-base text-ink-soft">{s.kana}</span> {s.romaji}</span>)}
+                </p>
+              )}
+              <KanaExamples kana={kana} limit={2} className="max-w-sm mx-auto" />
+            </div>
+          )}
+        </div>
+      </div>
+
+      <div className="border-t border-line bg-panel px-4 py-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]">
+        <div className="max-w-2xl mx-auto">
+          {!revealed ? (
+            <Button variant="primary" className="w-full h-12 text-base" onClick={reveal}>
+              {listening ? "Don't know — show" : "Check"} <kbd className="!text-white/70 !border-white/30 ml-2">{listening ? "Space" : "Enter"}</kbd>
+            </Button>
+          ) : (
+            <div className="grid grid-cols-4 gap-2">
+              {RATINGS.map((r) => (
+                <button
+                  key={r.value}
+                  onClick={() => submit(r.value)}
+                  className={cx(
+                    "h-14 rounded-md border flex flex-col items-center justify-center text-sm font-medium",
+                    r.value === suggested ? "border-ink bg-ink text-paper" : "border-line hover:bg-paper",
+                  )}
+                >
+                  {r.label}
+                  <span className="text-[11px] font-normal opacity-70">
+                    {card.intervals?.[r.value] != null && !practice ? interval(card.intervals[r.value]) : <kbd>{r.key}</kbd>}
+                  </span>
+                </button>
+              ))}
+            </div>
+          )}
+        </div>
+      </div>
+    </div>
+  );
+}

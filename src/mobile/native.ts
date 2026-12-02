@@ -1,0 +1,77 @@
+// Phone app only: Android integration — back button, status bar colours, the device's text-to-speech,
+// and saving files the app offers as links to /api/... (exports), which have no server to download from.
+import { App } from "@capacitor/app";
+import { StatusBar, Style } from "@capacitor/status-bar";
+import { Filesystem, Directory, Encoding } from "@capacitor/filesystem";
+import { Share } from "@capacitor/share";
+import { TextToSpeech } from "@capacitor-community/text-to-speech";
+import { setNativeSpeech } from "../lib/speech.ts";
+import { native } from "./releases.ts";
+
+export function setupNative() {
+  interceptApiLinks();
+  if (!native) return;
+
+  // Back: go back in the app's history; at the start page, leave the app running in the background.
+  void App.addListener("backButton", ({ canGoBack }) => {
+    if (canGoBack && location.pathname !== "/") history.back();
+    else void App.minimizeApp();
+  });
+
+  // Status bar follows the light/dark theme (ThemeToggle flips the "dark" class on <html>).
+  const syncBars = () => {
+    const dark = document.documentElement.classList.contains("dark");
+    const bg = getComputedStyle(document.body).backgroundColor || (dark ? "#151413" : "#f6f3ec");
+    void StatusBar.setStyle({ style: dark ? Style.Dark : Style.Light }).catch(() => {});
+    void StatusBar.setBackgroundColor({ color: toHex(bg) }).catch(() => {}); // ignored when edge-to-edge (Android 15+)
+  };
+  syncBars();
+  new MutationObserver(syncBars).observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
+
+  // Device text-to-speech (Android WebView has no speechSynthesis).
+  let japanese: boolean | null = null;
+  const probe = TextToSpeech.isLanguageSupported({ lang: "ja-JP" })
+    .then((r) => (japanese = r.supported))
+    .catch(() => (japanese = false));
+  setNativeSpeech({
+    hasJapaneseVoice: () => japanese === true,
+    ready: () => probe,
+    speak: (text, rate) => {
+      void TextToSpeech.stop().catch(() => {}).then(() => TextToSpeech.speak({ text, lang: "ja-JP", rate, category: "playback" })).catch(() => {});
+    },
+  });
+}
+
+function toHex(color: string) {
+  const m = color.match(/\d+(\.\d+)?/g);
+  if (!m || m.length < 3) return color;
+  return `#${m.slice(0, 3).map((n) => Math.round(Number(n)).toString(16).padStart(2, "0")).join("")}`;
+}
+
+// <a href="/api/export"> and similar: fetch through the engine, then share/save the file.
+function interceptApiLinks() {
+  document.addEventListener("click", (e) => {
+    const a = (e.target as Element | null)?.closest?.("a[href]") as HTMLAnchorElement | null;
+    if (!a || e.defaultPrevented || e.button !== 0) return;
+    const url = new URL(a.href, location.href);
+    if (url.origin !== location.origin || !url.pathname.startsWith("/api/")) return;
+    e.preventDefault();
+    void saveFromApi(url.pathname + url.search).catch((err) => alert(`Could not save the file: ${(err as Error).message}`));
+  }, true);
+}
+
+async function saveFromApi(path: string) {
+  const res = await fetch(path);
+  if (!res.ok) throw new Error(`${res.status} ${res.statusText}`);
+  const name = /filename="([^"]+)"/.exec(res.headers.get("content-disposition") ?? "")?.[1] ?? path.split("/").pop() ?? "export";
+  const text = await res.text();
+  if (!native) {
+    const link = Object.assign(document.createElement("a"), { href: URL.createObjectURL(new Blob([text], { type: res.headers.get("content-type") ?? "application/octet-stream" })), download: name });
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(link.href), 10_000);
+    return;
+  }
+  // Written to the app's cache, then handed to Android's share sheet (save to Files, Drive, email...).
+  const { uri } = await Filesystem.writeFile({ directory: Directory.Cache, path: `exports/${name}`, data: text, encoding: Encoding.UTF8, recursive: true });
+  await Share.share({ title: name, files: [uri], dialogTitle: "Save or send the export" });
+}

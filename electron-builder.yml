@@ -1,0 +1,44 @@
+# Windows desktop app (see docs/DESKTOP.md). Build: npm run dist:desktop
+appId: com.jphq.app
+productName: Japanese HQ
+executableName: JapaneseHQ
+directories:
+  output: out/installer
+  buildResources: electron
+# Everything runs from the esbuild bundles in out/desktop; the only runtime node_modules are the
+# FSRS optimiser's napi loader and its prebuilt Windows binary. Other "dependencies" are client-side
+# (already in dist/) or for the phone app.
+files:
+  - package.json
+  - out/desktop/**
+  - dist/**
+  - "!node_modules/**"
+  - node_modules/@open-spaced-repetition/binding/package.json
+  - node_modules/@open-spaced-repetition/binding/dist/index.js
+  - node_modules/@open-spaced-repetition/binding-win32-x64-msvc/**
+asarUnpack:
+  - "**/*.node"
+extraResources:
+  - from: node_modules/kuromoji/dict
+    to: kuromoji-dict
+npmRebuild: false
+win:
+  target:
+    - target: nsis
+      arch: x64
+  icon: electron/icon.png
+nsis:
+  oneClick: true
+  perMachine: false
+  createDesktopShortcut: always
+  createStartMenuShortcut: true
+  shortcutName: Japanese HQ
+  artifactName: JPHQ-Setup-${version}.${ext}
+  # Learning data lives in %APPDATA%\Japanese HQ and must survive an uninstall.
+  deleteAppDataOnUninstall: false
+# Public, unlabeled releases: electron-updater reads latest.yml from them. No release notes.
+publish:
+  provider: github
+  owner: nichejarmaa
+  repo: JPHQ
+  releaseType: release

@@ -1,0 +1,568 @@
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { Link, useSearchParams } from "react-router-dom";
+import { toHiragana, toKatakana } from "wanakana";
+import { api, sendReview } from "../lib/api.ts";
+import { interval } from "../lib/format.ts";
+import type { Queue, ReviewCard } from "../lib/types.ts";
+import { Button, ErrorNote, Loading, cx } from "../components/ui.tsx";
+import { DIMENSIONS, RATINGS } from "../../shared/model.ts";
+import { NativeAudio, type NativeAudioInfo } from "../components/NativeAudio.tsx";
+import { highlightSpan } from "./Grammar.tsx";
+import { speak, voicesReady } from "../lib/speech.ts";
+import { Pitch, PlayButton, formatKanjiReading, readingInWord } from "../components/Pitch.tsx";
+import { KanaReviewCard } from "../components/kana/KanaReviewCard.tsx";
+
+const LEARN_AHEAD_MS = 20 * 60_000;   // short learning steps come back within the session
+const MAX_COUNTED_MS = 90_000;        // cap per-card time so a pause doesn't inflate study time
+
+type Pending = ReviewCard & { showAt: number };
+
+export function Review() {
+  const [params, setParams] = useSearchParams();
+  const kind = params.get("kind") ?? "";
+  const practice = params.get("mode") === "weak";
+  const [cards, setCards] = useState<Pending[] | null>(null);
+  const [meta, setMeta] = useState<Omit<Queue, "cards"> | null>(null);
+  const [error, setError] = useState<string | null>(null);
+  const [done, setDone] = useState({ count: 0, again: 0 });
+
+  const load = useCallback(async () => {
+    setCards(null);
+    try {
+      if (practice) {
+        const r = await api<{ cards: ReviewCard[] }>("/review/weak?limit=40");
+        setCards(r.cards.map((c) => ({ ...c, showAt: 0 })));
+        setMeta(null);
+      } else {
+        const q = await api<Queue>(`/review/queue?limit=100${kind ? `&kind=${kind}` : ""}`);
+        setCards(q.cards.map((c) => ({ ...c, showAt: 0 })));
+        setMeta(q);
+      }
+      setError(null);
+    } catch (e) {
+      setError((e as Error).message);
+      setCards([]);
+    }
+  }, [kind, practice]);
+  useEffect(() => { void load(); }, [load]);
+
+  // Next card: anything ready now, else (learn-ahead) the soonest learning card.
+  const now = Date.now();
+  const current = useMemo(() => {
+    if (!cards?.length) return null;
+    return cards.find((c) => c.showAt <= now) ?? [...cards].sort((a, b) => a.showAt - b.showAt)[0];
+  }, [cards, now]);
+
+  const grade = async (card: Pending, rating: 1 | 2 | 3 | 4, ms: number) => {
+    const rest = cards!.filter((c) => c !== card);
+    setDone((d) => ({ count: d.count + 1, again: d.again + (rating === 1 ? 1 : 0) }));
+    if (practice) {
+      // Practice: failed cards come back later in this drill; nothing changes the FSRS schedule.
+      setCards(rating === 1 ? [...rest, { ...card, showAt: Date.now() + 60_000 }] : rest);
+      void sendReview({ id: crypto.randomUUID(), cardId: card.id, rating, reviewedAt: Date.now(), durationMs: ms, mode: "practice" });
+      return;
+    }
+    setCards(rest);
+    const result = await sendReview({ id: crypto.randomUUID(), cardId: card.id, rating, reviewedAt: Date.now(), durationMs: ms });
+    if (result?.ok && result.dueAt && result.dueAt - Date.now() < LEARN_AHEAD_MS) {
+      setCards((cs) => [...(cs ?? []), { ...card, state: result.state ?? card.state, showAt: result.dueAt!, intervals: undefined }]);
+    }
+  };
+
+  const header = (
+    <div className="flex items-center gap-3 px-4 h-12 border-b border-line bg-panel">
+      <Link to="/" className="text-sm text-ink-soft hover:text-ink" aria-label="End session">✕</Link>
+      <div className="flex gap-1 text-xs">
+        {[["", "All"], ["vocab", "Words"], ["kanji", "Kanji"], ["kana", "Kana"], ["grammar", "Grammar"]].map(([k, label]) => (
+          <button key={k} onClick={() => setParams(k ? { kind: k } : {})}
+            className={cx("px-2 h-7 rounded-md", !practice && kind === k ? "bg-paper font-medium" : "text-ink-soft hover:bg-paper")}>{label}</button>
+        ))}
+        <button onClick={() => setParams({ mode: "weak" })} title="Drill cards you often fail. Does not change their schedule."
+          className={cx("px-2 h-7 rounded-md", practice ? "bg-paper font-medium" : "text-ink-soft hover:bg-paper")}>Weak spots</button>
+      </div>
+      <div className="ml-auto text-xs text-ink-faint tabular-nums">
+        {done.count} done{cards ? ` · ${cards.length} left` : ""}
+      </div>
+    </div>
+  );
+
+  if (error) return <>{header}<ErrorNote error={error} /></>;
+  if (!cards) return <>{header}<Loading /></>;
+  if (!current) {
+    return (
+      <>
+        {header}
+        <div className="max-w-md mx-auto p-8 text-center space-y-3">
+          <p className="text-lg font-medium">{done.count ? "Session complete" : practice ? "No weak cards yet" : "Nothing to review"}</p>
+          {done.count > 0 && <p className="text-sm text-ink-soft">{done.count} reviews · {done.again} again</p>}
+          {meta?.reviewLimitReached && <p className="text-sm text-ink-soft">Daily review limit reached (change it in Settings).</p>}
+          {!!meta?.unavailable && <p className="text-sm text-ink-soft">{meta.unavailable} card{meta.unavailable > 1 ? "s use words" : " uses a word"} not in this device's dictionary; review {meta.unavailable > 1 ? "them" : "it"} on the desktop.</p>}
+          {practice && <p className="text-sm text-ink-soft">Practice drills never change when cards are scheduled.</p>}
+          <div className="flex justify-center gap-2 pt-2">
+            <Button onClick={() => void load()}>Check again</Button>
+            <Link to="/"><Button variant="primary">Back to Today</Button></Link>
+          </div>
+        </div>
+      </>
+    );
+  }
+  return (
+    <div className="flex flex-col h-full">
+      {header}
+      {current.kind === "kana"
+        ? <KanaReviewCard key={`${current.id}-${done.count}`} card={current} practice={practice} onGrade={(r, ms) => void grade(current, r, ms)} />
+        : <CardView key={`${current.id}-${done.count}`} card={current} practice={practice} onGrade={(r, ms) => void grade(current, r, ms)} />}
+    </div>
+  );
+}
+
+// ---------------------------------------------------------------------------------------------
+
+function acceptedAnswers(card: ReviewCard): { answers: string[]; script: "hiragana" | "katakana" } | null {
+  const dim = card.dimension;
+  if (dim === "kanji_onyomi" && card.kanji) return { answers: card.kanji.on.map((r) => toKatakana(r)), script: "katakana" };
+  if (dim === "kanji_kunyomi" && card.kanji) {
+    // KANJIDIC kun readings mark okurigana with "." and affixes with "-": た.べる accepts たべる or た.
+    const answers = card.kanji.kun.flatMap((r) => { const c = r.replace(/-/g, ""); return [c.replace(".", ""), c.split(".")[0]]; });
+    return { answers, script: "hiragana" };
+  }
+  if (dim === "vocab_reading" && card.word) return { answers: card.word.word.kana.map((k) => toHiragana(k.text)), script: "hiragana" };
+  return null;
+}
+
+function CardView({ card, practice, onGrade }: { card: ReviewCard; practice: boolean; onGrade: (r: 1 | 2 | 3 | 4, ms: number) => void }) {
+  const [revealed, setRevealed] = useState(false);
+  const [verdict, setVerdict] = useState<boolean | null>(null);
+  const started = useRef(Date.now());
+  const input = useRef<HTMLInputElement>(null);
+  const typed = acceptedAnswers(card);
+  const cloze = useMemo(() => (card.dimension === "vocab_cloze" || card.dimension === "vocab_context" ? pickCloze(card) : null), [card]);
+  const [voice, setVoice] = useState(true);
+  const listenText = card.word?.word.kana[0]?.text ?? card.word?.headword ?? "";
+
+  // Listening cards play the word once on arrival.
+  useEffect(() => {
+    if (card.dimension !== "vocab_listening") return;
+    let live = true;
+    void voicesReady().then((ok) => { if (!live) return; setVoice(ok); if (ok) speak(listenText); });
+    return () => { live = false; };
+  }, [card.id]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  const [preview, setPreview] = useState("");
+  const convert = (v: string) => (typed?.script === "katakana" ? toKatakana(v) : toHiragana(v));
+  useEffect(() => {
+    setPreview("");
+    if (typed) input.current?.focus();
+  }, [card.id]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  const reveal = () => {
+    if (revealed) return;
+    if (typed && input.current) {
+      const v = input.current.value.trim();
+      if (v) {
+        const norm = convert(v);
+        setVerdict(typed.answers.includes(norm));
+      }
+    }
+    setRevealed(true);
+  };
+  const submit = (r: 1 | 2 | 3 | 4) => onGrade(r, Math.min(Date.now() - started.current, MAX_COUNTED_MS));
+
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.target instanceof HTMLTextAreaElement) return;
+      if ((e.key === "r" || e.key === "R") && !(e.target instanceof HTMLInputElement) && card.word) { e.preventDefault(); speak(listenText); return; }
+      if (!revealed && (e.key === "Enter" || (e.key === " " && !(e.target instanceof HTMLInputElement)))) { e.preventDefault(); reveal(); return; }
+      if (revealed) {
+        const r = RATINGS.find((x) => x.key === e.key);
+        if (r) { e.preventDefault(); submit(r.value); }
+        else if (e.key === "Enter" || e.key === " ") { e.preventDefault(); submit(verdict === false ? 1 : 3); }
+      }
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  });
+
+  const dim = DIMENSIONS[card.dimension];
+  return (
+    <div className="flex-1 flex flex-col min-h-0">
+      <div className="flex-1 overflow-y-auto">
+        <div className="max-w-2xl mx-auto px-4 py-6 md:py-10">
+          <div className="flex items-center justify-center gap-2 mb-6 text-xs">
+            <span className={cx("px-2 py-0.5 rounded-full", card.dimension.includes("yomi") || card.dimension === "vocab_reading" ? "bg-reading-soft text-reading" : "bg-line/60 text-ink-soft")}>
+              {card.kind === "kanji" ? "Kanji" : card.kind === "grammar" ? "Grammar" : "Word"} · {dim.label}
+            </span>
+            {card.state === 0 && <span className="px-2 py-0.5 rounded-full bg-accent-soft text-accent">New</span>}
+            {practice && <span className="px-2 py-0.5 rounded-full bg-line/60 text-ink-soft">Practice — schedule unchanged</span>}
+          </div>
+
+          <Prompt card={card} cloze={cloze} voice={voice} />
+
+          {typed && (
+            <div className="mt-6 max-w-xs mx-auto">
+              <input
+                ref={input}
+                lang="ja"
+                autoComplete="off"
+                autoCapitalize="off"
+                spellCheck={false}
+                disabled={revealed}
+                placeholder={typed.script === "katakana" ? "type in romaji → カタカナ" : "type in romaji → ひらがな"}
+                aria-label="Your answer"
+                onChange={(e) => setPreview(e.target.value.trim() ? convert(e.target.value.trim()) : "")}
+                className={cx(
+                  "jp w-full h-11 rounded-md border bg-panel text-center text-lg outline-none",
+                  verdict === true && "border-m-mature", verdict === false && "border-accent", verdict === null && "border-line focus:border-ink-faint",
+                )}
+              />
+              {verdict === null && preview && <p lang="ja" className="jp mt-1 text-center text-sm text-reading">{preview}</p>}
+              {verdict !== null && (
+                <p className={cx("mt-1 text-center text-sm", verdict ? "text-m-mature" : "text-accent")}>{verdict ? "Correct" : "Not one of the listed readings"}</p>
+              )}
+            </div>
+          )}
+
+          {revealed && <Answer card={card} cloze={cloze} />}
+        </div>
+      </div>
+
+      <div className="border-t border-line bg-panel px-4 py-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]">
+        <div className="max-w-2xl mx-auto">
+          {!revealed ? (
+            <Button variant="primary" className="w-full h-12 text-base" onClick={reveal}>
+              Show answer <kbd className="!text-white/70 !border-white/30 ml-2">Space</kbd>
+            </Button>
+          ) : (
+            <div className="grid grid-cols-4 gap-2">
+              {RATINGS.map((r) => (
+                <button
+                  key={r.value}
+                  onClick={() => submit(r.value)}
+                  className={cx(
+                    "h-14 rounded-md border flex flex-col items-center justify-center text-sm font-medium",
+                    (verdict === false ? r.value === 1 : r.value === 3) ? "border-ink bg-ink text-paper" : "border-line hover:bg-paper",
+                  )}
+                >
+                  {r.label}
+                  <span className="text-[11px] font-normal opacity-70">
+                    {card.intervals?.[r.value] != null && !practice ? interval(card.intervals[r.value]) : <kbd>{r.key}</kbd>}
+                  </span>
+                </button>
+              ))}
+            </div>
+          )}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+type ClozeExample = { jp: string; en: string | null; form: string; id: string; audio: NativeAudioInfo | null } | null;
+
+// A real sentence that contains the word (JMdict-linked examples and natively recorded sentences);
+// recorded ones are preferred, since hearing it is half the point.
+function pickCloze(card: ReviewCard): ClozeExample {
+  const w = card.word;
+  if (!w) return null;
+  const linked = w.word.sense.flatMap((s) => s.examples ?? []).flatMap((ex) => {
+    const jp = ex.sentences.find((x) => x.lang === "jpn")?.text;
+    if (!jp || !ex.text || !jp.includes(ex.text)) return [];
+    return [{ jp, en: ex.sentences.find((x) => x.lang === "eng")?.text ?? null, form: ex.text, id: ex.source.value, audio: w.exampleAudio[ex.source.value] ?? null }];
+  });
+  const recorded = w.recordedSentences.filter((r) => r.jp.includes(r.form))
+    .map((r) => ({ jp: r.jp, en: r.en, form: r.form, id: String(r.id), audio: r.audio }));
+  const all = [...linked, ...recorded.filter((r) => !linked.some((l) => l.id === r.id))];
+  if (!all.length) return null;
+  const withAudio = all.filter((x) => x.audio);
+  const pool = withAudio.length ? withAudio : all;
+  return pool[Math.floor(Math.random() * pool.length)];
+}
+
+function grammarRegex(match: string | null | undefined): RegExp | null {
+  if (!match) return null;
+  try { return new RegExp(match); } catch { return null; }
+}
+
+// Splits text around the first match of `find` (a string or regex) so it can be highlighted or blanked.
+function splitAt(text: string, find: string | RegExp | null): [string, string, string] | null {
+  if (!find) return null;
+  if (typeof find === "string") {
+    const i = text.indexOf(find);
+    return i < 0 ? null : [text.slice(0, i), find, text.slice(i + find.length)];
+  }
+  const m = find.exec(text);
+  return m ? [text.slice(0, m.index), m[0], text.slice(m.index + m[0].length)] : null;
+}
+
+function Mark({ text, find }: { text: string; find: string | RegExp | null }) {
+  const parts = splitAt(text, find);
+  if (!parts) return <>{text}</>;
+  return <>{parts[0]}<mark className="bg-accent-soft text-ink rounded-sm px-0.5">{parts[1]}</mark>{parts[2]}</>;
+}
+
+function Prompt({ card, cloze, voice }: { card: ReviewCard; cloze: ClozeExample; voice: boolean }) {
+  const k = card.kanji;
+  const w = card.word;
+  const g = card.grammar;
+  switch (card.dimension) {
+    case "kanji_meaning":
+      return <Big>{k!.literal}</Big>;
+    case "kanji_onyomi":
+    case "kanji_kunyomi":
+      return (
+        <>
+          <Big>{k!.literal}</Big>
+          <p className="text-center text-sm text-ink-faint mt-2">{k!.meanings.slice(0, 3).join(", ")}</p>
+        </>
+      );
+    case "kanji_writing":
+      return (
+        <div className="text-center space-y-3">
+          <p className="text-2xl">{k!.meanings.slice(0, 3).join(", ")}</p>
+          {/* A few common words with the kanji blanked: enough to pin down which kanji is meant. */}
+          <ul className="space-y-1">
+            {writingHints(k!).map((x) => (
+              <li key={x.id} className="text-sm">
+                <span className="jp text-lg">{x.text.split(k!.literal).join("〇")}</span>
+                <span className="jp text-reading ml-2">{x.reading}</span>
+                <span className="text-ink-faint ml-2">{x.gloss.split(/[,;]/)[0]}</span>
+              </li>
+            ))}
+          </ul>
+          <p className="text-sm text-ink-faint">Write the kanji on paper, then check.</p>
+        </div>
+      );
+    case "vocab_meaning":
+    case "vocab_reading":
+      return <Big small={w!.headword.length > 3}>{w!.headword}</Big>;
+    case "vocab_listening":
+      return (
+        <div className="flex flex-col items-center gap-3">
+          <PlayButton big text={w!.word.kana[0]?.text ?? w!.headword} />
+          <p className="text-sm text-ink-faint">What does this word mean? <kbd>R</kbd> replays</p>
+          <p className="text-[11px] text-ink-faint">Synthetic voice from your device, not a native recording.</p>
+          {!voice && <p className="text-sm text-accent">No Japanese voice is installed on this device. Add one in your system's speech settings; you can still reveal the answer.</p>}
+        </div>
+      );
+    case "vocab_cloze":
+      if (cloze) {
+        const [before, , after] = splitAt(cloze.jp, cloze.form)!;
+        return (
+          <div className="text-center space-y-3">
+            <p lang="ja" className="jp text-2xl md:text-3xl leading-relaxed">{before}<span className="text-accent">＿＿＿</span>{after}</p>
+            {cloze.en && <p className="text-ink-soft">{cloze.en}</p>}
+            <p className="text-sm text-ink-faint">Which word fills the blank?</p>
+          </div>
+        );
+      }
+      return <RecallPrompt card={card} note="No example sentence for this word, so this is a recall card." />;
+    case "vocab_context":
+      if (cloze) {
+        return (
+          <div className="text-center space-y-3">
+            <p lang="ja" className="jp text-2xl md:text-3xl leading-relaxed"><Mark text={cloze.jp} find={cloze.form} /></p>
+            {cloze.audio && <NativeAudio audio={cloze.audio} />}
+            <p className="text-sm text-ink-faint">What does the highlighted word mean in this sentence?</p>
+          </div>
+        );
+      }
+      return <Big small={w!.headword.length > 3}>{w!.headword}</Big>;
+    case "vocab_recall":
+      return <RecallPrompt card={card} />;
+    case "grammar_meaning":
+      return (
+        <div className="text-center space-y-3">
+          {g!.example ? (
+            <>
+              <p lang="ja" className="jp text-2xl md:text-3xl leading-relaxed">
+                {highlightSpan(g!.example.jp, g!.example.spanStart, g!.example.spanLength) ?? <Mark text={g!.example.jp} find={grammarRegex(g!.match)} />}
+              </p>
+              {g!.example.audio && <NativeAudio audio={g!.example.audio} />}
+              <p className="text-sm text-ink-faint">What does the highlighted part express?</p>
+            </>
+          ) : (
+            <>
+              <p lang="ja" className="jp text-4xl">{g!.pattern}</p>
+              <p className="text-sm text-ink-faint">What does this pattern express?</p>
+            </>
+          )}
+        </div>
+      );
+  }
+}
+
+// The most common word for each of the kanji's readings (readings come ordered by JLPT level and
+// frequency), falling back to the plain common-word list.
+function writingHints(k: NonNullable<ReviewCard["kanji"]>) {
+  const firsts = k.readings.filter((r) => r.type !== "special").flatMap((r) => r.words.slice(0, 1));
+  const seen = new Set<number>();
+  return [...firsts, ...k.words].filter((w) => !seen.has(w.id) && seen.add(w.id)).slice(0, 3);
+}
+
+function RecallPrompt({ card, note }: { card: ReviewCard; note?: string }) {
+  const w = card.word!;
+  return (
+    <div className="text-center space-y-2">
+      <p className="text-2xl">{w.word.sense[0]?.gloss.map((g) => g.text).join(", ")}</p>
+      <p className="text-sm text-ink-faint">{w.word.sense[0]?.partOfSpeech.join(", ")}</p>
+      {note && <p className="text-xs text-ink-faint">{note}</p>}
+    </div>
+  );
+}
+
+function Big({ children, small }: { children: string; small?: boolean }) {
+  return <div lang="ja" className={cx("jp text-center leading-none", small ? "text-6xl md:text-7xl" : "text-8xl md:text-9xl")}>{children}</div>;
+}
+
+function Strokes({ paths }: { paths: string[] }) {
+  return (
+    <svg viewBox="0 0 109 109" className="mx-auto size-32 text-ink" role="img" aria-label="Stroke order (KanjiVG)">
+      {paths.map((d, i) => <path key={i} d={d} fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />)}
+    </svg>
+  );
+}
+
+function Answer({ card, cloze }: { card: ReviewCard; cloze: ClozeExample }) {
+  const k = card.kanji;
+  const w = card.word;
+  const g = card.grammar;
+  return (
+    <div className="mt-8 border-t border-line pt-6 space-y-4">
+      {k && (
+        <>
+          {card.dimension === "kanji_writing" && (k.strokePaths?.length
+            ? <div><Strokes paths={k.strokePaths} /><p className="text-center text-[10px] text-ink-faint">Strokes: KanjiVG (CC BY-SA 3.0)</p></div>
+            : <Big>{k.literal}</Big>)}
+          <div className="text-center">
+            <p className={cx("text-2xl", card.dimension === "kanji_meaning" && "font-semibold")}>{k.meanings.slice(0, 4).join(", ")}</p>
+          </div>
+          <KanjiReadings card={card} />
+          {k.elements.length > 0 && (
+            <p className="text-center text-sm text-ink-soft">
+              Parts:{" "}
+              {k.elements.map((e) => <span key={e.literal} className="jp mx-1">{e.literal}{"meanings" in e ? <span className="text-ink-faint text-xs"> {e.meanings[0]}</span> : null}</span>)}
+            </p>
+          )}
+          {k.lookalikes.length > 0 && (
+            <p className="text-center text-xs text-ink-faint">
+              Don&apos;t confuse with{" "}
+              {k.lookalikes.slice(0, 5).map((l) => <span key={l.literal} className="mx-1"><span className="jp text-sm text-ink-soft">{l.literal}</span> {l.meanings[0]}</span>)}
+            </p>
+          )}
+          {k.notes && <p className="text-sm whitespace-pre-wrap rounded-md bg-paper p-2">{k.notes}</p>}
+          <p className="text-center"><Link to={`/kanji/${k.literal}`} target="_blank" className="text-xs text-ink-faint hover:text-ink">Open kanji page ↗</Link></p>
+        </>
+      )}
+      {w && (
+        <>
+          {(card.dimension === "vocab_recall" || card.dimension === "vocab_listening" || (card.dimension === "vocab_cloze" && !cloze)) && (
+            <Big small={w.headword.length > 3}>{w.headword}</Big>
+          )}
+          {(card.dimension === "vocab_cloze" || card.dimension === "vocab_context") && cloze && (
+            <div className="text-center space-y-1">
+              <p lang="ja" className="jp text-2xl leading-relaxed"><Mark text={cloze.jp} find={cloze.form} /></p>
+              {card.dimension === "vocab_context" && cloze.en && <p className="text-ink-soft">{cloze.en}</p>}
+              <div className="flex items-center justify-center gap-2">
+                {cloze.audio && <NativeAudio audio={cloze.audio} autoPlay={card.dimension === "vocab_cloze"} />}
+                <a className="text-[11px] text-ink-faint hover:text-ink" href={`https://tatoeba.org/en/sentences/show/${cloze.id}`} target="_blank" rel="noreferrer">Tatoeba #{cloze.id}</a>
+              </div>
+            </div>
+          )}
+          {(card.dimension === "vocab_context" && cloze) && <Big small={w.headword.length > 3}>{w.headword}</Big>}
+          <div className="flex flex-wrap items-center justify-center gap-3">
+            <p className="jp text-2xl text-reading">{w.word.kana.map((x) => x.text).join("、")}</p>
+            <PlayButton text={w.word.kana[0]?.text ?? w.headword} />
+          </div>
+          {card.dimension === "vocab_listening" && w.recordedSentences[0] && (
+            <p className="text-center text-sm">
+              <span lang="ja" className="jp"><Mark text={w.recordedSentences[0].jp} find={w.recordedSentences[0].form} /></span>{" "}
+              <NativeAudio audio={w.recordedSentences[0].audio} className="align-middle" />
+            </p>
+          )}
+          {w.pitch.length > 0 && (
+            <div className="flex flex-wrap justify-center gap-4">
+              {w.pitch.slice(0, 2).map((p) => <Pitch key={p.reading} reading={p.reading} patterns={p.patterns} />)}
+            </div>
+          )}
+          <ol className="space-y-1.5 text-[15px]">
+            {w.word.sense.slice(0, 5).map((s, i) => (
+              <li key={i}>
+                <span className="text-ink-faint text-xs mr-2">{s.partOfSpeech.join(", ")}</span>
+                {s.gloss.map((gl) => gl.text).join("; ")}
+              </li>
+            ))}
+          </ol>
+          {w.kanji.length > 0 && (
+            <div className="text-sm text-ink-soft">
+              {w.kanji.map((x) => {
+                const here = w.kanjiReadings.find((r) => r.kanji === x.literal);
+                const f = here && formatKanjiReading(here.reading);
+                return (
+                  <span key={x.literal} className="mr-4 inline-block">
+                    <span className="jp">{x.literal}</span> {x.meanings[0]}
+                    {f && <span className="text-ink-faint"> · <span className="jp text-reading">{readingInWord(f.text.replace(/\(.*\)$/, ""), w.word.kana[0]?.text ?? "").text}</span> {f.type}</span>}
+                  </span>
+                );
+              })}
+              {w.compositionNotes.length > 0 && <p className="text-xs mt-1 text-m-learning">{w.compositionNotes.join(" ")}</p>}
+            </div>
+          )}
+          {w.notes && <p className="text-sm whitespace-pre-wrap rounded-md bg-paper p-2">{w.notes}</p>}
+          <p className="text-center"><Link to={`/word/${w.id}`} target="_blank" className="text-xs text-ink-faint hover:text-ink">Open word page ↗</Link></p>
+        </>
+      )}
+      {g && (
+        <>
+          <div className="text-center space-y-1">
+            <p lang="ja" className="jp text-3xl">{g.pattern}</p>
+            {g.variants.length > 0 && <p className="jp text-sm text-ink-faint">also {g.variants.join("、")}</p>}
+            <p className="text-xl font-semibold">{g.meaning}</p>
+          </div>
+          {g.example?.en && <p className="text-center text-ink-soft">{g.example.en}</p>}
+          <ul className="jp text-sm text-reading text-center">{g.formation.map((f) => <li key={f}>{f}</li>)}</ul>
+          <p className="text-[15px] leading-relaxed">{g.explanation}</p>
+          <p className="text-[11px] text-ink-faint text-center">
+            {g.sourceKind === "ai" && <span className="text-m-learning">Explanation AI-drafted · {g.validation}. </span>}
+            {g.example && <a className="hover:text-ink" href={`https://tatoeba.org/en/sentences/show/${g.example.id}`} target="_blank" rel="noreferrer">Example: Tatoeba #{g.example.id}</a>}
+          </p>
+          {g.notes && <p className="text-sm whitespace-pre-wrap rounded-md bg-paper p-2">{g.notes}</p>}
+          <p className="text-center"><Link to={`/grammar/${g.id}`} target="_blank" className="text-xs text-ink-faint hover:text-ink">Open grammar page ↗</Link></p>
+        </>
+      )}
+    </div>
+  );
+}
+
+// Every reading of the kanji with words that use it; the group this card asks about is highlighted.
+function KanjiReadings({ card }: { card: ReviewCard }) {
+  const k = card.kanji!;
+  const want = card.dimension === "kanji_onyomi" ? "on" : card.dimension === "kanji_kunyomi" ? "kun" : null;
+  const readings = k.readings.filter((r) => r.type !== "special" && r.words.length > 0);
+  const groups = (["on", "kun"] as const).map((t) => ({ t, list: readings.filter((r) => r.type === t) })).filter((x) => x.list.length);
+  if (!groups.length) {
+    return <p className="jp text-center text-reading">{[...k.on, ...k.kun].join("、") || "—"}</p>;
+  }
+  const rarer = [...k.on, ...k.kun].filter((r) => !readings.some((x) => x.reading === r.replace(/-/g, "")));
+  return (
+    <div className="grid gap-3 sm:grid-cols-2">
+      {groups.map(({ t, list }) => (
+        <div key={t} className={cx("rounded-md p-2.5", want === t ? "bg-reading-soft" : "bg-paper")}>
+          <div className="text-[11px] uppercase text-ink-faint mb-1">{t === "on" ? "On'yomi" : "Kun'yomi"}</div>
+          <ul className="space-y-1.5">
+            {list.slice(0, 5).map((r) => (
+              <li key={r.reading} className="text-sm">
+                <span className="jp text-reading text-base mr-2">{r.reading}</span>
+                {r.words.slice(0, 3).map((x) => (
+                  <span key={x.id} className="mr-2 whitespace-nowrap"><span className="jp">{x.text}</span> <span className="text-ink-faint text-xs">{x.gloss.split(/[,;]/)[0]}</span></span>
+                ))}
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+      {rarer.length > 0 && (
+        <p className="sm:col-span-2 text-[11px] text-ink-faint text-center">Rarer readings: <span className="jp">{rarer.join("、")}</span></p>
+      )}
+    </div>
+  );
+}

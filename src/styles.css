@@ -1,0 +1,66 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Warm paper / ink palette. Accent (vermilion) is reserved for primary actions and the
+   current selection; reading-related UI uses indigo so meaning vs reading is always distinguishable. */
+@theme {
+  --color-paper: #f6f3ec;
+  --color-panel: #fffdf8;
+  --color-line: #e2ddd2;
+  --color-ink: #1d1c1a;
+  --color-ink-soft: #57534b;
+  --color-ink-faint: #8f897d;
+  --color-accent: #c8402d;
+  --color-accent-soft: #f6e1dc;
+  --color-reading: #3d4f9a;
+  --color-reading-soft: #e2e6f6;
+
+  --color-m-none: #cfc9bd;
+  --color-m-new: #a7b0bd;
+  --color-m-learning: #d99a2b;
+  --color-m-young: #5aa08a;
+  --color-m-mature: #2f7d4f;
+  --color-m-known: #4a6fb5;
+
+  --font-sans: "Inter", "Segoe UI", system-ui, -apple-system, "Hiragino Sans", "Yu Gothic UI", "Noto Sans JP", "Meiryo", sans-serif;
+  --font-jp: "Hiragino Sans", "Yu Gothic UI", "Yu Gothic", "Noto Sans JP", "Meiryo", sans-serif;
+  --font-jp-serif: "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", "MS Mincho", serif;
+}
+
+.dark {
+  --color-paper: #151413;
+  --color-panel: #1e1d1b;
+  --color-line: #33312d;
+  --color-ink: #ece7dc;
+  --color-ink-soft: #b5afa3;
+  --color-ink-faint: #7d776c;
+  --color-accent: #e0624d;
+  --color-accent-soft: #3b231e;
+  --color-reading: #9aa9ea;
+  --color-reading-soft: #262b45;
+  --color-m-none: #3d3a35;
+  --color-m-new: #5f6773;
+}
+
+html, body, #root { height: 100%; }
+body {
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+}
+:lang(ja), .jp { font-family: var(--font-jp); }
+.jp-serif { font-family: var(--font-jp-serif); }
+
+:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; border-radius: 4px; }
+
+kbd {
+  font: 500 11px/1 var(--font-sans);
+  padding: 2px 5px;
+  border: 1px solid var(--color-line);
+  border-bottom-width: 2px;
+  border-radius: 4px;
+  color: var(--color-ink-faint);
+}

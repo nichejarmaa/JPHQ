@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- public/icon.svg (512 units) centred in the adaptive icon's 72dp safe area of 108dp. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="768"
+    android:viewportHeight="768">
+    <group android:translateX="128" android:translateY="128">
+        <path android:fillColor="#C8402D" android:pathData="M256,106a150,150 0,1 1,0 300a150,150 0,1 1,0 -300z" />
+        <path android:fillColor="#F4EFE6" android:pathData="M184,236h144a8,8 0,0 1,8 8v24a8,8 0,0 1,-8 8h-144a8,8 0,0 1,-8 -8v-24a8,8 0,0 1,8 -8z" />
+    </group>
+</vector>

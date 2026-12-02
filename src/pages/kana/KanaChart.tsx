@@ -1,0 +1,208 @@
+import { useState } from "react";
+import { Link, useSearchParams } from "react-router-dom";
+import { api, useApi } from "../../lib/api.ts";
+import { speak } from "../../lib/speech.ts";
+import { Button, ErrorNote, Loading, MASTERY_LABEL, MasteryDot, Section, cx } from "../../components/ui.tsx";
+import { PlayButton } from "../../components/Pitch.tsx";
+import { KanaExamples, type KanaProgress } from "../../components/kana/KanaExamples.tsx";
+import { BASIC_ROWS, COMBO_ROWS, VOICED_ROWS, comboRow, gridRow, kanaOf } from "../../components/kana/logic.ts";
+import { KANA, kanaInfo, type Kana, type KanaGroup, type KanaScript } from "../../../shared/kana.ts";
+
+const GROUP_LABEL: Record<KanaGroup, string> = { basic: "Basic", voiced: "Voiced (゛゜)", combo: "Combinations", extended: "Extended katakana" };
+const GROUP_NOUN: Record<KanaGroup, string> = { basic: "basic", voiced: "voiced", combo: "combination", extended: "extended" };
+
+export function KanaChart() {
+  const [params, setParams] = useSearchParams();
+  const script: KanaScript = params.get("script") === "katakana" ? "katakana" : "hiragana";
+  const [hideRomaji, setHideRomaji] = useState(false);
+  const [selected, setSelected] = useState<string | null>(null);
+  const [note, setNote] = useState<string | null>(null);
+  const [busy, setBusy] = useState(false);
+  const { data: progress, error, reload } = useApi<KanaProgress>("/kana/progress");
+
+  const study = async (list: Kana[], label: string) => {
+    setBusy(true);
+    try {
+      const r = await api<{ added: number; total: number }>("/kana/study", { body: { kana: list.map((k) => k.kana) } });
+      setNote(r.added
+        ? `Added ${label}: ${r.added} kana, each with a reading and a listening card. New cards arrive with your daily new-card allowance.`
+        : `Already studying ${label}.`);
+      await reload();
+    } catch (e) {
+      setNote((e as Error).message);
+    } finally {
+      setBusy(false);
+    }
+  };
+  const pick = (k: Kana) => { setSelected(k.kana); speak(k.kana); };
+  const studying = (list: Kana[]) => list.every((k) => progress?.kana[k.kana]?.reading);
+  const groups: KanaGroup[] = script === "hiragana" ? ["basic", "voiced", "combo"] : ["basic", "voiced", "combo", "extended"];
+  const scriptName = script === "hiragana" ? "hiragana" : "katakana";
+
+  const cell = (k: Kana | null, i: number) => {
+    if (!k) return <div key={i} aria-hidden />;
+    const p = progress?.kana[k.kana];
+    return (
+      <button
+        key={k.kana}
+        onClick={() => pick(k)}
+        aria-label={`${k.kana} ${k.romaji}`}
+        className={cx(
+          "relative flex flex-col items-center justify-center rounded-md border h-16 md:h-[4.5rem] bg-panel min-w-0",
+          selected === k.kana ? "border-accent ring-1 ring-accent" : "border-line hover:border-ink-faint",
+        )}
+      >
+        <span lang="ja" className={cx("jp leading-none", [...k.kana].length > 1 ? "text-xl md:text-2xl" : "text-[26px] md:text-3xl")}>{k.kana}</span>
+        <span className={cx("text-[11px] mt-1 text-ink-faint h-3.5", hideRomaji && "invisible")}>{k.romaji === "-" ? "long" : k.romaji}</span>
+        {k.kana !== "ー" && (
+          <span className="absolute top-1 right-1 flex gap-0.5">
+            <MasteryDot m={p?.reading} title={`Reading: ${MASTERY_LABEL[p?.reading ?? "none"]}`} />
+            <MasteryDot m={p?.listening} title={`Listening: ${MASTERY_LABEL[p?.listening ?? "none"]}`} />
+          </span>
+        )}
+      </button>
+    );
+  };
+
+  const rowLabel = (r: string) => <span className="text-[11px] text-ink-faint self-center text-right pr-1">{r === "n'" ? "n" : r === "a" ? "—" : r}</span>;
+
+  const section = (group: KanaGroup) => {
+    const list = kanaOf(script, [group]);
+    const g = progress?.groups.find((x) => x.script === script && x.group === group);
+    const label = `${GROUP_NOUN[group]} ${scriptName}`;
+    return (
+      <Section
+        key={group}
+        title={GROUP_LABEL[group]}
+        right={
+          <div className="flex items-center gap-2">
+            {g && <span className="text-[11px] text-ink-faint tabular-nums">{g.learned}/{g.total} learned</span>}
+            <Button className="h-7 text-xs" disabled={busy || studying(list)} onClick={() => void study(list, `all ${label}`)}>
+              {studying(list) ? "Studying all" : <>Study all<span className="hidden sm:inline">{group === "extended" ? " extended" : ` ${label}`}</span></>}
+            </Button>
+          </div>
+        }
+      >
+        {group === "combo" ? (
+          <div className="grid grid-cols-[1.25rem_repeat(3,minmax(0,1fr))] gap-1.5 max-w-sm">
+            {COMBO_ROWS.flatMap((r) => [<span key={`l${r}`} className="contents">{rowLabel(r)}</span>, ...comboRow(script, r).map(cell)])}
+          </div>
+        ) : group === "extended" ? (
+          <>
+            <div className="grid grid-cols-4 sm:grid-cols-6 lg:grid-cols-7 gap-1.5">{KANA.filter((k) => k.group === "extended").map(cell)}</div>
+            <p className="text-xs text-ink-faint mt-3">
+              <span className="jp">ー</span> lengthens the vowel before it: <span className="jp">コーヒー</span> kōhī (type koohii or ko-hi-).
+              Small <span className="jp">ッ</span> doubles the next consonant: <span className="jp">カップ</span> kappu.
+            </p>
+          </>
+        ) : (
+          <div className="grid grid-cols-[1.25rem_repeat(5,minmax(0,1fr))] gap-1.5 max-w-lg">
+            {(group === "basic" ? BASIC_ROWS : VOICED_ROWS).flatMap((r) => [<span key={`l${r}`} className="contents">{rowLabel(r)}</span>, ...gridRow(script, group, r).map(cell)])}
+          </div>
+        )}
+      </Section>
+    );
+  };
+
+  return (
+    <div className="lg:grid lg:grid-cols-[minmax(0,1fr)_300px] lg:gap-4">
+      <div className="space-y-4 min-w-0">
+        <div className="flex flex-wrap items-center gap-2">
+          <div className="flex rounded-md border border-line bg-panel p-0.5">
+            {(["hiragana", "katakana"] as const).map((s) => (
+              <button key={s} onClick={() => { setParams(s === "katakana" ? { script: s } : {}); setSelected(null); }}
+                className={cx("px-3 h-8 rounded text-sm", script === s ? "bg-ink text-paper font-medium" : "text-ink-soft hover:bg-paper")}>
+                {s === "hiragana" ? "Hiragana ひらがな" : "Katakana カタカナ"}
+              </button>
+            ))}
+          </div>
+          <label className="flex items-center gap-1.5 text-sm text-ink-soft ml-1">
+            <input type="checkbox" checked={hideRomaji} onChange={(e) => setHideRomaji(e.target.checked)} /> Hide romaji
+          </label>
+          <Button className="ml-auto" disabled={busy || !progress || studying(kanaOf(script, groups))}
+            onClick={() => void study(kanaOf(script, groups), `all ${scriptName}`)}>
+            Study all {scriptName}
+          </Button>
+        </div>
+
+        <div className="rounded-lg border border-line bg-panel px-4 py-3 text-sm text-ink-soft space-y-1.5">
+          <p>
+            Suggested order: hiragana basic → voiced → combinations, then katakana the same way, then extended katakana.
+            Each kana gets a <b className="font-medium text-ink">reading</b> card (see it, type the romaji) and a{" "}
+            <b className="font-medium text-ink">listening</b> card (hear it, pick the kana) once you have read it once.
+          </p>
+          <p className="text-xs">
+            Look-alikes are mixed into practice on purpose: <span className="jp">シ/ツ, ソ/ン, ク/ケ/タ, ぬ/め, わ/れ/ね</span> appear as each other's
+            options in listening cards. Tap a kana to hear it (synthetic voice) and see common words with it.
+          </p>
+          <p className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] text-ink-faint">
+            <span>Dots: reading · listening</span>
+            {(["new", "learning", "young", "mature"] as const).map((m) => <span key={m} className="inline-flex items-center gap-1"><MasteryDot m={m} />{MASTERY_LABEL[m]}</span>)}
+          </p>
+          {note && <p className="text-xs text-ink">{note} <Link to="/review" className="text-accent hover:underline">Review now →</Link></p>}
+        </div>
+
+        <ErrorNote error={error} />
+        {!progress && !error ? <Loading /> : groups.map(section)}
+      </div>
+
+      {selected && (
+        <Detail kana={selected} progress={progress} busy={busy} onClose={() => setSelected(null)}
+          onStudy={(list, label) => void study(list, label)} hideRomaji={hideRomaji} />
+      )}
+    </div>
+  );
+}
+
+function Detail({ kana, progress, busy, onClose, onStudy, hideRomaji }: {
+  kana: string; progress: KanaProgress | null; busy: boolean; onClose: () => void; onStudy: (list: Kana[], label: string) => void; hideRomaji: boolean;
+}) {
+  const k = kanaInfo(kana)!;
+  const p = progress?.kana[kana];
+  const row = kanaOf(k.script, [k.group], [k.row]);
+  const [show, setShow] = useState(false);
+  const romaji = k.romaji === "-" ? "long vowel mark" : k.romaji;
+  return (
+    <aside className="fixed inset-x-0 bottom-14 z-30 max-h-[55vh] overflow-y-auto border-t border-line bg-panel p-4 shadow-lg
+      md:bottom-4 md:left-auto md:right-4 md:w-80 md:rounded-lg md:border
+      lg:static lg:w-auto lg:max-h-none lg:shadow-none lg:sticky lg:top-4 lg:self-start">
+      <div className="flex items-start gap-3">
+        <span lang="ja" className="jp text-6xl leading-none">{kana}</span>
+        <div className="min-w-0 flex-1">
+          {hideRomaji && !show
+            ? <button className="text-sm text-ink-faint underline" onClick={() => setShow(true)}>Show reading</button>
+            : <p className="text-2xl font-semibold">{romaji}</p>}
+          {(!hideRomaji || show) && k.alt.filter((a) => /^[a-z']+$/.test(a)).length > 0 && (
+            <p className="text-xs text-ink-faint">also {k.alt.filter((a) => /^[a-z']+$/.test(a)).join(", ")}</p>
+          )}
+          <div className="mt-1"><PlayButton text={kana === "ー" ? "コーヒー" : kana} /></div>
+        </div>
+        <button onClick={onClose} aria-label="Close" className="text-ink-faint hover:text-ink">✕</button>
+      </div>
+      {kana !== "ー" && (
+        <dl className="mt-3 grid grid-cols-[auto_1fr] gap-x-3 gap-y-0.5 text-xs">
+          <dt className="text-ink-faint">Reading</dt><dd className="flex items-center gap-1.5"><MasteryDot m={p?.reading} />{MASTERY_LABEL[p?.reading ?? "none"]}</dd>
+          <dt className="text-ink-faint">Listening</dt><dd className="flex items-center gap-1.5"><MasteryDot m={p?.listening} />{MASTERY_LABEL[p?.listening ?? "none"]}</dd>
+          <dt className="text-ink-faint">Drill (30 days)</dt>
+          <dd>{p?.drill ? `${p.drill.correct}/${p.drill.n} right${p.drill.avgMs ? ` · ${(p.drill.avgMs / 1000).toFixed(1)} s` : ""}` : "—"}</dd>
+        </dl>
+      )}
+      <h3 className="mt-4 mb-1 text-[11px] uppercase tracking-wide text-ink-faint">Common words</h3>
+      <KanaExamples kana={kana} limit={3} />
+      {kana !== "ー" && (
+        <div className="mt-4 flex flex-wrap gap-2">
+          <Button className="h-7 text-xs" disabled={busy || !!p?.reading} onClick={() => onStudy([k], kana)}>{p?.reading ? "Studying" : "Study this kana"}</Button>
+          {row.length > 1 && (
+            <Button className="h-7 text-xs" variant="primary" disabled={busy || row.every((x) => progress?.kana[x.kana]?.reading)}
+              onClick={() => onStudy(row, `row ${row.map((x) => x.kana).join("")}`)}>
+              Study this row <span lang="ja" className="jp">{row.map((x) => x.kana).join("")}</span>
+            </Button>
+          )}
+          <Link to={`/kana/drill?script=${k.script}&groups=${k.group}&rows=${encodeURIComponent(k.row)}`}>
+            <Button className="h-7 text-xs" variant="ghost">Drill this row</Button>
+          </Link>
+        </div>
+      )}
+    </aside>
+  );
+}
