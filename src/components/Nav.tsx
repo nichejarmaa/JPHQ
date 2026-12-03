@@ -1,8 +1,9 @@
 // App navigation: a grouped sidebar on wide screens, a five-tab bar plus a grouped "More" page on
 // phones. Review is the one primary action, with its due count; tools sit last; Settings at the bottom.
-import { useCallback, useEffect, useRef, useState, type FormEvent } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { NavLink, useLocation, useNavigate } from "react-router-dom";
 import { api } from "../lib/api.ts";
+import { matchPages } from "../lib/pages.ts";
 import { cx } from "./ui.tsx";
 import { SessionChip } from "./SessionChip.tsx";
 
@@ -97,9 +98,7 @@ const itemClass = ({ isActive }: { isActive: boolean }) =>
 
 export function Sidebar({ pending }: { pending: number }) {
   const counts = useCounts();
-  const nav = useNavigate();
   const search = useRef<HTMLInputElement>(null);
-  const [q, setQ] = useState("");
   const [collapsed, setCollapsed] = useState<string[]>(() => { try { return JSON.parse(localStorage.getItem(COLLAPSED) ?? "[]"); } catch { return []; } });
   const toggle = (k: string) => setCollapsed((xs) => {
     const next = xs.includes(k) ? xs.filter((x) => x !== k) : [...xs, k];
@@ -114,14 +113,6 @@ export function Sidebar({ pending }: { pending: number }) {
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
   }, []);
-  const submit = (e: FormEvent) => {
-    e.preventDefault();
-    if (!q.trim()) return;
-    nav(`/dictionary?q=${encodeURIComponent(q.trim())}`);
-    setQ("");
-    search.current?.blur();
-  };
-
   return (
     <nav className="hidden md:flex w-60 shrink-0 flex-col border-r border-line bg-panel" aria-label="Main">
       <div className="flex items-center gap-2.5 px-4 h-14 shrink-0">
@@ -129,14 +120,7 @@ export function Sidebar({ pending }: { pending: number }) {
         <span className="font-semibold">Japanese HQ</span>
       </div>
       <div className="px-3 pb-3 flex flex-col gap-1">
-        <form onSubmit={submit} role="search">
-          <label className="flex items-center gap-2 h-9 px-2.5 mb-2 rounded-lg border border-line bg-paper text-ink-faint focus-within:border-ink-faint">
-            <Icon name="search" size={16} />
-            <input ref={search} value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search words, kanji" aria-label="Search words and kanji"
-              className="flex-1 min-w-0 bg-transparent text-sm text-ink outline-none placeholder:text-ink-faint" />
-            <kbd className="hidden lg:inline">Ctrl K</kbd>
-          </label>
-        </form>
+        <SearchBox inputRef={search} className="mb-2" />
         <NavLink to="/review" className={({ isActive }) => cx("flex items-center gap-2.5 h-11 px-3 rounded-xl font-semibold text-sm",
           isActive ? "bg-ink text-paper" : "bg-accent text-white hover:brightness-110")}>
           <Icon name="review" />
@@ -185,6 +169,60 @@ export function Sidebar({ pending }: { pending: number }) {
   );
 }
 
+const JAPANESE = /[぀-ヿ㐀-鿿]/;
+
+// One box for everything: pages (by name or what they're about: "counters", "mock", "ocr") and the
+// dictionary. Japanese text defaults to the dictionary; English to the best page, if any.
+export function SearchBox({ inputRef, className, autoFocus }: { inputRef?: React.RefObject<HTMLInputElement | null>; className?: string; autoFocus?: boolean }) {
+  const nav = useNavigate();
+  const own = useRef<HTMLInputElement>(null);
+  const ref = inputRef ?? own;
+  const [q, setQ] = useState("");
+  const [open, setOpen] = useState(false);
+  const [sel, setSel] = useState(0);
+  const pages = matchPages(q);
+  const text = q.trim();
+  const rows = text ? [
+    ...pages.map((p) => ({ key: p.to + p.label, label: p.label, hint: p.where, go: p.to, page: true })),
+    { key: "dict", label: `Look up “${text}”`, hint: "Dictionary", go: `/dictionary?q=${encodeURIComponent(text)}`, page: false },
+  ] : [];
+  const preferred = JAPANESE.test(text) || !pages.length ? rows.length - 1 : 0;
+  const active = Math.min(open && sel >= 0 ? sel : preferred, rows.length - 1);
+  const go = (to: string) => { nav(to); setQ(""); setOpen(false); ref.current?.blur(); };
+  const onKey = (e: React.KeyboardEvent) => {
+    if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+      e.preventDefault();
+      setSel((s) => { const cur = s < 0 ? preferred : s; return (cur + (e.key === "ArrowDown" ? 1 : -1) + rows.length) % rows.length; });
+    } else if (e.key === "Enter" && rows[active]) { e.preventDefault(); go(rows[active].go); }
+    else if (e.key === "Escape") { setQ(""); setOpen(false); ref.current?.blur(); }
+  };
+  return (
+    <div role="search" className={cx("relative", className)}>
+      <label className="flex items-center gap-2 h-9 px-2.5 rounded-lg border border-line bg-paper text-ink-faint focus-within:border-ink-faint">
+        <Icon name="search" size={16} />
+        <input ref={ref} value={q} autoFocus={autoFocus} placeholder="Search words, kanji, pages" aria-label="Search words, kanji and pages"
+          role="combobox" aria-expanded={open && rows.length > 0} aria-controls="jhq-search-results" aria-autocomplete="list"
+          onChange={(e) => { setQ(e.target.value); setOpen(true); setSel(-1); }} onFocus={() => setOpen(true)} onBlur={() => setTimeout(() => setOpen(false), 150)}
+          onKeyDown={onKey} className="flex-1 min-w-0 bg-transparent text-sm text-ink outline-none placeholder:text-ink-faint" />
+        <kbd className="hidden lg:inline">Ctrl K</kbd>
+      </label>
+      {open && rows.length > 0 && (
+        <ul id="jhq-search-results" role="listbox" className="absolute z-30 left-0 right-0 mt-1 rounded-lg border border-line bg-panel shadow-lg p-1">
+          {rows.map((r, i) => (
+            <li key={r.key} role="option" aria-selected={i === active}>
+              <button type="button" onMouseDown={(e) => e.preventDefault()} onClick={() => go(r.go)} onMouseEnter={() => setSel(i)}
+                className={cx("w-full flex items-baseline gap-2 px-2.5 py-1.5 rounded-md text-left text-sm", i === active ? "bg-accent-soft text-ink" : "text-ink-soft")}>
+                <span className={cx("flex-1 min-w-0 truncate", r.page && "font-medium text-ink")}>{r.label}</span>
+                <span className="text-[11px] text-ink-faint shrink-0">{r.hint}</span>
+              </button>
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
+  );
+}
+
 export function toggleTheme() {
   const dark = !document.documentElement.classList.contains("dark");
   document.documentElement.classList.toggle("dark", dark);
@@ -222,6 +260,7 @@ export function MorePage() {
   const counts = useCounts();
   return (
     <div className="p-4 max-w-md mx-auto space-y-4">
+      <SearchBox />
       {/* Pages already on the tab bar aren't repeated here. */}
       {GROUPS.map((g) => ({ ...g, items: g.items.filter((it) => !TABS.some((t) => t.to === it.to)) })).map((g) => (
         <section key={g.key}>
