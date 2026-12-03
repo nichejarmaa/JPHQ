@@ -1,0 +1,249 @@
+{ "level": 1, "part": "reading", "items": [
+  { "id": "n1-r-short-01", "type": "short",
+    "texts": [{ "body": "　近年、「わかりやすい説明」が何よりも重んじられる傾向にある。確かに、難解な言葉を並べて相手を煙に巻くような説明は論外だ。しかし、わかりやすさを追求するあまり、本来複雑であるはずの事柄まで単純化してしまうのは危うい。物事を単純な図式に当てはめて理解した気になれば、人はそれ以上考えることをやめてしまうからだ。わかりにくいものをわかりにくいまま受け止め、粘り強く考え続ける力こそ、今の私たちに求められているのではないだろうか。" }],
+    "questions": [{ "q": "筆者の考えに合うものはどれか。",
+      "choices": [
+        "説明は、誰にでも理解できるように、できるだけ単純にするべきだ。",
+        "複雑な事柄を単純化しすぎると、考えることをやめてしまうおそれがある。",
+        "難しい言葉を使った説明の方が、相手に深く考えさせることができる。",
+        "わかりにくい事柄は、図を用いて説明することが望ましい。"],
+      "answer": 1,
+      "why": "The writer warns that oversimplifying complex matters makes people feel they understand and stop thinking. Choice 1 is the trend being criticised, choice 3 contradicts 煙に巻くような説明は論外, and 図式 in the text is a simplistic scheme, not a recommendation to use diagrams." }] },
+  { "id": "n1-r-short-02", "type": "short",
+    "texts": [{ "body": "件名：経費精算システムの変更について\n\n社員各位\n\n　来月1日より、経費の精算は新システムで行うこととなりました。これに伴い、現行システムでの申請の受け付けは、今月25日をもって終了いたします。\n　今月分の経費につきましては、25日までに現行システムで申請を済ませてください。25日を過ぎますと新システムでの申請となりますが、新システムの利用開始は来月1日となるため、精算が翌月以降にずれ込みますのでご注意ください。\n　なお、新システムの操作説明会の日程につきましては、追ってご連絡いたします。\n\n総務部" }],
+    "questions": [{ "q": "このメールで最も伝えたいことは何か。",
+      "choices": [
+        "今月分の経費は、25日までに現行システムで申請してほしい。",
+        "新システムの操作説明会の日程を、各自で確認しておいてほしい。",
+        "来月1日から新システムが使えるよう、準備をしておいてほしい。",
+        "現行システムで申請した経費は、新システムで申請し直してほしい。"],
+      "answer": 0,
+      "why": "The one action the mail asks for is to file this month's expenses in the current system by the 25th, otherwise payment is delayed. The briefing dates will be sent later (追って), no preparation is requested, and nothing says claims must be refiled." }] },
+  { "id": "n1-r-short-03", "type": "short",
+    "texts": [{ "body": "　長年使い込まれた道具には、持ち主の癖が刻まれている。料理人だった祖父の包丁は、他人が使うとかえって扱いにくいのだそうだ。刃の研ぎ減り方や柄のすり減り方が、祖父の手の動きに合わせて少しずつ変わってきたからだという。道具が人に合わせて形を変え、人もまた道具に合わせて動きを覚えていく。熟練とは、技術を一方的に身につけることではなく、人と道具とが長い時間をかけて互いを作り上げていく営みなのかもしれない。" }],
+    "questions": [{ "q": "筆者は、熟練とはどのようなことだと考えているか。",
+      "choices": [
+        "他人の道具でも、使いこなせるようになること",
+        "自分の手に合う道具を、時間をかけて探し出すこと",
+        "人と道具が、長い時間をかけて互いに合わせていくこと",
+        "道具の癖に合わせて、自分の動きを変えていくこと"],
+      "answer": 2,
+      "why": "The last sentence defines skill as tool and person shaping each other over a long time. Choice 4 is only one half of it (the person adapting to the tool), while the writer stresses that both shape each other; choices 1 and 2 are not said." }] },
+  { "id": "n1-r-short-04", "type": "short",
+    "texts": [{ "body": "友の会会員の皆様へ\n\n会員証の更新についてのお知らせ\n\n　当館では、来年度より、会員証をこれまでのカード型からスマートフォンで表示するデジタル会員証に切り替えることといたしました。\n　現在お持ちの会員証は、有効期限まで引き続きご利用いただけます。有効期限を迎え、更新される際は、当館ウェブサイトにて登録のお手続きをお願いいたします。\n　なお、スマートフォンをお持ちでない方には、従来どおりカード型の会員証を発行いたします。ご希望の方は、更新の際に受付窓口にてお申し出ください。\n\nみなと市立美術館" }],
+    "questions": [{ "q": "スマートフォンを持っていない会員は、会員証を更新するとき、どうすればよいか。",
+      "choices": [
+        "有効期限が切れる前に、ウェブサイトでデジタル会員証の登録をする。",
+        "有効期限が切れた後も、今の会員証を引き続き使う。",
+        "ウェブサイトから、カード型の会員証の発行を申し込む。",
+        "更新するときに、受付窓口でカード型の会員証を希望すると伝える。"],
+      "answer": 3,
+      "why": "Members without a smartphone can still get a card, by asking at the reception desk when they renew. The website registration is for the digital card, and the current card is valid only until it expires." }] },
+
+  { "id": "n1-r-mid-01", "type": "mid",
+    "texts": [{ "body": "　ある航空会社では、操縦士が飛行中に犯したミスを自ら報告した場合、原則として処分の対象としない制度を設けているという。一見すると、ミスをした者を甘やかす制度のように思えるかもしれない。だが、__この制度の狙い__は別のところにある。\n　人は、責められると分かっていれば、自分の失敗を隠そうとするものだ。小さなミスが隠されれば、組織はそこから何も学ぶことができず、同じミスが別の場所で繰り返される。そして、それがいつか取り返しのつかない大事故につながる。逆に、報告しても責められないと分かっていれば、人は失敗を率直に語るようになる。集まった報告を分析してみると、個人の不注意に見えたミスの背後に、紛らわしい計器の表示や無理な勤務体制といった、組織の側の問題が浮かび上がってくることも少なくない。\n　失敗を個人の責任として追及するのはたやすい。しかし、それで解決したつもりになっていては、__本当の原因はいつまでも放置されたままである__。失敗を責めるのではなく、失敗から学ぶ。そのための仕組みを整えることこそ、組織に求められているのではないだろうか。" }],
+    "questions": [
+      { "q": "「この制度の狙い」とは何か。",
+        "choices": [
+          "ミスをした操縦士の精神的な負担を軽くすること",
+          "操縦士にミスを隠さず報告させ、組織がそこから学べるようにすること",
+          "操縦士が処分を恐れずに、思い切った判断を下せるようにすること",
+          "ミスの多い操縦士を、早い段階で見つけ出すこと"],
+        "answer": 1,
+        "why": "The second paragraph explains the aim: if reporting is not punished, people report mistakes openly and the organisation can learn from them. Easing the pilot's burden or encouraging bold decisions is never mentioned, and finding error-prone pilots is the opposite of the no-blame idea." },
+      { "q": "「本当の原因はいつまでも放置されたままである」とあるが、なぜか。",
+        "choices": [
+          "失敗した個人を責めるだけで、組織の側の問題に目が向けられないから",
+          "失敗の報告が多すぎて、すべてを分析することができないから",
+          "紛らわしい表示や無理な勤務体制は、簡単には改められないから",
+          "個人の不注意によるミスは、いくら注意しても防ぐことが難しいから"],
+        "answer": 0,
+        "why": "Blaming the individual makes people feel the matter is solved, while the real causes, problems on the organisation's side, go unexamined. The text never says there are too many reports or that the problems are hard to fix." },
+      { "q": "この文章で筆者が最も言いたいことは何か。",
+        "choices": [
+          "失敗した個人の責任を問わないことは、組織にとって危険である。",
+          "失敗の原因は、個人ではなく、常に組織の側にある。",
+          "組織は、失敗から学ぶための仕組みを整えるべきである。",
+          "失敗を報告した者には、処分ではなく報酬を与えるべきである。"],
+        "answer": 2,
+        "why": "The closing sentence states the claim: organisations should build systems for learning from failure. Choice 1 is the reverse, choice 2 overstates 少なくない as 常に, and rewards are not mentioned." }
+    ] },
+  { "id": "n1-r-mid-02", "type": "mid",
+    "texts": [{ "body": "　子どもは褒めて育てるのがよい、という考え方はすっかり定着した感がある。しかし、褒め方によっては、かえって子どもの意欲をそぐことがあるらしい。\n　例えば、テストでよい点を取った子どもに「頭がいいね」と言ったとする。言われた子どもは嬉しいに違いない。だが、こうした言葉を繰り返しかけられた子どもは、次第に難しい問題を避けるようになる傾向があるという。失敗すれば、「頭がいい」という評価が崩れてしまうからだ。つまり、__能力を褒められることが、挑戦をためらわせる原因になりかねない__のである。\n　では、どう褒めればよいのか。一つの手がかりは、結果や能力ではなく、そこに至るまでの過程に目を向けることだろう。「最後まで粘り強く考えたね」「前より字が丁寧になったね」といった言葉は、子どもが自分で変えられる行動に光を当てている。こうした言葉をかけられた子どもは、失敗を、自分の価値を損なうものとしてではなく、次に工夫すべき点を教えてくれるものとして受け止めやすい。\n　褒めるとは、相手を評価することではない。相手のしていることをよく見て、それを言葉にして返すことである。__そう考えれば__、褒め言葉はもっと豊かになるはずだ。" }],
+    "questions": [
+      { "q": "「能力を褒められることが、挑戦をためらわせる原因になりかねない」とあるが、なぜか。",
+        "choices": [
+          "褒められることに慣れて、努力をしなくなるから",
+          "自分の能力を過大に評価し、準備を怠るようになるから",
+          "褒められないと、何もしようとしなくなるから",
+          "失敗すると、褒められたときの評価を失ってしまうから"],
+        "answer": 3,
+        "why": "The sentence just before gives the reason: failing would break the 'you're clever' label, so the child avoids hard problems. Laziness, overconfidence and dependence on praise are not mentioned." },
+      { "q": "筆者によると、子どもを褒めるときに大切なのはどのようなことか。",
+        "choices": [
+          "子どもが自分で変えることのできる行動を取り上げること",
+          "よい結果が出たときに、すぐにはっきりと褒めること",
+          "能力と結果の両方を、バランスよく評価すること",
+          "失敗したときにも、能力を認める言葉をかけること"],
+        "answer": 0,
+        "why": "The third paragraph recommends looking at the process and praising behaviour the child can change. Choices 2–4 still focus on results or ability, which the writer says to move away from." },
+      { "q": "「そう考えれば」とあるが、どのように考えることか。",
+        "choices": [
+          "褒めることは、子どもの能力を正しく評価することだと考える",
+          "褒めることは、相手の行いをよく見て言葉にすることだと考える",
+          "褒め言葉は、子どもの意欲をそぐこともあるものだと考える",
+          "褒め言葉は、相手を喜ばせるためのものだと考える"],
+        "answer": 1,
+        "why": "そう points to the previous sentence: praising is not evaluating but watching what the other person does and putting it into words. Choice 1 is exactly what that sentence denies." }
+    ] },
+  { "id": "n1-r-mid-03", "type": "mid",
+    "texts": [{ "body": "　在宅勤務が広がり、会議はオンラインで済ませるのが当たり前になった。移動の手間が省け、議題に沿って効率よく話が進む。ところが、ある調査によれば、在宅勤務が長く続いた職場では、新しい企画の提案が減る傾向が見られたという。\n　その一因として指摘されているのが、雑談の減少である。オンライン会議は、あらかじめ決められた目的のために開かれる。予定された議題が終われば、画面はすぐに閉じられる。一方、職場で顔を合わせていたころは、廊下ですれ違ったときや昼食の席で、仕事とは直接関係のない話がよく交わされていた。__そうした会話__の中で、ある部署の悩みが別の部署の知恵で解決したり、思いがけない組み合わせから新しいアイデアが生まれたりしていたのである。\n　雑談は、目的を持たないからこそ、予想もしなかった情報を運んでくる。効率を重視するあまり、目的のない会話を無駄として削ってしまえば、組織は__自らの発想の源を細らせる__ことになりかねない。オンラインであっても、あえて議題を設けない時間を作るなど、雑談が生まれる余地を意識的に残しておく工夫が必要だろう。" }],
+    "questions": [
+      { "q": "「そうした会話」とは、どのような会話か。",
+        "choices": [
+          "オンライン会議で、議題に沿って交わされる会話",
+          "異なる部署の社員が、悩みを相談するために交わす会話",
+          "職場で居合わせたときに交わされる、仕事と直接関係のない会話",
+          "昼食の席で、新しい企画について話し合う会話"],
+        "answer": 2,
+        "why": "そうした refers to the casual talk in corridors and over lunch that had nothing directly to do with work. Online meetings are the contrast, and the talks were not held for the purpose of consulting or planning; solutions and ideas were by-products." },
+      { "q": "「自らの発想の源を細らせる」とは、どういうことか。",
+        "choices": [
+          "社員が効率ばかりを考え、仕事への意欲を失ってしまうこと",
+          "会議の回数が減り、社員が意見を述べる機会がなくなること",
+          "部署ごとの悩みが共有されず、仕事の負担が増えてしまうこと",
+          "予想外の情報に触れる機会が減り、新しいアイデアが生まれにくくなること"],
+        "answer": 3,
+        "why": "Chatting brings unexpected information, the source of new ideas; cutting it as waste dries that source up. Motivation, the number of meetings and workload are not what 発想の源 refers to." },
+      { "q": "筆者の考えに合うものはどれか。",
+        "choices": [
+          "在宅勤務をやめて、職場で顔を合わせる機会を増やすべきだ。",
+          "オンラインでも雑談が生まれるよう、意識的に工夫する必要がある。",
+          "オンライン会議は、効率よりも雑談を重視して進めるべきだ。",
+          "新しい企画を生むためには、目的をはっきりさせた会議を開くべきだ。"],
+        "answer": 1,
+        "why": "The last sentence says that even online, room for chat should be deliberately kept, e.g. time without an agenda. The writer does not call for ending remote work or for running meetings around chat, and choice 4 is the opposite of the argument." }
+    ] },
+
+  { "id": "n1-r-long-01", "type": "long",
+    "texts": [{ "body": "　旅先で美しい景色に出会うと、私たちはまずスマートフォンを取り出す。料理が運ばれてくれば、箸をつける前に写真を撮る。記録することが、いつの間にか体験そのものより先に立つようになった。\n　ある心理学の実験で、美術館を訪れた人々を二つのグループに分け、一方には展示品を写真に撮らせ、もう一方にはただ眺めさせたところ、後日、展示品について詳しく覚えていたのは、写真を撮らなかったグループの方だったという。写真に撮ったという安心感が、かえって対象をしっかり見ることを妨げたのではないか、と考えられている。__記録に任せた分だけ、人は覚えることをやめてしまうのかもしれない__。\n　もっとも、これを単純に嘆くのは早計だろう。人間はこれまでも、自分の記憶の一部を外に預けながら生きてきた。文字が生まれたとき、それによって人は物事を覚えなくなると心配した人々がいたという話がある。しかし、文字に記録を任せたことで、人は限りある頭の働きを、覚えることから考えることへと振り向けられるようになった。外部に記録を残すことそれ自体は、人間の知恵の一つなのである。\n　問題は、記録が増えるにつれて、それを見返すことがほとんどなくなっていることではないか。私のスマートフォンにも数千枚の写真が保存されているが、そのうち撮った後に一度でも見返したものがどれほどあるだろうか。撮った瞬間に役目を終え、その後は誰の目にも触れることのない写真。__それ__は、記録というより、記録したという事実の記録にすぎない。\n　フィルムで写真を撮っていた時代には、一枚一枚にお金がかかった。だから、人はシャッターを押す前に、何を撮るべきかを考えた。現像された写真はアルバムに貼られ、家族で何度も眺められた。色あせた一枚を前にすると、そのときの会話や空気までがよみがえってきたものだ。写真は、撮ることよりも、見返すことによって意味を持っていたのである。\n　記録の手段がこれほど手軽になった今、私たちに求められているのは、記録を減らすことではなく、記録とのつき合い方を見直すことだろう。撮った写真の中から一枚を選んで、そのときのことを誰かに話してみる。それだけでも、記録は再び記憶とつながり、体験は自分のものとして残っていくはずである。" }],
+    "questions": [
+      { "q": "「記録に任せた分だけ、人は覚えることをやめてしまうのかもしれない」とあるが、筆者がそう考えるのはなぜか。",
+        "choices": [
+          "写真を撮った人の方が、展示品についてよく覚えていなかったから",
+          "写真を撮ることに夢中になり、展示品を見る時間が短くなったから",
+          "写真を撮るほうが、見て覚えるよりも正確に記録できるから",
+          "文字が生まれたとき、人は物事を覚えなくなったと言われているから"],
+        "answer": 0,
+        "why": "The sentence draws on the museum experiment, in which the group that took photos remembered the exhibits less well. Viewing time and the accuracy of photos are not discussed, and the worry about writing comes later and is presented as mistaken." },
+      { "q": "記憶の一部を外部に預けることについて、筆者はどのように考えているか。",
+        "choices": [
+          "人間の記憶力を衰えさせるので、できるだけ避けるべきだ。",
+          "人が考えることに頭を使えるようにする、人間の知恵の一つだ。",
+          "文字の時代には役に立ったが、写真の時代にはかえって害になる。",
+          "記録の手段が手軽になった今では、もはや必要のないことだ。"],
+        "answer": 1,
+        "why": "The third paragraph says entrusting records to writing let people turn their limited mental capacity from remembering to thinking, and calls it a kind of human wisdom. The writer says lamenting this would be hasty, so choices 1, 3 and 4 go against the text." },
+      { "q": "「それ」とは何を指しているか。",
+        "choices": [
+          "スマートフォンに保存された数千枚の写真全体",
+          "撮った瞬間の体験を思い出させてくれる写真",
+          "誰かに見せるために撮った写真",
+          "撮った後、一度も見返されることのない写真"],
+        "answer": 3,
+        "why": "それ refers back to the photo that finishes its job the moment it is taken and is never seen by anyone afterwards. It is not the whole collection, and photos that bring back the experience are what the writer hopes for." },
+      { "q": "この文章で筆者が最も言いたいことは何か。",
+        "choices": [
+          "体験を大切にするためには、写真を撮る回数を減らすべきだ。",
+          "フィルムの時代のように、一枚一枚よく考えてから写真を撮るべきだ。",
+          "記録を見返して記憶と結びつけることで、体験を自分のものにすべきだ。",
+          "記録に頼らず、自分の目でしっかり見て覚えるようにすべきだ。"],
+        "answer": 2,
+        "why": "The conclusion says the task is not to record less but to rethink how we use records, e.g. picking a photo and talking about it so the record reconnects with memory. Choice 1 is explicitly rejected (記録を減らすことではなく), the film era is an illustration, and the writer defends external records." }
+    ] },
+
+  { "id": "n1-r-integrated-01", "type": "integrated",
+    "texts": [
+      { "label": "A", "body": "　夏休みの宿題として読書感想文を課すことには、疑問を感じる。子どもたちの多くは、感想文を書くことを目的に本を選び、読んでいる間も「何を書けばいいか」ばかりを気にしている。これでは、本の世界に没頭する楽しさを味わうことは難しい。しかも、出来上がった感想文は、「主人公の勇気に感動した」「自分も見習いたい」といった、大人が喜びそうな型にはまったものになりがちだ。読書の楽しさを知る前に、読書は面倒な作業だという印象を植え付けてしまっては元も子もない。本好きの子どもを育てたいのであれば、まずは自由に読ませることから始めるべきではないか。" },
+      { "label": "B", "body": "　読書感想文は子どもを本嫌いにする、という批判をよく耳にする。確かに、書き方を教えずに、ただ「感想を書きなさい」と求めるだけでは、子どもが途方に暮れるのも無理はない。しかし、本を読んで感じたことを言葉にしようとする過程で、子どもは自分が何に心を動かされたのかに初めて気づくものだ。漠然とした「面白かった」を、なぜ面白かったのかまで掘り下げることは、読書を一段深い体験にしてくれる。問題は感想文という課題そのものではなく、その指導の仕方にある。あらすじのまとめ方や心に残った場面の選び方などを丁寧に教えれば、感想文は子どもにとって、読書を味わい直す貴重な機会となるはずだ。" }
+    ],
+    "questions": [
+      { "q": "AとBのどちらの文章でも触れられていることは何か。",
+        "choices": [
+          "読書感想文が、子どもの文章を書く力を伸ばすこと",
+          "読書感想文が、子どもにとって負担や苦手意識につながりうること",
+          "読書感想文の書き方を、学校で丁寧に教えるべきであること",
+          "読書感想文が、大人の好む型にはまったものになりがちなこと"],
+        "answer": 1,
+        "why": "A says the task makes reading feel like a chore; B grants that children are at a loss when told only to write and mentions the criticism that it makes them dislike books. Teaching the method is only in B, the stereotyped essays only in A, and neither discusses writing skill." },
+      { "q": "読書感想文を宿題にすることについて、AとBはどのような立場をとっているか。",
+        "choices": [
+          "AもBも、宿題にすることに反対している。",
+          "AもBも、条件付きで宿題にすることに賛成している。",
+          "Aは指導の仕方を改めれば意義があると考え、Bは宿題にすることに否定的である。",
+          "Aは宿題にすることに否定的で、Bは指導の仕方を改めれば意義があると考えている。"],
+        "answer": 3,
+        "why": "A questions the assignment and wants children to read freely; B says the problem is how it is taught, not the task itself. Choice 3 swaps the two writers." },
+      { "q": "子どもと本との関わりについて、AとBはどのように述べているか。",
+        "choices": [
+          "Aは本の世界に没頭する経験を重視し、Bは感じたことを言葉にすることで読書が深まると述べている。",
+          "Aは多くの本を読むことを重視し、Bは一冊の本を丁寧に読み返すことを重視している。",
+          "Aは子どもが自分で本を選ぶべきだと述べ、Bは大人が本を選ぶべきだと述べている。",
+          "Aは読書の楽しさは教えられないと述べ、Bは書き方を教えれば本好きになると述べている。"],
+        "answer": 0,
+        "why": "A values losing oneself in a book; B says putting feelings into words deepens the reading experience. Neither compares the number of books or who should choose them, and B does not promise that teaching makes children love books." }
+    ] },
+
+  { "id": "n1-r-thematic-01", "type": "thematic",
+    "texts": [{ "body": "　大学の研究に対して、「それは何の役に立つのか」と問われる場面が増えている。限られた公的資金を使う以上、成果を社会に説明する責任があるのは当然だ。しかし、この問いが研究の価値を測る唯一の物差しになりつつあることに、私は強い危惧を覚える。\n　そもそも、「役に立つ」とは、誰にとって、いつの時点での話なのか。今日、私たちの生活を支えている技術の多くは、それが生まれた当初、何の役に立つのか誰にも分からなかった研究に由来している。電気の性質を調べていた科学者たちは、のちに世界中の家庭に明かりがともる日を思い描いていたわけではない。彼らを突き動かしていたのは、目の前の現象を理解したいという純粋な関心であった。研究の価値が明らかになるのは、多くの場合、何十年も後になってからなのである。\n　にもかかわらず、研究費の配分において、数年以内に実用化が見込めるかどうかが重視されるようになると、研究者は成果の予測しやすいテーマを選ぶようになる。それは一見、合理的な判断に見える。だが、予測できる成果しか目指さない研究から、予測を超える発見は生まれようがない。__目先の有用性を追い求めることが、かえって将来の有用性の芽を摘むことになる__のである。\n　誤解のないように言っておけば、私は応用研究を軽んじているのではない。社会の課題に直接応える研究は、今後も欠かせない。問題は、すべての研究を同じ物差しで測ろうとすることにある。すぐに役立つ研究と、役立つかどうか分からない研究とは、異なる時間の尺度の上にある。前者を評価する基準で後者を裁けば、後者が切り捨てられるのは目に見えている。\n　では、すぐには役立たない研究をどう支えればよいのか。必要なのは、研究者が説明責任を放棄することではなく、社会の側が「役に立つ」の意味を広く捉え直すことだろう。人間がどこから来たのかを知ること、宇宙の果てに思いを巡らすこと、遠い昔の人々が残した言葉を読み解くこと。こうした営みは、直接には何も生み出さないかもしれない。しかし、__それら__は私たちの世界の見方を豊かにし、ひいては思いもよらない形で社会を変えていく力を秘めている。\n　「何の役に立つのか」という問いに、すぐには答えられない研究がある。その答えの出なさを許容できるかどうかに、社会の成熟の度合いが表れるのではないだろうか。" }],
+    "questions": [
+      { "q": "電気の性質を調べていた科学者たちの例は、どのようなことを示すために挙げられているか。",
+        "choices": [
+          "研究者は、社会の役に立つことを目指して研究すべきだということ",
+          "研究の価値は、多くの場合、長い時間がたってから明らかになるということ",
+          "純粋な関心から始めた研究は、必ず社会の役に立つということ",
+          "研究者には、研究の成果を社会に説明する責任があるということ"],
+        "answer": 1,
+        "why": "The example leads straight to the paragraph's conclusion: a study's value usually becomes clear only decades later. The scientists were driven by curiosity, not usefulness, and the writer never says curiosity-driven research always pays off." },
+      { "q": "「目先の有用性を追い求めることが、かえって将来の有用性の芽を摘むことになる」とあるが、なぜか。",
+        "choices": [
+          "実用化を急ぐあまり、研究の質が下がってしまうから",
+          "応用研究に研究費が集中し、研究者の数が減ってしまうから",
+          "研究成果を社会に説明することに追われ、研究が進まなくなるから",
+          "研究者が成果を予測しやすいテーマばかりを選び、予想を超える発見が生まれなくなるから"],
+        "answer": 3,
+        "why": "The paragraph explains that funding for near-term results makes researchers pick predictable topics, and predictable research cannot produce unpredictable discoveries. Quality, the number of researchers and time spent explaining are not discussed." },
+      { "q": "「それら」とは何を指しているか。",
+        "choices": [
+          "社会の課題に直接応える研究",
+          "数年以内に実用化が見込める研究",
+          "人間の起源や宇宙、古い言葉などを探る営み",
+          "研究者が社会に対して果たす説明責任"],
+        "answer": 2,
+        "why": "それら points back to こうした営み: knowing where humans came from, thinking about the edge of the universe and deciphering ancient words. The other choices are mentioned elsewhere in the text, but they are not the activities that 'may produce nothing directly' yet enrich our view of the world." },
+      { "q": "この文章で筆者が最も言いたいことは何か。",
+        "choices": [
+          "すぐには役立たない研究の価値も認められるよう、社会が「役に立つ」の捉え方を広げるべきだ。",
+          "研究者は、すぐに役立つかどうかを考えずに、自由に研究を進めるべきだ。",
+          "研究費は、応用研究よりも基礎的な研究に優先して配分すべきだ。",
+          "研究者は、自分の研究の有用性を、社会にもっと分かりやすく説明すべきだ。"],
+        "answer": 0,
+        "why": "The writer's claim is that society should broaden what it means by 'useful' so that research without quick returns is valued, a sign of a mature society. The writer explicitly does not want researchers to drop accountability, does not belittle applied research, and does not ask for funding priority." }
+    ] },
+
+  { "id": "n1-r-info-01", "type": "info",
+    "texts": [{ "title": "みどり市　住宅省エネルギー改修補助金のご案内", "body": "　みどり市では、地球温暖化対策の一環として、住宅の省エネルギー改修工事にかかる費用の一部を補助します。\n\n■対象となる方（次のすべてに当てはまる方）\n・市内に住宅を所有し、その住宅に自ら住んでいる方\n　（賃貸用の住宅は対象外です）\n・市税を滞納していない方\n・過去にこの補助金の交付を受けたことがない方\n\n■対象となる工事と補助額\n　工事の種類　　　　　　　　補助額　　　　　　　上限\n　Ａ　窓の断熱改修　　　　　工事費の3分の1　　15万円\n　Ｂ　外壁・屋根の断熱改修　工事費の3分の1　　30万円\n　Ｃ　高効率給湯器の設置　　定額　　　　　　　 5万円\n　Ｄ　太陽光発電設備の設置　定額　　　　　　　10万円\n　※Ｄは、ＡまたはＢと同時に行う場合に限り対象となります。\n　※複数の工事を行う場合、補助額は合計40万円が上限です。\n　※市内に事業所のある施工業者が行う工事に限ります。\n\n■申請期間\n　4月1日～翌年1月31日\n　（予算の上限に達した時点で受け付けを終了します）\n\n■申請の流れ\n　①工事の契約前に、交付申請書に見積書と工事予定箇所の写真を添えて、環境政策課に提出してください。\n　②市から交付決定通知書が届いてから、工事の契約・着工をしてください。交付決定前に契約・着工した工事は対象になりません。\n　③工事が完了したら、30日以内に、完了報告書に領収書の写しと工事後の写真を添えて提出してください（2月28日必着）。\n　④報告内容の確認後、補助金を指定の口座に振り込みます。\n\n■お問い合わせ\n　みどり市役所　環境政策課（本庁舎3階）\n　受付時間　平日8時30分～17時15分" }],
+    "questions": [
+      { "q": "みどり市内に自宅を所有して住んでいる森さんは、市税の滞納はなく、これまでこの補助金を受けたこともない。森さんは、市内の業者に依頼して、窓の断熱改修（工事費60万円）と太陽光発電設備の設置を同時に行いたいと考えている。森さんが受けられる補助金は、最大でいくらか。",
+        "choices": ["15万円", "20万円", "25万円", "30万円"], "answer": 2,
+        "why": "Windows: a third of 600,000 yen is 200,000, but the cap is 150,000. Solar panels qualify because they are done together with A, adding a flat 100,000. 150,000 + 100,000 = 250,000 yen, under the 400,000 total cap; 300,000 forgets the window cap." },
+      { "q": "補助金を受けようとする人が、工事の契約をする前にしなければならないことはどれか。",
+        "choices": [
+          "施工業者と仮契約をして、その契約書を環境政策課に提出する。",
+          "交付申請書を提出し、市から交付決定の通知を受け取る。",
+          "工事予定箇所の写真を撮り、完了報告書と一緒に提出する。",
+          "補助金を振り込む口座を、環境政策課に届け出る。"],
+        "answer": 1,
+        "why": "Steps ① and ② require applying before signing the contract and waiting for the approval notice; work contracted before approval is not covered. The photos of the planned site go with the application, not the completion report, and no contract or bank details are needed beforehand." }
+    ] }
+] }

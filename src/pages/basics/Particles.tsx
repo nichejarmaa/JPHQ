@@ -1,10 +1,12 @@
 // Particle drill: a real Tatoeba sentence with one particle blanked; choose from four.
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { api } from "../../lib/api.ts";
 import { ErrorNote, Loading, cx } from "../../components/ui.tsx";
 import { PARTICLES, type Particle } from "../../../server/basics/particle-list.ts";
 import type { particleQuestion, answerParticle } from "../../../server/basics/particles.ts";
+import { playNative } from "../../components/NativeAudio.tsx";
+import { audioUrl } from "../../../server/audio.ts";
 import { ChoiceGrid, Chips, DrillFrame, NextBar, Segmented, Verdict, useDrillKeys, useListParam, useParam, useSession, useTimer } from "./shared.tsx";
 
 type Question = Awaited<ReturnType<typeof particleQuestion>>;
@@ -25,7 +27,6 @@ export function ParticleDrill() {
   const [result, setResult] = useState<Result | null>(null);
   const session = useSession();
   const timer = useTimer();
-  const audio = useRef<HTMLAudioElement>(null);
   const filter = only.join(",");
 
   const load = useCallback(async () => {
@@ -47,7 +48,7 @@ export function ParticleDrill() {
       session.record(r.correct);
     } catch (e) { setError((e as Error).message); setPicked(null); }
   };
-  const play = () => { if (audio.current) { audio.current.currentTime = 0; void audio.current.play(); } };
+  const play = () => { if (q?.audio) void playNative({ audioId: q.audio.id, author: q.audio.author, license: q.audio.license, url: audioUrl(q.audio.id) }); };
   useDrillKeys({ answered: !!result, next: () => void load(), choose: (i) => { if (q?.choices[i]) void pick(q.choices[i]); }, replay: play });
 
   const filters = (
@@ -83,7 +84,6 @@ export function ParticleDrill() {
             <div className="mt-4 flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-[11px] text-ink-faint">
               {q.audio && (
                 <>
-                  <audio ref={audio} preload="none" src={`https://tatoeba.org/audio/download/${q.audio.id}`} />
                   <button type="button" onClick={play} className="inline-flex items-center gap-1 h-7 px-2 rounded-md border border-line text-xs text-ink-soft hover:bg-paper">
                     ▶ Native recording <kbd>R</kbd>
                   </button>

@@ -1,14 +1,13 @@
 // Reading real words (not SRS): common JMdict words written entirely in katakana (or hiragana N5/N4
 // words), easiest first by Waller JLPT level then Wikipedia frequency. Type the reading in romaji,
-// then see the meaning and hear it — a native recording of a sentence with the word when one exists,
-// else the synthetic voice. Every answer goes to practice_log ('kana_word', key = JMdict id).
+// then see the meaning and hear it — a native recording of the word (Tofugu / WaniKani or Wikimedia Commons) or of a
+// sentence with the word when one exists, else the synthetic voice. Every answer goes to practice_log ('kana_word', key = JMdict id).
 import { useEffect, useRef, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { api, useApi } from "../../lib/api.ts";
 import { speak } from "../../lib/speech.ts";
 import { Button, ErrorNote, Loading, Section, cx } from "../../components/ui.tsx";
-import { PlayButton } from "../../components/Pitch.tsx";
-import { NativeAudio, credit, playNative } from "../../components/NativeAudio.tsx";
+import { NativeAudio, WordVoice, credit, playNative } from "../../components/NativeAudio.tsx";
 import { wordAnswerOk, wordRomaji } from "../../components/kana/logic.ts";
 import type { KanaWord } from "../../components/kana/KanaExamples.tsx";
 
@@ -93,7 +92,8 @@ function WordCard({ word, pos, total, onNext }: { word: KanaWord; pos: number; t
   const expected = wordRomaji(word.text);
   const s = word.sentence;
 
-  const play = () => { if (s) void playNative(s.audio); else speak(word.text); };
+  // The word itself first; a sentence with it when only that is recorded.
+  const play = () => { if (word.audio) void playNative(word.audio); else if (s) void playNative(s.audio); else speak(word.text); };
   const check = () => {
     if (result) return onNext(result);
     const typed = input.current?.value.trim() ?? "";
@@ -133,7 +133,7 @@ function WordCard({ word, pos, total, onNext }: { word: KanaWord; pos: number; t
           <p className="text-2xl font-semibold">{expected}</p>
           <p className="text-lg">{word.gloss}</p>
           <div className="flex flex-wrap items-center justify-center gap-2">
-            <PlayButton text={word.text} />
+            <WordVoice text={word.text} audio={word.audio} />
             <Link to={`/word/${word.id}`} target="_blank" className="text-xs text-ink-faint hover:text-ink">Word page ↗</Link>
           </div>
           {s && (
@@ -146,7 +146,7 @@ function WordCard({ word, pos, total, onNext }: { word: KanaWord; pos: number; t
               </div>
             </div>
           )}
-          {!s && <p className="text-[11px] text-ink-faint">No native recording with this word yet; the play button uses your device's synthetic voice.</p>}
+          {!s && !word.audio && <p className="text-[11px] text-ink-faint">No native recording with this word yet; the play button uses your device's synthetic voice.</p>}
           <Button variant="primary" className="h-10 px-6" onClick={check}>Next <kbd className="!text-white/70 !border-white/30 ml-1">Enter</kbd></Button>
         </div>
       ) : (

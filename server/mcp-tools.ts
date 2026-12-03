@@ -229,7 +229,7 @@ export function tools(db: DB) {
 
     get_jlpt_readiness: tool({
       title: "Get JLPT readiness",
-      description: "Readiness for one JLPT level from several separate signals (word-list coverage, reading retention, kanji meaning coverage, practice accuracy by section, timed vs untimed, grammar studied), each with its evidence, and a qualitative band. Not an official scaled score; reading comprehension and listening are not measured.",
+      description: "Readiness for one JLPT level from several separate signals (word-list coverage, reading retention, kanji meaning coverage, practice accuracy by section, timed vs untimed, grammar studied), each with its evidence, and a qualitative band. Includes reading and listening practice (original items and official workbook tests) and the latest full-test estimate. Not an official scaled score.",
       input: { level: z.number().int().min(1).max(5) },
       handler: ({ level }) => readiness(db, level),
     }),

@@ -38,5 +38,5 @@ await build({
   external: ["@open-spaced-repetition/binding"],
 });
 
-for (const f of ["preload.cjs", "setup.html", "icon.png", "tray.png"]) cpSync(join(root, "electron", f), join(out, f));
+for (const f of ["preload.cjs", "app-preload.cjs", "setup.html", "icon.png", "tray.png"]) cpSync(join(root, "electron", f), join(out, f));
 console.log(`desktop bundles in ${out}`);

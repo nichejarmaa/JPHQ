@@ -25,8 +25,9 @@ export function PracticeHome() {
       <div className="grid gap-4 lg:grid-cols-2 [&>*]:min-w-0">
         <StartForm level={level} />
         <ReadinessPanel level={level} />
+        <MockPanel level={level} />
+        <OfficialPanel level={level} />
         <History />
-        <NotCovered />
       </div>
     </Page>
   );
@@ -157,7 +158,7 @@ function History() {
               <Link to={t.finishedAt ? `/practice/test/${t.id}/results` : `/practice/test/${t.id}`} className="flex items-center gap-3 py-2 hover:text-accent">
                 <span className="text-sm font-semibold w-8">N{t.level}</span>
                 <span className="flex-1 min-w-0">
-                  <span className="block text-[13px] truncate">{t.sections.map((s) => sectionInfo(s).label).join(" · ")}</span>
+                  <span className="block text-[13px] truncate">{(t.sections as string[])[0] === "mock" ? "Mock exam" : (t.sections as string[])[0]?.startsWith("official-") ? `Official workbook (${(t.sections as string[])[0].slice(9)})` : t.sections.map((s) => sectionInfo(s).label).join(" · ")}</span>
                   <span className="block text-[11px] text-ink-faint">
                     {new Date(t.startedAt).toLocaleString(undefined, { dateStyle: "medium", timeStyle: "short" })} · {t.count} questions
                     {t.timeLimit ? ` · timed ${Math.round(t.timeLimit / 60)} min` : " · untimed"}
@@ -175,18 +176,72 @@ function History() {
   );
 }
 
-function NotCovered() {
+// Full mock exam in the official structure (server/jlptMock.ts).
+function MockPanel({ level }: { level: number }) {
+  const nav = useNavigate();
+  const { data: m } = useApi<{ sections: { key: string; jp: string; label: string; minutes: number; mondai: { count: number }[] }[]; pass: number }>(`/jlpt/mock/${level}`);
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const start = async () => {
+    setBusy(true);
+    try { nav(`/practice/test/${(await api<TestView>("/jlpt/mock", { body: { level } })).id}`); }
+    catch (e) { setError((e as Error).message); setBusy(false); }
+  };
   return (
-    <Section title="Not covered here">
+    <Section title={`N${level} mock exam`}>
+      <p className="text-[13px] text-ink-soft mb-2">
+        The whole test in the current official structure: the same sections and times, the same question types (問題) in the same order
+        with about the same number of questions, and a score estimate against the official pass mark and sectional minimums.
+      </p>
+      {m && (
+        <ul className="text-sm mb-3 divide-y divide-line border-y border-line">
+          {m.sections.map((s) => (
+            <li key={s.key} className="flex items-center gap-3 py-1.5">
+              <span lang="ja" className="jp flex-1 min-w-0">{s.jp}</span>
+              <span className="text-ink-soft tabular-nums text-[12px]">{s.mondai.reduce((n, x) => n + x.count, 0)} q · {s.minutes} min</span>
+            </li>
+          ))}
+        </ul>
+      )}
+      <p className="text-[12px] text-ink-faint mb-3">
+        Questions are Japanese HQ originals, not from an official test: vocabulary and grammar questions are generated from the dictionary,
+        Tatoeba and the grammar curriculum; reading, listening and the other question types are AI-drafted items written to the official
+        format. Listening is read by your device's voice.
+      </p>
+      <ErrorNote error={error} />
+      <Button variant="primary" className="h-9 px-4" disabled={busy} onClick={start}>{busy ? "Building…" : "Start mock exam"}</Button>
+    </Section>
+  );
+}
+
+// The official practice workbooks: real questions, opened from jlpt.jp, scored with the official key.
+function OfficialPanel({ level }: { level: number }) {
+  const nav = useNavigate();
+  const [busy, setBusy] = useState<string | null>(null);
+  const [error, setError] = useState<string | null>(null);
+  const start = async (set: "2018" | "2012") => {
+    setBusy(set);
+    try { nav(`/practice/test/${(await api<TestView>("/jlpt/official", { body: { level, set } })).id}`); }
+    catch (e) { setError((e as Error).message); setBusy(null); }
+  };
+  return (
+    <Section title="Official practice workbooks (real JLPT questions)">
       <div className="text-[13px] text-ink-soft space-y-2 leading-relaxed">
         <p>
-          <b className="text-ink">Reading comprehension (読解)</b> and <b className="text-ink">listening (聴解)</b> are not practised here: this app has no
-          authentic exam-style passages or recorded audio, and it will not invent them.
+          The Japan Foundation and JEES publish two free workbooks (公式問題集) of real questions used in past tests, about one full test per level.
+          Take one here: the app opens the question booklet and plays the audio from jlpt.jp, times each paper, and scores your answer sheet with the
+          official answer key. Nothing from the workbooks is stored in the app except the answer numbers.
         </p>
-        <p>
-          Use the official sample questions from the Japan Foundation / JEES for those sections:{" "}
-          <a className="text-accent underline" href={OFFICIAL_SAMPLES} target="_blank" rel="noreferrer">JLPT sample questions (jlpt.jp)</a>.
+        <p className="text-[12px] text-ink-faint">
+          They follow the format before the shorter N4/N5 (2020) and N1 listening (2022) sections, so papers are timed the old way.
+          If jlpt.jp is unavailable (it was closed for maintenance in December 2026), each link has an Internet Archive copy.
         </p>
+      </div>
+      <ErrorNote error={error} />
+      <div className="mt-3 flex flex-wrap gap-2">
+        <Button variant="primary" disabled={!!busy} onClick={() => void start("2018")}>{busy === "2018" ? "Starting…" : `N${level} · 第二集 (2018)`}</Button>
+        <Button disabled={!!busy} onClick={() => void start("2012")}>{busy === "2012" ? "Starting…" : `N${level} · 第一集 (2012)`}</Button>
+        <a className="self-center text-[12px] text-ink-soft underline" href={OFFICIAL_SAMPLES} target="_blank" rel="noreferrer">More official samples (jlpt.jp)</a>
       </div>
     </Section>
   );

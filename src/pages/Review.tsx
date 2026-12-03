@@ -6,10 +6,10 @@ import { interval } from "../lib/format.ts";
 import type { Queue, ReviewCard } from "../lib/types.ts";
 import { Button, ErrorNote, Loading, cx } from "../components/ui.tsx";
 import { DIMENSIONS, RATINGS } from "../../shared/model.ts";
-import { NativeAudio, type NativeAudioInfo } from "../components/NativeAudio.tsx";
+import { NativeAudio, WordVoice, playNative, speakWord, type NativeAudioInfo } from "../components/NativeAudio.tsx";
 import { highlightSpan } from "./Grammar.tsx";
 import { speak, voicesReady } from "../lib/speech.ts";
-import { Pitch, PlayButton, formatKanjiReading, readingInWord } from "../components/Pitch.tsx";
+import { Pitch, formatKanjiReading, readingInWord } from "../components/Pitch.tsx";
 import { KanaReviewCard } from "../components/kana/KanaReviewCard.tsx";
 
 const LEARN_AHEAD_MS = 20 * 60_000;   // short learning steps come back within the session
@@ -140,9 +140,10 @@ function CardView({ card, practice, onGrade }: { card: ReviewCard; practice: boo
   const [voice, setVoice] = useState(true);
   const listenText = card.word?.word.kana[0]?.text ?? card.word?.headword ?? "";
 
-  // Listening cards play the word once on arrival.
+  // Listening cards play the word once on arrival: its native recording if there is one, else the device voice.
   useEffect(() => {
     if (card.dimension !== "vocab_listening") return;
+    if (card.word?.wordAudio) { void playNative(card.word.wordAudio); return; }
     let live = true;
     void voicesReady().then((ok) => { if (!live) return; setVoice(ok); if (ok) speak(listenText); });
     return () => { live = false; };
@@ -171,7 +172,7 @@ function CardView({ card, practice, onGrade }: { card: ReviewCard; practice: boo
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (e.target instanceof HTMLTextAreaElement) return;
-      if ((e.key === "r" || e.key === "R") && !(e.target instanceof HTMLInputElement) && card.word) { e.preventDefault(); speak(listenText); return; }
+      if ((e.key === "r" || e.key === "R") && !(e.target instanceof HTMLInputElement) && card.word) { e.preventDefault(); speakWord(listenText, card.word.wordAudio); return; }
       if (!revealed && (e.key === "Enter" || (e.key === " " && !(e.target instanceof HTMLInputElement)))) { e.preventDefault(); reveal(); return; }
       if (revealed) {
         const r = RATINGS.find((x) => x.key === e.key);
@@ -338,10 +339,10 @@ function Prompt({ card, cloze, voice }: { card: ReviewCard; cloze: ClozeExample;
     case "vocab_listening":
       return (
         <div className="flex flex-col items-center gap-3">
-          <PlayButton big text={w!.word.kana[0]?.text ?? w!.headword} />
+          <WordVoice big text={w!.word.kana[0]?.text ?? w!.headword} audio={w!.wordAudio} />
           <p className="text-sm text-ink-faint">What does this word mean? <kbd>R</kbd> replays</p>
-          <p className="text-[11px] text-ink-faint">Synthetic voice from your device, not a native recording.</p>
-          {!voice && <p className="text-sm text-accent">No Japanese voice is installed on this device. Add one in your system's speech settings; you can still reveal the answer.</p>}
+          {!w!.wordAudio && <p className="text-[11px] text-ink-faint">Synthetic voice from your device, not a native recording.</p>}
+          {!voice && !w!.wordAudio && <p className="text-sm text-accent">No Japanese voice is installed on this device. Add one in your system's speech settings; you can still reveal the answer.</p>}
         </div>
       );
     case "vocab_cloze":
@@ -471,7 +472,7 @@ function Answer({ card, cloze }: { card: ReviewCard; cloze: ClozeExample }) {
           {(card.dimension === "vocab_context" && cloze) && <Big small={w.headword.length > 3}>{w.headword}</Big>}
           <div className="flex flex-wrap items-center justify-center gap-3">
             <p className="jp text-2xl text-reading">{w.word.kana.map((x) => x.text).join("、")}</p>
-            <PlayButton text={w.word.kana[0]?.text ?? w.headword} />
+            <WordVoice text={w.word.kana[0]?.text ?? w.headword} audio={w.wordAudio} />
           </div>
           {card.dimension === "vocab_listening" && w.recordedSentences[0] && (
             <p className="text-center text-sm">
@@ -522,7 +523,7 @@ function Answer({ card, cloze }: { card: ReviewCard; cloze: ClozeExample }) {
           <ul className="jp text-sm text-reading text-center">{g.formation.map((f) => <li key={f}>{f}</li>)}</ul>
           <p className="text-[15px] leading-relaxed">{g.explanation}</p>
           <p className="text-[11px] text-ink-faint text-center">
-            {g.sourceKind === "ai" && <span className="text-m-learning">Explanation AI-drafted · {g.validation}. </span>}
+            {g.sourceKind === "ai" && <span className="text-m-learning">Explanation AI-drafted · {g.check?.status === "reviewed" ? "checked by you" : g.check?.status === "flagged" ? `flagged by you: ${g.check.note || "no note"}` : "not checked yet"}. </span>}
             {g.example && <a className="hover:text-ink" href={`https://tatoeba.org/en/sentences/show/${g.example.id}`} target="_blank" rel="noreferrer">Example: Tatoeba #{g.example.id}</a>}
           </p>
           {g.notes && <p className="text-sm whitespace-pre-wrap rounded-md bg-paper p-2">{g.notes}</p>}

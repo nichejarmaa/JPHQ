@@ -2,7 +2,8 @@
 //   node scripts/build-mobile-ref.ts <full reference.db> <output reference-mobile.db> [--gzip]
 // The full file is only read. Kept: every kanji (with stroke order for the common ones), dictionary
 // entries that are common, JLPT-listed, frequency-ranked or used in an example sentence (with their
-// forms, glosses, kanji links and pitch), all sentences, their recordings and the grammar. The
+// forms, glosses, kanji links and pitch), all sentences, their recordings, the word recordings of
+// the kept entries and the grammar. The
 // release workflow (.github/workflows/release-data.yml) gzips it and describes it in reference.json;
 // --gzip writes <output>.gz too, for local testing.
 import { DatabaseSync } from "node:sqlite";
@@ -73,6 +74,13 @@ db.exec(`
   INSERT INTO grammar_points SELECT * FROM src.grammar_points;
   INSERT INTO grammar_examples SELECT * FROM src.grammar_examples;
 `);
+// Word recordings (streamed from Wikimedia Commons and GitHub; only names and credits are stored).
+// Reference files built before them have no such table, or an earlier shape of it: then none.
+if (db.prepare("SELECT 1 FROM pragma_table_info('word_audio', 'src') WHERE name = 'audio_key'").get()) {
+  db.exec(`INSERT INTO word_audio (entry_id, reading, audio_key, file, url, page, speaker, license, source, text)
+    SELECT a.entry_id, a.reading, a.audio_key, a.file, a.url, a.page, a.speaker, a.license, a.source, a.text
+    FROM src.word_audio a JOIN keep_entry k ON k.id = a.entry_id`);
+}
 // Older single-file extractions lack the build stamp the phone compares; give them one.
 const ins = db.prepare("INSERT OR IGNORE INTO ref_meta (key, value) VALUES (?, ?)");
 ins.run("schema_version", String(REFERENCE_SCHEMA_VERSION));
@@ -91,6 +99,7 @@ const counts = {
   entries: `${count("SELECT count(*) n FROM dict_entries")} of ${count("SELECT count(*) n FROM src.dict_entries")}`,
   sentences: count("SELECT count(*) n FROM sentences"),
   recordings: count("SELECT count(*) n FROM sentence_audio"),
+  wordRecordings: count("SELECT count(*) n FROM word_audio"),
   grammar: count("SELECT count(*) n FROM grammar_points"),
 };
 db.exec("DETACH DATABASE src");

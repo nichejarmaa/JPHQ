@@ -106,4 +106,20 @@ describe("the API on wasm SQLite", () => {
     expect(s.json.results?.[0]?.id ?? s.json[0]?.id).toBe(1193910);
     expect((await call(app, "GET", "/kanji/%E7%81%AB")).json.literal).toBe("火");
   });
+
+  it("serves word recordings, and none from a reference file built before they existed", async () => {
+    const db = wasmFixture();
+    db.prepare(`INSERT INTO word_audio (entry_id, reading, audio_key, file, url, page, speaker, license, source, text) VALUES (?,?,?,?,?,?,?,?,?,?)`)
+      .run(1193910, "かざん", "w42", "LL-Q5287 (jpn)-X-火山.wav", "https://upload.wikimedia.org/wikipedia/commons/a/ab/x.wav",
+        "https://commons.wikimedia.org/wiki/File:x.wav", "X", "CC0", "lingualibre", "火山");
+    const w = await call(api(db), "GET", "/words/1193910");
+    expect(w.json.wordAudio).toMatchObject({ key: "w42", speaker: "X", license: "CC0", source: "lingualibre" });
+
+    const old = wasmFixture();
+    old.exec("DROP TABLE word_audio");
+    const o = await call(api(old), "GET", "/words/1193910");
+    expect(o.status).toBe(200);
+    expect(o.json.wordAudio).toBeNull();
+    expect((await call(api(old), "GET", "/audio/wanted")).json.words).toEqual([]);
+  });
 });

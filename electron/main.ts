@@ -46,6 +46,11 @@ let server: ServerModule | null = null;
 let updater: Updater | null = null;
 let quitting = false;
 let referenceNote: string | null = null;
+// Study reminders are on (src/lib/reminders.ts): closing the window keeps the app in the tray.
+let keepRunning = false;
+let toldTray = false;
+// Started with Windows for reminders: open in the tray, no window.
+const startHidden = process.argv.includes("--hidden");
 
 if (!app.requestSingleInstanceLock()) {
   app.quit();
@@ -71,8 +76,14 @@ async function main() {
   }
 
   running = await listen();
-  createWindow(running.url);
+  createWindow(running.url, startHidden);
   createTray();
+  ipcMain.on("show-window", showWindow);
+  ipcMain.on("keep-running", (_e, on: boolean) => { keepRunning = on; });
+  ipcMain.handle("start-at-login", (_e, on?: boolean) => {
+    if (typeof on === "boolean" && app.isPackaged) app.setLoginItemSettings({ openAtLogin: on, args: ["--hidden"] });
+    return app.getLoginItemSettings({ args: ["--hidden"] }).openAtLogin;
+  });
   if (app.isPackaged && process.env.JHQ_NO_UPDATES !== "1") updater = startUpdater(refreshTray);
   if (!devReference) void backgroundReferenceUpdate(refPath);
 }
@@ -173,15 +184,15 @@ async function backgroundReferenceUpdate(refPath: string) {
 
 // ---------- Window and tray ----------
 
-function createWindow(url: string) {
+function createWindow(url: string, hidden = false) {
   const state = readState();
   win = new BrowserWindow({
     width: 1280, height: 860, minWidth: 420, minHeight: 500, ...state.bounds,
     title: "Japanese HQ", icon: join(HERE, "icon.png"), backgroundColor: "#1b1a18", show: false,
-    webPreferences: { contextIsolation: true, sandbox: true, spellcheck: false },
+    webPreferences: { preload: join(HERE, "app-preload.cjs"), contextIsolation: true, sandbox: true, spellcheck: false },
   });
-  if (state.maximized) win.maximize();
-  win.once("ready-to-show", () => win?.show());
+  if (state.maximized && !hidden) win.maximize();
+  if (!hidden) win.once("ready-to-show", () => win?.show());
 
   // Links to other sites open in the browser, never inside the app window.
   const own = (u: string) => u.startsWith(`${url}/`) || u === url;
@@ -198,15 +209,19 @@ function createWindow(url: string) {
     });
   }
 
-  // Closing the window quits, except while a study session timer is running: then the app keeps
-  // running in the tray so the session isn't cut short (Quit from the tray ends it).
+  // Closing the window quits, except while a study session timer is running or study reminders are
+  // on: then the app keeps running in the tray (Quit from the tray ends it).
   win.on("close", (e) => {
     if (!win) return;
     saveState({ bounds: win.isMaximized() ? readState().bounds : win.getBounds(), maximized: win.isMaximized() });
-    if (quitting || !sessionRunning()) return;
+    const session = sessionRunning();
+    if (quitting || (!session && !keepRunning)) return;
     e.preventDefault();
     win.hide();
-    tray?.displayBalloon?.({ title: "Japanese HQ", content: "Your study session is still running. Japanese HQ is in the tray.", iconType: "info" });
+    if (!session && toldTray) return; // say it once per run, not on every close
+    toldTray = true;
+    const why = session ? "Your study session is still running." : "Study reminders are on.";
+    tray?.displayBalloon?.({ title: "Japanese HQ", content: `${why} Japanese HQ is in the tray.`, iconType: "info" });
   });
   win.on("closed", () => { win = null; });
   void win.loadURL(url);

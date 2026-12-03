@@ -11,6 +11,10 @@
     "SystemBars": {
       "insetsHandling": "native",
       "initialViewportFitValueHint": "cover"
+    },
+    "LocalNotifications": {
+      "smallIcon": "ic_stat_jhq",
+      "iconColor": "#C8402D"
     }
   }
 }

@@ -1,8 +1,8 @@
 import { useState } from "react";
 import { Link, useParams, useSearchParams } from "react-router-dom";
-import { useApi } from "../lib/api.ts";
+import { api, useApi } from "../lib/api.ts";
 import type { GrammarDetail, GrammarListItem } from "../lib/types.ts";
-import { ErrorNote, Loading, MasteryDot, Page, Section, cx } from "../components/ui.tsx";
+import { Button, ErrorNote, Loading, MasteryDot, Page, Section, cx } from "../components/ui.tsx";
 import { StudyControls } from "../components/StudyControls.tsx";
 import { NativeAudio } from "../components/NativeAudio.tsx";
 
@@ -11,22 +11,30 @@ const LEVELS = [5, 4, 3, 2, 1];
 export function GrammarList() {
   const [params, setParams] = useSearchParams();
   const level = Number(params.get("level") ?? 5);
-  const { data, error } = useApi<GrammarListItem[]>(`/grammar?level=${level}`);
+  const toCheck = params.get("check") === "1";
+  const { data: all, error } = useApi<GrammarListItem[]>(`/grammar?level=${level}`);
+  const data = toCheck ? all?.filter((g) => g.sourceKind === "ai" && g.check?.status !== "reviewed") : all;
+  const checked = all?.filter((g) => g.check?.status === "reviewed").length ?? 0;
+  const flagged = all?.filter((g) => g.check?.status === "flagged").length ?? 0;
   return (
     <Page title="Grammar">
       <div className="flex gap-1 mb-3">
         {LEVELS.map((l) => (
-          <button key={l} onClick={() => setParams({ level: String(l) })}
+          <button key={l} onClick={() => setParams({ level: String(l), ...(toCheck ? { check: "1" } : {}) })}
             className={cx("px-3 h-8 rounded-full text-sm border", l === level ? "border-ink bg-ink text-paper" : "border-line text-ink-soft hover:bg-panel")}>
             N{l}
           </button>
         ))}
+        <label className="ml-auto flex items-center gap-1.5 text-xs text-ink-soft">
+          <input type="checkbox" checked={toCheck} onChange={(e) => setParams({ level: String(level), ...(e.target.checked ? { check: "1" } : {}) })} />
+          Only explanations I haven't checked
+        </label>
       </div>
       <ErrorNote error={error} />
       {!data ? <Loading /> : data.length === 0 ? (
         <p className="text-sm text-ink-faint">No grammar points imported for this level yet. Run <code>npm run import</code> after adding content/grammar files.</p>
       ) : (
-        <Section title={`N${level} · ${data.length} points`}>
+        <Section title={`N${level} · ${data.length} points`} right={<span className="text-[11px] text-ink-faint">{checked} checked by you{flagged ? ` · ${flagged} flagged` : ""}</span>}>
           <ul className="divide-y divide-line">
             {data.map((g) => (
               <li key={g.id}>
@@ -34,14 +42,17 @@ export function GrammarList() {
                   <MasteryDot m={g.mastery} />
                   <span lang="ja" className="jp text-[16px] shrink-0">{g.pattern}</span>
                   <span className="text-[13px] text-ink-soft truncate flex-1 min-w-0">{g.meaning}</span>
+                  {g.check?.status === "reviewed" && <span className="text-[10px] text-m-mature shrink-0" title="You checked this explanation">✓ checked</span>}
+                  {g.check?.status === "flagged" && <span className="text-[10px] text-accent shrink-0" title={g.check.note}>⚑ flagged</span>}
                   <span className="text-[11px] text-ink-faint shrink-0 tabular-nums" title="Real example sentences found">{g.examples} ex.</span>
                 </Link>
               </li>
             ))}
           </ul>
           <p className="mt-3 text-[11px] text-ink-faint">
-            Levels follow common community lists (no official JLPT grammar lists exist). Explanations were drafted with AI and are marked
-            unreviewed; every example sentence is a real sentence from Tatoeba.
+            Levels follow common community lists (no official JLPT grammar lists exist). Explanations were drafted with AI; open one to
+            mark it checked once you've compared it with a grammar reference, or flag what's wrong. Every example sentence is a real
+            sentence from Tatoeba.
           </p>
         </Section>
       )}
@@ -73,11 +84,7 @@ export function GrammarPage() {
             </div>
             <p className="leading-relaxed">{g.explanation}</p>
             {g.register && <p className="text-sm text-ink-soft"><b className="font-medium text-ink">Register:</b> {g.register}</p>}
-            {g.sourceKind === "ai" && (
-              <p className="text-xs rounded-md bg-m-learning/15 px-2.5 py-1.5">
-                Explanation drafted with AI and not yet reviewed ({g.validation}). Check it against a grammar reference if something looks off.
-              </p>
-            )}
+            {g.sourceKind === "ai" && <AiCheck g={g} onChange={reload} />}
           </div>
 
           {g.mistakes && g.mistakes.length > 0 && (
@@ -157,4 +164,49 @@ export function highlight(text: string, re: RegExp | null) {
   const m = re?.exec(text);
   if (!m || !m[0]) return text;
   return <>{text.slice(0, m.index)}<mark className="bg-accent-soft text-ink rounded-sm">{m[0]}</mark>{text.slice(m.index + m[0].length)}</>;
+}
+
+// The AI-draft label, and your own check of the explanation against a grammar reference.
+function AiCheck({ g, onChange }: { g: GrammarDetail; onChange: () => void }) {
+  const [flagging, setFlagging] = useState(false);
+  const [note, setNote] = useState(g.check?.note ?? "");
+  const [error, setError] = useState<string | null>(null);
+  const set = async (status: "reviewed" | "flagged" | "unreviewed") => {
+    setError(null);
+    try {
+      await api(`/grammar/${encodeURIComponent(g.id)}/check`, { body: { status, note } });
+      setFlagging(false);
+      onChange();
+    } catch (e) { setError((e as Error).message); }
+  };
+  const lookup = `https://www.google.com/search?q=${encodeURIComponent(`${g.pattern} 文法 意味 使い方`)}`;
+  const when = g.check ? new Date(g.check.at).toLocaleDateString() : "";
+  return (
+    <div className={cx("text-xs rounded-md px-2.5 py-2 space-y-2", g.check?.status === "reviewed" ? "bg-m-mature/10" : g.check?.status === "flagged" ? "bg-accent/10" : "bg-m-learning/15")}>
+      {g.check?.status === "reviewed" ? (
+        <p>Explanation drafted with AI. <b className="font-medium">You checked it against a reference on {when}.</b></p>
+      ) : g.check?.status === "flagged" ? (
+        <p>Explanation drafted with AI. <b className="font-medium">You flagged it on {when}:</b> {g.check.note || "no note"}</p>
+      ) : (
+        <p>Explanation drafted with AI and not yet checked. Compare it with a grammar reference (<a className="underline" href={lookup} target="_blank" rel="noreferrer">look it up</a>), then mark it.</p>
+      )}
+      {flagging ? (
+        <div className="space-y-1.5">
+          <textarea value={note} onChange={(e) => setNote(e.target.value)} rows={2} placeholder="What's wrong or missing? (kept with the point, shown to you here)"
+            className="w-full rounded-md border border-line bg-panel px-2 py-1 text-[13px]" />
+          <div className="flex gap-2">
+            <Button variant="primary" onClick={() => void set("flagged")}>Save flag</Button>
+            <Button onClick={() => setFlagging(false)}>Cancel</Button>
+          </div>
+        </div>
+      ) : (
+        <div className="flex flex-wrap gap-2">
+          {g.check?.status !== "reviewed" && <Button onClick={() => void set("reviewed")}>✓ I checked it: it's right</Button>}
+          {g.check?.status !== "flagged" && <Button onClick={() => setFlagging(true)}>⚑ Something's wrong</Button>}
+          {g.check && <Button onClick={() => void set("unreviewed")}>Undo</Button>}
+        </div>
+      )}
+      {error && <p className="text-accent">{error}</p>}
+    </div>
+  );
 }

@@ -8,8 +8,11 @@ import { HttpError } from "./srs.ts";
 import { isKanji } from "./import/components.ts";
 import { align, candidateReadings } from "./import/align.ts";
 import type { JmdictWord, KanjiData } from "../shared/model.ts";
+import { MOCK, MOCK_DISCLAIMER, type Scoring } from "./jlptMock.ts";
+import { OFFICIAL_INDEX, OFFICIAL_SETS, officialFiles, officialPapers, type OfficialSet } from "./jlptOfficial.ts";
+import { CONTENT_LABEL, TYPES, VOICE_LABEL, contentItems, typeInfo, type Item, type Line, type Part as ContentPart } from "./jlptContent.ts";
 
-export const SECTIONS = ["kanji_reading", "orthography", "context", "grammar"] as const;
+export const SECTIONS = ["kanji_reading", "orthography", "context", "grammar", "language", "reading", "listening"] as const;
 export type Section = (typeof SECTIONS)[number];
 
 export const SECTION_INFO: Record<Section, { jp: string; label: string; instruction: string; experimental?: boolean }> = {
@@ -17,6 +20,9 @@ export const SECTION_INFO: Record<Section, { jp: string; label: string; instruct
   orthography: { jp: "表記", label: "Orthography", instruction: "下線のことばを漢字で書くと、どれがいちばんよいですか。 Choose the kanji spelling of the underlined word." },
   context: { jp: "文脈規定", label: "Word in context", instruction: "（　　）に入るいちばんよいことばを選んでください。 Choose the word that best fills the blank." },
   grammar: { jp: "文法形式の判断", label: "Grammar form", instruction: "（　　）に入るいちばんよいものを選んでください。 Choose the grammar form that best fills the blank.", experimental: true },
+  language: { jp: "語彙・文法", label: "More vocabulary and grammar", instruction: "（　　）に入れるのに最もよいもの、または問いに最もよい答えを、1・2・3・4から一つえらんでください。 Choose the best answer." },
+  reading: { jp: "読解", label: "Reading", instruction: "つぎの文章を読んで、質問に答えてください。答えは、1・2・3・4から最もよいものを一つえらんでください。 Read the text and answer the question." },
+  listening: { jp: "聴解", label: "Listening", instruction: "問題を聞いて、1から4（または1から3）の中から、最もよいものを一つえらんでください。 Listen and choose the best answer." },
 };
 
 export const DISCLAIMER =
@@ -33,8 +39,17 @@ export interface Explain {
   meaning?: string;
   grammarSourceKind?: string;
   sentence?: { id: number; jp: string; en: string | null; url: string };
+  why?: string;                 // original items: why the answer is right
+  typeJp?: string;              // original items: the question type (問題), e.g. 言い換え類義
   choiceNotes: (string | null)[];
   source: string;
+}
+// Reading and 文章の文法: the text(s) the question is about. Listening: the script the device reads aloud.
+export interface Passage { itemId: string; type: string; typeJp: string; texts: NonNullable<Item["texts"]> }
+export interface Listen {
+  itemId: string; type: string; typeJp: string; scene: string | null; intro: Line[]; lines: Line[];
+  spokenChoices: boolean; voice: string;
+  questions: string[];   // every question of the talk: all are read after it (統合理解 has two)
 }
 export interface Question {
   id: string;
@@ -43,8 +58,12 @@ export interface Question {
   parts: Part[];
   choices: string[];
   answer: number;
-  ref: { kind: "vocab"; id: number } | { kind: "grammar"; id: string };
+  ref: { kind: "vocab"; id: number } | { kind: "grammar"; id: string } | { kind: "content"; id: string };
   explain: Explain;
+  passage?: Passage;
+  listen?: Listen;
+  typeJp?: string;    // original items: the question type (問題)
+  scoring?: Scoring;  // mock exams: the official scoring section the question counts toward
 }
 interface Answer { choice: number; ms: number; at: number }
 
@@ -580,7 +599,7 @@ function weights(db: DB): Map<number, number> {
   return out;
 }
 
-function orderedTargets(db: DB, level: number, r: Rand, weakFirst: boolean) {
+export function orderedTargets(db: DB, level: number, r: Rand, weakFirst: boolean) {
   const ids = (db.prepare(`SELECT id FROM dict_entries WHERE jlpt = ? ORDER BY id`).all(level) as { id: number }[]).map((x) => x.id);
   const w = weakFirst ? weights(db) : new Map<number, number>();
   // Weighted shuffle (Efraimidis–Spirakis): deterministic for a seed.
@@ -600,38 +619,99 @@ export function buildQuestions(db: DB, o: BuildOptions): { questions: Question[]
   const out: Gen[] = [];
   for (const s of sections) {
     const want = per.get(s) ?? 0;
-    if (!want) continue;
-    const got: Gen[] = [];
-    if (s === "grammar") {
-      const points = grammarPoints(db, o.level);
-      const usable = points.filter((p) => p.examples.length);
-      for (const g of shuffle(r, usable)) {
-        if (got.length >= want) break;
-        const q = genGrammar(ctx, g, points);
-        if (q) got.push(q);
-      }
-      if (got.length < want) notes.push(usable.length
-        ? `Grammar: only ${got.length} of ${want} questions could be built from the N${o.level} grammar points that have matched example sentences.`
-        : `Grammar: no N${o.level} grammar points with example sentences are available yet, so this section was skipped.`);
-    } else {
-      const gen = s === "kanji_reading" ? genKanjiReading : s === "orthography" ? genOrthography : genContext;
-      for (let i = 0; i < targets.length && got.length < want; i += 50) {
-        const batch = loadWords(db, targets.slice(i, i + 50).filter((id) => !ctx.used.has(id)));
-        for (const id of targets.slice(i, i + 50)) {
-          const x = batch.get(id);
-          if (!x || ctx.used.has(id) || got.length >= want) continue;
-          const q = gen(ctx, x);
-          if (q) { got.push(q); ctx.used.add(id); }
-        }
-      }
-      if (got.length < want) notes.push(`${SECTION_INFO[s].label}: only ${got.length} of ${want} questions could be built for N${o.level}.`);
-    }
-    out.push(...got);
+    if (want) out.push(...sectionQuestions(ctx, targets, s, want, notes));
   }
   return {
     seed, notes,
     questions: out.map((q, i) => ({ ...q, id: `q${i + 1}`, instruction: SECTION_INFO[q.section].instruction })),
   };
+}
+
+// `want` questions of one section (one question type of original items when `type` is given).
+export function sectionQuestions(ctx: GenContext, targets: number[], s: Section, want: number, notes: string[], type?: string): Gen[] {
+  const { db, r } = ctx;
+  const o = { level: ctx.level };
+  const got: Gen[] = [];
+  if (s === "reading" || s === "listening" || s === "language") {
+    got.push(...contentQuestions(db, o.level, s, want, r, type));
+    if (got.length < want) notes.push(got.length
+      ? `${SECTION_INFO[s].label}: only ${got.length} of ${want} questions are available for N${o.level} so far.`
+      : `${SECTION_INFO[s].label}: no N${o.level} items yet, so this section was skipped.`);
+  } else if (s === "grammar") {
+    const points = grammarPoints(db, o.level);
+    const usable = points.filter((p) => p.examples.length);
+    for (const g of shuffle(r, usable)) {
+      if (got.length >= want) break;
+      const q = genGrammar(ctx, g, points);
+      if (q) got.push(q);
+    }
+    if (got.length < want) notes.push(usable.length
+      ? `Grammar: only ${got.length} of ${want} questions could be built from the N${o.level} grammar points that have matched example sentences.`
+      : `Grammar: no N${o.level} grammar points with example sentences are available yet, so this section was skipped.`);
+  } else {
+    const gen = s === "kanji_reading" ? genKanjiReading : s === "orthography" ? genOrthography : genContext;
+    for (let i = 0; i < targets.length && got.length < want; i += 50) {
+      const batch = loadWords(db, targets.slice(i, i + 50).filter((id) => !ctx.used.has(id)));
+      for (const id of targets.slice(i, i + 50)) {
+        const x = batch.get(id);
+        if (!x || ctx.used.has(id) || got.length >= want) continue;
+        const q = gen(ctx, x);
+        if (q) { got.push(q); ctx.used.add(id); }
+      }
+    }
+    if (got.length < want) notes.push(`${SECTION_INFO[s].label}: only ${got.length} of ${want} questions could be built for N${o.level}.`);
+  }
+  return got;
+}
+
+// ---------- Reading and listening (original items, server/jlptContent.ts) ----------
+
+// How often each item has appeared in your earlier tests, so new ones come first.
+function contentUse(db: DB): Map<string, number> {
+  const out = new Map<string, number>();
+  for (const t of db.prepare(`SELECT questions FROM practice_tests WHERE questions LIKE '%"content"%'`).all() as { questions: string }[]) {
+    const seen = new Set(json<Stored>(t.questions).items.flatMap((q) => (q.ref.kind === "content" ? [q.ref.id] : [])));
+    for (const id of seen) out.set(id, (out.get(id) ?? 0) + 1);
+  }
+  return out;
+}
+
+// "__word__" in an item's question marks the underlined word.
+export function markup(q: string): Part[] {
+  return q.split(/__(.+?)__/).map((text, i) => (i % 2 ? { text, mark: "underline" as const } : { text })).filter((p) => p.text);
+}
+
+// Whole items (a passage or a talk with all its questions) until `want` questions, least-used
+// first, then in the official order of question types. `type`: only that question type.
+export function contentQuestions(db: DB, level: number, part: ContentPart, want: number, r: Rand, type?: string): Gen[] {
+  const items = contentItems(level, part).filter((it) => !type || it.type === type);
+  const use = contentUse(db);
+  const order = Object.keys(TYPES[part]);
+  const picked: Item[] = [];
+  let n = 0;
+  for (const it of shuffle(r, items).sort((a, b) => (use.get(a.id) ?? 0) - (use.get(b.id) ?? 0))) {
+    if (n >= want) break;
+    if (n && n + it.questions.length > want) continue;
+    picked.push(it);
+    n += it.questions.length;
+  }
+  picked.sort((a, b) => order.indexOf(a.type) - order.indexOf(b.type));
+  return picked.flatMap((it) => it.questions.map((q, i) => {
+    const info = typeInfo(part, it.type);
+    return {
+      section: part,
+      parts: markup(q.q),
+      choices: q.choices,
+      answer: q.answer,
+      ref: { kind: "content" as const, id: `${it.id}#${i + 1}` },
+      explain: { why: q.why, choiceNotes: q.choices.map(() => null), source: part === "listening" ? `${CONTENT_LABEL} ${VOICE_LABEL}` : CONTENT_LABEL, typeJp: info.jp },
+      ...(it.texts?.length ? { passage: { itemId: it.id, type: it.type, typeJp: info.jp, texts: it.texts } } : {}),
+      ...(part === "listening"
+        ? { listen: { itemId: it.id, type: it.type, typeJp: info.jp, scene: it.scene ?? null, intro: it.intro ?? [], lines: it.lines ?? [], spokenChoices: !!q.spokenChoices, voice: VOICE_LABEL, questions: it.questions.map((x) => x.q) } }
+        : {}),
+      typeJp: info.jp,
+    };
+  }));
 }
 
 // ---------- Tests ----------
@@ -640,7 +720,8 @@ interface TestRow {
   id: number; level: number; section: string; started_at: number; finished_at: number | null; time_limit_s: number | null;
   questions: string; answers: string; score: number | null; origin: string;
 }
-interface Stored { seed: number; notes: string[]; items: Question[] }
+interface MockSectionState { key: string; jp: string; label: string; minutes: number; ids: string[]; startedAt: number | null; endedAt: number | null }
+interface Stored { seed: number; notes: string[]; items: Question[]; mock?: { sections: MockSectionState[] }; official?: { set: OfficialSet } }
 
 function row(db: DB, id: number) {
   const t = db.prepare(`SELECT * FROM practice_tests WHERE id = ?`).get(id) as unknown as TestRow | undefined;
@@ -664,7 +745,8 @@ export function createTest(db: DB, o: BuildOptions & { timeLimit?: number | null
 
 // The client never sees answers or explanations until the test is finished.
 export function clientQuestion(q: Question, chosen?: number) {
-  return { id: q.id, section: q.section, instruction: q.instruction, parts: q.parts, choices: q.choices, chosen: chosen ?? null };
+  return { id: q.id, section: q.section, instruction: q.instruction, parts: q.parts, choices: q.choices, chosen: chosen ?? null,
+    ...(q.passage ? { passage: q.passage } : {}), ...(q.listen ? { listen: q.listen } : {}), ...(q.typeJp ? { typeJp: q.typeJp } : {}) };
 }
 
 function sectionScores(qs: Question[], answers: Record<string, Answer>) {
@@ -677,17 +759,132 @@ function sectionScores(qs: Question[], answers: Record<string, Answer>) {
   });
 }
 
-export function getTest(db: DB, id: number) {
+export function getTest(db: DB, id: number, now = Date.now()) {
   const t = row(db, id);
   const stored = json<Stored>(t.questions);
   const answers = json<Record<string, Answer>>(t.answers);
+  const mock = stored.mock && mockView(stored.mock, now);
+  const running = mock?.sections.find((s) => s.state === "running");
   const base = {
     id: t.id, level: t.level, sections: t.section.split(","), startedAt: t.started_at, finishedAt: t.finished_at,
-    timeLimit: t.time_limit_s, deadline: t.time_limit_s ? t.started_at + t.time_limit_s * 1000 : null,
-    notes: stored.notes, disclaimer: DISCLAIMER,
+    timeLimit: t.time_limit_s,
+    deadline: mock ? running?.deadline ?? null : t.time_limit_s ? t.started_at + t.time_limit_s * 1000 : null,
+    notes: stored.notes, disclaimer: stored.official ? OFFICIAL_NOTE : mock ? MOCK_DISCLAIMER : DISCLAIMER, mock,
+    ...(stored.official ? { official: officialView(stored.official.set, t.level) } : {}),
   };
   if (!t.finished_at) return { ...base, questions: stored.items.map((q) => clientQuestion(q, answers[q.id]?.choice)) };
-  return { ...base, ...review(stored.items, answers, t.score) };
+  return { ...base, ...review(stored.items, answers, t.score), ...(mock ? { mockScore: mockScore(t.level, stored.items, answers) } : {}) };
+}
+
+// ---------- Mock exams: the official structure, one timed section after another ----------
+
+function mockView(m: NonNullable<Stored["mock"]>, now: number) {
+  return {
+    sections: m.sections.map((s) => {
+      const deadline = s.startedAt ? s.startedAt + s.minutes * 60_000 : null;
+      const state = s.endedAt || (deadline && now > deadline + GRACE_MS) ? "done" : s.startedAt ? "running" : "waiting";
+      return { key: s.key, jp: s.jp, label: s.label, minutes: s.minutes, ids: s.ids, startedAt: s.startedAt, deadline, state };
+    }),
+  };
+}
+
+export function createMock(db: DB, level: number, o: { now?: number; seed?: number; origin?: string } = {}) {
+  const def = MOCK[level];
+  if (!def) throw new HttpError(400, "level must be 1-5");
+  const seed = o.seed ?? Math.floor(Math.random() * 2 ** 31);
+  const r = rng(seed);
+  const ctx: GenContext = { db, level, r, used: new Set() };
+  const targets = orderedTargets(db, level, r, false); // a mock samples the level, not your weak words
+  const notes: string[] = [];
+  const items: Question[] = [];
+  const sections: MockSectionState[] = def.sections.map((sec) => {
+    const ids: string[] = [];
+    for (const m of sec.mondai) {
+      const s: Section = m.gen ?? m.part!;
+      for (const q of sectionQuestions(ctx, targets, s, m.count, notes, m.type)) {
+        const id = `q${items.length + 1}`;
+        items.push({ ...q, id, instruction: SECTION_INFO[s].instruction, scoring: m.scoring });
+        ids.push(id);
+      }
+    }
+    return { key: sec.key, jp: sec.jp, label: sec.label, minutes: sec.minutes, ids, startedAt: null, endedAt: null };
+  });
+  if (!items.length) throw new HttpError(422, `No questions could be built for an N${level} mock exam. ${notes.join(" ")}`);
+  const now = o.now ?? Date.now();
+  const minutes = def.sections.reduce((s, x) => s + x.minutes, 0);
+  const stored: Stored = { seed, notes, items, mock: { sections } };
+  const res = db.prepare(
+    `INSERT INTO practice_tests (level, section, started_at, time_limit_s, questions, answers, origin) VALUES (?,?,?,?,?,'{}',?)`,
+  ).run(level, "mock", now, minutes * 60, JSON.stringify(stored), o.origin ?? "app");
+  return getTest(db, Number(res.lastInsertRowid), now);
+}
+
+// ---------- Official practice workbooks (server/jlptOfficial.ts) ----------
+// You work from the official booklet (jlpt.jp) and fill in an answer sheet here; each paper is timed
+// like a mock section and scored with the official answer key.
+
+const OFFICIAL_NOTE = "Official JLPT practice workbook questions (Japan Foundation / JEES), opened from jlpt.jp; scored with the official answer key. " +
+  "The score estimate maps raw scores linearly onto the official scale; the real JLPT uses equated scaled scores.";
+
+function officialView(set: OfficialSet, level: number) {
+  return { set, ...OFFICIAL_SETS[set], index: OFFICIAL_INDEX, files: officialFiles(set, level),
+    papers: officialPapers(set, level).map(({ questions: _q, ...p }) => p) };
+}
+
+export function createOfficial(db: DB, set: OfficialSet, level: number, o: { now?: number; origin?: string } = {}) {
+  const papers = officialPapers(set, level);
+  const items: Question[] = [];
+  const sections: MockSectionState[] = papers.map((p) => {
+    const ids = p.questions.map((x) => {
+      const id = `q${items.length + 1}`;
+      const section: Section = x.scoring === "listening" ? "listening" : x.scoring === "reading" ? "reading" : "language";
+      items.push({
+        id, section, instruction: "", parts: [{ text: x.label }], choices: ["1", "2", "3", "4"], answer: x.answer,
+        ref: { kind: "content", id: `official-${set}-n${level}-${p.key}-${x.label}` }, scoring: x.scoring, typeJp: `問題${x.mondai}`,
+        explain: { choiceNotes: [], source: `${OFFICIAL_SETS[set].jp}: official answer key (正答表).` },
+      });
+      return id;
+    });
+    return { key: p.key, jp: p.jp, label: p.label, minutes: p.minutes, ids, startedAt: null, endedAt: null };
+  });
+  const now = o.now ?? Date.now();
+  const stored: Stored = { seed: 0, notes: [], items, mock: { sections }, official: { set } };
+  const res = db.prepare(
+    `INSERT INTO practice_tests (level, section, started_at, time_limit_s, questions, answers, origin) VALUES (?,?,?,?,?,'{}',?)`,
+  ).run(level, `official-${set}`, now, papers.reduce((s, p) => s + p.minutes, 0) * 60, JSON.stringify(stored), o.origin ?? "app");
+  return getTest(db, Number(res.lastInsertRowid), now);
+}
+
+// Starts the next section (after the break between sections) or ends the running one.
+export function mockStep(db: DB, id: number, action: "start" | "end", now = Date.now()) {
+  return tx(db, () => {
+    const t = row(db, id);
+    const stored = json<Stored>(t.questions);
+    if (!stored.mock || t.finished_at) throw new HttpError(409, "Not a mock exam in progress");
+    const view = mockView(stored.mock, now);
+    const i = view.sections.findIndex((s) => s.state !== "done");
+    if (i < 0) return finishTest(db, id, now);
+    const s = stored.mock.sections[i];
+    if (action === "start" && !s.startedAt) s.startedAt = now;
+    if (action === "end" && s.startedAt) s.endedAt = Math.min(now, s.startedAt + s.minutes * 60_000);
+    db.prepare(`UPDATE practice_tests SET questions = ? WHERE id = ?`).run(JSON.stringify(stored), id);
+    if (mockView(stored.mock, now).sections.every((x) => x.state === "done")) return finishTest(db, id, now);
+    return getTest(db, id, now);
+  });
+}
+
+// Raw score per official scoring section, mapped linearly onto that section's official range, with
+// the official sectional minimums and pass mark. Only a rough guide: the JLPT equates scores (IRT).
+export function mockScore(level: number, items: Question[], answers: Record<string, Answer>) {
+  const def = MOCK[level];
+  const sections = def.scoring.map((s) => {
+    const qs = items.filter((q) => q.scoring === s.key);
+    const correct = qs.filter((q) => answers[q.id]?.choice === q.answer).length;
+    const estimate = qs.length ? Math.round((correct / qs.length) * s.max) : null;
+    return { ...s, correct, total: qs.length, estimate, meetsMinimum: estimate != null && estimate >= s.min };
+  });
+  const total = sections.reduce((n, s) => n + (s.estimate ?? 0), 0);
+  return { sections, total, max: def.scoring.reduce((n, s) => n + s.max, 0), pass: def.pass, passed: total >= def.pass && sections.every((s) => s.meetsMinimum) };
 }
 
 function review(items: Question[], answers: Record<string, Answer>, score: number | null) {
@@ -705,10 +902,14 @@ export function answerQuestion(db: DB, id: number, a: { questionId: string; choi
   return tx(db, () => {
     const t = row(db, id);
     if (t.finished_at) throw new HttpError(409, "This test is already finished");
-    if (t.time_limit_s && now > t.started_at + t.time_limit_s * 1000 + GRACE_MS) throw new HttpError(409, "Time is up");
     const stored = json<Stored>(t.questions);
+    if (!stored.mock && t.time_limit_s && now > t.started_at + t.time_limit_s * 1000 + GRACE_MS) throw new HttpError(409, "Time is up");
     const q = stored.items.find((x) => x.id === a.questionId);
     if (!q) throw new HttpError(404, `No question ${a.questionId}`);
+    // Mock exams: only the section that is running, and only within its time (like the real test).
+    if (stored.mock && mockView(stored.mock, now).sections.find((s) => s.ids.includes(q.id))?.state !== "running") {
+      throw new HttpError(409, "This section is not running");
+    }
     if (!(a.choice >= 0 && a.choice < q.choices.length)) throw new HttpError(400, "choice out of range");
     const answers = json<Record<string, Answer>>(t.answers);
     answers[q.id] = { choice: a.choice, ms: Math.max(0, Math.round(a.ms ?? 0)), at: now };
@@ -724,7 +925,7 @@ export function finishTest(db: DB, id: number, now = Date.now()) {
       const stored = json<Stored>(t.questions);
       const answers = json<Record<string, Answer>>(t.answers);
       const correct = stored.items.filter((q) => answers[q.id]?.choice === q.answer).length;
-      const end = t.time_limit_s ? Math.min(now, t.started_at + t.time_limit_s * 1000) : now;
+      const end = t.time_limit_s && !stored.mock ? Math.min(now, t.started_at + t.time_limit_s * 1000) : now;
       db.prepare(`UPDATE practice_tests SET finished_at = ?, score = ? WHERE id = ?`).run(end, correct / stored.items.length, id);
     }
     return getTest(db, id);
@@ -851,6 +1052,23 @@ export function readiness(db: DB, level: number, now = Date.now()) {
     detail: { timed, untimed },
   });
 
+  // 7. The latest full test: an official workbook test or a mock exam, on the official scale.
+  const full = tests.filter((t) => json<Stored>(t.questions).mock).sort((a, b) => b.finished_at! - a.finished_at!)[0];
+  if (full) {
+    const stored = json<Stored>(full.questions);
+    const s = mockScore(level, stored.items, json<Record<string, Answer>>(full.answers));
+    const what = stored.official ? `official workbook test (${OFFICIAL_SETS[stored.official.set].jp})` : "mock exam (original questions)";
+    signals.push({
+      key: "full_test", label: "Latest full test (estimate)", value: s.total / s.max,
+      status: s.passed ? "strong" : s.total >= s.pass * 0.85 ? "ok" : "weak",
+      evidence: `${what}, ${new Date(full.finished_at!).toISOString().slice(0, 10)}: ≈ ${s.total}/${s.max}, pass mark ${s.pass}; ` +
+        s.sections.map((x) => `${x.label} ≈ ${x.estimate ?? "—"}/${x.max} (min ${x.min})`).join(", ") + ". Raw scores mapped linearly: not a JLPT scaled score.",
+    });
+  } else {
+    signals.push({ key: "full_test", label: "Latest full test (estimate)", value: null, status: "no data",
+      evidence: `No finished ${L} mock exam or official workbook test in the last ${WINDOW_DAYS} days.` });
+  }
+
   // 6. Grammar points studied.
   const gram = db.prepare(
     `SELECT count(*) total,
@@ -893,7 +1111,9 @@ export function readiness(db: DB, level: number, now = Date.now()) {
     }
     if (gramCov == null) reasons.push(`Grammar is not measured: no ${L} grammar curriculum is imported.`);
   }
-  reasons.push("Reading comprehension and listening are not measured here (no authentic passages or audio). Use the official sample questions for those.");
+  if (!bySection.find((s) => s.section === "reading")?.n || !bySection.find((s) => s.section === "listening")?.n) {
+    reasons.push("Reading and listening aren't measured yet: take a mock exam, an official workbook test, or a practice test with those sections.");
+  }
 
   return {
     level, band, reasons, signals,

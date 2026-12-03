@@ -5,7 +5,7 @@ import { masteryMap, itemCards, mastery } from "./srs.ts";
 import { kanjiSummaries } from "./kanji.ts";
 import { isKanji } from "./import/components.ts";
 import { lookupUserDicts } from "./routes/userdict.ts";
-import { audioFor } from "./audio.ts";
+import { audioFor, wordAudioFor } from "./audio.ts";
 import { NON_COMPOSITIONAL_TAGS, type JmdictWord, type WordSummary } from "../shared/model.ts";
 
 // The spelling to show and teach. Words JMdict marks "usually written in kana" (uk) on their first
@@ -110,6 +110,8 @@ export function wordDetail(db: DB, id: number, w: JmdictWord, common: boolean) {
     userDefinitions: lookupUserDicts(db, head, w.kana[0]?.text),
     // Native recordings, keyed by Tatoeba sentence id, for the examples above.
     exampleAudio: Object.fromEntries(audioFor(db, w.sense.flatMap((s) => (s.examples ?? []).map((e) => Number(e.source.value))))),
+    // A native recording of the word itself (Wikimedia Commons), of the reading shown first.
+    wordAudio: wordAudioFor(db, id, w.kana[0]?.text),
     // Other real sentences using this word that have a native recording (good for listening).
     recordedSentences: recordedSentences(db, id),
     kanji: kanjiSummaries(db, chars),

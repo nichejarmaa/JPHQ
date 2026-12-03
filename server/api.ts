@@ -11,6 +11,7 @@ import {
 import { kanjiDetail, listKanji, graphFor, recommend } from "./kanji.ts";
 import { search, getWord, wordSummaries, wordDetail } from "./dict.ts";
 import { dashboard } from "./stats.ts";
+import { reminderCounts } from "./reminders.ts";
 import { readerRoutes } from "./routes/reader.ts";
 import { jlptRoutes } from "./routes/jlpt.ts";
 import { studyRoutes } from "./routes/study.ts";
@@ -20,12 +21,14 @@ import { kanaRoutes } from "./routes/kana.ts";
 import { basicsRoutes } from "./routes/basics.ts";
 import { progressRoutes } from "./routes/progress.ts";
 import { syncRoutes } from "./routes/sync.ts";
-import { grammarCardContent, grammarDetail, listGrammar } from "./grammar.ts";
+import { grammarCardContent, grammarDetail, listGrammar, setGrammarCheck } from "./grammar.ts";
 import { studyKanji, studyWord, nextWords, addNextWords, coverage } from "./learn.ts";
 import { getSettings, updateSettings } from "./settings.ts";
 import { exportLearnerData, reviewLogCsv, backup } from "./export.ts";
 import { DIMENSIONS, type Dimension } from "../shared/model.ts";
 import { kanaInfo } from "../shared/kana.ts";
+import { wantedAudio, wantedWordAudio } from "./offlineAudio.ts";
+import { wordAudioForMany } from "./audio.ts";
 
 const dimension = z.enum(Object.keys(DIMENSIONS) as [Dimension, ...Dimension[]]);
 const kind = z.enum(["kanji", "vocab", "grammar", "kana"]);
@@ -38,7 +41,8 @@ const review = z.object({
   mode: z.enum(["scheduled", "practice"]).optional(),
 });
 
-export function api(db: DB, token?: string) {
+// `extend` mounts host-only routes (the desktop's saved recordings) behind the same auth.
+export function api(db: DB, token?: string, extend?: (app: Hono) => void) {
   const app = new Hono();
 
   app.onError((err, c) => {
@@ -62,6 +66,25 @@ export function api(db: DB, token?: string) {
       await next();
     });
   }
+
+  // Native recordings used by what you study, for the opt-in offline download.
+  // ids: Tatoeba recordings of sentences; words: Commons recordings of single words.
+  app.get("/audio/wanted", (c) => c.json({ ids: wantedAudio(db), words: wantedWordAudio(db) }));
+  extend?.(app);
+
+  // Speaking practice (shadowing): how you rated your attempt at a native recording's sentence.
+  app.post("/speaking", async (c) => {
+    const b = z.object({ sentenceId: z.number().int().positive(), ok: z.boolean(), score: z.number().int().min(0).max(100).nullable().optional() }).parse(await c.req.json());
+    db.prepare(`INSERT INTO practice_log (drill, key, correct, answer, expected, ms, at) VALUES ('speaking', ?, ?, ?, NULL, NULL, ?)`)
+      .run(String(b.sentenceId), b.ok ? 1 : 0, b.score == null ? null : `pitch match ${b.score}%`, Date.now());
+    return c.json({ ok: true });
+  });
+
+  // Study reminders: reviews due at each upcoming reminder time (?at=ms,ms,...).
+  app.get("/reminders", (c) => {
+    const at = (c.req.query("at") ?? "").split(",").map(Number).filter((t) => Number.isFinite(t) && t > 0).slice(0, 14);
+    return c.json(reminderCounts(db, at));
+  });
 
   app.get("/dashboard", (c) => {
     const { dueTotal, newAvailable } = queue(db, { limit: 0 });
@@ -187,11 +210,19 @@ export function api(db: DB, token?: string) {
   app.get("/vocab", (c) => {
     const ids = (db.prepare(`SELECT ref FROM items WHERE kind = 'vocab' ORDER BY created_at DESC LIMIT 2000`).all() as { ref: string }[])
       .map((r) => Number(r.ref));
-    return c.json(wordSummaries(db, ids));
+    const words = wordSummaries(db, ids);
+    // Native recordings of the words themselves, for listening practice.
+    const audio = wordAudioForMany(db, words.map((w) => ({ id: w.id, reading: w.reading })));
+    return c.json(words.map((w) => ({ ...w, audio: audio.get(w.id) ?? null })));
   });
 
   // ----- Grammar -----
   app.get("/grammar", (c) => c.json(listGrammar(db, Number(c.req.query("level")) || undefined)));
+  app.post("/grammar/:id/check", async (c) => {
+    const b = z.object({ status: z.enum(["reviewed", "flagged", "unreviewed"]), note: z.string().max(2000).optional() }).parse(await c.req.json());
+    const check = setGrammarCheck(db, c.req.param("id"), b.status, b.note);
+    return check ? c.json(check) : c.json({ error: "No such grammar point" }, 404);
+  });
   app.get("/grammar/:id", (c) => {
     const g = grammarDetail(db, c.req.param("id"));
     return g ? c.json(g) : c.json({ error: "Unknown grammar point" }, 404);

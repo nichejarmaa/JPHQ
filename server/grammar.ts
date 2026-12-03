@@ -22,17 +22,43 @@ export interface GrammarData {
 
 interface Row { id: string; level: number; data: string; source_kind: string; validation: string }
 
+// Your own check of an AI-drafted explanation against a grammar reference: "reviewed" (it's right)
+// or "flagged" (something is wrong, with a note). Stored as settings rows (grammar.check:<id>) so
+// they sync between devices like other settings; the curriculum itself stays as imported and the
+// explanation stays labelled as AI-drafted either way.
+export type CheckStatus = "reviewed" | "flagged" | "unreviewed";
+export interface GrammarCheck { status: CheckStatus; note: string; at: number }
+const CHECK = "grammar.check:";
+
+export function grammarChecks(db: DB): Map<string, GrammarCheck> {
+  const rows = db.prepare(`SELECT key, value FROM settings WHERE key LIKE '${CHECK}%'`).all() as { key: string; value: string }[];
+  const out = new Map<string, GrammarCheck>();
+  for (const r of rows) {
+    const c = json<GrammarCheck>(r.value);
+    if (c.status !== "unreviewed") out.set(r.key.slice(CHECK.length), c);
+  }
+  return out;
+}
+
+export function setGrammarCheck(db: DB, id: string, status: CheckStatus, note = "", now = Date.now()) {
+  if (!db.prepare(`SELECT 1 FROM grammar_points WHERE id = ?`).get(id)) return null;
+  const check: GrammarCheck = { status, note: status === "flagged" ? note.trim() : "", at: now };
+  db.prepare(`INSERT INTO settings (key, value) VALUES (?, ?) ON CONFLICT(key) DO UPDATE SET value = excluded.value`).run(CHECK + id, JSON.stringify(check));
+  return check;
+}
+
 export function listGrammar(db: DB, level?: number) {
   const rows = db.prepare(`SELECT * FROM grammar_points ${level ? "WHERE level = ?" : ""} ORDER BY level DESC, json_extract(data, '$.order'), id`)
     .all(...(level ? [level] : [])) as unknown as Row[];
   const m = masteryMap(db, "grammar", rows.map((r) => r.id));
+  const checks = grammarChecks(db);
   const counts = new Map((db.prepare(`SELECT grammar_id, count(*) n FROM grammar_examples GROUP BY grammar_id`).all() as { grammar_id: string; n: number }[])
     .map((r) => [r.grammar_id, r.n]));
   return rows.map((r) => {
     const d = json<GrammarData>(r.data);
     return {
       id: r.id, level: r.level, pattern: d.pattern, meaning: d.meaning, sourceKind: r.source_kind, validation: r.validation,
-      examples: counts.get(r.id) ?? 0, mastery: m.get(r.id)?.grammar_meaning ?? "none",
+      examples: counts.get(r.id) ?? 0, mastery: m.get(r.id)?.grammar_meaning ?? "none", check: checks.get(r.id) ?? null,
     };
   });
 }
@@ -72,6 +98,7 @@ export function grammarDetail(db: DB, id: string) {
     ...d,
     sourceKind: r.source_kind,
     validation: r.validation,
+    check: grammarChecks(db).get(id) ?? null,
     examples: grammarExamples(db, id),
     related: relatedRows.map((x) => { const g = json<GrammarData>(x.data); return { id: x.id, pattern: g.pattern, meaning: g.meaning }; }),
     cards: itemCards(db, "grammar", id).map((c) => ({ id: c.id, dimension: c.dimension, status: c.status, mastery: mastery(c), dueAt: c.due_at })),
@@ -86,5 +113,5 @@ export function grammarCardContent(db: DB, id: string) {
   const pool = d.examples;
   const example = pool.length ? pool[Math.floor(Math.random() * Math.min(pool.length, 8))] : null;
   return { id, pattern: d.pattern, variants: d.variants ?? [], meaning: d.meaning, formation: d.formation, explanation: d.explanation,
-    match: d.match ?? null, example, sourceKind: d.sourceKind, validation: d.validation, notes: d.notes };
+    match: d.match ?? null, example, sourceKind: d.sourceKind, validation: d.validation, check: d.check, notes: d.notes };
 }

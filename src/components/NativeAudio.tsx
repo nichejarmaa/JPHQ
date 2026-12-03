@@ -1,4 +1,8 @@
 import { useEffect, useRef, useState } from "react";
+import { audioSrc, type AudioKey } from "../lib/offlineAudio.ts";
+import type { WordAudio } from "../../server/audio.ts";
+import { PlayButton } from "./Pitch.tsx";
+import { speak } from "../lib/speech.ts";
 
 export interface NativeAudioInfo {
   audioId: number;
@@ -6,23 +10,38 @@ export interface NativeAudioInfo {
   license: string | null;
   url: string;
 }
+export type { WordAudio };
 
-// Plays a native Tatoeba recording (streamed from tatoeba.org) and credits the speaker.
+// A native recording: of a sentence (Tatoeba) or of a single word (Tofugu / WaniKani or Wikimedia Commons).
+export type Recording = NativeAudioInfo | WordAudio;
+const isWord = (a: Recording): a is WordAudio => "key" in a;
+const keyOf = (a: Recording): AudioKey => (isWord(a) ? a.key : a.audioId);
+
+// Plays a native recording and credits the speaker: the copy saved on this device when there is
+// one (Settings → offline recordings), otherwise streamed from tatoeba.org or upload.wikimedia.org.
 // Imperative helper for keyboard shortcuts and auto-play.
 let current: HTMLAudioElement | null = null;
-export function playNative(a: NativeAudioInfo, rate = 1) {
+export async function playNative(a: Recording, rate = 1) {
   current?.pause();
-  current = new Audio(a.url);
-  current.playbackRate = rate;
-  return current.play().then(() => current!).catch(() => null);
+  if (typeof speechSynthesis !== "undefined") speechSynthesis.cancel(); // never on top of the synthetic voice
+  const el = new Audio(await audioSrc(keyOf(a), a.url));
+  current?.pause(); // another play may have started while the source was looked up
+  current = el;
+  el.playbackRate = rate;
+  return el.play().then(() => el).catch(() => null);
 }
 
-export function credit(a: NativeAudioInfo) {
+export function credit(a: Recording) {
+  if (isWord(a)) {
+    if (a.source === "tofugu") return `Native recording by Tofugu / WaniKani (${a.license})`;
+    const where = a.source === "lingualibre" ? "Lingua Libre" : "Wikimedia Commons";
+    return `Native recording by ${a.speaker ?? "a Wikimedia Commons contributor"} (${where}, ${a.license})`;
+  }
   return `Native recording by ${a.author ?? "a Tatoeba contributor"} (Tatoeba${a.license ? `, ${a.license}` : ", personal use"})`;
 }
 
 export function NativeAudio({ audio, autoPlay = false, rate = 1, className = "", big = false }: {
-  audio: NativeAudioInfo; autoPlay?: boolean; rate?: number; className?: string; big?: boolean;
+  audio: Recording; autoPlay?: boolean; rate?: number; className?: string; big?: boolean;
 }) {
   const [state, setState] = useState<"idle" | "playing" | "error">("idle");
   const el = useRef<HTMLAudioElement | null>(null);
@@ -37,16 +56,46 @@ export function NativeAudio({ audio, autoPlay = false, rate = 1, className = "",
   useEffect(() => {
     if (autoPlay) play();
     return () => el.current?.pause();
-  }, [audio.audioId]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [keyOf(audio)]); // eslint-disable-line react-hooks/exhaustive-deps
   return (
     <button
       type="button"
-      onClick={play}
+      onClick={(e) => { e.stopPropagation(); play(); }}
       title={credit(audio)}
       aria-label={`Play native recording. ${credit(audio)}`}
-      className={`inline-flex items-center gap-1 rounded-md border border-m-mature/40 text-m-mature hover:bg-m-mature/10 ${big ? "px-4 h-12 text-base" : "px-1.5 h-6 text-[11px]"} ${className}`}
+      className={`inline-flex items-center justify-center gap-1 border border-m-mature/40 text-m-mature hover:bg-m-mature/10 ${big ? "h-20 w-20 text-3xl rounded-full" : "rounded-md px-1.5 h-6 text-[11px]"} ${className}`}
     >
-      {state === "playing" ? "■" : "▶"} {state === "error" ? "offline?" : "native"}
+      {state === "playing" ? "■" : "▶"}{!big && <> {state === "error" ? "offline?" : "native"}</>}
     </button>
   );
+}
+
+// The credit line under a word recording, linking to its Commons or GitHub page (speaker and licence).
+export function WordAudioCredit({ audio, className = "" }: { audio: WordAudio; className?: string }) {
+  return (
+    <a href={audio.page} target="_blank" rel="noreferrer" className={`text-[11px] text-ink-faint hover:text-ink ${className}`}>
+      {credit(audio)}
+    </a>
+  );
+}
+
+// How a single word is spoken: its native recording when there is one (credited),
+// otherwise the device's synthetic voice (labelled as such).
+export function WordVoice({ text, audio, big = false, credit: showCredit = true, autoPlay = false, className = "" }: {
+  text: string; audio: WordAudio | null | undefined; big?: boolean; credit?: boolean; autoPlay?: boolean; className?: string;
+}) {
+  if (!audio) return <PlayButton text={text} big={big} className={className} />;
+  return (
+    <span className={`inline-flex items-center gap-2 ${big ? "flex-col" : "flex-wrap"} ${className}`}>
+      <NativeAudio audio={audio} big={big} autoPlay={autoPlay} />
+      {showCredit && <WordAudioCredit audio={audio} />}
+    </span>
+  );
+}
+
+// Plays a word: the native recording if there is one, else the synthetic voice. Returns false
+// when neither could start (no recording and no Japanese voice on the device).
+export function speakWord(text: string, audio: WordAudio | null | undefined): boolean {
+  if (audio) { void playNative(audio); return true; }
+  return speak(text);
 }

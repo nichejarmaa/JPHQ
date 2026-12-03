@@ -3,6 +3,7 @@
 import type { DB } from "./core/db.ts";
 import { addItem, masteryMap, HttpError } from "./srs.ts";
 import { headword, summarize, recordedSentences } from "./dict.ts";
+import { wordAudioFor } from "./audio.ts";
 import { KANA, kanaInfo, type KanaGroup, type KanaScript } from "../shared/kana.ts";
 import type { Dimension, JmdictWord, Mastery } from "../shared/model.ts";
 
@@ -84,7 +85,7 @@ export function kanaWords(db: DB, o: { script: KanaScript; level?: number; limit
     const s = summarize(r.id, w, r.common);
     // The headword is the kana spelling (checked above); fall back to the first kana form.
     const text = headword(w) || s.reading;
-    return { id: r.id, text, gloss: s.gloss, jlpt: r.jlpt, freqRank: r.freq_rank, sentence: recordedSentences(db, r.id, 1)[0] ?? null };
+    return { id: r.id, text, gloss: s.gloss, jlpt: r.jlpt, freqRank: r.freq_rank, sentence: recordedSentences(db, r.id, 1)[0] ?? null, audio: wordAudioFor(db, r.id, text) };
   });
 }
 

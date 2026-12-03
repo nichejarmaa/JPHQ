@@ -4,6 +4,7 @@
 import { mkdir, writeFile, readdir, rm } from "node:fs/promises";
 import { execFileSync } from "node:child_process";
 import { join } from "node:path";
+import { fetchTofuguAudio, fetchWordAudio } from "./fetch-word-audio.mjs";
 
 const RAW = join(import.meta.dirname, "..", "data", "raw");
 const REPO = "scriptin/jmdict-simplified";
@@ -73,6 +74,19 @@ if (kvgAsset) {
   console.log("ok");
 }
 
+// Native recordings of single words on Wikimedia Commons: names, speakers and licences only.
+// Optional: if Commons can't be reached, words keep the synthetic voice and the rest still imports.
+try {
+  files.push({ dataset: "commons-word-audio", ...(await fetchWordAudio(RAW)) });
+} catch (e) {
+  console.warn(`Word recordings (Commons) skipped: ${e.message}`);
+}
+try {
+  files.push({ dataset: "tofugu-word-audio", ...(await fetchTofuguAudio(RAW)) });
+} catch (e) {
+  console.warn(`Word recordings (Tofugu / WaniKani) skipped: ${e.message}`);
+}
+
 const manifest = {
   source: `https://github.com/${REPO}`,
   release: release.tag_name,
@@ -88,6 +102,8 @@ const manifest = {
     Kanjium: "mifunetoshiro/kanjium, CC BY-SA 4.0 (pitch accent upstream source not stated)",
     KanjiVG: "Ulrich Apel, CC BY-SA 3.0 — https://kanjivg.tagaini.net",
     "Tatoeba audio": "Licence chosen per recording (CC BY 4.0, CC BY-NC 4.0, or none = Tatoeba-only). Streamed from tatoeba.org for personal study; never redistributed.",
+    "Word recordings (Tofugu / WaniKani)": "github.com/tofugu/japanese-vocabulary-pronunciation-audio, CC BY-SA 4.0, attribution Tofugu / WaniKani. Only the list is downloaded; the audio is streamed from raw.githubusercontent.com at a pinned commit.",
+    "Word recordings (Wikimedia Commons)": "Per file: CC BY-SA 4.0, CC BY 4.0, CC0 or public domain (Lingua Libre and other Commons pronunciation files). Only the list is downloaded; the audio is streamed from upload.wikimedia.org.",
   },
 };
 await writeFile(join(RAW, "manifest.json"), JSON.stringify(manifest, null, 2));

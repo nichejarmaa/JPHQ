@@ -3,7 +3,7 @@ import { useState } from "react";
 import { Link, Navigate, useParams } from "react-router-dom";
 import { api, useApi } from "../../lib/api.ts";
 import { Button, ErrorNote, Loading, Page, Section, cx } from "../../components/ui.tsx";
-import { Disclaimer, ScoreBar, Sentence, pct, sectionInfo, type ReviewQuestion, type TestView } from "./shared.tsx";
+import { Disclaimer, PassageView, ScoreBar, Sentence, pct, sectionInfo, type MockScore, type ReviewQuestion, type TestView } from "./shared.tsx";
 
 export function Results() {
   const { id = "" } = useParams();
@@ -16,10 +16,14 @@ export function Results() {
   const correct = qs.filter((q) => q.correct).length;
   const shown = qs.filter((q) => !onlyWrong || !q.correct);
   const took = t.finishedAt - t.startedAt;
+  const official = (t as TestView & { official?: { jp: string } }).official;
 
   return (
-    <Page title={`N${t.level} practice results`} actions={<Link to={`/practice?level=${t.level}`}><Button>Back to practice</Button></Link>}>
-      <Disclaimer className="mb-4" />
+    <Page title={`N${t.level} ${official ? "official workbook" : t.mock ? "mock exam" : "practice"} results`} actions={<Link to={`/practice?level=${t.level}`}><Button>Back to practice</Button></Link>}>
+      {official
+        ? <p className="rounded-md border border-line bg-panel px-3 py-2 text-[12px] text-ink-soft mb-4"><span lang="ja" className="jp">{official.jp}</span>. {t.disclaimer}</p>
+        : <Disclaimer className="mb-4" mock={!!t.mock} />}
+      {t.mockScore && <MockScorePanel s={t.mockScore} level={t.level} />}
       <div className="grid gap-4 lg:grid-cols-3 [&>*]:min-w-0">
         <Section title="Raw score">
           <p className="text-3xl font-semibold tabular-nums">{correct}<span className="text-ink-faint text-xl"> / {qs.length}</span></p>
@@ -63,6 +67,37 @@ export function Results() {
   );
 }
 
+// Mock exams: the official scoring sections with a rough estimate on the official scale.
+function MockScorePanel({ s, level }: { s: MockScore; level: number }) {
+  return (
+    <Section title="Estimated score (official scale)" className="mb-4">
+      <div className="flex flex-wrap items-baseline gap-x-6 gap-y-1 mb-3">
+        <p className="text-3xl font-semibold tabular-nums">{s.total}<span className="text-ink-faint text-xl"> / {s.max}</span></p>
+        <p className={cx("text-sm font-medium", s.passed ? "text-m-mature" : "text-accent")}>
+          {s.passed ? "Above" : "Below"} the N{level} pass mark ({s.pass}){!s.passed && s.total >= s.pass ? " · a section is under its minimum" : ""}
+        </p>
+      </div>
+      <table className="w-full text-sm">
+        <tbody>
+          {s.sections.map((x) => (
+            <tr key={x.key} className="border-b border-line last:border-0">
+              <td className="py-2 pr-3">{x.label} <span lang="ja" className="jp text-[12px] text-ink-faint">{x.jp}</span></td>
+              <td className="py-2 pr-3 tabular-nums text-ink-soft whitespace-nowrap">{x.correct}/{x.total} correct</td>
+              <td className={cx("py-2 text-right tabular-nums whitespace-nowrap", x.meetsMinimum ? "" : "text-accent")}>
+                ≈ {x.estimate ?? "—"} / {x.max} <span className="text-ink-faint text-[12px]">(minimum {x.min})</span>
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      <p className="mt-2 text-[11px] text-ink-faint">
+        Raw score per section mapped linearly onto the official range. The real JLPT uses equated scaled scores (item response theory),
+        so the same number right can score differently: treat this as a rough guide. Pass marks and sectional minimums: jlpt.jp.
+      </p>
+    </Section>
+  );
+}
+
 function ReviewItem({ q, n }: { q: ReviewQuestion; n: number }) {
   const info = sectionInfo(q.section);
   const e = q.explain;
@@ -86,7 +121,22 @@ function ReviewItem({ q, n }: { q: ReviewQuestion; n: number }) {
           {q.correct ? "Correct" : q.chosen == null ? "Not answered" : "Wrong"}
         </span>
       </div>
-      <Sentence parts={q.parts} fill={q.choices[q.answer]} className="text-[18px] mb-3" />
+      {q.passage && (
+        <details className="mb-3">
+          <summary className="text-[12px] text-ink-soft cursor-pointer">Show the text <span lang="ja" className="jp">（{q.passage.typeJp}）</span></summary>
+          <PassageView p={q.passage} className="mt-2" />
+        </details>
+      )}
+      {q.listen && (
+        <details className="mb-3">
+          <summary className="text-[12px] text-ink-soft cursor-pointer">Show the transcript <span lang="ja" className="jp">（{q.listen.typeJp}）</span></summary>
+          <div lang="ja" className="jp mt-2 rounded-md border border-line bg-paper p-3 text-[15px] leading-relaxed space-y-1">
+            {q.listen.scene && <p className="text-ink-soft">［{q.listen.scene}］</p>}
+            {[...q.listen.intro, ...q.listen.lines].map((l, i) => <p key={i}><span className="text-ink-faint text-[12px] mr-2">{l.who === "M" ? "男" : l.who === "F" ? "女" : "　"}</span>{l.text}</p>)}
+          </div>
+        </details>
+      )}
+      <Sentence parts={q.parts} fill={q.passage || q.listen || q.typeJp ? undefined : q.choices[q.answer]} className="text-[18px] mb-3" />
       <ul className="grid gap-1.5 sm:grid-cols-2 mb-3">
         {q.choices.map((c, i) => (
           <li key={i} className={cx("rounded-md border px-3 py-1.5 text-sm",
@@ -103,7 +153,9 @@ function ReviewItem({ q, n }: { q: ReviewQuestion; n: number }) {
       </ul>
 
       <div className="text-[13px] text-ink-soft space-y-1 border-t border-line pt-2">
-        {q.ref.kind === "vocab" ? (
+        {q.ref.kind === "content" ? (
+          e.why && <p className="text-ink">{e.why}</p>
+        ) : q.ref.kind === "vocab" ? (
           <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
             <Link to={`/word/${q.ref.id}`} className="jp text-[16px] text-ink hover:text-accent">{e.headword}</Link>
             {e.readings?.length ? <span className="jp text-reading">{e.readings.join("・")}</span> : null}

@@ -2,4 +2,7 @@
 <paths xmlns:android="http://schemas.android.com/apk/res/android">
     <!-- Downloaded app updates and exports to share live in the cache folder. -->
     <cache-path name="cache" path="." />
+    <!-- Scan text → Take photo: Capacitor has the camera app save the photo in the app's own
+         external Pictures folder and hands it to the page through this provider. -->
+    <external-files-path name="captures" path="Pictures" />
 </paths>

@@ -80,6 +80,7 @@ export function readerRoutes(db: DB) {
     limit: Number(c.req.query("limit") ?? 20),
     entryId: Number(c.req.query("entryId")) || undefined,
     maxLength: Number(c.req.query("maxLength")) || undefined,
+    recordedOnly: c.req.query("recorded") === "1",
   })));
 
   return app;

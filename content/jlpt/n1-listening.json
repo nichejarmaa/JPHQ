@@ -1,0 +1,1269 @@
+{
+  "level": 1,
+  "part": "listening",
+  "items": [
+    {
+      "id": "n1-h-task-01",
+      "type": "task",
+      "intro": [
+        {
+          "who": "N",
+          "text": "会社で、女の人と男の人が話しています。男の人はこのあとまず何をしなければなりませんか。"
+        }
+      ],
+      "lines": [
+        {
+          "who": "F",
+          "text": "田村さん、来週の新製品説明会の件、どうなってる？"
+        },
+        {
+          "who": "M",
+          "text": "はい、資料はほぼできあがっています。あとは、売上の数字を最新のものに差し替えるだけです。会場も先月のうちに押さえてあります。"
+        },
+        {
+          "who": "F",
+          "text": "そう。実はね、さっき先方から連絡があって、参加者が当初の二十名から三十名ぐらいに増えそうなんだって。"
+        },
+        {
+          "who": "M",
+          "text": "三十名ですか。今の会議室だと、ちょっと手狭ですね。"
+        },
+        {
+          "who": "F",
+          "text": "うん。ただ、まだ確定じゃないらしいのよ。正式な人数は、金曜までに知らせてくれるって。"
+        },
+        {
+          "who": "M",
+          "text": "でしたら、念のため、大きい部屋が空いているかどうかだけでも、今のうちに確かめておきましょうか。"
+        },
+        {
+          "who": "F",
+          "text": "ああ、それは総務の山口さんにもう頼んであるから。それより、人数が増えるとなると、配る資料の部数も変わってくるでしょう。"
+        },
+        {
+          "who": "M",
+          "text": "そうですね。印刷は、人数がはっきりしてからにしたほうがいいでしょうか。"
+        },
+        {
+          "who": "F",
+          "text": "本来はそうなんだけど、印刷会社が今ちょうど忙しい時期で、頼んでから一週間はかかるって言われてるの。金曜まで待ってたら、とても間に合わないわ。"
+        },
+        {
+          "who": "M",
+          "text": "なるほど。では、多めに見て、三十五部で頼んでおきます。"
+        },
+        {
+          "who": "F",
+          "text": "うん、そうして。ただ、数字の差し替えが済んでないと、印刷に回せないでしょ。"
+        },
+        {
+          "who": "M",
+          "text": "ええ。それが、経理から最新の数字がまだ届いていなくて…。すぐに問い合わせてみます。"
+        },
+        {
+          "who": "F",
+          "text": "お願いね。それが来ないことには、何も始まらないから。"
+        }
+      ],
+      "questions": [
+        {
+          "q": "男の人はこのあとまず何をしなければなりませんか。",
+          "choices": [
+            "大きい会議室の空きを確認する",
+            "経理に最新の数字を問い合わせる",
+            "印刷会社に資料の印刷を頼む",
+            "先方に正式な参加人数を確認する"
+          ],
+          "answer": 1,
+          "why": "The handouts can't go to the printer until the latest figures are in, and accounting hasn't sent them, so he must chase accounting first (すぐに問い合わせてみます). The room check is already with Yamaguchi, printing comes after the figures, and the client will send the final number by Friday anyway."
+        }
+      ]
+    },
+    {
+      "id": "n1-h-task-02",
+      "type": "task",
+      "intro": [
+        {
+          "who": "N",
+          "text": "大学で、男の学生と先生が話しています。男の学生はこのあとまず何をしなければなりませんか。"
+        }
+      ],
+      "lines": [
+        {
+          "who": "M",
+          "text": "先生、卒業論文のアンケートなんですが、質問項目が固まったので、来週から配り始めようと思っています。"
+        },
+        {
+          "who": "F",
+          "text": "見せてもらった項目、よくできてたわね。ただ、回答者の年収や家族構成まで聞くとなると、学内の倫理審査を通さなきゃいけないの、知ってる？"
+        },
+        {
+          "who": "M",
+          "text": "え、そうなんですか。名前は書いてもらわないんですけど。"
+        },
+        {
+          "who": "F",
+          "text": "匿名かどうかは関係ないの。個人の生活に踏み込む内容だとね。申請書は研究科のホームページからダウンロードできるけど、指導教員の署名が要るから、書けたら私のところに持ってきて。"
+        },
+        {
+          "who": "M",
+          "text": "はい。審査って、どのぐらいかかるものなんでしょうか。"
+        },
+        {
+          "who": "F",
+          "text": "委員会は月に一度だから、今月の締め切りに間に合わなければ、来月回しね。締め切りは、確か今週の金曜だったはず。"
+        },
+        {
+          "who": "M",
+          "text": "金曜ですか…。あの、年収の質問を外してしまえば、審査なしで始められますか。"
+        },
+        {
+          "who": "F",
+          "text": "理屈の上ではね。でも、あなたのテーマからすると、そこが一番肝心なところでしょう。外したら、分析が成り立たなくなるんじゃない？"
+        },
+        {
+          "who": "M",
+          "text": "確かにそうですね。じゃあ、配るのは少し先に延ばして、申請を優先します。"
+        },
+        {
+          "who": "F",
+          "text": "それがいいわ。ああ、それから、申請書には調査票そのものも付けることになってるから、最終版にしておいてね。"
+        },
+        {
+          "who": "M",
+          "text": "わかりました。あ、実は、まだ二、三か所、言い回しを直したいところがあって。"
+        },
+        {
+          "who": "F",
+          "text": "じゃあ、まずそこを仕上げちゃいなさい。署名はそれからでいいから。"
+        }
+      ],
+      "questions": [
+        {
+          "q": "男の学生はこのあとまず何をしなければなりませんか。",
+          "choices": [
+            "アンケートの配布を始める",
+            "年収に関する質問を外す",
+            "先生に申請書へ署名してもらう",
+            "調査票の言い回しを直す"
+          ],
+          "answer": 3,
+          "why": "The questionnaire must be attached to the application in its final form, and the teacher says to finish the wording fixes first (まずそこを仕上げちゃいなさい), then come for the signature. Distribution is postponed, and dropping the income question was rejected because the analysis depends on it."
+        }
+      ]
+    },
+    {
+      "id": "n1-h-task-03",
+      "type": "task",
+      "intro": [
+        {
+          "who": "N",
+          "text": "電話で、女の人と旅行会社の人が話しています。女の人はこのあとどうしますか。"
+        }
+      ],
+      "lines": [
+        {
+          "who": "M",
+          "text": "お電話ありがとうございます。さくら旅行、法人担当の木村でございます。"
+        },
+        {
+          "who": "F",
+          "text": "あ、お世話になっております。東西電機の佐藤です。来月の研修旅行の件なんですが。"
+        },
+        {
+          "who": "M",
+          "text": "佐藤様、いつもお世話になっております。ちょうどこちらからご連絡しようと思っていたところでした。実は、ご予約いただいていた大型バスなんですが、車両の点検の関係で、当日一台しかご用意できなくなってしまいまして。誠に申し訳ございません。"
+        },
+        {
+          "who": "F",
+          "text": "え、一台ですか。参加者は六十名ですから、一台じゃとても乗り切れませんよね。"
+        },
+        {
+          "who": "M",
+          "text": "はい。そこでご提案なのですが、中型バス二台に分けるという形でしたら、ご用意できます。ただ、その場合、料金が二割ほど上がってしまいまして。"
+        },
+        {
+          "who": "F",
+          "text": "二割ですか…。日程をずらすことはできないんですか。"
+        },
+        {
+          "who": "M",
+          "text": "翌週でしたら、大型を二台ご用意できるのですが。"
+        },
+        {
+          "who": "F",
+          "text": "うーん、研修の日程は社内でもう決まっているので、動かすのは難しいですね。それに、差額のほうも、そちらで多少考えていただけないものでしょうか。こちらの都合で変わるわけではないので。"
+        },
+        {
+          "who": "M",
+          "text": "おっしゃる通りでございます。差額の一部を弊社で負担する方向で、上の者と相談させていただけますでしょうか。今日中に、改めてお見積もりをお送りいたします。中型バスのほうは、念のため仮で押さえておきますので。"
+        },
+        {
+          "who": "F",
+          "text": "そうしていただけると助かります。金額を拝見してから、こちらも上に話を通しますので。"
+        },
+        {
+          "who": "M",
+          "text": "かしこまりました。では、のちほどメールでお送りいたします。"
+        }
+      ],
+      "questions": [
+        {
+          "q": "女の人はこのあとどうしますか。",
+          "choices": [
+            "研修の日程を翌週に変更する",
+            "すぐに上司に追加料金について相談する",
+            "新しい見積もりを見てから上司に相談する",
+            "中型バス二台の予約を確定させる"
+          ],
+          "answer": 2,
+          "why": "She says she will take it to her superiors after seeing the amount (金額を拝見してから、こちらも上に話を通します), so she waits for the revised quote first. The date can't move, she won't consult her boss before the quote arrives, and the travel agent only holds the buses provisionally."
+        }
+      ]
+    },
+    {
+      "id": "n1-h-task-04",
+      "type": "task",
+      "intro": [
+        {
+          "who": "N",
+          "text": "大学で、職員が交換留学の申し込みについて説明しています。留学を希望する学生は、まず何をしなければなりませんか。"
+        }
+      ],
+      "lines": [
+        {
+          "who": "F",
+          "text": "皆さん、本日はお集まりいただき、ありがとうございます。来年度の交換留学の申し込みについてご説明します。申し込みは、来月の十日までに、大学のウェブサイトの専用フォームから行ってください。フォームには語学試験のスコアを入力する欄がありますが、求められるスコアは、派遣先の大学によって異なります。まだスコアをお持ちでない方は、学内で実施する試験を受けていただくこともできます。"
+        },
+        {
+          "who": "F",
+          "text": "それから、指導教員の推薦状も必要です。先生方もお忙しいので、遅くとも締め切りの二週間前にはお願いするようにしてください。"
+        },
+        {
+          "who": "F",
+          "text": "ただ、ここで注意していただきたいのは、派遣先は皆さんが自由に選べるわけではない、ということです。成績や希望をもとに、留学センターのスタッフとの個別面談で候補を絞り込むことになっています。派遣先が決まらないことには、どの試験を受ければいいのかも、推薦状に何を書いていただくのかも決まりませんよね。ですから、何よりも先に、面談の予約をお済ませください。予約は、センターの窓口でのみ受け付けております。"
+        }
+      ],
+      "questions": [
+        {
+          "q": "留学を希望する学生は、まず何をしなければなりませんか。",
+          "choices": [
+            "留学センターで面談の予約をする",
+            "学内の語学試験を受ける",
+            "指導教員に推薦状を頼む",
+            "専用のフォームに入力する"
+          ],
+          "answer": 0,
+          "why": "The destination is decided in an interview, and the test to take and the content of the reference letter both depend on it, so students must book the interview first (何よりも先に、面談の予約を). The test, the letter and the online form are all mentioned but come later."
+        }
+      ]
+    },
+    {
+      "id": "n1-h-task-05",
+      "type": "task",
+      "intro": [
+        {
+          "who": "N",
+          "text": "会社で、男の人と女の人が新しい商品のパッケージについて話しています。女の人はデザインをどのように直しますか。"
+        }
+      ],
+      "lines": [
+        {
+          "who": "M",
+          "text": "山本さん、新しいお茶のパッケージの案、見せてもらったよ。"
+        },
+        {
+          "who": "F",
+          "text": "ありがとうございます。いかがでしたか。"
+        },
+        {
+          "who": "M",
+          "text": "全体の雰囲気はいいと思う。和紙みたいな質感も高級感があって。ただね、商品名が右上に縦書きで入ってるでしょう。店に並んだときに、ぱっと目に入るかなあと思って。"
+        },
+        {
+          "who": "F",
+          "text": "ああ、それは私も少し気になっていました。文字をもっと大きくしましょうか。"
+        },
+        {
+          "who": "M",
+          "text": "いや、大きさは今ぐらいでいいんだ。あんまり大きくすると、せっかくの上品さが台無しになるから。それより、位置かな。お茶の棚って、だいたい目の高さより下にあることが多いから、上のほうに名前があると、かえって見落とされるんだよね。"
+        },
+        {
+          "who": "F",
+          "text": "なるほど。では、下のほうに移します。"
+        },
+        {
+          "who": "M",
+          "text": "うん、それで。それから、裏の原材料の表示だけど、あれは決まった書き方があるから、いじらなくていいよ。"
+        },
+        {
+          "who": "F",
+          "text": "はい。あの、背景の色はどうでしょう。もう少し明るいほうがいいという意見も出ていたんですが。"
+        },
+        {
+          "who": "M",
+          "text": "色ねえ。僕はこの落ち着いた緑が気に入ってるんだけど。そこは、来週の消費者調査の結果を見てから決めよう。"
+        },
+        {
+          "who": "F",
+          "text": "わかりました。"
+        }
+      ],
+      "questions": [
+        {
+          "q": "女の人はデザインをどのように直しますか。",
+          "choices": [
+            "商品名の文字を大きくする",
+            "商品名を下のほうに移す",
+            "裏の原材料の表示を書き直す",
+            "背景の色を明るくする"
+          ],
+          "answer": 1,
+          "why": "The man keeps the size but wants the name moved because shelves sit below eye level, and she agrees (下のほうに移します). He rejects enlarging it, says not to touch the ingredients label, and postpones the colour until next week's survey."
+        }
+      ]
+    },
+    {
+      "id": "n1-h-point-01",
+      "type": "point",
+      "intro": [
+        {
+          "who": "N",
+          "text": "ラジオで、アナウンサーが陶芸家の女の人に話を聞いています。女の人は、器を作るうえで一番大切にしていることは何だと言っていますか。"
+        }
+      ],
+      "lines": [
+        {
+          "who": "M",
+          "text": "今日は、陶芸家の森田さんにお越しいただきました。森田さんの器は、この深い青色がとても印象的ですね。"
+        },
+        {
+          "who": "F",
+          "text": "ありがとうございます。よくそう言っていただくんですが、実は、色というのは、窯の中で偶然に左右される部分が大きくて、私が狙って出しているわけではないんです。もちろん、窯の温度には気を配りますけれど、最後は火に任せるしかない、と言いますか。"
+        },
+        {
+          "who": "M",
+          "text": "そうなんですか。では、形のほうはいかがでしょう。"
+        },
+        {
+          "who": "F",
+          "text": "形は、若いころは、雑誌で見かけるような流行りのものを意識したりもしていました。でも、今はあまりこだわらなくなりましたね。"
+        },
+        {
+          "who": "M",
+          "text": "では、今一番大切にしていらっしゃるのは。"
+        },
+        {
+          "who": "F",
+          "text": "重さです。器って、眺めて楽しむだけじゃなくて、毎日手に取るものでしょう。持ち上げたときに、あれ、思ったより軽い、とか、思ったより重い、と感じると、それだけで使うのがおっくうになってしまうんです。見た目から想像する重さと、実際の重さがぴったり合う。そこに一番時間をかけています。何十回も削り直すこともありますよ。"
+        },
+        {
+          "who": "M",
+          "text": "見た目と実際の重さが合う、ですか。"
+        },
+        {
+          "who": "F",
+          "text": "ええ。使う人はほとんど気づかないと思いますけど、気づかせないことが大事なんです。"
+        }
+      ],
+      "questions": [
+        {
+          "q": "女の人は、器を作るうえで一番大切にしていることは何だと言っていますか。",
+          "choices": [
+            "偶然を生かして独特の色を出すこと",
+            "見た目と実際の重さを一致させること",
+            "時代の流行に合った形にすること",
+            "窯の温度を細かく管理すること"
+          ],
+          "answer": 1,
+          "why": "Asked what matters most now, she answers 重さ: the weight the eye expects must match the real weight. The colour is largely chance, the kiln temperature is something she merely watches, and following fashionable shapes belongs to her younger days."
+        }
+      ]
+    },
+    {
+      "id": "n1-h-point-02",
+      "type": "point",
+      "intro": [
+        {
+          "who": "N",
+          "text": "会社で、男の人と女の人が話しています。女の人は、どうして新しい事業のリーダーを引き受けることにしましたか。"
+        }
+      ],
+      "lines": [
+        {
+          "who": "M",
+          "text": "中村さん、新規事業のリーダー、引き受けたんだって？この前は断るつもりだって言ってなかった？"
+        },
+        {
+          "who": "F",
+          "text": "うん、そのつもりだったんだけどね。"
+        },
+        {
+          "who": "M",
+          "text": "部長にかなり粘られたとか？"
+        },
+        {
+          "who": "F",
+          "text": "まあ、何度か声はかけられたけど、それで気が変わるほど、私も素直じゃないから。"
+        },
+        {
+          "who": "M",
+          "text": "へえ。じゃあ、手当が出るから？"
+        },
+        {
+          "who": "F",
+          "text": "出るには出るけど、仕事の量を考えたら、割に合わないぐらいよ。"
+        },
+        {
+          "who": "M",
+          "text": "じゃあ、なんでまた。"
+        },
+        {
+          "who": "F",
+          "text": "企画書をちゃんと読んでみたらね、三年前に私が出して通らなかった案と、根っこのところが同じだったのよ。あのときは、時期尚早だって言われて、それっきりになっちゃって。"
+        },
+        {
+          "who": "M",
+          "text": "ああ、地元の商店と組むっていう、あれか。"
+        },
+        {
+          "who": "F",
+          "text": "そう。ずっと心残りだったんだよね。今ならうまくいくかもしれないと思ったら、人に任せるのが惜しくなっちゃって。"
+        },
+        {
+          "who": "M",
+          "text": "なるほどね。メンバーも、若手の優秀なのがそろってるらしいし。"
+        },
+        {
+          "who": "F",
+          "text": "らしいわね。心強いけど、それはまあ、おまけみたいなものかな。"
+        }
+      ],
+      "questions": [
+        {
+          "q": "女の人は、どうして新しい事業のリーダーを引き受けることにしましたか。",
+          "choices": [
+            "部長に何度も頼まれたから",
+            "手当がもらえるから",
+            "優秀なメンバーがそろっているから",
+            "以前実現できなかった案に取り組めるから"
+          ],
+          "answer": 3,
+          "why": "The project shares its core with her own proposal that was turned down three years ago, and she didn't want to leave it to someone else. She says the manager's persuasion didn't sway her, the allowance doesn't pay for the work, and the strong team is just a bonus (おまけ)."
+        }
+      ]
+    },
+    {
+      "id": "n1-h-point-03",
+      "type": "point",
+      "intro": [
+        {
+          "who": "N",
+          "text": "大学の授業で、先生が話しています。先生は、屋上緑化が広がらない一番の原因は何だと言っていますか。"
+        }
+      ],
+      "lines": [
+        {
+          "who": "F",
+          "text": "今日は、都市のヒートアイランド対策として注目されている、屋上緑化について考えてみたいと思います。建物の屋上に植物を植えることで、夏場の室温の上昇を抑えたり、雨水を一時的にためたりする効果があることは、すでに多くの研究で確かめられています。では、なぜもっと広がらないのか。"
+        },
+        {
+          "who": "F",
+          "text": "よく挙げられるのは、まず、初期費用の問題です。ただ、これについては、多くの自治体が補助金を出すようになって、以前ほどの壁ではなくなってきています。次に、土の重さに建物が耐えられるかという問題。これも、軽い人工の土が開発されたことで、かなり解消されました。"
+        },
+        {
+          "who": "F",
+          "text": "私が一番深刻だと考えているのは、むしろ、つくった後のことなんです。植物は生き物ですから、水やりや草取り、枯れた部分の植え替えが欠かせません。ところが、設置の段階では補助が出ても、その後の手入れの費用までは計画に入っていないことが多い。その結果、数年で荒れ放題になって、結局撤去されてしまう例が後を絶たないんです。"
+        }
+      ],
+      "questions": [
+        {
+          "q": "先生は、屋上緑化が広がらない一番の原因は何だと言っていますか。",
+          "choices": [
+            "設置後の手入れが続かないこと",
+            "設置にかかる費用が高いこと",
+            "土の重さに建物が耐えられないこと",
+            "温度を下げる効果がはっきりしないこと"
+          ],
+          "answer": 0,
+          "why": "She calls the most serious problem what happens after installation: upkeep isn't budgeted, so roofs go to ruin and are removed. Initial cost is eased by subsidies, weight by lightweight soil, and the cooling effect is said to be well established."
+        }
+      ]
+    },
+    {
+      "id": "n1-h-point-04",
+      "type": "point",
+      "intro": [
+        {
+          "who": "N",
+          "text": "電話で、男の人とホテルの係の人が話しています。男の人に余分な料金が請求されたのはどうしてですか。"
+        }
+      ],
+      "lines": [
+        {
+          "who": "M",
+          "text": "もしもし、先週そちらに泊まった鈴木と申しますが。"
+        },
+        {
+          "who": "F",
+          "text": "鈴木様、先日はご利用いただき、ありがとうございました。どのようなご用件でしょうか。"
+        },
+        {
+          "who": "M",
+          "text": "実は、カードの明細を見たら、宿泊料金とは別に、二千円ほど引き落とされてるんです。これ、何の料金でしょう。"
+        },
+        {
+          "who": "F",
+          "text": "恐れ入ります、ただいま確認いたします。…お客様、ご滞在中に、お部屋の冷蔵庫のお飲み物をご利用になりましたでしょうか。"
+        },
+        {
+          "who": "M",
+          "text": "いや、それが、一本も飲んでないんですよ。確かに、部屋はエレベーターの近くで少しうるさかったし、朝食の会場も混んでましたけど、それは別にいいんです。ただ、使ってもいないものを請求されるのは、ちょっと納得がいかなくて。"
+        },
+        {
+          "who": "F",
+          "text": "大変失礼いたしました。実は、お部屋の冷蔵庫はセンサー式になっておりまして、中のお飲み物を一度持ち上げられますと、自動的にご利用として記録される仕組みでございまして。"
+        },
+        {
+          "who": "M",
+          "text": "ああ、そういえば、コンビニで買ってきた水を冷やそうと思って、中に入ってたのをいったん全部外に出しましたね。"
+        },
+        {
+          "who": "F",
+          "text": "さようでございましたか。こちらのご説明が行き届いておらず、申し訳ございませんでした。料金は、すぐに取り消しの手続きをいたします。"
+        }
+      ],
+      "questions": [
+        {
+          "q": "男の人に余分な料金が請求されたのはどうしてですか。",
+          "choices": [
+            "冷蔵庫の飲み物を飲んだから",
+            "冷蔵庫に自分の水を入れたから",
+            "冷蔵庫の中の飲み物を一度取り出したから",
+            "冷蔵庫のセンサーが故障していたから"
+          ],
+          "answer": 2,
+          "why": "The sensor records a drink as used as soon as it is lifted, and he took all the drinks out to make room. Putting his own water in was only his reason for doing that; he drank nothing, and the sensor worked as designed."
+        }
+      ]
+    },
+    {
+      "id": "n1-h-point-05",
+      "type": "point",
+      "intro": [
+        {
+          "who": "N",
+          "text": "大学で、男の学生と女の学生が話しています。女の学生は、自分の発表の何が一番問題だったと言っていますか。"
+        }
+      ],
+      "lines": [
+        {
+          "who": "M",
+          "text": "佐々木さん、今日のゼミの発表、お疲れさま。"
+        },
+        {
+          "who": "F",
+          "text": "ありがとう。でも、正直、全然だめだった。"
+        },
+        {
+          "who": "M",
+          "text": "そう？時間もぴったりだったし、スライドもきれいだったよ。"
+        },
+        {
+          "who": "F",
+          "text": "スライドはね、前の晩、遅くまでかかって作ったから。でも、終わってから先生に、結局何が言いたかったのって聞かれちゃって。"
+        },
+        {
+          "who": "M",
+          "text": "ああ、てっきり、最後の質問にうまく答えられなかったのを気にしてるのかと思った。"
+        },
+        {
+          "who": "F",
+          "text": "あれは、思ってもみなかった質問だったから、仕方ないと思ってる。それより、先生の一言がこたえたの。私、データを順番に説明していって、一番言いたいことを最後に回したでしょう。聞いてる人は、話がどこに向かってるのかわからないまま、ずっと数字を見せられてたわけよね。"
+        },
+        {
+          "who": "M",
+          "text": "うーん、確かに、途中で少し迷子になったかも。"
+        },
+        {
+          "who": "F",
+          "text": "でしょう。次からは、最初に結論を言って、それを裏づけるデータを見せるようにする。"
+        }
+      ],
+      "questions": [
+        {
+          "q": "女の学生は、自分の発表の何が一番問題だったと言っていますか。",
+          "choices": [
+            "時間内に終わらなかったこと",
+            "結論を初めに示さなかったこと",
+            "スライドの準備が足りなかったこと",
+            "質問にうまく答えられなかったこと"
+          ],
+          "answer": 1,
+          "why": "What stung was the teacher's remark: she held her main point back to the end, so listeners couldn't tell where the talk was going. Her timing was exact, she spent a long time on the slides, and she writes off the unanswered question as unforeseeable."
+        }
+      ]
+    },
+    {
+      "id": "n1-h-point-06",
+      "type": "point",
+      "intro": [
+        {
+          "who": "N",
+          "text": "ラジオで、商店街の会長が話しています。会長は、商店街に客が戻ってきた一番のきっかけは何だと言っていますか。"
+        }
+      ],
+      "lines": [
+        {
+          "who": "M",
+          "text": "うちの商店街も、十年ほど前は、シャッターを下ろした店ばかりでした。いろいろ試しましたよ。ポイントカードを作ったり、大売り出しをやったり。でも、一時的に人が来ても、すぐ元に戻ってしまうんです。"
+        },
+        {
+          "who": "M",
+          "text": "流れが変わったのは、意外なことからでした。空いている店の一つを、地元の高校生に自由に使わせてみたんですね。最初は、何をするつもりなのかと心配する声もありました。ところが、生徒たちが手作りの雑貨を売ったり、お年寄り向けにスマートフォンの教室を開いたりするうちに、その親や祖父母が様子を見に来るようになった。来たついでに、八百屋や魚屋にも寄っていく。そうやって、人の流れが少しずつ戻ってきたんです。"
+        },
+        {
+          "who": "M",
+          "text": "テレビで取り上げられたこともありましたけど、それは、もう客足が戻ってからの話でしてね。"
+        }
+      ],
+      "questions": [
+        {
+          "q": "会長は、商店街に客が戻ってきた一番のきっかけは何だと言っていますか。",
+          "choices": [
+            "ポイントカードを作ったこと",
+            "大売り出しを行ったこと",
+            "高校生に空き店舗を使わせたこと",
+            "テレビで紹介されたこと"
+          ],
+          "answer": 2,
+          "why": "The turning point was letting local high-school students use an empty shop: their families came to look and shopped nearby. Point cards and sales only brought people briefly, and the TV coverage came after customers had already returned."
+        }
+      ]
+    },
+    {
+      "id": "n1-h-summary-01",
+      "type": "summary",
+      "intro": [
+        {
+          "who": "N",
+          "text": "大学の講義で、先生が話しています。"
+        }
+      ],
+      "lines": [
+        {
+          "who": "F",
+          "text": "私たちは普通、物事を忘れることを、記憶の失敗だと考えがちです。試験の前に覚えたはずの単語が出てこない、人の名前が思い出せない。困りますよね。ですが、もし私たちが、見聞きしたことをすべて覚えていたら、どうなるでしょうか。昨日の昼食も、一週間前の通勤電車の混み具合も、何もかも同じ鮮明さで残っていたら、本当に必要な情報を取り出すのに、かえって時間がかかってしまうはずです。"
+        },
+        {
+          "who": "F",
+          "text": "最近の研究では、脳は、使われない情報を積極的に弱めていく仕組みを持っていることがわかってきました。細かい違いを捨てることで、いくつもの経験に共通するパターンが浮かび上がってくる。つまり、忘れるということは、物事を一般化して理解するための、いわば整理の作業でもあるわけです。物忘れに悩んだときは、脳がきちんと仕事をしている証拠だ、と考えてみてもいいかもしれませんね。"
+        }
+      ],
+      "questions": [
+        {
+          "q": "先生は何について話していますか。",
+          "choices": [
+            "忘れることが果たしている役割",
+            "記憶力を高めるための方法",
+            "年を取ると物忘れが増える理由",
+            "必要な情報を素早く思い出すこつ"
+          ],
+          "answer": 0,
+          "why": "The talk argues that forgetting is not just failure: by discarding detail, the brain lets common patterns emerge, so forgetting does useful sorting work. It gives no memory-training methods, nothing about ageing, and no recall tips."
+        }
+      ]
+    },
+    {
+      "id": "n1-h-summary-02",
+      "type": "summary",
+      "intro": [
+        {
+          "who": "N",
+          "text": "ラジオで、会社の経営者が話しています。"
+        }
+      ],
+      "lines": [
+        {
+          "who": "M",
+          "text": "接客の仕事では、マニュアルが大事だとよく言われます。うちの会社でも、店が少なかったころは、「いらっしゃいませ」の言い方から、おつりの渡し方まで、事細かに決めていました。誰が担当しても、同じ質のサービスができる。それは確かに大きな強みです。ところが、店の数が増えるにつれて、お客様のアンケートに、「感じはいいけれど、どこか機械的だ」という声が目立つようになってきたんです。"
+        },
+        {
+          "who": "M",
+          "text": "そんなとき、ある店でこんなことがありました。急に雨が降り出した日に、傘を持っていないお年寄りのお客様に、アルバイトの学生が、自分の判断で店の傘をお貸ししたんです。もちろん、マニュアルには書いてないことです。後日、そのお客様から、丁寧なお礼の手紙が届きましてね。それを読んで、はっとしました。マニュアルが守ってくれるのは、あくまで最低限の質なんだと。その先は、目の前のお客様をよく見て、一人一人が自分で考えるしかない。それで今は、マニュアルを思い切って薄くして、そのぶん、現場で判断する力を育てることに力を入れているんです。"
+        }
+      ],
+      "questions": [
+        {
+          "q": "経営者が最も言いたいことは何ですか。",
+          "choices": [
+            "マニュアルを細かくすれば、誰でも同じサービスができる",
+            "お客様の声を、もっと積極的に集めるべきだ",
+            "よい接客には、現場で自ら判断する力が欠かせない",
+            "マニュアルは、なくしてしまったほうがよい"
+          ],
+          "answer": 2,
+          "why": "The lesson he draws from the umbrella episode is that a manual only guarantees the minimum, and beyond it staff must read the customer and decide for themselves, so he now trains on-the-spot judgment. Uniform service is the strength he says is not enough, the survey is only how he noticed the problem, and he thinned the manual rather than scrapping it."
+        }
+      ]
+    },
+    {
+      "id": "n1-h-summary-03",
+      "type": "summary",
+      "intro": [
+        {
+          "who": "N",
+          "text": "会社で、女の人と男の人が話しています。"
+        }
+      ],
+      "lines": [
+        {
+          "who": "F",
+          "text": "来月から始まる、どこでも働けるっていう新しい制度、もう申請した？"
+        },
+        {
+          "who": "M",
+          "text": "いや、まだ。"
+        },
+        {
+          "who": "F",
+          "text": "意外。真っ先に飛びつくと思ってたのに。通勤、片道一時間半もかかるんでしょう。"
+        },
+        {
+          "who": "M",
+          "text": "制度そのものは、ありがたいと思ってるよ。通勤の時間がなくなれば、そのぶん家族と過ごせるし。ただ、説明会で聞いた話だと、家で働く日でも、上司から連絡があったら、三十分以内に返事しなきゃいけないんだって。"
+        },
+        {
+          "who": "F",
+          "text": "ああ、そういう決まりがあるみたいね。"
+        },
+        {
+          "who": "M",
+          "text": "それって、結局、一日中パソコンの前から離れられないってことでしょう。それに、評価のやり方も、まだはっきりしてないらしいし。会社に来てる人のほうが頑張ってるように見えて得をする、なんてことにならないかな。"
+        },
+        {
+          "who": "F",
+          "text": "まあ、始まってみないとわからないところはあるわね。"
+        },
+        {
+          "who": "M",
+          "text": "うん。だから、しばらくは様子を見ようと思って。"
+        }
+      ],
+      "questions": [
+        {
+          "q": "男の人は、新しい制度についてどう考えていますか。",
+          "choices": [
+            "制度にも、その運用の仕方にも賛成している",
+            "通勤時間が減らないので、意味がないと思っている",
+            "制度はよいが、運用の仕方に不安がある",
+            "問題が多いので、すぐに見直すべきだと思っている"
+          ],
+          "answer": 2,
+          "why": "He welcomes the scheme itself (制度そのものは、ありがたい) but worries about the 30-minute reply rule and unclear evaluation, so he'll wait and see. He isn't wholly in favour, he says it would save commuting time, and he doesn't call for it to be revised."
+        }
+      ]
+    },
+    {
+      "id": "n1-h-summary-04",
+      "type": "summary",
+      "intro": [
+        {
+          "who": "N",
+          "text": "テレビで、レポーターが話しています。"
+        }
+      ],
+      "lines": [
+        {
+          "who": "F",
+          "text": "こちらは、山あいを走るローカル線の小さな駅です。三年前に駅員がいなくなり、一時は、待合室の明かりも消えたままでした。その駅が今、平日でも朝から人でにぎわっています。"
+        },
+        {
+          "who": "F",
+          "text": "きっかけは、地元の住民たちが鉄道会社にかけあって、駅の建物の一部を借りたことでした。今では、ここで住民が交代でカフェを開き、週に二回は、近くの農家が野菜を持ち寄る朝市も開かれています。列車を待つ高校生が宿題をしたり、お年寄りが買い物ついでにおしゃべりを楽しんだり。列車に乗らない人まで、わざわざ足を運ぶようになりました。カフェを切り盛りする女性は、「駅は町の玄関のようなもの。明かりが消えたままでは寂しいでしょう」と話します。"
+        },
+        {
+          "who": "F",
+          "text": "利用者が減り続けるなか、駅をどう残していくのか。その一つの答えが、ここにあるのかもしれません。"
+        }
+      ],
+      "questions": [
+        {
+          "q": "レポーターは何について伝えていますか。",
+          "choices": [
+            "無人駅が廃止されることになった経緯",
+            "住民の手で駅が地域の交流の場になったこと",
+            "ローカル線の利用者が減っている原因",
+            "農家が朝市を始めた理由"
+          ],
+          "answer": 1,
+          "why": "The report is about residents turning an unstaffed station into a gathering place, with a café and a market. The station isn't being closed, falling ridership is only background, and the market is one detail, not the theme."
+        }
+      ]
+    },
+    {
+      "id": "n1-h-summary-05",
+      "type": "summary",
+      "intro": [
+        {
+          "who": "N",
+          "text": "翻訳の講座で、講師が話しています。"
+        }
+      ],
+      "lines": [
+        {
+          "who": "M",
+          "text": "翻訳というと、原文の意味を一語一語、正確に置き換える作業だと思われがちです。もちろん、誤訳は避けなければなりません。しかし、例えば、原文の読者なら思わず吹き出すような冗談を、辞書の通りに訳したとします。意味は正確に伝わっても、日本語の読者は少しも笑わないかもしれない。それで、果たして正確な翻訳と言えるでしょうか。"
+        },
+        {
+          "who": "M",
+          "text": "私は、翻訳者が本当に移し替えるべきなのは、言葉そのものよりも、その言葉が読み手の心に引き起こすものだと考えています。笑いなら笑いを、驚きなら驚きを。そのためには、ときには原文にない言葉を補ったり、思い切って表現を変えたりすることも必要になります。原文から離れることを恐れていては、かえって原文に忠実であることはできない。翻訳の難しさは、まさにそこにあるのです。"
+        }
+      ],
+      "questions": [
+        {
+          "q": "講師は、翻訳で最も大切なことは何だと言っていますか。",
+          "choices": [
+            "辞書に従って一語ずつ正確に訳すこと",
+            "誤訳をできるだけ少なくすること",
+            "原文が読み手に与える効果を再現すること",
+            "訳しにくい部分は思い切って省くこと"
+          ],
+          "answer": 2,
+          "why": "He says a translator should carry over what the words make the reader feel (laughter, surprise), even by adding or changing words. Word-for-word accuracy is the view he argues against, avoiding errors is a given rather than the point, and he never suggests leaving parts out."
+        }
+      ]
+    },
+    {
+      "id": "n1-h-quick-01",
+      "type": "quick",
+      "lines": [
+        {
+          "who": "F",
+          "text": "山田さんの企画書、よくできてはいるんだけど、どうも決め手に欠けるのよね。"
+        }
+      ],
+      "questions": [
+        {
+          "q": "最もよい返事を選んでください。",
+          "spokenChoices": true,
+          "choices": [
+            "そんなに決めることが多いんですか。",
+            "決め手はよくできているということですね。",
+            "もう一押し、何か目玉が欲しいところですね。"
+          ],
+          "answer": 2,
+          "why": "決め手に欠ける means it lacks a decisive selling point, so agreeing it needs one more strong feature fits. The other replies misread 決め手 as 'things to decide' or as the part that is well done."
+        }
+      ]
+    },
+    {
+      "id": "n1-h-quick-02",
+      "type": "quick",
+      "lines": [
+        {
+          "who": "M",
+          "text": "課長が来られないとなると、今日の会議、話し合ったところで決まりようがないなあ。"
+        }
+      ],
+      "questions": [
+        {
+          "q": "最もよい返事を選んでください。",
+          "spokenChoices": true,
+          "choices": [
+            "じゃあ、日を改めましょうか。",
+            "ええ、課長のおかげですぐに決まりましたね。",
+            "話し合いなら、もう済みましたよ。"
+          ],
+          "answer": 0,
+          "why": "〜たところで…ようがない: without the section chief nothing can be decided even if they talk, so proposing another day is the natural reply. The meeting hasn't happened yet and nothing has been decided, so the other two replies don't fit."
+        }
+      ]
+    },
+    {
+      "id": "n1-h-quick-03",
+      "type": "quick",
+      "lines": [
+        {
+          "who": "F",
+          "text": "この報告書、急ぎじゃないから、手が空いたときにでも目を通しておいてもらえる？"
+        }
+      ],
+      "questions": [
+        {
+          "q": "最もよい返事を選んでください。",
+          "spokenChoices": true,
+          "choices": [
+            "お急ぎでしたら、ほかの人に頼んでいただけますか。",
+            "わかりました。時間ができたら拝見します。",
+            "手が空いたら、お通ししておきます。"
+          ],
+          "answer": 1,
+          "why": "She asks him to look the report over (目を通す) when he's free, so agreeing to read it later fits. She said it isn't urgent, and お通しする (show someone in) confuses 目を通す with 通す."
+        }
+      ]
+    },
+    {
+      "id": "n1-h-quick-04",
+      "type": "quick",
+      "lines": [
+        {
+          "who": "M",
+          "text": "いやあ、君に頼んで正解だったよ。まさかここまでやってくれるとはね。"
+        }
+      ],
+      "questions": [
+        {
+          "q": "最もよい返事を選んでください。",
+          "spokenChoices": true,
+          "choices": [
+            "ご期待に添えず、申し訳ありません。",
+            "そうですね、頼まないほうがよかったですね。",
+            "恐れ入ります。お役に立ててよかったです。"
+          ],
+          "answer": 2,
+          "why": "まさかここまで expresses pleasant surprise at how much was done, so a modest thank-you fits. Apologising for falling short or agreeing he shouldn't have asked reverses the praise."
+        }
+      ]
+    },
+    {
+      "id": "n1-h-quick-05",
+      "type": "quick",
+      "lines": [
+        {
+          "who": "F",
+          "text": "このお店、雰囲気はいいんだけど、値段のわりに量がねえ。"
+        }
+      ],
+      "questions": [
+        {
+          "q": "最もよい返事を選んでください。",
+          "spokenChoices": true,
+          "choices": [
+            "うん、ちょっと物足りないよね。",
+            "そうだね、多すぎて食べきれないよ。",
+            "安くてたくさん食べられるのがいいよね。"
+          ],
+          "answer": 0,
+          "why": "値段のわりに量がねえ trails off a complaint: the portions are small for the price. Agreeing it's not quite enough fits; the others take it as too much food or as cheap and generous."
+        }
+      ]
+    },
+    {
+      "id": "n1-h-quick-06",
+      "type": "quick",
+      "lines": [
+        {
+          "who": "M",
+          "text": "おや、鈴木さん、今日はやけに早いじゃない。雪でも降るんじゃないの。"
+        }
+      ],
+      "questions": [
+        {
+          "q": "最もよい返事を選んでください。",
+          "spokenChoices": true,
+          "choices": [
+            "ええ、予報では雪だそうですよ。",
+            "ひどいなあ。私だってたまには早く来ますよ。",
+            "遅くなってしまって、すみません。"
+          ],
+          "answer": 1,
+          "why": "雪でも降るんじゃないの is teasing: arriving early is so unusual for her it might snow. A mock-hurt protest fits; the weather forecast takes the joke literally, and she isn't late."
+        }
+      ]
+    },
+    {
+      "id": "n1-h-quick-07",
+      "type": "quick",
+      "lines": [
+        {
+          "who": "F",
+          "text": "今度の先方の担当者、話のわかる人だといいんだけどね。"
+        }
+      ],
+      "questions": [
+        {
+          "q": "最もよい返事を選んでください。",
+          "spokenChoices": true,
+          "choices": [
+            "そうですね、こちらの事情を汲んでくれる人だと助かりますね。",
+            "ええ、きっとわかりやすく話してくれますよ。",
+            "じゃあ、わかる人に話してもらいましょう。"
+          ],
+          "answer": 0,
+          "why": "話のわかる人 is someone reasonable and understanding, so hoping they'll take our situation into account fits. The other two read it as someone who speaks clearly or who knows the subject."
+        }
+      ]
+    },
+    {
+      "id": "n1-h-quick-08",
+      "type": "quick",
+      "lines": [
+        {
+          "who": "M",
+          "text": "部長に直接お願いするなんて、僕にはとてもじゃないけどできないよ。"
+        }
+      ],
+      "questions": [
+        {
+          "q": "最もよい返事を選んでください。",
+          "spokenChoices": true,
+          "choices": [
+            "さすがですね。私にはとても無理です。",
+            "そう言わずに、一度頼んでみたらどうですか。",
+            "そうですか、もう頼んであるんですね。"
+          ],
+          "answer": 1,
+          "why": "とてもじゃないけどできない means he can't bring himself to ask, so encouraging him to try once fits. Praising him (さすが) and assuming he has already asked both misread なんて…できない as something he did."
+        }
+      ]
+    },
+    {
+      "id": "n1-h-quick-09",
+      "type": "quick",
+      "lines": [
+        {
+          "who": "F",
+          "text": "あの店、予約しないで行ったら、まず入れないと思うよ。"
+        }
+      ],
+      "questions": [
+        {
+          "q": "最もよい返事を選んでください。",
+          "spokenChoices": true,
+          "choices": [
+            "じゃあ、予約しないで行ってみます。",
+            "とりあえず、まず入ってみましょうか。",
+            "えっ、そんなに人気があるんですか。"
+          ],
+          "answer": 2,
+          "why": "Here まず…ない means 'almost certainly not': you won't get in without a booking. Surprise at how popular it is fits; going without booking ignores the warning, and the second reply takes まず as 'first'."
+        }
+      ]
+    },
+    {
+      "id": "n1-h-quick-10",
+      "type": "quick",
+      "lines": [
+        {
+          "who": "M",
+          "text": "今回のミスは、最終確認を怠った僕にも、責任の一端はあるからね。"
+        }
+      ],
+      "questions": [
+        {
+          "q": "最もよい返事を選んでください。",
+          "spokenChoices": true,
+          "choices": [
+            "確認していただいて、ありがとうございました。",
+            "いえ、元はと言えば私の不注意ですから。",
+            "では、残りの確認もお願いできますか。"
+          ],
+          "answer": 1,
+          "why": "The superior generously shares the blame for failing (怠った) to do the final check; the natural reply declines it and owns the mistake. Thanking him for checking misreads 怠る, and asking him to check the rest ignores the apology."
+        }
+      ]
+    },
+    {
+      "id": "n1-h-quick-11",
+      "type": "quick",
+      "lines": [
+        {
+          "who": "F",
+          "text": "せっかくお越しいただいたのに、あいにく担当の者が外出しておりまして。"
+        }
+      ],
+      "questions": [
+        {
+          "q": "最もよい返事を選んでください。",
+          "spokenChoices": true,
+          "choices": [
+            "それはあいにくでしたね。お気をつけて。",
+            "では、私が担当させていただきます。",
+            "そうですか。では、改めて伺います。"
+          ],
+          "answer": 2,
+          "why": "The receptionist apologises that the person in charge is out, so the visitor says he'll come back another time. Wishing her a safe trip treats her as the one going out, and the visitor can't take over her colleague's role."
+        }
+      ]
+    },
+    {
+      "id": "n1-h-integrated-01",
+      "type": "integrated",
+      "intro": [
+        {
+          "who": "N",
+          "text": "市役所の観光課で、男の人と女の人が、観光パンフレットの表紙に使う写真について話しています。"
+        }
+      ],
+      "lines": [
+        {
+          "who": "M",
+          "text": "来年度の観光パンフレットの表紙なんだけど、候補が四枚に絞られたんだ。どれがいいと思う？"
+        },
+        {
+          "who": "F",
+          "text": "そうですね。お城と桜の写真は、やっぱり一番華やかですよね。ぱっと目を引きますし。"
+        },
+        {
+          "who": "M",
+          "text": "うん。ただ、春は、放っておいても人が来る季節だからね。今回のパンフレットは、観光客の少ない時期に来てもらうのが目的だから。"
+        },
+        {
+          "who": "F",
+          "text": "ああ、そうでした。となると、夏祭りの花火も同じですね。毎年、宿が取れないぐらいですし。"
+        },
+        {
+          "who": "M",
+          "text": "そうなんだよ。花火の写真は、迫力があって捨てがたいんだけどね。残るのは、秋の渓谷と冬の朝市か。"
+        },
+        {
+          "who": "F",
+          "text": "秋の渓谷、紅葉がきれいですよね。秋も、春や夏に比べたら、ずいぶん人が少ないですし。"
+        },
+        {
+          "who": "M",
+          "text": "うん。ただ、あの渓谷の写真、隣の町の観光地とよく似ていて、写真だけだとどこだかわからないって、前に言われたことがあっただろう。"
+        },
+        {
+          "who": "F",
+          "text": "ああ、ありましたね。この町ならではという感じは、確かに弱いかもしれません。その点、冬の朝市は、ほかではまず見られない光景ですし、一年で観光客が一番少ないのも冬ですよね。"
+        },
+        {
+          "who": "M",
+          "text": "うん。ただ、この写真、ちょっと暗いんだよなあ。早朝だから仕方ないんだけど。表紙としては、ちょっと地味じゃないか。"
+        },
+        {
+          "who": "F",
+          "text": "明るさなら、デザイナーさんに頼めば、いくらでも調整してもらえますよ。"
+        },
+        {
+          "who": "M",
+          "text": "それもそうか。よし、じゃあ、それで行こう。"
+        }
+      ],
+      "questions": [
+        {
+          "q": "表紙には、どの写真を使うことになりましたか。",
+          "spokenChoices": true,
+          "choices": [
+            "城と桜の写真",
+            "夏祭りの花火の写真",
+            "秋の渓谷の写真",
+            "冬の朝市の写真"
+          ],
+          "answer": 3,
+          "why": "The goal is to draw visitors in the quiet season: spring and summer are busy already, the autumn gorge looks like the next town's, and winter is the quietest season with a scene unique to the town. Its only drawback, the dark photo, can be fixed by the designer, so they choose it."
+        }
+      ]
+    },
+    {
+      "id": "n1-h-integrated-02",
+      "type": "integrated",
+      "intro": [
+        {
+          "who": "N",
+          "text": "まず話を聞いてください。それから、二つの質問を聞いて、それぞれ問題用紙の1から4の中から、最もよいものを一つ選んでください。"
+        },
+        {
+          "who": "N",
+          "text": "ラジオで、市民大学の秋の講座について案内しています。"
+        }
+      ],
+      "lines": [
+        {
+          "who": "N",
+          "text": "市民大学、秋の講座のご案内です。今年は四つの講座をご用意しました。一つ目は、「暮らしの中の経済学」。物価や金利といった身近なテーマを、大学の先生がわかりやすく解説します。毎週土曜日の午前中、全八回です。"
+        },
+        {
+          "who": "N",
+          "text": "二つ目は、「地域の歴史を歩く」。教室での講義に加えて、毎回、実際に町を歩いて史跡を訪ねます。平日の午後、全六回です。かなりの距離を歩きますので、体力に自信のある方におすすめです。"
+        },
+        {
+          "who": "N",
+          "text": "三つ目は、「はじめての文章教室」。エッセーや自分史の書き方を学びます。毎回提出していただいた作品は、講師が丁寧に添削してお返しします。平日の夜、全十回です。"
+        },
+        {
+          "who": "N",
+          "text": "四つ目は、「スマートフォンで撮る写真講座」。撮影のこつから簡単な編集まで、少人数で学べます。土曜日の午後、全五回です。受講料はいずれも無料ですが、写真講座のみ、教材費が別にかかります。"
+        },
+        {
+          "who": "M",
+          "text": "なあ、どれか行ってみないか。せっかく無料なんだし。"
+        },
+        {
+          "who": "F",
+          "text": "そうねえ。でも私、平日はまだ仕事があるから、昼間のは無理よ。"
+        },
+        {
+          "who": "M",
+          "text": "そうか。俺は、歴史のが面白そうだと思ったんだけどな。町を歩くっていうのがいい。"
+        },
+        {
+          "who": "F",
+          "text": "あなた、この間から膝が痛いって言ってたじゃない。お医者さんにも、しばらくは無理しないようにって言われてるんでしょう。"
+        },
+        {
+          "who": "M",
+          "text": "…そうだった。じゃあ、それはやめとくか。経済のはどうだ。土曜の午前なら、二人で行けるぞ。"
+        },
+        {
+          "who": "F",
+          "text": "うーん、経済ねえ。私は、どっちかっていうと、自分で何か作るほうがいいな。文章教室、前からちょっと興味があったのよ。"
+        },
+        {
+          "who": "M",
+          "text": "平日の夜だぞ。仕事のあとで、大丈夫か。"
+        },
+        {
+          "who": "F",
+          "text": "夜なら間に合うわよ。会場、会社から近いし。それに、書いたものを見てもらえるっていうのがいいじゃない。"
+        },
+        {
+          "who": "M",
+          "text": "そうか。俺は書くのはどうも苦手だからなあ。写真はどうかな。孫の写真、もう少しうまく撮れるようになりたいんだよ。"
+        },
+        {
+          "who": "F",
+          "text": "いいじゃない。でも、あれ、教材費がかかるって。"
+        },
+        {
+          "who": "M",
+          "text": "それぐらいは構わないさ。ただ、土曜の午後は、毎週、町内会の集まりがあるんだよな。"
+        },
+        {
+          "who": "F",
+          "text": "じゃあ、やっぱり午前のほう？"
+        },
+        {
+          "who": "M",
+          "text": "うん。まあ、物価は上がる一方だし、少しは勉強しておくのも悪くないか。"
+        }
+      ],
+      "questions": [
+        {
+          "q": "質問1、男の人はどの講座を選びますか。",
+          "choices": [
+            "暮らしの中の経済学",
+            "地域の歴史を歩く",
+            "はじめての文章教室",
+            "スマートフォンで撮る写真講座"
+          ],
+          "answer": 0,
+          "why": "His knee rules out the walking history course, and his weekly neighbourhood meeting clashes with the Saturday-afternoon photo course, so he settles on the Saturday-morning economics course. He says he is bad at writing."
+        },
+        {
+          "q": "質問2、女の人はどの講座を選びますか。",
+          "choices": [
+            "暮らしの中の経済学",
+            "地域の歴史を歩く",
+            "はじめての文章教室",
+            "スマートフォンで撮る写真講座"
+          ],
+          "answer": 2,
+          "why": "She works on weekdays but can make a weekday-evening class near her office, prefers making something herself to economics, and likes having her writing corrected, so she picks the writing course. The history course is on weekday afternoons."
+        }
+      ]
+    }
+  ]
+}

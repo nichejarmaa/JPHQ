@@ -1,0 +1,69 @@
+{ "level": 5, "part": "reading", "items": [
+  { "id": "n5-r-short-01", "type": "short",
+    "texts": [{ "body": "マリアさんに　ゆきさんから　メールが　来ました。\n\nマリアさん\nわたしは　きょう　かぜで　学校を　休みます。しゅくだいの　ノートを　先生に　出して　ください。ノートは　わたしの　つくえの　中に　あります。\nおねがいします。\nゆき" }],
+    "questions": [{ "q": "マリアさんは　何を　しますか。",
+      "choices": ["ゆきさんの　つくえに　ノートを　入れます。", "先生に　ゆきさんの　かぜの　ことを　話します。", "ゆきさんの　しゅくだいを　します。", "ゆきさんの　ノートを　先生に　出します。"],
+      "answer": 3,
+      "why": "Yuki asks Maria to hand her homework notebook to the teacher (ノートを 先生に 出して ください). The notebook is already in Yuki's desk, and Yuki doesn't ask Maria to tell the teacher about her cold or to do the homework." }] },
+
+  { "id": "n5-r-short-02", "type": "short",
+    "texts": [{ "body": "リーさんの　つくえの　上に　この　かみが　あります。\n\nリーさん\n小川さんから　電話が　ありました。小川さんは　あした、この　会社に　来ません。リーさんが　あしたの　ごご　２時に　小川さんの　会社へ　行って　ください。\n中川" }],
+    "questions": [{ "q": "リーさんは　あした　何を　しますか。",
+      "choices": ["小川さんに　電話を　します。", "小川さんの　会社へ　行きます。", "会社で　小川さんを　まちます。", "中川さんに　電話を　します。"],
+      "answer": 1,
+      "why": "Ogawa won't come to Lee's company tomorrow, so Lee is to go to Ogawa's company at 2 p.m. (小川さんの 会社へ 行って ください). Ogawa already phoned, and waiting at the office is no use because Ogawa isn't coming." }] },
+
+  { "id": "n5-r-short-03", "type": "short",
+    "texts": [{ "body": "わたしは　毎あさ　バスで　会社へ　行きます。でも、けさは　バスが　来ませんでした。１５分　まちましたが、バスは　来ませんでしたから、タクシーに　のりました。タクシーは　高かったですが、はやかったです。" }],
+    "questions": [{ "q": "この　人は　けさ　何で　会社へ　行きましたか。",
+      "choices": ["バスで　行きました。", "あるいて　行きました。", "タクシーで　行きました。", "バスと　タクシーで　行きました。"],
+      "answer": 2,
+      "why": "The writer usually takes the bus, but this morning the bus never came, so they took a taxi. They never got on a bus at all, so バスと タクシー is wrong too." }] },
+
+  { "id": "n5-r-short-04", "type": "short",
+    "texts": [{ "body": "クラスの　ドアに　この　かみが　あります。\n\nクラスの　みなさんへ\nあしたは　日本語の　テストが　あります。テストは　９時からです。８時５０分に　きょうしつに　来て　ください。えんぴつを　もって　来て　ください。ボールペンと　じしょは　つかいません。\n木下" }],
+    "questions": [{ "q": "学生は　あした　どう　しますか。",
+      "choices": ["８時５０分に　えんぴつを　もって　来ます。", "９時に　えんぴつを　もって　来ます。", "８時５０分に　ボールペンを　もって　来ます。", "９時に　じしょを　もって　来ます。"],
+      "answer": 0,
+      "why": "Students must come to the classroom at 8:50 (the test itself starts at 9:00) and bring a pencil. Ballpoint pens and dictionaries are not used." }] },
+
+  { "id": "n5-r-mid-01", "type": "mid",
+    "texts": [{ "title": "じてんしゃ", "body": "アン\n\nわたしは　先月　日本に　来ました。いまは　学校の　ちかくの　アパートに　すんで　います。アパートから　学校まで　あるいて　２０分ぐらいです。\nはじめは　毎日　あるいて　学校へ　行きました。でも、あさは　いつも　いそがしいです。あるいて　２０分は　ながいですから、先週の　日よう日に、えきの　ちかくの　店で　じてんしゃを　かいました。あたらしい　じてんしゃは　高かったですから、ふるい　じてんしゃを　かいました。店の　人は　「ふるいですが、まだ　いい　じてんしゃですよ。」と　言いました。\nいまは　毎日　じてんしゃで　学校へ　行きます。１０分ぐらいで　つきます。来月は　じてんしゃで　いろいろな　ところへ　行きたいです。" }],
+    "questions": [
+      { "q": "アンさんは　どうして　じてんしゃを　かいましたか。",
+        "choices": ["アパートが　えきから　とおいから", "学校まで　あるいて　２０分　かかるから", "えきの　ちかくに　じてんしゃの　店が　あったから", "ふるい　じてんしゃが　安かったから"],
+        "answer": 1,
+        "why": "Mornings are busy and a 20-minute walk is too long (あるいて ２０分は ながいですから…), so Ann bought a bike. The shop near the station is only where she bought it, and choosing an old bike was about price, not the reason for buying one." },
+      { "q": "アンさんは　いま、学校まで　どのぐらい　かかりますか。",
+        "choices": ["１０分ぐらい", "１５分ぐらい", "２０分ぐらい", "３０分ぐらい"],
+        "answer": 0,
+        "why": "Now she cycles and gets there in about ten minutes (１０分ぐらいで つきます). Twenty minutes was the time on foot." }
+    ] },
+
+  { "id": "n5-r-mid-02", "type": "mid",
+    "texts": [{ "title": "日よう日の　きっさてん", "body": "サラ\n\nわたしは　日よう日の　あさ、いつも　うちの　ちかくの　きっさてんへ　行きます。そこで　コーヒーを　飲んで、日本語の　しゅくだいを　します。\n先月、その　きっさてんで　一人の　おばあさんに　会いました。おばあさんは　毎週　日よう日に　そこで　しんぶんを　読んで　います。ある日、おばあさんは　わたしの　ノートを　見て、「この　かんじは　ちがいますよ。」と　言いました。そして、わたしの　ノートに　かんじを　大きく　書きました。\nそれから、わたしたちは　友だちに　なりました。いまは　日よう日に　いっしょに　日本語で　いろいろな　ことを　話します。来週から、わたしは　おばあさんに　わたしの　国の　ことばを　おしえます。" }],
+    "questions": [
+      { "q": "おばあさんは　何を　しましたか。",
+        "choices": ["サラさんに　日本語の　しゅくだいを　出しました。", "サラさんの　ノートに　かんじを　書きました。", "サラさんの　しんぶんを　読みました。", "サラさんと　いっしょに　コーヒーを　飲みました。"],
+        "answer": 1,
+        "why": "The old woman saw a wrong kanji in Sara's notebook and wrote it large in the notebook (わたしの ノートに かんじを 大きく 書きました). The newspaper was her own, and the text never says they drank coffee together." },
+      { "q": "サラさんは　来週から　何を　しますか。",
+        "choices": ["おばあさんに　日本語を　おしえます。", "おばあさんに　かんじを　ならいます。", "おばあさんに　国の　ことばを　おしえます。", "おばあさんと　しんぶんを　読みます。"],
+        "answer": 2,
+        "why": "The last sentence says that from next week Sara will teach the old woman her own country's language. Japanese is what they already speak together, and the kanji happened before." }
+    ] },
+
+  { "id": "n5-r-info-01", "type": "info",
+    "texts": [{ "title": "ひかり　きょうしつ　４月の　クラス", "body": "　　　　クラス　　　よう日　　　　時間　　　　　　　　お金（１か月）\n①　ギター　　　火よう日　　よる　７時～８時　　　３，０００円\n②　ギター　　　土よう日　　ごご　２時～３時　　　３，５００円\n③　ギター　　　日よう日　　あさ　１０時～１１時　５，０００円\n④　えいご　　　土よう日　　ごご　１時～２時　　　３，０００円\n⑤　りょうり　　日よう日　　ごご　３時～５時　　　４，０００円\n\n・どの　クラスも　１週間に　１かいです。\n・はじめての　人も　だいじょうぶです。" }],
+    "questions": [{ "q": "トムさんは　ギターを　ならいたいです。トムさんは　月よう日から　金よう日まで、よる　８時まで　しごとを　します。お金は　１か月　４，０００円までが　いいです。トムさんは　どの　クラスに　入りますか。",
+      "choices": ["①", "②", "③", "④"],
+      "answer": 1,
+      "why": "Tom works on weekdays until 8 p.m., so the Tuesday 7–8 p.m. guitar class (①) is out. Sunday guitar (③) costs 5,000 yen, over his limit. Saturday guitar (②) at 3,500 yen fits both conditions; ④ is English, not guitar." }] },
+
+  { "id": "n5-r-info-02", "type": "info",
+    "texts": [{ "title": "みどり　しょくどう", "body": "ひるごはん（ごぜん　１１時～ごご　２時）\n\nＡ　ぎゅうにくの　カレー　＋　くだもの　　　８５０円\nＢ　とりにく　＋　ごはん　＋　やさい　　１，０５０円\nＣ　魚　＋　ごはん　＋　やさい　　　　　　　９００円\nＤ　やさいの　カレー　＋　くだもの　　　　　８００円\nＥ　たまごの　パン　＋　やさい　　　　　　　７００円\n\n★飲みもの（コーヒー・こうちゃ・ぎゅうにゅう）は　どれも　１５０円です。\n★ごご　２時から　５時までは　飲みものだけです。" }],
+    "questions": [{ "q": "マリさんは　１２時に　この　店で　ひるごはんを　たべます。にくは　たべません。くだものも　たべたいです。それから、こうちゃも　飲みます。ぜんぶで　いくらですか。",
+      "choices": ["８００円", "９００円", "９５０円", "１，０００円"],
+      "answer": 2,
+      "why": "No meat and with fruit means set Ｄ (vegetable curry + fruit, 800 yen); tea is 150 yen more, so 950 yen. 800 yen forgets the tea, 1,000 yen is Ａ with tea (it has beef), and 900 yen is Ｃ, which has no fruit." }] }
+] }

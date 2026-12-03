@@ -10,18 +10,23 @@ import { KanjiPage } from "./pages/KanjiPage.tsx";
 import { lazy, Suspense } from "react";
 // Cytoscape is most of the bundle; load it only when the graph is opened.
 const GraphPage = lazy(() => import("./pages/GraphPage.tsx").then((m) => ({ default: m.GraphPage })));
+// OCR (tesseract.js) likewise loads only when Scan text is opened.
+const Scan = lazy(() => import("./pages/Scan.tsx").then((m) => ({ default: m.Scan })));
 import { Dictionary } from "./pages/Dictionary.tsx";
 import { WordPage } from "./pages/WordPage.tsx";
 import { Settings } from "./pages/Settings.tsx";
 import { GrammarList, GrammarPage } from "./pages/Grammar.tsx";
 import { Reader } from "./pages/Reader.tsx";
 import { Listen } from "./pages/Listen.tsx";
+import { Speak } from "./pages/Speak.tsx";
 import { Practice } from "./pages/Practice.tsx";
 import { Planner } from "./pages/Planner.tsx";
 import { Dictionaries } from "./pages/Dictionaries.tsx";
 import { Inbox } from "./pages/Inbox.tsx";
 import { Kana } from "./pages/Kana.tsx";
 import { Basics } from "./pages/Basics.tsx";
+import { startOfflineAudioSync } from "./lib/offlineAudio.ts";
+import { startReminders } from "./lib/reminders.ts";
 import { Progress } from "./pages/Progress.tsx";
 
 // "mobile" marks the five entries in the phone bottom bar; the rest live under More.
@@ -35,9 +40,11 @@ const NAV = [
   { to: "/grammar", label: "Grammar", jp: "文法" },
   { to: "/reader", label: "Reader", jp: "読書" },
   { to: "/listen", label: "Listening", jp: "聴解" },
+  { to: "/speak", label: "Speaking", jp: "発音" },
   { to: "/practice", label: "JLPT practice", jp: "模試" },
   { to: "/planner", label: "Study plan", jp: "計画" },
   { to: "/inbox", label: "Lookup inbox", jp: "受信" },
+  { to: "/scan", label: "Scan text", jp: "読取" },
   { to: "/dictionaries", label: "Dictionaries", jp: "辞書" },
   { to: "/graph", label: "Graph", jp: "関係" },
   { to: "/progress", label: "Progress", jp: "進歩" },
@@ -49,6 +56,10 @@ export function App() {
   const { pathname } = useLocation();
   const focus = pathname.startsWith("/review");
   const [signedOut, setSignedOut] = useState(false);
+  // Saves native recordings for new words in the background when that option is on (Settings).
+  useEffect(() => startOfflineAudioSync(), []);
+  // Study reminders (Settings): keeps the next week scheduled.
+  useEffect(() => startReminders(), []);
   useEffect(() => {
     const on = () => setSignedOut(true);
     window.addEventListener("jhq-signed-out", on);
@@ -105,10 +116,12 @@ export function App() {
           <Route path="/more" element={<More />} />
           <Route path="/reader/*" element={<Reader />} />
           <Route path="/listen" element={<Listen />} />
+          <Route path="/speak" element={<Speak />} />
           <Route path="/practice/*" element={<Practice />} />
           <Route path="/planner" element={<Planner />} />
           <Route path="/dictionaries" element={<Dictionaries />} />
           <Route path="/inbox" element={<Inbox />} />
+          <Route path="/scan" element={<Suspense fallback={null}><Scan /></Suspense>} />
           <Route path="/kana/*" element={<Kana />} />
           <Route path="/basics/*" element={<Basics />} />
           <Route path="/progress" element={<Progress />} />

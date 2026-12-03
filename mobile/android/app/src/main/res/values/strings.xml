@@ -4,4 +4,5 @@
     <string name="title_activity_main">Japanese HQ</string>
     <string name="package_name">io.github.nichejarmaa.jphq</string>
     <string name="custom_url_scheme">io.github.nichejarmaa.jphq</string>
+    <string name="process_text_label">Look up in Japanese HQ</string>
 </resources>

@@ -14,3 +14,4 @@ mobile/www/
 *.pfx
 keystore.properties
 JPHQ-signing/
+.claude/worktrees/

@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Link } from "react-router-dom";
 import { api, useApi } from "../lib/api.ts";
 import { Button, ErrorNote, Loading, Page, Section } from "../components/ui.tsx";
 
@@ -89,6 +90,7 @@ export function Dictionaries() {
           <p className="text-sm text-ink-soft mt-1">
             Install <a className="underline" href="https://github.com/AuroraWright/owocr" target="_blank" rel="noreferrer">owocr</a> (local OCR for games, manga, video),
             run it with websocket output, then <code className="text-xs bg-paper px-1 rounded">node scripts/owocr-bridge.mjs</code>. Captured text appears in the Lookup inbox.
+            For a picture or a screenshot you already have, <Link to="/scan" className="underline">Scan text</Link> reads it inside the app (simpler, weaker on manga).
           </p>
           <h3 className="mt-4 text-[11px] uppercase tracking-wide text-ink-faint">Phone</h3>
           <p className="text-sm text-ink-soft mt-1">

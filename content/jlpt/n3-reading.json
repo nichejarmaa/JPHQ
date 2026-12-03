@@ -1,0 +1,148 @@
+{ "level": 3, "part": "reading", "items": [
+  { "id": "n3-r-short-01", "type": "short",
+    "texts": [{ "body": "（会社で）\nこれは、営業部の社員に届いたメールである。\n\nあて先：営業部のみなさん\n件名：明日の会議について\n\nおつかれさまです。\n明日10時からの営業部の会議ですが、3階の会議室のエアコンが故障したため、5階の第2会議室に変更します。また、5階の会議室ではプロジェクターが使えないので、会議で使う書類は、それぞれ印刷して持ってきてください。書類は今日の夕方、メールで送ります。\n会議の時間は変わりません。\n\n営業部　佐藤" }],
+    "questions": [
+      { "q": "このメールを読んだ人は、明日の会議の前に何をしなければならないか。", "choices": [
+        "3階の会議室のエアコンを直してもらう。",
+        "プロジェクターを5階の会議室に運ぶ。",
+        "メールで送られてきた書類を印刷する。",
+        "会議の時間を佐藤さんに確認する。"], "answer": 2,
+        "why": "Because the projector can't be used, everyone must print the papers that will be emailed and bring them. Satō is not asking anyone to fix the air conditioner or move the projector, and the meeting time is unchanged." }] },
+  { "id": "n3-r-short-02", "type": "short",
+    "texts": [{ "body": "（家で）\nけんたさんが学校から帰ると、テーブルの上に母からのメモがあった。\n\nけんたへ\nお母さんは今日、おばあちゃんの病院に行くので、帰りは7時ごろになります。晩ごはんのカレーは作ってあるから、あたためて先に食べてね。\nそれから、4時ごろ荷物が届くことになっています。お父さんが注文した物なので、受け取ったら、開けないでお父さんの部屋に置いておいてください。\n雨が降りそうだったら、洗濯物を入れておいてくれるとうれしいです。\n母より" }],
+    "questions": [
+      { "q": "このメモを読んで、けんたさんがしなければならないことは何か。", "choices": [
+        "7時ごろ、おばあちゃんの病院に行く。",
+        "カレーを作って、お父さんといっしょに食べる。",
+        "届いた荷物を開けて、中を確認する。",
+        "届いた荷物を、お父さんの部屋に置く。"], "answer": 3,
+        "why": "The note asks Kenta to take in the parcel and put it in his father's room without opening it. His mother is the one going to the hospital, the curry is already made, and he is told not to open the parcel." }] },
+  { "id": "n3-r-short-03", "type": "short",
+    "texts": [{ "body": "　最近、駅や電車の中で、本を読んでいる人を見ることが少なくなった。多くの人はスマートフォンを見ている。私も以前は、本を読むのは時間がかかって面倒だと思っていた。\n　しかし、去年入院したとき、スマートフォンを使う元気もなく、友だちが持ってきてくれた短い小説を少しずつ読んだ。すると、知らなかった世界が目の前に広がって、病院にいることを忘れるほどだった。本は、読む人を別の場所へ連れて行ってくれるものなのだと思う。" }],
+    "questions": [
+      { "q": "この文章で「私」が言いたいことは何か。", "choices": [
+        "電車の中では、スマートフォンより本を読むべきだ。",
+        "本には、読む人に今いる場所を忘れさせる力がある。",
+        "入院したときは、短い小説を読むのがいちばんいい。",
+        "本を読むのは、時間がかかって面倒なことだ。"], "answer": 1,
+        "why": "The conclusion is that books take the reader somewhere else; in hospital the writer even forgot where they were. The writer doesn't say what people should read on trains or in hospital, and 'time-consuming and a bother' was their old view." }] },
+  { "id": "n3-r-short-04", "type": "short",
+    "texts": [{ "body": "（マンションのエレベーターの前にはってあるお知らせ）\n\n住民のみなさまへ\n\nエレベーター検査のお知らせ\n\n11月18日（水）10時から15時まで、エレベーターの検査を行います。検査中はエレベーターが使えませんので、階段をご利用ください。\n重い物の配達をたのんでいる方は、検査の時間に届かないように、配達の日や時間を決めてください。\nなお、検査の日や時間を変えることはできません。ご迷惑をおかけしますが、ご協力をお願いいたします。\n\nさくらマンション管理会社" }],
+    "questions": [
+      { "q": "このお知らせを読んだ人は、どうすればいいか。", "choices": [
+        "18日は、10時から15時まで家にいるようにする。",
+        "重い物が検査中に届かないように、配達の時間を決める。",
+        "検査の時間を変えてほしいときは、管理会社に連絡する。",
+        "検査の間は、エレベーターをゆっくり使うようにする。"], "answer": 1,
+        "why": "Residents expecting heavy deliveries are asked to choose a delivery time outside the inspection. Nobody needs to stay home, the time cannot be changed, and the lift can't be used at all during the inspection." }] },
+  { "id": "n3-r-short-05", "type": "short",
+    "texts": [{ "body": "（大学で）\nこれは、日本語Bクラスの学生に届いたメールである。\n\nあて先：日本語Bクラスのみなさん\n件名：来週の授業について\n\n来週の月曜日は、私に用事があるため、授業は休みになります。その代わりに、金曜日の3時から、いつもの教室で授業をします。\n金曜日に来られない人は、私の研究室の前に置いてあるプリントを取りに来て、宿題をしてください。宿題は、次の月曜日の授業で集めます。\n質問がある人は、木曜日までにメールをください。\n\n森" }],
+    "questions": [
+      { "q": "金曜日の授業に出られない学生は、どうしなければならないか。", "choices": [
+        "来週の月曜日に研究室へ行って、森先生の授業を受ける。",
+        "木曜日までに、休むことを森先生にメールで知らせる。",
+        "プリントを取りに行って宿題をし、次の月曜日に出す。",
+        "金曜日の3時に、研究室の前でプリントをもらう。"], "answer": 2,
+        "why": "Students who can't come on Friday must collect the handout from outside the office, do the homework and hand it in at the following Monday's class. Next Monday's class is cancelled, the email is only for questions, and Friday 3:00 is the make-up class itself." }] },
+
+  { "id": "n3-r-mid-01", "type": "mid",
+    "texts": [{ "body": "　私は料理が苦手で、一人で暮らし始めてからも、昼ごはんはほとんど会社の近くの店で食べていた。ところが、半年ほど前から、毎朝お弁当を作っている。\n　きっかけは、同じ課の木村さんだった。木村さんは毎日、小さなお弁当を持ってくる。ある日、「料理が上手なんですね」と言うと、木村さんは「いいえ、前の晩のおかずを詰めているだけですよ」と笑った。__①それを聞いて、私にもできるかもしれないと思った__。\n　最初は卵焼きもうまく作れなかったが、続けているうちに、少しずつ慣れてきた。昼ごはんのお金が節約できるのもうれしい。しかし、それよりも、昼休みに木村さんたちとお弁当を見せ合いながら話す時間が、毎日の楽しみになった。料理が上手になったことより、こうした時間ができたことのほうが、私にとっては大きかったと思う。" }],
+    "questions": [
+      { "q": "「__①それを聞いて、私にもできるかもしれないと思った__」とあるが、なぜか。", "choices": [
+        "木村さんが料理の作り方を教えてくれると言ったから",
+        "木村さんのお弁当は特別な料理ではないと分かったから",
+        "木村さんのお弁当がとても小さかったから",
+        "木村さんが毎日お弁当を持ってくると知ったから"], "answer": 1,
+        "why": "Kimura only packs leftovers from the night before, so the writer realised a packed lunch doesn't need special cooking. Kimura never offers lessons, the writer already knew she brought lunch every day, and the lunch's small size is not the reason." },
+      { "q": "お弁当を作るようになって、「私」がいちばんよかったと思っていることは何か。", "choices": [
+        "料理が木村さんより上手になったこと",
+        "昼ごはんのお金が節約できるようになったこと",
+        "同じ課の人たちと楽しく話す時間ができたこと",
+        "前の晩のおかずを残さなくなったこと"], "answer": 2,
+        "why": "The writer says saving money is nice, but それよりも the lunchtime chats with colleagues matter more, and calls that the biggest gain. Being better than Kimura and leftovers are never claimed." }] },
+  { "id": "n3-r-mid-02", "type": "mid",
+    "texts": [{ "body": "　駅や電車の忘れ物で、毎年いちばん多い物の一つが傘だそうだ。なぜ傘はこんなに忘れられやすいのだろうか。\n　理由の一つは、雨がやむと、傘が必要なくなることだ。雨が降っているときは傘を手に持って気をつけているが、やんでしまうと、傘のことを考えなくなる。電車の中で座席の横にかけたり、ドアの近くに立てたりしておくと、降りるときにはもう__①傘のことが頭にない__。\n　もう一つは、安い傘が増えたことだ。コンビニで数百円で買えるので、なくしてもあまり困らない。そのため、忘れたことに気づいても、取りに行かない人も多いという。\n　私は、気に入った傘を一本だけ持つようにしている。高かったわけではないが、自分で選んだ物だと思うと、不思議と忘れないものだ。" }],
+    "questions": [
+      { "q": "「__①傘のことが頭にない__」とあるが、どういうことか。", "choices": [
+        "傘を持ってきたことを忘れている。",
+        "傘をどこに置いたか探している。",
+        "もう必要ないと思って傘を捨てる。",
+        "雨がやんだかどうか分からない。"], "answer": 0,
+        "why": "Once the rain stops people stop thinking about the umbrella, so by the time they get off they have forgotten they brought one. They aren't searching for it, throwing it away or unsure about the weather." },
+      { "q": "この文章を書いた人の考えに合うのはどれか。", "choices": [
+        "安い傘なら、なくしても困らないので問題はない。",
+        "傘は電車の中では、座席の横にかけておくといい。",
+        "自分で選んだ物は、大切に思うので忘れにくい。",
+        "雨がやんだら、傘を駅に置いていくほうがいい。"], "answer": 2,
+        "why": "The writer carries one umbrella they chose themselves and finds they don't forget it. The writer explains why cheap umbrellas get left behind but doesn't approve of it, and hanging one by the seat is given as a reason people forget." }] },
+  { "id": "n3-r-mid-03", "type": "mid",
+    "texts": [{ "body": "　会社に行くとき、私はいつも一つ前の駅で電車を降りて、二十分ほど歩くことにしている。始めたのは、医者に運動が足りないと言われたからだ。最初は面倒だと思っていたが、続けているうちに、__①ほかにもいいことがある__と気づいた。\n　歩いていると、電車の窓からは見えなかったものが目に入ってくる。季節によって変わる庭の花、新しくできたパン屋、毎朝同じ場所で会う犬。小さなことだが、そういうものを見つけると、なんだか一日が楽しくなる。また、歩きながら、その日の仕事の順番を考えることもできる。会社に着くころには、何から始めればいいか決まっているので、すぐに仕事に入れるのだ。\n　健康のために始めたことだったが、今では体のためというより、気持ちのために歩いているのかもしれない。" }],
+    "questions": [
+      { "q": "「__①ほかにもいいことがある__」とあるが、その一つは何か。", "choices": [
+        "電車に乗るより早く会社に着けること",
+        "町の小さな変化に気づいて、楽しい気持ちになれること",
+        "医者に運動が足りないと言われなくなったこと",
+        "毎朝同じ人と会って、話ができること"], "answer": 1,
+        "why": "Walking lets the writer notice small things such as changing flowers and a new bakery, which makes the day more enjoyable. Arriving earlier isn't mentioned, the doctor's advice was the reason for starting, and the writer meets a dog, not a person." },
+      { "q": "この文章で「私」が言いたいことは何か。", "choices": [
+        "健康のためには、毎日二十分以上歩いたほうがいい。",
+        "歩きながら仕事のことを考えるのは、よくない。",
+        "体のために始めたことが、今は気持ちのためにもなっている。",
+        "電車の窓から外を見るほうが、歩くより楽しい。"], "answer": 2,
+        "why": "The last sentence says the walk began for health but now seems to be more for the writer's state of mind. The writer gives no rule about twenty minutes, finds planning work while walking useful, and says walking shows more than the train window." }] },
+  { "id": "n3-r-mid-04", "type": "mid",
+    "texts": [{ "body": "　去年の冬、八十歳になる祖母がスマートフォンを買った。最初は電話をかけることしかできなかったが、今ではビデオ電話で、毎週日曜日に私と話している。\n　きっかけは、私が遠くの町で働くことになったことだ。それまでは近くに住んでいて、週に一度は祖母の家に行っていた。引っ越すことが決まったとき、祖母は「もう顔が見られなくなるね」とさびしそうだった。そこで私は、ビデオ電話のかけ方を紙に大きく書いて、祖母にわたした。\n　祖母は、何度も間違えながら練習したそうだ。初めて画面に私の顔が出たとき、祖母は驚いて、しばらく何も言わなかった。それから、子どものように笑った。\n　今では、祖母のほうから「来週は何時にする？」と聞いてくる。年をとってから新しいことを覚えるのは大変だと思う。しかし、会いたいという気持ちがあれば、人はいくつになっても変われるのだと思う。" }],
+    "questions": [
+      { "q": "「私」がビデオ電話のかけ方を紙に書いて祖母にわたしたのは、なぜか。", "choices": [
+        "祖母がスマートフォンを買いたいと言ったから",
+        "離れて住んでも、祖母と顔を見て話したかったから",
+        "祖母が電話のかけ方を知らなかったから",
+        "祖母がビデオ電話のかけ方を聞いてきたから"], "answer": 1,
+        "why": "When the writer moved away the grandmother was sad she couldn't see their face any more, so the writer wrote down how to make video calls. She could already make ordinary calls, the phone was already bought, and the grandmother never asked how to make video calls; it was the writer's idea." },
+      { "q": "この文章で「私」が言いたいことは何か。", "choices": [
+        "年をとってからスマートフォンを使うのは難しい。",
+        "遠くに住む家族とは、毎週話したほうがいい。",
+        "ビデオ電話のかけ方は、紙に書いて教えるといい。",
+        "会いたいという気持ちがあれば、年をとっても新しいことができる。"], "answer": 3,
+        "why": "The closing sentence says people can change at any age if they want to see someone. The writer admits learning is hard but doesn't stop there, and weekly calls and the written instructions are details, not the point." }] },
+
+  { "id": "n3-r-long-01", "type": "long",
+    "texts": [{ "body": "　人と話すのが苦手だった私は、学生のころ、話がおもしろい人を見ると、いいなあと思っていた。上手に話せれば、すぐに友だちができると思っていたからだ。そこで、話す練習のつもりで、駅前の喫茶店でアルバイトを始めた。\n　その店には、よく来るお客さんたちにとても人気がある高木さんという先輩がいた。私は、高木さんはきっと話がうまいのだろうと思っていた。ところが、そばで見ていると、高木さんは自分からはあまり話さない。お客さんの話に「そうなんですか」「それで、どうなったんですか」と言いながら、楽しそうに聞いているだけだった。それなのに、お客さんたちは帰るとき、「今日も高木さんと話せてよかった」と満足そうな顔をしていた。\n　__①不思議に思った__私は、ある日、高木さんに理由を聞いてみた。すると高木さんは、「みんな、だれかに話を聞いてほしいんだよ。上手に話すことより、ちゃんと聞くことのほうが難しいし、大切なんだ」と答えた。\n　それから私は、話す練習をやめて、聞く練習をすることにした。相手の目を見て、途中で自分の話を始めないようにする。簡単そうだが、やってみると、つい自分の意見を言いたくなってしまう。それでも続けていると、お客さんが私にもいろいろな話をしてくれるようになった。\n　今でも私は、話すのはあまり上手ではない。しかし、人と話すのが前ほどこわくなくなった。会話は、上手に話す人がいるだけでは楽しくならない。聞いてくれる人がいてはじめて、楽しいものになるのだと思う。" }],
+    "questions": [
+      { "q": "「私」が喫茶店でアルバイトを始めたのは、なぜか。", "choices": [
+        "話す練習をしたかったから",
+        "高木さんと話してみたかったから",
+        "喫茶店の仕事に興味があったから",
+        "友だちに誘われたから"], "answer": 0,
+        "why": "The writer started the job 話す練習のつもりで, as practice in talking. Takagi was someone they met at the shop, and no interest in café work or invitation from a friend is mentioned." },
+      { "q": "「__①不思議に思った__」とあるが、何が不思議だったのか。", "choices": [
+        "高木さんが、お客さんの話をあまり聞いていなかったこと",
+        "あまり話さない高木さんと話して、お客さんが満足していたこと",
+        "高木さんが、店でいちばん話が上手だったこと",
+        "お客さんが、高木さんの話を聞くために店に来ていたこと"], "answer": 1,
+        "why": "Takagi hardly talked and only listened, yet the customers left happy saying they were glad to have talked with him. He did listen, he was not the best talker, and customers came to talk rather than to hear him." },
+      { "q": "聞く練習を始めてから、「私」はどうなったか。", "choices": [
+        "自分の意見を上手に言えるようになった。",
+        "高木さんより話すのが上手になった。",
+        "お客さんが「私」にもいろいろな話をしてくれるようになった。",
+        "人と話すのがまったくこわくなくなった。"], "answer": 2,
+        "why": "As the writer kept practising, customers began telling them all sorts of things. The writer still wants to give opinions and is still not a good talker, and talking is only 前ほどこわくない (less scary than before), not completely fine." },
+      { "q": "この文章で「私」が最も言いたいことは何か。", "choices": [
+        "友だちを作るためには、話がおもしろくなければならない。",
+        "楽しい会話のためには、話を聞いてくれる人が大切だ。",
+        "喫茶店のアルバイトは、話す練習にいちばんいい。",
+        "相手の目を見て話せば、話が上手になる。"], "answer": 1,
+        "why": "The final paragraph says a conversation only becomes enjoyable when someone listens. The first choice is the belief the writer had as a student and gave up, and the café and eye contact are details of the story." }] },
+
+  { "id": "n3-r-info-01", "type": "info",
+    "texts": [{ "title": "みどり市民センター　秋のスポーツ教室のご案内", "body": "10月から、次の6つの教室を行います。初めての方も、ぜひご参加ください。\n\n①やさしいヨガ\n　月曜日　10：00～11：30　全8回　4,000円\n　18歳以上（初めての方）\n②夜のヨガ\n　木曜日　19：30～21：00　全8回　4,000円\n　18歳以上（ヨガの経験がある方）\n③卓球\n　土曜日　9：30～11：30　全6回　3,000円\n　中学生以上（初めての方も歓迎）\n④ウォーキング\n　水曜日　19：00～20：00　全4回　1,000円\n　どなたでも\n⑤親子水泳\n　日曜日　13：00～14：00　全6回　親子1組 5,000円\n　小学生とその親\n⑥テニス\n　土曜日　14：00～16：00　全8回　6,000円\n　高校生以上（テニスの経験がある方）\n\n【申し込み】\n・9月20日（土）9時から、センターの受付か電話で申し込んでください。インターネットでは申し込めません。\n・各教室20名まで（⑤は10組まで）です。申し込みが多い場合は、先に申し込んだ方から決めます。\n\n【参加費】\n・1回目の教室の日に、受付でお払いください。\n・市外にお住まいの方は、参加費が500円高くなります。\n\n【その他】\n・動きやすい服で来てください。\n・③は、室内用のくつを持ってきてください。\n・⑤は、水着とぼうしを持ってきてください。\n・①②のヨガマットは、センターで貸します。\n・④は、雨の日は中止です。中止になった回の参加費はお返しできません。\n\nみどり市民センター　電話：012-345-6789" }],
+    "questions": [
+      { "q": "会社員のキムさんは、平日は夜7時まで仕事がある。今まで運動をしたことがあまりないので、初めての人でも参加できる教室に入りたい。キムさんが参加できる教室はどれか。", "choices": ["①やさしいヨガ", "②夜のヨガ", "③卓球", "④ウォーキング"], "answer": 2,
+        "why": "Table tennis is on Saturday morning and welcomes beginners. Easy yoga is a weekday morning, evening yoga is only for people with yoga experience, and walking starts at 7:00 on Wednesday, when Kim is still at work." },
+      { "q": "市内に住んでいる田中さんは、小学生の息子と二人で親子水泳に参加したい。田中さんは、いつ、いくら払うか。", "choices": [
+        "9月20日に、5,000円",
+        "9月20日に、5,500円",
+        "1回目の教室の日に、5,000円",
+        "1回目の教室の日に、10,000円"], "answer": 2,
+        "why": "Fees are paid at reception on the day of the first class, and parent-and-child swimming costs 5,000 yen per pair. 9月20日 is when applications open, the extra 500 yen is only for people outside the city, and the fee is per pair, not per person." }] }
+] }

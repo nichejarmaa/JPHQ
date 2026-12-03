@@ -55,9 +55,9 @@ export function Inbox() {
   };
 
   return (
-    <Page title="Lookup inbox">
+    <Page title="Lookup inbox" actions={<Button onClick={() => nav("/scan")}>Scan text</Button>}>
       <p className="text-sm text-ink-soft mb-4 max-w-2xl">
-        Text you capture elsewhere lands here: share it from another app on Android, send it from an OCR tool, or paste it below. Click any word to look it up.
+        Text you capture elsewhere lands here: share it from another app on Android, send it from an OCR tool, scan it from an image (Scan text), or paste it below. Click any word to look it up.
       </p>
       {note && <p className="mb-3 text-sm rounded-md bg-m-young/15 px-3 py-2" role="status">{note}</p>}
       <form onSubmit={add} className="mb-6 flex flex-col sm:flex-row gap-2">

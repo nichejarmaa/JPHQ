@@ -2,7 +2,9 @@
 import { Hono } from "hono";
 import { z } from "zod";
 import type { DB } from "../core/db.ts";
-import { SECTIONS, SECTION_INFO, DISCLAIMER, OFFICIAL_SAMPLES, createTest, getTest, answerQuestion, finishTest, history, readiness } from "../jlpt.ts";
+import { SECTIONS, SECTION_INFO, DISCLAIMER, OFFICIAL_SAMPLES, createTest, createMock, createOfficial, mockStep, getTest, answerQuestion, finishTest, history, readiness } from "../jlpt.ts";
+import { MOCK } from "../jlptMock.ts";
+import { OFFICIAL_SETS } from "../jlptOfficial.ts";
 
 const level = z.coerce.number().int().min(1).max(5);
 const testId = (s: string) => z.coerce.number().int().positive().parse(s);
@@ -22,6 +24,22 @@ export function jlptRoutes(db: DB) {
       weakFirst: z.boolean().optional(),
     }).parse(await c.req.json());
     return c.json(createTest(db, b), 201);
+  });
+
+  // Full mock exam in the official structure (server/jlptMock.ts).
+  app.get("/mock/:level", (c) => c.json(MOCK[level.parse(c.req.param("level"))]));
+  app.post("/mock", async (c) => {
+    const b = z.object({ level, seed: z.number().int().min(0).max(2 ** 31).optional() }).parse(await c.req.json());
+    return c.json(createMock(db, b.level, { seed: b.seed }), 201);
+  });
+  // An official practice workbook paper set, taken with an in-app answer sheet (server/jlptOfficial.ts).
+  app.post("/official", async (c) => {
+    const b = z.object({ level, set: z.enum(Object.keys(OFFICIAL_SETS) as ["2018", "2012"]) }).parse(await c.req.json());
+    return c.json(createOfficial(db, b.set, b.level), 201);
+  });
+  app.post("/tests/:id/section", async (c) => {
+    const b = z.object({ action: z.enum(["start", "end"]) }).parse(await c.req.json());
+    return c.json(mockStep(db, testId(c.req.param("id")), b.action));
   });
 
   app.get("/tests/:id", (c) => c.json(getTest(db, testId(c.req.param("id")))));

@@ -3,6 +3,7 @@ import { json, type DB } from "./core/db.ts";
 import { masteryMap, itemCards, mastery } from "./srs.ts";
 import { wordSummaries } from "./dict.ts";
 import { isKanji } from "./import/components.ts";
+import { meaningPart, radicalName } from "./kanjiMeaning.ts";
 import type {
   Dimension, Graph, GraphEdge, GraphNode, KanjiData, KanjiSummary, Mastery,
 } from "../shared/model.ts";
@@ -111,6 +112,7 @@ export function kanjiDetail(db: DB, literal: string) {
     strokePaths: json<string[] | null>((db.prepare(`SELECT paths FROM kanji_strokes WHERE literal = ?`).get(literal) as { paths: string } | undefined)?.paths),
     lookalikes: kanjiSummaries(db, (db.prepare(`SELECT other FROM kanji_lookalikes WHERE kanji = ?`).all(literal) as { other: string }[]).map((r) => r.other)),
     soundHints: soundHints(db, literal),
+    meaningHint: meaningHint(db, literal, radical, elements),
     sources: ["kanjidic2", "kradfile", "jmdict", "kanjivg", "kanjium-lookalikes", "kanjium-phonetics"],
   };
 }
@@ -158,6 +160,23 @@ function soundHints(db: DB, literal: string) {
     ).all(c.component, literal) as { kanji: string }[]).map((r) => r.kanji);
     return { component: c.component, readings: json<string[]>(c.readings), family: kanjiSummaries(db, family) };
   });
+}
+
+// "氵 (water) carries the meaning, 青 the sound": for kanji Kanjium links to a sound part, the
+// classical radical is the meaning part (server/kanjiMeaning.ts), with other such kanji sharing it.
+function meaningHint(db: DB, literal: string, radical: string | null, parts: string[]) {
+  const sound = (db.prepare(`SELECT component FROM kanji_components WHERE kanji = ? AND role = 'phonetic'`).all(literal) as { component: string }[]).map((r) => r.component);
+  if (!sound.length || !radical) return null;
+  const part = meaningPart(radical, parts, sound);
+  const name = radicalName(radical);
+  if (!part || !name) return null;
+  const family = (db.prepare(
+    `SELECT r.kanji FROM kanji_components r JOIN kanji k ON k.literal = r.kanji
+     WHERE r.role = 'classical_radical' AND r.component = ? AND r.kanji != ? AND (k.freq IS NOT NULL OR k.common_words > 0)
+       AND EXISTS (SELECT 1 FROM kanji_components p WHERE p.kanji = r.kanji AND p.role = 'phonetic')
+     ORDER BY k.freq IS NULL, k.freq LIMIT 10`,
+  ).all(radical, literal) as { kanji: string }[]).map((r) => r.kanji);
+  return { part, radical, name, sound, family: kanjiSummaries(db, family) };
 }
 
 function kanjiOrComponent(db: DB, chars: string[]) {

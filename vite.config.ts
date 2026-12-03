@@ -1,4 +1,7 @@
-import { defineConfig } from "vite";
+import { defineConfig, type Plugin } from "vite";
+import { copyFileSync, createReadStream, mkdirSync } from "node:fs";
+import { createRequire } from "node:module";
+import { dirname, join } from "node:path";
 import react from "@vitejs/plugin-react";
 import tailwindcss from "@tailwindcss/vite";
 import { VitePWA } from "vite-plugin-pwa";
@@ -14,6 +17,7 @@ export default defineConfig(({ mode }) => {
     plugins: [
       react(),
       tailwindcss(),
+      ocrAssets(),
       !mobile && VitePWA({
         registerType: "autoUpdate",
         includeAssets: ["icon.svg"],
@@ -32,6 +36,8 @@ export default defineConfig(({ mode }) => {
         workbox: {
           navigateFallback: "/index.html",
           navigateFallbackDenylist: [/^\/api\//],
+          // OCR files (~7 MB, see ocrAssets) are fetched from the server only when Scan text is used.
+          globIgnores: ["ocr/**"],
           // API reads: network first, cached copy when offline. Reviews made offline go to the
           // app's own outbox (src/lib/api.ts), not the service worker.
           runtimeCaching: [
@@ -53,3 +59,39 @@ export default defineConfig(({ mode }) => {
     },
   };
 });
+
+// In-app OCR (src/lib/ocr.ts) loads tesseract's worker, its WebAssembly core and the Japanese models
+// from /ocr/. They are copied out of node_modules into every build (web, desktop, phone) so OCR
+// works offline from the first use and never fetches from a CDN. Only the SIMD + LSTM core is
+// shipped: every browser the app supports has WebAssembly SIMD.
+function ocrAssets(): Plugin {
+  const require = createRequire(import.meta.url);
+  const pkg = (name: string, from?: string) => dirname(require.resolve(`${name}/package.json`, from ? { paths: [from] } : undefined));
+  const tesseract = pkg("tesseract.js");
+  const core = pkg("tesseract.js-core", tesseract);
+  const files: Record<string, string> = {
+    "worker.min.js": join(tesseract, "dist", "worker.min.js"),
+    "tesseract-core-simd-lstm.js": join(core, "tesseract-core-simd-lstm.js"),
+    "tesseract-core-simd-lstm.wasm": join(core, "tesseract-core-simd-lstm.wasm"),
+    // best_int: the models tesseract.js itself defaults to for its LSTM engine (~2 MB each).
+    "jpn.traineddata.gz": join(pkg("@tesseract.js-data/jpn"), "4.0.0_best_int", "jpn.traineddata.gz"),
+    "jpn_vert.traineddata.gz": join(pkg("@tesseract.js-data/jpn_vert"), "4.0.0_best_int", "jpn_vert.traineddata.gz"),
+  };
+  const types: Record<string, string> = { js: "text/javascript", wasm: "application/wasm", gz: "application/octet-stream" };
+  return {
+    name: "jhq-ocr-assets",
+    configureServer(server) {
+      server.middlewares.use("/ocr", (req, res, next) => {
+        const name = (req.url ?? "").slice(1).split("?")[0];
+        if (!files[name]) return next();
+        res.setHeader("content-type", types[name.split(".").pop()!]);
+        createReadStream(files[name]).pipe(res);
+      });
+    },
+    writeBundle({ dir }) {
+      if (!dir) return;
+      mkdirSync(join(dir, "ocr"), { recursive: true });
+      for (const [name, from] of Object.entries(files)) copyFileSync(from, join(dir, "ocr", name));
+    },
+  };
+}

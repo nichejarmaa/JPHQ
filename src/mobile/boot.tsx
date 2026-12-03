@@ -9,11 +9,23 @@ import { installReference, type InstallProgress } from "./reference.ts";
 import { latestReference, native } from "./releases.ts";
 import { setupNative } from "./native.ts";
 import { checkForUpdates, installApp, type Offers } from "./updates.ts";
+import { nativeAudioStore } from "./audioStore.ts";
+import { setAudioStore } from "../lib/offlineAudio.ts";
+import { nativeReminderHost } from "./reminders.ts";
+import { nativeClip } from "./clip.ts";
+import { setClipSource } from "../lib/clip.ts";
+import { setReminderHost } from "../lib/reminders.ts";
 import "./mobile.css";
 
 export function bootMobile(root: Root, app: ReactNode) {
   const engine = startEngine();
   setupNative();
+  // Saved native recordings (opt-in, Settings) need the phone's storage; a plain browser has none.
+  if (native) void nativeAudioStore().then(setAudioStore).catch(() => {});
+  // Study reminders are delivered by Android, so they arrive while the app is closed.
+  if (native) setReminderHost(nativeReminderHost());
+  // Speaking practice reads native recordings through the native layer (no CORS on tatoeba.org).
+  if (native) setClipSource(nativeClip);
   void navigator.storage?.persist?.().catch(() => false);
   root.render(<Shell engine={engine}>{app}</Shell>);
 }

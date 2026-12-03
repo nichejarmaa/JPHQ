@@ -1,5 +1,6 @@
-// Listening practice with your device's synthetic voice: words you study, or real Tatoeba
-// sentences that contain them. "Audio → meaning" (listen, then reveal) or dictation (type what
+// Listening practice: words you study, or real Tatoeba sentences that contain them, with native
+// recordings where they exist (Tofugu / WaniKani or Wikimedia Commons for words, Tatoeba for sentences) and your
+// device's synthetic voice otherwise. "Audio → meaning" (listen, then reveal) or dictation (type what
 // you hear; checked by reading, so kana vs kanji and punctuation don't matter). Nothing here
 // changes your SRS schedule; listening cards are opt-in per word.
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
@@ -7,7 +8,7 @@ import { Link } from "react-router-dom";
 import { bind, unbind, toHiragana, toRomaji } from "wanakana";
 import { api } from "../lib/api.ts";
 import { speak, voicesReady, SYNTHETIC_LABEL } from "../lib/speech.ts";
-import { playNative, credit, type NativeAudioInfo } from "../components/NativeAudio.tsx";
+import { playNative, credit, type Recording, type WordAudio } from "../components/NativeAudio.tsx";
 import type { listeningSentences } from "../../server/reader.ts";
 import type { WordSummary } from "../../shared/model.ts";
 import { Button, ErrorNote, Loading, Page, cx } from "../components/ui.tsx";
@@ -19,7 +20,7 @@ type Mode = "meaning" | "dictation";
 interface Item {
   key: string; say: string; text: string; reading: string; meaning: string | null; words: WordSummary[];
   link?: { label: string; url: string };
-  audio?: NativeAudioInfo | null; // native recording (Tatoeba); otherwise the device voice
+  audio?: Recording | null; // native recording (Tofugu / Commons for words, Tatoeba for sentences); otherwise the device voice
 }
 
 const ROUND = 20;
@@ -42,9 +43,9 @@ export function Listen() {
     setI(0);
     try {
       if (source === "words") {
-        const words = await api<WordSummary[]>("/vocab");
+        const words = await api<(WordSummary & { audio: WordAudio | null })[]>("/vocab");
         setItems(shuffle(words).slice(0, ROUND).map((w) => ({
-          key: `w${w.id}`, say: w.reading || w.text, text: w.text, reading: w.reading || w.text, meaning: w.gloss, words: [w],
+          key: `w${w.id}`, say: w.reading || w.text, text: w.text, reading: w.reading || w.text, meaning: w.gloss, words: [w], audio: w.audio,
         })));
       } else {
         const ss = await api<ListenSentence[]>(`/reader/listen/sentences?limit=${ROUND}`);
@@ -90,9 +91,9 @@ export function Listen() {
     }>
       <p className="mb-4 text-xs text-ink-faint" role="note">
         {item?.audio
-          ? <span className="text-m-mature">🔈 {credit(item.audio)}</span>
+          ? <span className="text-m-mature">🔈 {"page" in item.audio ? <a href={item.audio.page} target="_blank" rel="noreferrer" className="hover:underline">{credit(item.audio)}</a> : credit(item.audio)}</span>
           : <>🔈 {SYNTHETIC_LABEL}. Pitch and rhythm can be wrong.</>}
-        {source === "words" && " Real sentences (above) use native recordings where Tatoeba has one."}
+        {source === "words" && " Words use a native recording where one exists (Tofugu / WaniKani, Lingua Libre and other Wikimedia Commons files), otherwise the synthetic voice."}
       </p>
       {voice === false && <NoVoice />}
       {error && <ErrorNote error={error} />}
@@ -106,7 +107,7 @@ export function Listen() {
       ) : (
         <div className="mx-auto max-w-2xl space-y-4">
           <div className="flex flex-wrap items-center gap-3 rounded-lg border border-line bg-panel px-4 py-3">
-            <Button variant="primary" onClick={play} disabled={!voice} aria-label="Play again">▶ Replay</Button>
+            <Button variant="primary" onClick={play} disabled={!voice && !item.audio} aria-label="Play again">▶ Replay</Button>
             <label className="flex items-center gap-2 text-sm text-ink-soft">
               Speed
               <input type="range" min={0.6} max={1.2} step={0.05} value={rate} onChange={(e) => setRate(Number(e.target.value))} aria-label="Playback speed" />

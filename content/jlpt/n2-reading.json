@@ -1,0 +1,201 @@
+{ "level": 2, "part": "reading", "items": [
+  { "id": "n2-r-short-01", "type": "short",
+    "texts": [{ "body": "件名：新商品パッケージ案の資料について\n\n株式会社みどり産業\n営業部　山下様\n\nいつもお世話になっております。北川デザインの松本です。\n来週10日の打ち合わせでご説明する新商品のパッケージ案について、資料を添付いたします。当日は、三つの案の中から一つに決めていただければと考えております。\nつきましては、事前に資料をご覧いただき、気になる点がございましたら、8日までにお知らせいただけますでしょうか。いただいたご意見をもとに案を修正し、打ち合わせの当日にお持ちいたします。\nどうぞよろしくお願いいたします。\n\n北川デザイン　松本" }],
+    "questions": [{ "q": "松本さんは、山下さんに何をしてほしいと言っているか。",
+      "choices": [
+        "打ち合わせの前に、三つの案から一つを選んでおくこと",
+        "打ち合わせの日までに、修正した案を確認しておくこと",
+        "資料を読んで、意見があれば8日までに知らせること",
+        "8日までに、パッケージ案の資料を送ること"],
+      "answer": 2,
+      "why": "The request is つきましては…8日までにお知らせいただけますでしょうか: read the materials and send any comments by the 8th. The choice among the three designs is made at the meeting itself, Matsumoto brings the revised design on the day, and Matsumoto has already sent the materials." }] },
+  { "id": "n2-r-short-02", "type": "short",
+    "texts": [{ "body": "　子どものころ、私は「早く」と言われるのが嫌いだった。食事も着替えも、自分なりのペースで進めたかったからだ。ところが、親になった今、気がつくと自分が一日に何度も「早く」と口にしている。\n　ある朝、息子が玄関でいつまでも靴をはかずにいるので、つい大きな声を出してしまった。すると息子は、靴のひもを一人で結ぶ練習をしているのだと言う。「早く」という言葉で、私は息子の「自分でできるようになりたい」という気持ちを、知らないうちに邪魔していたのかもしれない。" }],
+    "questions": [{ "q": "筆者がこの文章で最も言いたいことは何か。",
+      "choices": [
+        "子どもを急がせることで、成長しようとする気持ちを妨げていたかもしれない。",
+        "親になると、子どものころに嫌だったことを忘れてしまうものだ。",
+        "靴のひもを結ぶ練習は、時間に余裕があるときにさせたほうがいい。",
+        "子どもは、大人が言わなくても自分のペースで準備ができるものだ。"],
+      "answer": 0,
+      "why": "The last sentence is the point: with his 'hurry up', the writer may have been getting in the way of (邪魔していた) the boy's wish to learn to do it himself. Forgetting his own childhood is only the setup, and the text gives no advice about when to practise or claims about children in general." }] },
+  { "id": "n2-r-short-03", "type": "short",
+    "texts": [{ "body": "社員各位\n　　　　　　　　　　　　　　　　　　　　総務部\n\n会議室の予約方法の変更について\n\n　来月1日から、会議室の予約は、これまでの紙の予約表ではなく、社内ネットワークの予約システムで行うことになりました。予約は使用日の2週間前から可能です。\n　なお、すでに紙の予約表に記入されている来月分の予約については、総務部がシステムに入力いたしますので、改めて手続きをしていただく必要はありません。ただし、これらの予約を取り消す場合は、ご自身でシステム上から取り消してください。" }],
+    "questions": [{ "q": "来月の会議室をすでに紙の予約表で予約している社員は、どうすればいいか。",
+      "choices": [
+        "来月1日以降に、予約システムで改めて予約し直す。",
+        "総務部に連絡して、予約をシステムに入力してもらう。",
+        "使用日の2週間前に、予約の内容をシステムで確認する。",
+        "何もしなくてよいが、予約を取り消すときは自分でシステムから行う。"],
+      "answer": 3,
+      "why": "Existing paper bookings are entered by 総務部 with no action needed (改めて手続きをしていただく必要はありません), but cancellations must be done by the employee in the system. Re-booking is unnecessary, 総務部 enters them without being asked, and checking two weeks ahead is never mentioned." }] },
+  { "id": "n2-r-short-04", "type": "short",
+    "texts": [{ "body": "　人に何かを説明するとき、私たちはつい、自分が知っていることをすべて伝えようとしてしまう。丁寧に説明したつもりなのに、相手がかえって混乱している、という経験はないだろうか。\n　説明の上手な人は、伝える情報を増やすのではなく、相手が今知る必要のないことを思い切って省いている。何を言うかと同じくらい、何を言わないかを決めることが、分かりやすい説明には欠かせないのである。" }],
+    "questions": [{ "q": "筆者の考えに合うものはどれか。",
+      "choices": [
+        "相手を混乱させないためには、知っていることをすべて丁寧に伝えるべきだ。",
+        "分かりやすく説明するには、今は伝えなくてよい情報を省くことが大切だ。",
+        "説明の上手な人は、相手が知らない情報を数多く持っている。",
+        "何を言わないかを決めることは、何を言うかを決めることよりも重要だ。"],
+      "answer": 1,
+      "why": "Good explainers leave out what the listener doesn't need yet. Telling everything is what causes confusion, the writer says nothing about how much good explainers know, and deciding what not to say is 'as important as' (同じくらい), not more important than, deciding what to say." }] },
+  { "id": "n2-r-short-05", "type": "short",
+    "texts": [{ "body": "市民プールからのお知らせ\n\n　当プールは、設備点検のため、7月3日（月）から7日（金）まで休館いたします。\n　休館中に有効期限が切れる回数券をお持ちの方は、期限を2週間延長いたしますので、再開後に回数券を受付までお持ちください。\n　また、休館中に予定されていた水泳教室は、すべて翌週の同じ曜日・同じ時間に振り替えます。振り替えた日に参加できない方は、7月1日までに受付にお申し出ください。その回の料金をお返しいたします。" }],
+    "questions": [{ "q": "7月5日の水泳教室を申し込んでいたが、振り替えた日には参加できない人は、どうすればいいか。",
+      "choices": [
+        "何もしなくても、翌週の同じ曜日の教室に参加できる。",
+        "再開後に受付へ行き、回数券の期限を延ばしてもらう。",
+        "7月1日までに受付に申し出て、料金を返してもらう。",
+        "7月3日以降に受付に連絡して、別の日に振り替えてもらう。"],
+      "answer": 2,
+      "why": "Classes during the closure move to the same day next week; anyone who can't come then must tell reception by 1 July and gets a refund. This person can't attend the make-up day, the coupon extension is for coupon holders, and no other date is offered." }] },
+
+  { "id": "n2-r-mid-01", "type": "mid",
+    "texts": [{ "body": "　在宅勤務が広がってから、職場での雑談が大きく減ったと言われる。オンラインの会議は議題に沿って進み、終わればすぐに画面が閉じられる。特に用件のない相手にわざわざ連絡するのもためらわれるため、「ちょっといいですか」と気軽に声をかける機会がほとんどなくなったのである。\n　雑談は仕事とは関係のない無駄な時間だと考える人も多いだろう。しかし、私はそうは思わない。以前、休憩室で同僚と世間話をしていたとき、別の部署に私と同じ問題に取り組んでいる人がいると聞いた。その人に相談したおかげで、作業の手間を大きく減らせたことがある。__会議の場では、そもそも話題にのぼらなかった情報__だ。\n　また、雑談には、お互いがどんな人なのかを知るという働きもある。普段からよく話している相手には、困ったときにも相談しやすい。仕事上の信頼関係は、こうした目的のない会話の積み重ねに支えられている面があるのではないだろうか。\n　もちろん、在宅勤務には、通勤の負担がなくなるなど多くの利点がある。だからこそ、オンラインでも気軽に話せる場を意識して作ることが、これからの職場には求められていると思う。" }],
+    "questions": [
+      { "q": "在宅勤務になって雑談が減ったのはなぜだと述べられているか。",
+        "choices": [
+          "オンラインの会議では、議題以外のことを話してはいけないから",
+          "特に用事がないのに相手に連絡することを、遠慮してしまうから",
+          "通勤がなくなって、同僚と会う必要そのものがなくなったから",
+          "雑談は仕事と関係のない無駄な時間だと考える人が増えたから"],
+        "answer": 1,
+        "why": "The text says people hesitate to contact someone when there is no particular business (用件のない相手にわざわざ連絡するのもためらわれる). Meetings stay on the agenda, but nothing forbids other talk; the end of commuting is mentioned only as a benefit; and the 'waste of time' view is not given as the cause." },
+      { "q": "「会議の場では、そもそも話題にのぼらなかった情報」とは、どのような情報か。",
+        "choices": [
+          "同僚が休憩室で仕事の悩みを話していたという情報",
+          "作業の手間を減らす方法をまとめた資料があるという情報",
+          "自分の部署で、別の問題が新たに起きているという情報",
+          "別の部署に、同じ問題に取り組んでいる人がいるという情報"],
+        "answer": 3,
+        "why": "The phrase refers back to what the colleague mentioned in passing: someone in another department was working on the same problem. The other choices are not in the text, and the time saving came from consulting that person, not from a document." },
+      { "q": "雑談について、筆者の考えに合うものはどれか。",
+        "choices": [
+          "仕事の効率を下げるので、在宅勤務では減らしたほうがよい。",
+          "対面でなければ生まれないので、出社する日を増やすべきだ。",
+          "情報や信頼関係を生むので、オンラインでも話せる場を作るべきだ。",
+          "お互いを知るためのものなので、仕事の話は持ち込まないほうがよい。"],
+        "answer": 2,
+        "why": "The writer argues that small talk brings useful information and trust, and concludes that workplaces should deliberately create places to chat online. The writer does not call it inefficient, does not want more office days, and the useful example was in fact work information." }
+    ] },
+  { "id": "n2-r-mid-02", "type": "mid",
+    "texts": [{ "body": "　駅前の商店街に、創業五十年になる小さな書店がある。数年前まで、この店の売り上げは減る一方だった。話題の新刊は大型書店やインターネットでも手に入るため、客にはわざわざこの店で買う理由がなかったのだ。\n　そこで店主が始めたのは、売れている本を目立つ場所に並べることではなく、むしろ__その逆__だった。あまり知られていないが、店主自身が読んで面白いと感じた本を選び、一冊ずつ手書きの紹介文をつけて店頭に並べたのである。「この本の三章は、眠れない夜に読んでください」といった、少し変わった紹介文も多い。\n　初めは客の反応も鈍かったが、半年ほどたつと、紹介文を目当てに通ってくる客が現れ始めた。中には「今日は何を薦めてくれるのか」と店主に話しかけてくる人もいる。今では、遠くの町から訪ねてくる客もいるそうだ。\n　店主は「欲しい本が決まっている人には、この店は必要ないかもしれない。でも、何を読めばいいか分からない人にとっては、本と出会う場所になれる」と話す。探している本を確実に見つけられることが大型書店やインターネットの強みだとすれば、思ってもいなかった本に出会えることこそが、小さな書店の価値なのだろう。" }],
+    "questions": [
+      { "q": "以前、この書店の売り上げが減っていたのはなぜか。",
+        "choices": [
+          "話題の本を、ほかの場所でも同じように買うことができたから",
+          "店主が選んだ本が、あまり客に好まれなかったから",
+          "商店街を訪れる客が、年々少なくなっていたから",
+          "店に置いてある本の種類が、ほかの店より少なかったから"],
+        "answer": 0,
+        "why": "New releases were also available at big bookstores and online, so customers had no reason to buy them here. The owner's picks came later (and were slow to catch on, not the cause of the decline), and fewer shoppers or a smaller range are never mentioned." },
+      { "q": "「その逆」とあるが、どのようなことか。",
+        "choices": [
+          "売れている本を店頭から下げて、別の場所に移すこと",
+          "客に読みたい本を聞いて、その本を取り寄せること",
+          "あまり知られていない本を、紹介文をつけて並べること",
+          "大型書店で売れていない本を、安い値段で売ること"],
+        "answer": 2,
+        "why": "The opposite of displaying bestsellers is what the next sentence describes: little-known books the owner liked, each with a handwritten recommendation. Moving bestsellers, ordering on request and discounting are not mentioned." },
+      { "q": "筆者は、小さな書店の価値はどのようなところにあると考えているか。",
+        "choices": [
+          "欲しい本を、確実に早く手に入れられるところ",
+          "店主と客が、本について気軽に話せるところ",
+          "大型書店にはない、古い本が見つかるところ",
+          "予想もしていなかった本と、出会えるところ"],
+        "answer": 3,
+        "why": "The last sentence says the value of a small bookstore is meeting books you never expected (思ってもいなかった本に出会えることこそ). Finding a wanted book reliably is the big stores' strength; customers chatting with the owner is a detail, not the writer's conclusion; old books are not mentioned." }
+    ] },
+  { "id": "n2-r-mid-03", "type": "mid",
+    "texts": [{ "body": "　以前の私は、手帳の予定がぎっしり埋まっていないと落ち着かなかった。空いている時間があると、何か役に立つことをしなければもったいないと感じ、次々に用事を入れていたのである。\n　ところが、そうした生活を続けるうちに、__思わぬ問題__が起きるようになった。予定と予定の間にまったく余裕がないため、一つの会議が長引いただけで、その日の予定がすべて崩れてしまう。急な仕事を頼まれても引き受けられず、周りに迷惑をかけることも増えた。\n　そこで、思い切って、一週間のうちに何も予定を入れない時間を作ることにした。手帳には、ほかの予定と同じように「空白」と書き込み、よほどのことがない限り、そこには何も入れない。\n　初めは、何もしない時間を過ごすことに罪悪感があった。しかし、しばらくすると変化に気づいた。予定が遅れても空白の時間で調整できるので、慌てなくなったのだ。それに、何もしていないはずの時間に、ふと仕事のアイデアが浮かぶことも多い。\n　予定を詰め込むことは、時間を有効に使っているように見える。しかし実際には、余裕のなさが、かえって自分の時間を不自由にしていたのだと思う。予定のない時間は無駄な時間ではなく、ほかの時間を支える大切な時間なのである。" }],
+    "questions": [
+      { "q": "筆者が以前、次々に予定を入れていたのはなぜか。",
+        "choices": [
+          "急な仕事を頼まれると、断れない性格だったから",
+          "空いた時間を何もせずに過ごすのは、もったいないと思ったから",
+          "会議が長引くことが多く、予定を調整する必要があったから",
+          "仕事の量が多く、休む時間を取る余裕がなかったから"],
+        "answer": 1,
+        "why": "The writer felt that free time was wasted unless used for something useful (もったいないと感じ). Urgent requests and overrunning meetings are the later problems, and the writer chose to fill the diary; nothing says the workload left no time to rest." },
+      { "q": "「思わぬ問題」とあるが、どのような問題か。",
+        "choices": [
+          "予定が少しずれただけで、ほかの予定にも影響が出たこと",
+          "会議が増えて、自分の仕事をする時間がなくなったこと",
+          "周りの人から、急な仕事を頼まれなくなったこと",
+          "予定を忘れることが増え、周りに迷惑をかけたこと"],
+        "answer": 0,
+        "why": "With no gaps between appointments, one long meeting upset the whole day's schedule. The text says nothing about more meetings, the writer was still asked for urgent work but couldn't take it on, and the trouble to others came from that, not from forgetting appointments." },
+      { "q": "予定を入れない時間について、筆者はどのように考えているか。",
+        "choices": [
+          "罪悪感があるので、できるだけ短くしたほうがよい。",
+          "時間を有効に使うために、ほかの用事に回すべきだ。",
+          "何もしていないように見えて、生活全体に余裕を与えてくれる。",
+          "仕事のアイデアを考えるための時間として使うべきだ。"],
+        "answer": 2,
+        "why": "The writer concludes that unscheduled time is not wasted but supports the rest of one's time, giving room to catch up. The guilt was only at first, filling the time is what caused the problems, and ideas come to the writer by chance; the writer does not say to spend the time thinking them up." }
+    ] },
+
+  { "id": "n2-r-integrated-01", "type": "integrated",
+    "texts": [
+      { "label": "A", "body": "　最近、スーパーやコンビニでセルフレジを見かけることが増えた。客が自分で商品のバーコードを読み取り、支払いまで済ませる仕組みである。人手不足に悩む店にとって、レジを担当する店員を減らせることの意味は大きい。客にとっても、混雑する時間帯に長い列に並ばずに済むという利点がある。\n　また、レジの仕事から離れた店員は、商品を棚に並べたり売り場を案内したりと、ほかの仕事に時間を使えるようになる。困っている客に声をかける余裕も生まれるだろう。機械に任せられることは機械に任せ、人にしかできない接客に力を入れる。セルフレジは、そのための有効な手段だと言える。" },
+      { "label": "B", "body": "　セルフレジが普及し、買い物にかかる時間は短くなった。店が人手不足を補うためにセルフレジの導入を進めるのは、やむを得ないことだろう。\n　ただ、すべての客がその便利さを受け取れるわけではない。機械の操作に慣れていない高齢者の中には、画面の指示が分からず、かえって時間がかかってしまう人も少なくない。また、一人暮らしの高齢者にとっては、レジで店員と言葉を交わすことが、一日の中で数少ない会話の機会になっている場合もある。\n　セルフレジを増やすのであれば、店員のいるレジも残し、客が選べるようにすべきではないか。効率だけを基準にすると、店は大切な客を失うことになりかねない。" }
+    ],
+    "questions": [
+      { "q": "セルフレジについて、AとBのどちらの文章でも触れられていることは何か。",
+        "choices": [
+          "店員が、人にしかできない接客に力を入れられるようになること",
+          "機械の操作に慣れていない客には、使いにくい場合があること",
+          "店にとって、人手不足を補う手段になっていること",
+          "導入によって、店の売り上げが増えていること"],
+        "answer": 2,
+        "why": "A says self-checkouts matter to shops short of staff, and B says shops introduce them to make up for the labour shortage. Freeing staff for customer service is only in A, the difficulty for older customers is only in B, and neither text mentions sales." },
+      { "q": "セルフレジについて、AとBはどのように述べているか。",
+        "choices": [
+          "Aは店員の働き方を変える手段として評価し、Bは店員のいるレジも残すべきだと述べている。",
+          "Aは客の待ち時間が長くなると心配し、Bは高齢者にも使いやすいと述べている。",
+          "AもBも、店員のいるレジをなくし、すべてセルフレジにすべきだと述べている。",
+          "Aは導入はやむを得ないと考え、Bは接客の質を上げる手段として評価している。"],
+        "answer": 0,
+        "why": "A presents self-checkouts as a way to move staff to work only people can do; B accepts them but wants staffed tills kept so customers can choose. Choice 2 reverses both texts, neither text wants to abolish staffed tills, and choice 4 swaps A's and B's positions." }
+    ] },
+
+  { "id": "n2-r-thematic-01", "type": "thematic",
+    "texts": [{ "body": "　近年、何事にも「分かりやすさ」が求められるようになった。ニュースは短い言葉で要点がまとめられ、本の題名には内容がそのまま書かれ、説明書には図がたくさん使われる。情報があふれ、一つのことにかけられる時間が限られている現代において、すぐに理解できるものが好まれるのは当然のことだろう。\n　分かりやすさそのものが悪いわけではない。必要な情報を素早く正確に伝えることは、多くの場面で大切である。問題は、分かりやすくないものが、価値の低いものとして扱われてしまうことにある。\n　例えば、何度読んでも意味がつかめない詩や、結末がはっきりしない小説がある。こうした作品に出会ったとき、「分かりにくい」の一言で片づけてしまう人は少なくない。しかし、すぐには分からないからこそ、読み手は立ち止まり、繰り返し考える。その過程で自分なりの解釈が生まれたり、何年もたってから突然意味が分かったりする。私自身、学生時代に読んで少しも面白いと思えなかった小説が、二十年後に読み返したとき、まるで自分のことが書かれているように感じられたことがある。__そうした経験__は、一度で理解できるものからは得にくい。\n　これは芸術に限った話ではない。社会の問題の多くは、単純な答えで説明できるものではない。一つの政策によって助かる人がいれば、新たな負担を負う人もいる。立場によって見え方が異なるからこそ、問題は複雑なのである。複雑なものを無理に分かりやすくしようとすれば、大切な部分が切り捨てられてしまうおそれがある。分かりやすい説明ばかりを求めていると、私たちは分かったつもりになっているだけで、実際には何も理解していない、ということになりかねない。\n　もちろん、伝える側が分かりやすく伝えようと努力することは必要だ。しかし、受け取る側にも、すぐには分からないものに向き合い、分からないまま考え続ける力が求められているのではないだろうか。分からないものを、すぐに価値のないものだと決めつけない。それが、物事を深く理解するための第一歩なのだと思う。" }],
+    "questions": [
+      { "q": "筆者によると、「分かりやすさ」が求められるようになったのはなぜか。",
+        "choices": [
+          "分かりにくい作品の価値が、低く見られるようになったから",
+          "社会の問題が、以前より単純なものになってきたから",
+          "伝える側が、分かりやすく伝える努力をしなくなったから",
+          "情報が多く、一つのことにかけられる時間が少ないから"],
+        "answer": 3,
+        "why": "The first paragraph gives the reason: information is overflowing and the time for any one thing is limited. Undervaluing difficult works is a consequence, social problems are described as complex, and the writer never says senders stopped trying." },
+      { "q": "「そうした経験」とは、どのような経験か。",
+        "choices": [
+          "分かりにくい作品を、一言で片づけてしまう経験",
+          "すぐには分からなかった作品が、時間がたってから自分なりに理解できる経験",
+          "短い言葉でまとめられた情報を、素早く理解する経験",
+          "何度読んでも意味が分からず、読むのをやめてしまう経験"],
+        "answer": 1,
+        "why": "It refers to what comes just before it: a work that could not be understood at once later yields one's own interpretation or suddenly makes sense, as the novel did for the writer twenty years on. Dismissing a work, quick understanding and giving up are not what is meant." },
+      { "q": "この文章で筆者が最も言いたいことは何か。",
+        "choices": [
+          "情報を伝える側は、分かりやすさよりも正確さを大切にするべきだ。",
+          "分かりやすい説明は理解を妨げるので、できるだけ避けるべきだ。",
+          "受け取る側も、すぐに分からないものに向き合う姿勢を持つべきだ。",
+          "複雑な社会の問題は、時間をかけて単純な答えにまとめるべきだ。"],
+        "answer": 2,
+        "why": "The conclusion asks receivers, too, to face things they cannot understand at once and not dismiss them as worthless. The writer says clarity itself is not bad and senders should still try to be clear, and warns against forcing complex problems into simple answers." }
+    ] },
+
+  { "id": "n2-r-info-01", "type": "info",
+    "texts": [{ "title": "さくら市民センター　秋の講座のご案内", "body": "　さくら市民センターでは、11月から次の講座を開きます。初めての方もお気軽にご参加ください。\n\n①はじめての写真教室\n　日時：毎週土曜日　10:00～12:00（全6回）\n　対象：どなたでも　　定員：15名\n　受講料：6,000円\n　※カメラまたはスマートフォンをお持ちください。\n\n②親子料理教室\n　日時：第2・第4日曜日　13:00～15:00（全4回）\n　対象：小学生とその保護者（2人1組でお申し込みください）　　定員：10組\n　受講料：1組5,000円　　材料費：1組3,000円\n\n③仕事に役立つパソコン講座\n　日時：毎週水曜日　19:00～21:00（全8回）\n　対象：16歳以上の方　　定員：20名\n　受講料：10,000円\n　※パソコンはセンターで用意します。\n\n④はじめてのヨガ\n　日時：毎週火曜日　10:00～11:30（全8回）\n　対象：60歳以上の方　　定員：20名\n　受講料：4,000円\n\n⑤週末の英会話\n　日時：毎週日曜日　10:00～12:00（全8回）\n　対象：16歳以上の方　　定員：12名\n　受講料：12,000円　　テキスト代：1,500円\n\n■申し込み方法\n　10月1日（日）から15日（日）までに、センターの窓口または電話でお申し込みください。インターネットでのお申し込みは受け付けておりません。定員を超えた場合は抽選を行い、結果を10月20日までにはがきでお知らせします。\n\n■お支払い\n　受講料・材料費・テキスト代は、初回の講座の日に会場でお支払いください。\n\n■市民割引\n　さくら市内にお住まいの方、または市内の会社・学校に通っている方は、受講料が2割引きになります（材料費・テキスト代は割引の対象になりません）。お申し込みの際にお知らせください。" }],
+    "questions": [
+      { "q": "会社員の林さん（35歳）は、平日は毎日18時まで仕事があり、会社からセンターまでは30分かかる。土曜日は毎週午前中に用事があるが、日曜日は一日中空いている。林さんが一人で受けられる講座はどれか。",
+        "choices": ["①と③", "①と⑤", "③だけ", "③と⑤"], "answer": 3,
+        "why": "③ starts at 19:00 on Wednesday, and Hayashi can arrive by 18:30; ⑤ is on Sunday morning, when he is free. ① is on Saturday morning, when he is busy; ② needs a parent and child pair; ④ is for people 60 and over." },
+      { "q": "隣の市に住み、さくら市内の大学に通っている森さん（20歳）は、⑤の講座に申し込み、そのときに市内の大学に通っていることを伝えた。森さんが初回の講座の日に払う金額はいくらか。",
+        "choices": ["9,600円", "11,100円", "12,000円", "13,500円"], "answer": 1,
+        "why": "Studying at a school in the city qualifies for the 20% discount on the course fee: 12,000 × 0.8 = 9,600 yen. The 1,500-yen textbook is not discounted and is also paid on the first day, so 11,100 yen. 9,600 forgets the textbook, 12,000 and 13,500 ignore the discount." }
+    ] }
+] }

@@ -34,8 +34,12 @@ function Tabs() {
 
 function Library({ tab = "library" }: { tab?: "library" | "mined" }) {
   const [adding, setAdding] = useState(false);
+  const nav = useNavigate();
   return (
-    <Page title="Reader" actions={<><Tabs />{tab === "library" && !adding && <Button variant="primary" onClick={() => setAdding(true)}>Add text</Button>}</>}>
+    <Page title="Reader" actions={<><Tabs />{tab === "library" && !adding && <>
+      <Button onClick={() => nav("/scan")}>Scan text</Button>
+      <Button variant="primary" onClick={() => setAdding(true)}>Add text</Button>
+    </>}</>}>
       {tab === "mined" ? <MinedList /> : (
         <div className="space-y-4">
           {adding && <TextForm onCancel={() => setAdding(false)} />}

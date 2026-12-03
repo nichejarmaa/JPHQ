@@ -310,14 +310,15 @@ export function studyMinedWord(db: DB, minedId: number, entryId: number) {
 
 // Real Tatoeba sentences containing words you study (short ones first in the random pick), with
 // the reading the dictation check compares against.
-export async function listeningSentences(db: DB, o: { limit?: number; entryId?: number; maxLength?: number } = {}) {
+export async function listeningSentences(db: DB, o: { limit?: number; entryId?: number; maxLength?: number; recordedOnly?: boolean } = {}) {
   // Easiest first: fewest words that are neither studied nor N5/N4 ("hard"), then recorded
   // sentences, then shorter ones (with a little randomness so rounds differ).
   const rows = db.prepare(
     `WITH known(id) AS MATERIALIZED (SELECT CAST(ref AS INTEGER) FROM items WHERE kind = 'vocab'),
      cand AS MATERIALIZED (
        SELECT sw.sentence_id id, group_concat(sw.entry_id) ids FROM sentence_words sw JOIN sentences s ON s.id = sw.sentence_id
-       WHERE sw.entry_id IN (SELECT id FROM known) ${o.entryId ? "AND sw.entry_id = ?" : ""} AND length(s.jp) <= ?
+       WHERE ${o.entryId ? "sw.entry_id = ?" : "sw.entry_id IN (SELECT id FROM known)"} AND length(s.jp) <= ?
+         ${o.recordedOnly ? "AND EXISTS (SELECT 1 FROM sentence_audio a WHERE a.sentence_id = s.id)" : ""}
        GROUP BY sw.sentence_id),
      hard AS (
        SELECT x.sentence_id id, count(*) n FROM sentence_words x JOIN dict_entries e ON e.id = x.entry_id

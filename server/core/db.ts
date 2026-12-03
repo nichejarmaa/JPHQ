@@ -576,6 +576,17 @@ export function referenceSchema(schema = "main") {
     sentence_id INTEGER NOT NULL, audio_id INTEGER NOT NULL, author TEXT, license TEXT, attribution_url TEXT,
     PRIMARY KEY (sentence_id, audio_id)
   ) WITHOUT ROWID;
+  -- Native recordings of single words (Wikimedia Commons, Tofugu / WaniKani on GitHub; streamed),
+  -- matched to JMdict entries by server/import/wordAudio.ts. audio_key: "w<Commons page id>" or
+  -- "t<git blob id prefix>", also the name of a copy saved for offline use. Added without a schema
+  -- version bump: older reference files lack the table (or have an earlier shape of it), and
+  -- server/audio.ts treats that as "no recordings".
+  CREATE TABLE IF NOT EXISTS ${s}word_audio (
+    entry_id INTEGER NOT NULL, reading TEXT NOT NULL, audio_key TEXT NOT NULL, file TEXT NOT NULL, url TEXT NOT NULL,
+    page TEXT NOT NULL, speaker TEXT, license TEXT NOT NULL, source TEXT NOT NULL, text TEXT NOT NULL,
+    PRIMARY KEY (entry_id, audio_key)
+  ) WITHOUT ROWID;
+  CREATE INDEX IF NOT EXISTS ${s}word_audio_key ON word_audio(audio_key);
   `;
 }
 

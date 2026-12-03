@@ -1,16 +1,28 @@
 // Phone app only: Android integration — back button, status bar colours, the device's text-to-speech,
 // and saving files the app offers as links to /api/... (exports), which have no server to download from.
 import { App } from "@capacitor/app";
+import { registerPlugin, type PluginListenerHandle } from "@capacitor/core";
 import { StatusBar, Style } from "@capacitor/status-bar";
 import { Filesystem, Directory, Encoding } from "@capacitor/filesystem";
 import { Share } from "@capacitor/share";
 import { TextToSpeech } from "@capacitor-community/text-to-speech";
-import { setNativeSpeech } from "../lib/speech.ts";
+import { pickVoice, setNativeDialogue, setNativeSpeech } from "../lib/speech.ts";
 import { native } from "./releases.ts";
 
 export function setupNative() {
   interceptApiLinks();
   if (!native) return;
+
+  // Text shared from other apps or picked from the text-selection menu goes to the lookup inbox,
+  // which saves it (same path as the PWA share target: /inbox?text=..).
+  const openShared = (s: Shared) => {
+    if (!s.text) return;
+    const q = new URLSearchParams({ text: s.text, ...(s.title ? { title: s.title } : {}) });
+    history.pushState(null, "", `/inbox?${q}`);
+    dispatchEvent(new PopStateEvent("popstate")); // the router follows popstate
+  };
+  void ShareIntent.addListener("shared", openShared);
+  void ShareIntent.take().then(openShared).catch(() => {});
 
   // Back: go back in the app's history; at the start page, leave the app running in the background.
   void App.addListener("backButton", ({ canGoBack }) => {
@@ -33,6 +45,15 @@ export function setupNative() {
   const probe = TextToSpeech.isLanguageSupported({ lang: "ja-JP" })
     .then((r) => (japanese = r.supported))
     .catch(() => (japanese = false));
+  // Dialogue for listening practice: a male/female voice when Android has them, else pitch.
+  const voices = TextToSpeech.getSupportedVoices().then((r) => r.voices.map((v) => (v.lang.toLowerCase().startsWith("ja") ? v.name : ""))).catch(() => [] as string[]);
+  setNativeDialogue({
+    say: async (text, o) => {
+      const i = pickVoice(await voices, o.speaker);
+      await TextToSpeech.speak({ text, lang: "ja-JP", rate: o.rate, pitch: i >= 0 ? 1 : o.pitch, category: "playback", ...(i >= 0 ? { voice: i } : {}) });
+    },
+    stop: () => void TextToSpeech.stop().catch(() => {}),
+  });
   setNativeSpeech({
     hasJapaneseVoice: () => japanese === true,
     ready: () => probe,
@@ -75,3 +96,10 @@ async function saveFromApi(path: string) {
   const { uri } = await Filesystem.writeFile({ directory: Directory.Cache, path: `exports/${name}`, data: text, encoding: Encoding.UTF8, recursive: true });
   await Share.share({ title: name, files: [uri], dialogTitle: "Save or send the export" });
 }
+
+// ShareIntentPlugin.java in the Android project.
+interface Shared { text?: string; title?: string; via?: "share" | "selection" }
+const ShareIntent = registerPlugin<{
+  take(): Promise<Shared>;
+  addListener(event: "shared", fn: (s: Shared) => void): Promise<PluginListenerHandle>;
+}>("ShareIntent");

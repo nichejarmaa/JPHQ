@@ -6,11 +6,14 @@ import { serveStatic } from "@hono/node-server/serve-static";
 import type { AddressInfo } from "node:net";
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
-import { openDb, DB_PATH, type DB } from "./db.ts";
+import { openDb, DB_PATH, DATA_DIR, type DB } from "./db.ts";
 import { api } from "./api.ts";
 import { ankiConnectRoutes } from "./routes/ankiconnect.ts";
 import { setDictionaryPath } from "./reader.ts";
 import { startAutoSync } from "./sync/engine.ts";
+import { audioStoreRoutes } from "./audioStore.ts";
+import { audioClipRoutes } from "./audioClip.ts";
+import { wordAudioUrl } from "./audio.ts";
 
 export interface ServerOptions {
   /** Folder holding jhq.db (and reference.db next to it). Default: JHQ_DATA_DIR / JHQ_DB, else data/.
@@ -50,7 +53,12 @@ export function startServer(o: ServerOptions = {}): Promise<RunningServer> {
   }
 
   const app = new Hono();
-  app.route("/api", api(db, token));
+  // Native recordings saved for offline use live in <data folder>/audio (opt-in, Settings).
+  const audioDir = join(o.dataDir ?? DATA_DIR, "audio");
+  app.route("/api", api(db, token, (a) => {
+    a.route("/audio/saved", audioStoreRoutes(audioDir, fetch, (key) => wordAudioUrl(db, key)));
+    a.route("/audio/clip", audioClipRoutes(audioDir));
+  }));
   // Yomitan/Kotobapop talk to this like AnkiConnect; it checks its own key (= JHQ_TOKEN) instead of the cookie.
   app.route("/ankiconnect", ankiConnectRoutes(db, token));
 

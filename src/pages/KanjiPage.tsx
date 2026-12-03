@@ -104,6 +104,23 @@ export function KanjiPage() {
             </Section>
           )}
 
+          {k.meaningHint && (
+            <Section title="Meaning hint">
+              <p className="text-sm">
+                <span lang="ja" className="jp text-base">{k.meaningHint.part}</span> ({k.meaningHint.name}) is the meaning part
+                {k.meaningHint.sound.length > 0 && <>, <span lang="ja" className="jp">{k.meaningHint.sound.join("・")}</span> the sound part</>}.
+                {k.meaningHint.family.length > 0 && " Other kanji built the same way with this meaning part:"}
+              </p>
+              {k.meaningHint.family.length > 0 && (
+                <div className="mt-2 grid grid-cols-5 gap-1.5">{k.meaningHint.family.map((x) => <KanjiTile key={x.literal} k={x} />)}</div>
+              )}
+              <p className="mt-2 text-[11px] text-ink-faint">
+                A hint, not a rule: in kanji made of a sound part and a meaning part, the classical radical (KANJIDIC2) is usually the meaning part.
+                Radical names: Unicode.
+              </p>
+            </Section>
+          )}
+
           {k.soundHints.length > 0 && (
             <Section title="Sound hint">
               <div className="space-y-3">

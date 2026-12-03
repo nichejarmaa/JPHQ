@@ -278,7 +278,7 @@ describe("readiness", () => {
     const r = readiness(db, 5);
     expect(r.band).toBe("not enough data");
     expect(r.disclaimer).toMatch(/not an official JLPT scaled score/);
-    expect(r.signals.map((s) => s.key)).toEqual(["vocab", "reading_retention", "kanji", "practice", "timed", "grammar"]);
+    expect(r.signals.map((s) => s.key)).toEqual(["vocab", "reading_retention", "kanji", "practice", "timed", "full_test", "grammar"]);
     expect(r.signals.find((s) => s.key === "practice")!.status).toBe("no data");
   });
 

@@ -5,7 +5,7 @@ import type { WordDetail } from "../lib/types.ts";
 import { ErrorNote, Loading, MasteryBars, Page, Section } from "../components/ui.tsx";
 import { StudyControls } from "../components/StudyControls.tsx";
 import { Pitch, PlayButton, formatKanjiReading, readingInWord } from "../components/Pitch.tsx";
-import { NativeAudio } from "../components/NativeAudio.tsx";
+import { NativeAudio, WordVoice } from "../components/NativeAudio.tsx";
 import type { Dimension } from "../../shared/model.ts";
 
 export function WordPage() {
@@ -30,7 +30,7 @@ export function WordPage() {
             <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1">
               <span lang="ja" className="jp text-5xl">{w.headword}</span>
               <span lang="ja" className="jp text-2xl text-reading">{word.kana.map((k) => k.text).join("、")}</span>
-              <PlayButton text={word.kana[0]?.text ?? w.headword} className="self-center" />
+              <WordVoice text={word.kana[0]?.text ?? w.headword} audio={w.wordAudio} className="self-center" />
             </div>
             <div className="mt-2 flex flex-wrap gap-1.5 text-[11px]">
               {w.jlpt && <span className="rounded-full bg-reading-soft text-reading px-2 py-0.5" title="Jonathan Waller's JLPT list. No official JLPT word lists exist since 2010.">JLPT N{w.jlpt} · Waller list, unofficial</span>}
@@ -108,7 +108,7 @@ export function WordPage() {
 
         <div className="space-y-4">
           {w.recordedSentences.length > 0 && (
-            <Section title="Hear it in real sentences">
+            <Section title="Hear it in real sentences" right={<Link to={`/speak?word=${w.id}`} className="text-xs text-ink-soft hover:text-ink">Practise saying them →</Link>}>
               <ul className="space-y-2.5">
                 {w.recordedSentences.map((r) => (
                   <li key={r.id}>
