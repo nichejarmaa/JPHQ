@@ -16,6 +16,7 @@ const pct = (x: number) => `${Math.round(x * 100)}%`;
 function practiseLink(drill: Drill, keys: string[]) {
   if (drill === "particle") return `/basics/particles?p=${encodeURIComponent(keys.join(","))}`;
   if (drill === "numbers") return `/basics/numbers?cats=${encodeURIComponent(keys.join(","))}`;
+  if (drill === "keigo") return `/basics/keigo?kinds=${[...new Set(keys.map((k) => k.split(":")[1]))].join(",")}`;
   const listen = keys.filter((k) => k.startsWith("listen:"));
   if (listen.length === keys.length) return `/basics/conjugation?mode=listen&forms=${listen.map((k) => k.slice(7)).join(",")}`;
   const typed = keys.filter((k) => !k.startsWith("listen:")).map((k) => k.split(":"));
@@ -109,6 +110,10 @@ export function BasicsHub() {
         </DrillCard>
         <DrillCard to="/basics/numbers" title="Numbers & time" jp="数・日付・時間" drill="numbers" stat={d?.numbers}>
           Numbers to 9,999万, dates, clock times and counters, with every sound change (さんびゃく, ろっぽん, ついたち, はつか). Listen, read or type.
+        </DrillCard>
+        <DrillCard to="/basics/keigo" title="Keigo" jp="敬語" drill="keigo" stat={d?.keigo}>
+          Honorific (尊敬語) and humble (謙譲語) verbs: いらっしゃる・召し上がる・参る・申す・拝見する, お〜になる and お〜する.
+          In a sentence, decide which one from who is doing it.
         </DrillCard>
         <LinkCard to="/grammar?level=5" title="Core N5 grammar" jp="文法">
           The patterns these drills lean on — each with real example sentences.

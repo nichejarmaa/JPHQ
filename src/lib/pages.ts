@@ -16,6 +16,7 @@ export const PAGES: PageEntry[] = [
   { to: "/basics/particles", label: "Particles", where: "Learn · Basics", keywords: ["particles", "は", "が", "を", "に", "で", "wa", "ga", "wo", "ni", "de", "助詞"] },
   { to: "/basics/conjugation", label: "Conjugation", where: "Learn · Basics", keywords: ["conjugation", "verbs", "adjectives", "te form", "て形", "masu", "past", "negative", "potential", "活用"] },
   { to: "/basics/numbers", label: "Numbers & time", where: "Learn · Basics", keywords: ["numbers", "counters", "counting", "dates", "days", "time", "clock", "months", "数", "日付", "時間", "助数詞"] },
+  { to: "/basics/keigo", label: "Keigo", where: "Learn · Basics", keywords: ["keigo", "honorific", "humble", "polite speech", "sonkeigo", "kenjougo", "敬語", "尊敬語", "謙譲語"] },
   { to: "/reader", label: "Reader", where: "Practise", keywords: ["reader", "reading", "texts", "articles", "読書"] },
   { to: "/reader/mined", label: "Mined sentences", where: "Practise · Reader", keywords: ["mined", "saved sentences", "sentence mining"] },
   { to: "/listen", label: "Listening", where: "Practise", keywords: ["listening", "audio", "dictation", "聴解"] },

@@ -10,6 +10,7 @@ import { answerConjugation, conjugationQuestion } from "../basics/conjugation.ts
 import { NUMBER_CATEGORIES } from "../basics/numbers.ts";
 import { NUMBER_MODES, answerNumbers, numbersQuestion } from "../basics/numbers-drill.ts";
 import { practiceStats } from "../basics/log.ts";
+import { KEIGO, KEIGO_KINDS, answerKeigo, keigoQuestion } from "../basics/keigo.ts";
 import { reference } from "../basics/reference.ts";
 
 const particle = z.enum(PARTICLES);
@@ -56,6 +57,18 @@ export function basicsRoutes(db: DB) {
       wordId: z.number().int().positive(), form, mode: z.enum(["type", "listen"]).default("type"), answer: z.string().max(200), ms,
     }).parse(await c.req.json());
     return c.json(answerConjugation(db, b));
+  });
+
+  // ----- Keigo -----
+  app.get("/keigo/question", (c) => {
+    const q = z.object({ seed, mode: z.enum(["form", "context"]).default("context"), kinds: list(z.enum(KEIGO_KINDS)) }).parse(c.req.query());
+    return c.json(keigoQuestion({ seed: q.seed, mode: q.mode, kinds: q.kinds }));
+  });
+  app.post("/keigo/answer", async (c) => {
+    const b = z.object({
+      index: z.number().int().min(0).max(KEIGO.length - 1), kind: z.enum(KEIGO_KINDS), mode: z.enum(["form", "context"]), answer: z.string().max(100), ms,
+    }).parse(await c.req.json());
+    return c.json(answerKeigo(db, b));
   });
 
   // ----- Numbers, dates, time, counters -----

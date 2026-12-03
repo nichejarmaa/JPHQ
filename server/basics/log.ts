@@ -4,8 +4,8 @@ import type { DB } from "../core/db.ts";
 import { CATEGORY_LABEL, type NumberCategory } from "./numbers.ts";
 import { FORM_INFO, GROUP_LABEL, formLabel, type Form, type Group } from "./conjugate.ts";
 
-export type Drill = "particle" | "conjugation" | "numbers";
-export const DRILLS: Drill[] = ["particle", "conjugation", "numbers"];
+export type Drill = "particle" | "conjugation" | "numbers" | "keigo";
+export const DRILLS: Drill[] = ["particle", "conjugation", "numbers", "keigo"];
 
 export interface LogEntry { drill: Drill; key: string; correct: boolean; answer: string | null; expected: string | null; ms?: number | null }
 
@@ -37,6 +37,7 @@ export function shuffle<T>(xs: T[], rand: () => number): T[] {
 export function keyLabel(drill: Drill, key: string): string {
   if (drill === "particle") return key;
   if (drill === "numbers") return CATEGORY_LABEL[key as NumberCategory] ?? key;
+  if (drill === "keigo") { const [verb, kind] = key.split(":"); return `${verb} → ${kind === "sonkei" ? "尊敬語" : "謙譲語"}`; }
   const [a, b] = key.split(":");
   if (a === "listen") return `${FORM_INFO[b as Form]?.ja ?? b} (listening)`;
   return FORM_INFO[a as Form] && GROUP_LABEL[b as Group] ? `${formLabel(a as Form, b as Group).ja} of ${GROUP_LABEL[b as Group]}` : key;
