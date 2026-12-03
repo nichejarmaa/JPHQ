@@ -87,7 +87,18 @@ export function definitionText(d: unknown): string {
   return "";
 }
 
-export function lookupUserDicts(db: DB, term: string, reading?: string) {
+// Definitions of a word from one dictionary, as the word page and the lookup popup show them.
+export interface Definitions {
+  dictionary: string;
+  dictionaryId: number | null; // null: built in (Wiktionary)
+  language: string | null; // "ja…": shown as the Japanese definitions in the Japanese-first and immersion profiles
+  reading: string | null;
+  definitions: string[];
+  credit?: string; // built-in sources: attribution, linked to `url`
+  url?: string;
+}
+
+export function lookupUserDicts(db: DB, term: string, reading?: string): Definitions[] {
   if (!term) return [];
   const rows = db.prepare(
     `SELECT d.id, d.title, d.target_language lang, t.reading, t.definitions FROM user_dict_terms t JOIN user_dictionaries d ON d.id = t.dict_id

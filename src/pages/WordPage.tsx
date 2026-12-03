@@ -146,7 +146,8 @@ function soundIn(display: string, wordKana: string) {
 type Profile = "assisted" | "monolingual" | "immersion";
 
 // Dictionary profile (Settings): English-assisted shows JMdict first; Japanese-first shows the
-// learner's imported Japanese dictionaries first; immersion hides English until asked.
+// Japanese definitions first (the built-in Wiktionary ones, then imported Japanese dictionaries);
+// immersion hides English until asked.
 function Definitions({ w, profile }: { w: WordDetail; profile: Profile }) {
   const [reveal, setReveal] = useState(false);
   const japanese = w.userDefinitions.filter((d) => !d.language || d.language.startsWith("ja"));
@@ -169,15 +170,29 @@ function Definitions({ w, profile }: { w: WordDetail; profile: Profile }) {
     <div key={i} className="space-y-1">
       <div className="text-[11px] text-ink-faint">{d.dictionary}</div>
       {d.definitions.map((x, j) => <p key={j} lang="ja" className="jp whitespace-pre-line text-[15px]">{x}</p>)}
+      {d.url && <a href={d.url} target="_blank" rel="noreferrer" className="block text-[10.5px] text-ink-faint underline">{d.credit}</a>}
     </div>
   ));
   if (profile === "assisted") {
-    return <div className="mt-4 space-y-4">{englishSenses}{userDefs([...japanese, ...other])}</div>;
+    // The built-in Japanese definitions (Wiktionary) wait folded under the English; imported dictionaries show as before.
+    const builtIn = japanese.filter((d) => d.dictionaryId === null);
+    return (
+      <div className="mt-4 space-y-4">
+        {englishSenses}
+        {builtIn.length > 0 && (
+          <details>
+            <summary className="text-xs text-ink-faint cursor-pointer">日本語の定義 (Japanese definitions)</summary>
+            <div className="mt-2 space-y-4">{userDefs(builtIn)}</div>
+          </details>
+        )}
+        {userDefs([...japanese.filter((d) => d.dictionaryId !== null), ...other])}
+      </div>
+    );
   }
   return (
     <div className="mt-4 space-y-4">
       {japanese.length ? userDefs(japanese) : (
-        <p className="text-sm text-ink-soft">No Japanese dictionary imported yet — <Link className="underline" to="/dictionaries">add one</Link> to read definitions in Japanese.</p>
+        <p className="text-sm text-ink-soft">No Japanese definition for this word — <Link className="underline" to="/dictionaries">import a Japanese dictionary</Link> for more.</p>
       )}
       {profile === "monolingual" || reveal ? (
         <details open={profile === "monolingual" ? !japanese.length || reveal : true}>

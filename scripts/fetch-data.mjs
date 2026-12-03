@@ -5,6 +5,7 @@ import { mkdir, writeFile, readdir, rm } from "node:fs/promises";
 import { execFileSync } from "node:child_process";
 import { join } from "node:path";
 import { fetchTofuguAudio, fetchWordAudio } from "./fetch-word-audio.mjs";
+import { fetchWiktionary } from "./fetch-wiktionary.mjs";
 
 const RAW = join(import.meta.dirname, "..", "data", "raw");
 const REPO = "scriptin/jmdict-simplified";
@@ -86,6 +87,15 @@ try {
 } catch (e) {
   console.warn(`Word recordings (Tofugu / WaniKani) skipped: ${e.message}`);
 }
+// Japanese definitions: Japanese Wiktionary via kaikki.org. Optional too: without it words keep
+// their English definitions (and any dictionaries the learner imports).
+try {
+  process.stdout.write("Downloading Japanese Wiktionary (kaikki.org)... ");
+  files.push({ dataset: "wiktionary-ja", ...(await fetchWiktionary(RAW, (s) => console.log(`ok\n${s}`))) });
+} catch (e) {
+  console.log("");
+  console.warn(`Japanese definitions (Wiktionary) skipped: ${e.message}`);
+}
 
 const manifest = {
   source: `https://github.com/${REPO}`,
@@ -104,6 +114,7 @@ const manifest = {
     "Tatoeba audio": "Licence chosen per recording (CC BY 4.0, CC BY-NC 4.0, or none = Tatoeba-only). Streamed from tatoeba.org for personal study; never redistributed.",
     "Word recordings (Tofugu / WaniKani)": "github.com/tofugu/japanese-vocabulary-pronunciation-audio, CC BY-SA 4.0, attribution Tofugu / WaniKani. Only the list is downloaded; the audio is streamed from raw.githubusercontent.com at a pinned commit.",
     "Word recordings (Wikimedia Commons)": "Per file: CC BY-SA 4.0, CC BY 4.0, CC0 or public domain (Lingua Libre and other Commons pronunciation files). Only the list is downloaded; the audio is streamed from upload.wikimedia.org.",
+    "Japanese definitions (Wiktionary)": "日本語版ウィクショナリー (ja.wiktionary.org), CC BY-SA 4.0, Wiktionary contributors; extracted by kaikki.org with wiktextract. Each definition links to its Wiktionary page.",
   },
 };
 await writeFile(join(RAW, "manifest.json"), JSON.stringify(manifest, null, 2));

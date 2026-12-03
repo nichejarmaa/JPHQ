@@ -326,6 +326,7 @@ function Meanings({ w, profile, hideEnglish }: { w: WordDetail; profile: Diction
     <div key={i} className="space-y-1">
       <div className="text-[10.5px] text-ink-faint">{d.dictionary}</div>
       {d.definitions.slice(0, 4).map((x, j) => <p key={j} lang="ja" className="jp whitespace-pre-line text-[15px] leading-relaxed">{x}</p>)}
+      {d.url && <a href={d.url} target="_blank" rel="noreferrer" className="block text-[10px] text-ink-faint underline">{d.credit}</a>}
     </div>
   ));
   const showEnglishButton = <button onClick={() => setReveal(true)} className="text-xs text-ink-soft underline">Show English</button>;
@@ -336,7 +337,7 @@ function Meanings({ w, profile, hideEnglish }: { w: WordDetail; profile: Diction
     if (!japanese.length) {
       return (
         <div className="space-y-2">
-          <p className="text-xs text-ink-soft">No Japanese dictionary imported — import one in <Link to="/dictionaries" className="underline">Dictionaries</Link>.</p>
+          <p className="text-xs text-ink-soft">No Japanese definition for this word — import a dictionary in <Link to="/dictionaries" className="underline">Dictionaries</Link> for more.</p>
           {hideEnglish && !reveal ? showEnglishButton : english}
         </div>
       );
@@ -354,7 +355,7 @@ function Meanings({ w, profile, hideEnglish }: { w: WordDetail; profile: Diction
   // immersion
   return (
     <div className="space-y-3">
-      {japanese.length ? jpDefs : <p className="text-xs text-ink-faint">No Japanese definition — <Link to="/dictionaries" className="underline">import a Japanese dictionary</Link>.</p>}
+      {japanese.length ? jpDefs : <p className="text-xs text-ink-faint">No Japanese definition for this word — <Link to="/dictionaries" className="underline">import a Japanese dictionary</Link> for more.</p>}
       {reveal ? english : showEnglishButton}
     </div>
   );

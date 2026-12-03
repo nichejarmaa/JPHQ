@@ -14,7 +14,7 @@ export const refPathFor = (dbPath: string) => process.env.JHQ_REF_DB ?? join(dir
 
 const REFERENCE_TABLES = ["sources", "kanji", "kanji_components", "dict_entries", "dict_forms", "dict_gloss_fts", "kanji_words",
   "kanji_strokes", "kanji_lookalikes", "phonetic_components", "pitch", "sentences", "sentences_fts", "sentence_words",
-  "grammar_points", "grammar_examples", "sentence_audio", "word_audio"];
+  "grammar_points", "grammar_examples", "sentence_audio", "word_audio", "wikt_ja"];
 
 // ':memory:' (tests) puts both schemas into one database so fixtures can insert reference rows directly.
 export function openDb(path = DB_PATH, o: { reference?: string | null } = {}): DB {

@@ -587,6 +587,14 @@ export function referenceSchema(schema = "main") {
     PRIMARY KEY (entry_id, audio_key)
   ) WITHOUT ROWID;
   CREATE INDEX IF NOT EXISTS ${s}word_audio_key ON word_audio(audio_key);
+  -- Japanese definitions from Japanese Wiktionary (CC BY-SA 4.0), matched to JMdict entries by
+  -- server/import/wiktionary.ts: the reading they are for, Wiktionary's part(s) of speech, the
+  -- page they come from (credit link) and up to six senses (JSON array of strings). Added without
+  -- a schema version bump: older reference files lack the table, and server/dict.ts treats that
+  -- as "no Japanese definitions".
+  CREATE TABLE IF NOT EXISTS ${s}wikt_ja (
+    entry_id INTEGER PRIMARY KEY, reading TEXT NOT NULL, pos TEXT NOT NULL, page TEXT NOT NULL, glosses TEXT NOT NULL
+  ) WITHOUT ROWID;
   `;
 }
 

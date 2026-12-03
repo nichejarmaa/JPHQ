@@ -4,7 +4,7 @@ import { json, type DB } from "./core/db.ts";
 import { masteryMap, itemCards, mastery } from "./srs.ts";
 import { kanjiSummaries } from "./kanji.ts";
 import { isKanji } from "./import/components.ts";
-import { lookupUserDicts } from "./routes/userdict.ts";
+import { lookupUserDicts, type Definitions } from "./routes/userdict.ts";
 import { audioFor, wordAudioFor } from "./audio.ts";
 import { NON_COMPOSITIONAL_TAGS, type JmdictWord, type WordSummary } from "../shared/model.ts";
 
@@ -106,8 +106,8 @@ export function wordDetail(db: DB, id: number, w: JmdictWord, common: boolean) {
     jlpt: meta?.jlpt ?? null, freqRank: meta?.freq_rank ?? null,
     pitch, kanjiReadings,
     usuallyKana: kanaWord && w.kanji.length > 0, // has kanji spellings, but they're rarely used
-    // Definitions from dictionaries the learner imported (e.g. a Japanese–Japanese dictionary).
-    userDefinitions: lookupUserDicts(db, head, w.kana[0]?.text),
+    // Japanese definitions: the built-in ones (Wiktionary) first, then dictionaries the learner imported.
+    userDefinitions: [...wiktionaryDefinitions(db, id), ...lookupUserDicts(db, head, w.kana[0]?.text)],
     // Native recordings, keyed by Tatoeba sentence id, for the examples above.
     exampleAudio: Object.fromEntries(audioFor(db, w.sense.flatMap((s) => (s.examples ?? []).map((e) => Number(e.source.value))))),
     // A native recording of the word itself (Wikimedia Commons), of the reading shown first.
@@ -120,6 +120,30 @@ export function wordDetail(db: DB, id: number, w: JmdictWord, common: boolean) {
     notes: (db.prepare(`SELECT notes FROM items WHERE kind = 'vocab' AND ref = ?`).get(String(id)) as { notes: string } | undefined)?.notes ?? "",
     source: { id: "jmdict", entry: id, url: `https://www.edrdg.org/jmwsgi/entr.py?svc=jmdict&q=${id}` },
   };
+}
+
+// Japanese definitions from Japanese Wiktionary (matched at import, server/import/wiktionary.ts),
+// credited and linked to their page. Reference files built before them have no wikt_ja table: none.
+const hasWikt = new WeakMap<DB, boolean>();
+const CIRCLED = "①②③④⑤⑥⑦⑧⑨⑩";
+export const WIKT_DICTIONARY = "ウィクショナリー日本語版";
+export const wiktPage = (page: string) => `https://ja.wiktionary.org/wiki/${encodeURIComponent(page)}`;
+export function wiktionaryDefinitions(db: DB, entryId: number): Definitions[] {
+  let ok = hasWikt.get(db);
+  if (ok === undefined) {
+    try { db.prepare(`SELECT entry_id FROM wikt_ja LIMIT 1`).get(); ok = true; } catch { ok = false; }
+    hasWikt.set(db, ok);
+  }
+  if (!ok) return [];
+  const row = db.prepare(`SELECT reading, pos, page, glosses FROM wikt_ja WHERE entry_id = ?`).get(entryId) as
+    { reading: string; pos: string; page: string; glosses: string } | undefined;
+  if (!row) return [];
+  const glosses = json<string[]>(row.glosses);
+  return [{
+    dictionary: `${WIKT_DICTIONARY}${row.pos ? ` · ${row.pos}` : ""}`, dictionaryId: null, language: "ja", reading: row.reading,
+    definitions: glosses.length > 1 ? glosses.map((g, i) => `${CIRCLED[i] ?? `${i + 1}.`} ${g}`) : glosses,
+    credit: `ウィクショナリー「${row.page}」より (CC BY-SA 4.0, Wiktionary contributors)`, url: wiktPage(row.page),
+  }];
 }
 
 // Up to `limit` real sentences containing the word that have a native recording, shortest first.

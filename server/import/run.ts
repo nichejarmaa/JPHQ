@@ -7,6 +7,7 @@ import type { JmdictWord } from "../../shared/model.ts";
 import { componentDisplay, isKanji, radicalChar } from "./components.ts";
 import { importExtra } from "./extra.ts";
 import { importWordAudio } from "./wordAudio.ts";
+import { importWiktionary } from "./wiktionary.ts";
 import { buildTokenizer, importTokenized } from "./tokenized.ts";
 
 const RAW = join(DATA_DIR, "raw");
@@ -94,6 +95,7 @@ export function importAll(db: DB) {
 
     importExtra(db, RAW, jm.words, (s) => console.log(`  ${s}`));
     importWordAudio(db, RAW, jm.words, (s) => console.log(`  ${s}`));
+    importWiktionary(db, RAW, jm.words, (s) => console.log(`  ${s}`));
 
     // ---- Derived counts used by the learning-priority score ----
     db.exec(`

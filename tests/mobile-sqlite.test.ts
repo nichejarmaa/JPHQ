@@ -122,4 +122,20 @@ describe("the API on wasm SQLite", () => {
     expect(o.json.wordAudio).toBeNull();
     expect((await call(api(old), "GET", "/audio/wanted")).json.words).toEqual([]);
   });
+
+  it("serves Japanese definitions (Wiktionary), and none from a reference file built before them", async () => {
+    const db = wasmFixture();
+    db.prepare(`INSERT INTO wikt_ja (entry_id, reading, pos, page, glosses) VALUES (?,?,?,?,?)`)
+      .run(1193910, "かざん", "名詞", "火山", JSON.stringify(["地下のマグマが噴出してできた山。"]));
+    const w = await call(api(db), "GET", "/words/1193910");
+    expect(w.json.userDefinitions).toEqual([expect.objectContaining({
+      language: "ja", dictionaryId: null, definitions: ["地下のマグマが噴出してできた山。"], url: "https://ja.wiktionary.org/wiki/%E7%81%AB%E5%B1%B1",
+    })]);
+
+    const old = wasmFixture();
+    old.exec("DROP TABLE wikt_ja");
+    const o = await call(api(old), "GET", "/words/1193910");
+    expect(o.status).toBe(200);
+    expect(o.json.userDefinitions).toEqual([]);
+  });
 });

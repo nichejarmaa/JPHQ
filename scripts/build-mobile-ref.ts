@@ -2,8 +2,8 @@
 //   node scripts/build-mobile-ref.ts <full reference.db> <output reference-mobile.db> [--gzip]
 // The full file is only read. Kept: every kanji (with stroke order for the common ones), dictionary
 // entries that are common, JLPT-listed, frequency-ranked or used in an example sentence (with their
-// forms, glosses, kanji links and pitch), all sentences, their recordings, the word recordings of
-// the kept entries and the grammar. The
+// forms, glosses, kanji links and pitch), all sentences, their recordings, the word recordings and
+// Japanese (Wiktionary) definitions of the kept entries and the grammar. The
 // release workflow (.github/workflows/release-data.yml) gzips it and describes it in reference.json;
 // --gzip writes <output>.gz too, for local testing.
 import { DatabaseSync } from "node:sqlite";
@@ -81,6 +81,10 @@ if (db.prepare("SELECT 1 FROM pragma_table_info('word_audio', 'src') WHERE name 
     SELECT a.entry_id, a.reading, a.audio_key, a.file, a.url, a.page, a.speaker, a.license, a.source, a.text
     FROM src.word_audio a JOIN keep_entry k ON k.id = a.entry_id`);
 }
+// Japanese definitions (Wiktionary) of the kept entries; none from a reference file built before them.
+if (db.prepare("SELECT 1 FROM src.sqlite_master WHERE type = 'table' AND name = 'wikt_ja'").get()) {
+  db.exec(`INSERT INTO wikt_ja SELECT w.* FROM src.wikt_ja w JOIN keep_entry k ON k.id = w.entry_id`);
+}
 // Older single-file extractions lack the build stamp the phone compares; give them one.
 const ins = db.prepare("INSERT OR IGNORE INTO ref_meta (key, value) VALUES (?, ?)");
 ins.run("schema_version", String(REFERENCE_SCHEMA_VERSION));
@@ -100,6 +104,7 @@ const counts = {
   sentences: count("SELECT count(*) n FROM sentences"),
   recordings: count("SELECT count(*) n FROM sentence_audio"),
   wordRecordings: count("SELECT count(*) n FROM word_audio"),
+  japaneseDefinitions: count("SELECT count(*) n FROM wikt_ja"),
   grammar: count("SELECT count(*) n FROM grammar_points"),
 };
 db.exec("DETACH DATABASE src");
