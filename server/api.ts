@@ -19,6 +19,7 @@ import { userdictRoutes } from "./routes/userdict.ts";
 import { inboxRoutes } from "./routes/inbox.ts";
 import { kanaRoutes } from "./routes/kana.ts";
 import { basicsRoutes } from "./routes/basics.ts";
+import { flashRoutes } from "./routes/flash.ts";
 import { progressRoutes } from "./routes/progress.ts";
 import { syncRoutes } from "./routes/sync.ts";
 import { grammarCardContent, grammarDetail, listGrammar, setGrammarCheck } from "./grammar.ts";
@@ -236,6 +237,7 @@ export function api(db: DB, token?: string, extend?: (app: Hono) => void) {
   app.route("/inbox", inboxRoutes(db));
   app.route("/kana", kanaRoutes(db));
   app.route("/basics", basicsRoutes(db));
+  app.route("/flash", flashRoutes(db));
   app.route("/progress", progressRoutes(db));
   app.route("/sync", syncRoutes(db));
 
