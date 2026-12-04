@@ -13,7 +13,9 @@ const WANTED = ["jmdict-examples-eng", "jmdict-eng", "kanjidic2-en", "kradfile",
 
 const tag = process.argv[2];
 const releaseUrl = `https://api.github.com/repos/${REPO}/releases/${tag ? `tags/${encodeURIComponent(tag)}` : "latest"}`;
-const release = await (await fetch(releaseUrl, { headers: { "User-Agent": "japanese-hq-fetch" } })).json();
+// In GitHub Actions the workflow token lifts the anonymous API rate limit (shared runners hit it).
+const auth = process.env.GITHUB_TOKEN ? { Authorization: `Bearer ${process.env.GITHUB_TOKEN}` } : {};
+const release = await (await fetch(releaseUrl, { headers: { "User-Agent": "japanese-hq-fetch", ...auth } })).json();
 if (!release.assets) throw new Error(`Could not read release: ${JSON.stringify(release).slice(0, 200)}`);
 
 await mkdir(RAW, { recursive: true });
@@ -65,7 +67,7 @@ for (const x of EXTRA) {
 }
 
 // KanjiVG (stroke order) — single gzipped XML from the latest release.
-const kvg = await (await fetch("https://api.github.com/repos/KanjiVG/kanjivg/releases/latest", { headers: { "User-Agent": "japanese-hq-fetch" } })).json();
+const kvg = await (await fetch("https://api.github.com/repos/KanjiVG/kanjivg/releases/latest", { headers: { "User-Agent": "japanese-hq-fetch", ...auth } })).json();
 const kvgAsset = kvg.assets?.find((a) => /^kanjivg-\d+\.xml\.gz$/.test(a.name));
 if (kvgAsset) {
   process.stdout.write(`Downloading ${kvgAsset.name} (${(kvgAsset.size / 1e6).toFixed(1)} MB)... `);
