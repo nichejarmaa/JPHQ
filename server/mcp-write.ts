@@ -211,7 +211,7 @@ export function writeTools(db: DB) {
       description: `Change study settings. Keys: ${Object.keys(DEFAULT_SETTINGS).join(", ")}.`,
       input: {
         newPerDay: z.number().int().min(0).max(500).optional(), maxReviewsPerDay: z.number().int().min(0).max(5000).optional(),
-        rolloverHour: z.number().int().min(0).max(23).optional(), kanjiReadingCards: z.boolean().optional(), autoAddKanji: z.boolean().optional(),
+        rolloverHour: z.number().int().min(0).max(23).optional(), kanjiReadingCards: z.boolean().optional(), autoAddKanji: z.boolean().optional(), newInOrder: z.boolean().optional(),
         dictionaryProfile: z.enum(["assisted", "monolingual", "immersion"]).optional(), furigana: z.enum(["always", "unknown", "never"]).optional(),
       },
       handler: (patch) => audited(db, "update_settings", patch, () => {

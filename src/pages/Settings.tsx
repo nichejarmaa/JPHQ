@@ -8,7 +8,7 @@ import { RemindersPanel } from "../components/RemindersPanel.tsx";
 
 interface SettingsData {
   newPerDay: number; maxReviewsPerDay: number; rolloverHour: number;
-  kanjiReadingCards: boolean; autoAddKanji: boolean;
+  kanjiReadingCards: boolean; autoAddKanji: boolean; newInOrder: boolean;
   dictionaryProfile: "assisted" | "monolingual" | "immersion"; furigana: "always" | "unknown" | "never";
 }
 interface Source { id: string; name: string; kind: string; version: string; url: string; license: string; imported_at: string }
@@ -51,6 +51,8 @@ export function Settings() {
                 checked={data.autoAddKanji} onChange={(v) => void save({ autoAddKanji: v })} />
               <Toggle label="Drill kanji readings separately" help="Off: readings are learned through words (recommended). On: every kanji you add also gets on'yomi and kun'yomi cards."
                 checked={data.kanjiReadingCards} onChange={(v) => void save({ kanjiReadingCards: v })} />
+              <Toggle label="Show new cards in the order they were added" help="Off (recommended): today's new cards are shuffled, so a kana row doesn't come up as a i u e o. Which cards are new still follows the order you added them."
+                checked={data.newInOrder} onChange={(v) => void save({ newInOrder: v })} />
               <div className="flex flex-wrap items-center gap-2">
                 <Button className="h-7 text-xs" onClick={async () => {
                   if (!confirm("Add on'yomi and kun'yomi cards to every kanji you're studying? They're introduced gradually under the daily new-card limit.")) return;

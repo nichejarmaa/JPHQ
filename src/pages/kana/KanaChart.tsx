@@ -18,6 +18,8 @@ export function KanaChart() {
   const [selected, setSelected] = useState<string | null>(null);
   const [note, setNote] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
+  // Rows picked for a combined drill or study: "group:row".
+  const [rows, setRows] = useState<string[]>([]);
   const { data: progress, error, reload } = useApi<KanaProgress>("/kana/progress");
 
   const study = async (list: Kana[], label: string) => {
@@ -64,7 +66,22 @@ export function KanaChart() {
     );
   };
 
-  const rowLabel = (r: string) => <span className="text-[11px] text-ink-faint self-center text-right pr-1">{r === "n'" ? "n" : r === "a" ? "—" : r}</span>;
+  const rowKey = (group: KanaGroup, r: string) => `${group}:${r}`;
+  const rowLabel = (group: KanaGroup, r: string) => {
+    const on = rows.includes(rowKey(group, r));
+    return (
+      <button type="button" aria-pressed={on} title={on ? "Unselect this row" : "Select this row (pick several to drill or study together)"}
+        onClick={() => setRows(on ? rows.filter((x) => x !== rowKey(group, r)) : [...rows, rowKey(group, r)])}
+        className={cx("self-center h-8 rounded-md border text-[11px] font-medium", on ? "border-accent bg-accent text-paper" : "border-line text-ink-faint hover:border-ink-faint hover:text-ink")}>
+        {r === "n'" ? "n" : r === "a" ? "∅" : r}
+      </button>
+    );
+  };
+  // Selected rows in chart order, for the current script.
+  const picked = groups.flatMap((g) => (g === "basic" ? BASIC_ROWS : g === "voiced" ? VOICED_ROWS : g === "combo" ? COMBO_ROWS : [])
+    .filter((r) => rows.includes(rowKey(g, r))).map((r) => ({ g, r, kana: kanaOf(script, [g], [r]) })));
+  const pickedKana = picked.flatMap((p) => p.kana);
+  const drillLink = `/kana/drill?script=${script}&groups=${[...new Set(picked.map((p) => p.g))].join(",")}&rows=${encodeURIComponent(picked.map((p) => p.r).join(","))}`;
 
   const section = (group: KanaGroup) => {
     const list = kanaOf(script, [group]);
@@ -84,8 +101,8 @@ export function KanaChart() {
         }
       >
         {group === "combo" ? (
-          <div className="grid grid-cols-[1.25rem_repeat(3,minmax(0,1fr))] gap-1.5 max-w-sm">
-            {COMBO_ROWS.flatMap((r) => [<span key={`l${r}`} className="contents">{rowLabel(r)}</span>, ...comboRow(script, r).map(cell)])}
+          <div className="grid grid-cols-[2rem_repeat(3,minmax(0,1fr))] gap-1.5 max-w-sm">
+            {COMBO_ROWS.flatMap((r) => [<span key={`l${r}`} className="contents">{rowLabel(group, r)}</span>, ...comboRow(script, r).map(cell)])}
           </div>
         ) : group === "extended" ? (
           <>
@@ -96,8 +113,8 @@ export function KanaChart() {
             </p>
           </>
         ) : (
-          <div className="grid grid-cols-[1.25rem_repeat(5,minmax(0,1fr))] gap-1.5 max-w-lg">
-            {(group === "basic" ? BASIC_ROWS : VOICED_ROWS).flatMap((r) => [<span key={`l${r}`} className="contents">{rowLabel(r)}</span>, ...gridRow(script, group, r).map(cell)])}
+          <div className="grid grid-cols-[2rem_repeat(5,minmax(0,1fr))] gap-1.5 max-w-lg">
+            {(group === "basic" ? BASIC_ROWS : VOICED_ROWS).flatMap((r) => [<span key={`l${r}`} className="contents">{rowLabel(group, r)}</span>, ...gridRow(script, group, r).map(cell)])}
           </div>
         )}
       </Section>
@@ -110,7 +127,7 @@ export function KanaChart() {
         <div className="flex flex-wrap items-center gap-2">
           <div className="flex rounded-md border border-line bg-panel p-0.5">
             {(["hiragana", "katakana"] as const).map((s) => (
-              <button key={s} onClick={() => { setParams(s === "katakana" ? { script: s } : {}); setSelected(null); }}
+              <button key={s} onClick={() => { setParams(s === "katakana" ? { script: s } : {}); setSelected(null); setRows([]); }}
                 className={cx("px-3 h-8 rounded text-sm", script === s ? "bg-ink text-paper font-medium" : "text-ink-soft hover:bg-paper")}>
                 {s === "hiragana" ? "Hiragana ひらがな" : "Katakana カタカナ"}
               </button>
@@ -127,6 +144,11 @@ export function KanaChart() {
 
         <div className="rounded-lg border border-line bg-panel px-4 py-3 text-sm text-ink-soft space-y-1.5">
           <p>
+            <b className="font-medium text-ink">Study</b> adds kana to Review (spaced repetition): after you answer a card it leaves Review
+            until it's due again, minutes to days later. <b className="font-medium text-ink">Drill</b> practises any rows right now, as often as
+            you like, without touching that schedule. Tap the letters beside the rows to pick several.
+          </p>
+          <p>
             Suggested order: hiragana basic → voiced → combinations, then katakana the same way, then extended katakana.
             Each kana gets a <b className="font-medium text-ink">reading</b> card (see it, type the romaji) and a{" "}
             <b className="font-medium text-ink">listening</b> card (hear it, pick the kana) once you have read it once.
@@ -142,6 +164,21 @@ export function KanaChart() {
           {note && <p className="text-xs text-ink">{note} <Link to="/review" className="text-accent hover:underline">Review now →</Link></p>}
         </div>
 
+        {picked.length > 0 && (
+          <div className="sticky top-2 z-10 flex flex-wrap items-center gap-2 rounded-lg border border-accent bg-panel px-3 py-2 shadow-sm">
+            <span className="text-sm">
+              {picked.length} row{picked.length > 1 ? "s" : ""}: <span lang="ja" className="jp">{picked.map((p) => p.kana.map((k) => k.kana).join("")).join("・")}</span>
+            </span>
+            <span className="ml-auto flex flex-wrap gap-1.5">
+              <Link to={drillLink}><Button variant="primary" className="h-8 text-xs">Drill these now</Button></Link>
+              <Button className="h-8 text-xs" disabled={busy || studying(pickedKana)}
+                onClick={() => void study(pickedKana, `${picked.length} row${picked.length > 1 ? "s" : ""}`)}>
+                {studying(pickedKana) ? "All in Review" : "Add to Review"}
+              </Button>
+              <Button variant="ghost" className="h-8 text-xs" onClick={() => setRows([])}>Clear</Button>
+            </span>
+          </div>
+        )}
         <ErrorNote error={error} />
         {!progress && !error ? <Loading /> : groups.map(section)}
       </div>

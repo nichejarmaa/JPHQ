@@ -7,6 +7,7 @@ import { Link, useSearchParams } from "react-router-dom";
 import { api, useApi } from "../../lib/api.ts";
 import { speak } from "../../lib/speech.ts";
 import { Button, ErrorNote, Loading, Section, cx } from "../../components/ui.tsx";
+import { SaveDrill } from "../../components/SaveDrill.tsx";
 import { NativeAudio, WordVoice, credit, playNative } from "../../components/NativeAudio.tsx";
 import { wordAnswerOk, wordRomaji } from "../../components/kana/logic.ts";
 import type { KanaWord } from "../../components/kana/KanaExamples.tsx";
@@ -45,6 +46,8 @@ export function WordDrill() {
         {(script === "katakana" ? [5, 4, 3, 2, 1] : [5, 4]).map((l) => <option key={l} value={l}>N{l} (Waller list)</option>)}
       </select>
       <span className="text-xs text-ink-faint">Easiest first; words you've already read right move to the back.</span>
+      <SaveDrill key={`${script}${level}`} className="ml-auto" name={`${script === "katakana" ? "Katakana" : "Hiragana"} words${level ? ` N${level}` : ""}`}
+        desc={`Read real ${script} words${level ? `, N${level} (Waller list)` : ""}, 20 at a time`} />
     </div>
   );
 

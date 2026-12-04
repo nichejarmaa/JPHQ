@@ -98,6 +98,14 @@ export function Review() {
           {meta?.reviewLimitReached && <p className="text-sm text-ink-soft">Daily review limit reached (change it in Settings).</p>}
           {!!meta?.unavailable && <p className="text-sm text-ink-soft">{meta.unavailable} card{meta.unavailable > 1 ? "s use words" : " uses a word"} not in this device's dictionary; review {meta.unavailable > 1 ? "them" : "it"} on the desktop.</p>}
           {practice && <p className="text-sm text-ink-soft">Practice drills never change when cards are scheduled.</p>}
+          {!practice && (
+            <p className="text-sm text-ink-soft">
+              Cards you answer leave Review until they're due again, from minutes to days later: that spacing is what makes them stick.
+              To keep practising now without changing it, try the <Link to="/kana/drill" className="text-accent hover:underline">kana speed drill</Link>,{" "}
+              <Link to="/flash" className="text-accent hover:underline">flash reading</Link> or{" "}
+              <button onClick={() => setParams({ mode: "weak" })} className="text-accent hover:underline">weak spots</button>.
+            </p>
+          )}
           <div className="flex justify-center gap-2 pt-2">
             <Button onClick={() => void load()}>Check again</Button>
             <Link to="/"><Button variant="primary">Back to Today</Button></Link>

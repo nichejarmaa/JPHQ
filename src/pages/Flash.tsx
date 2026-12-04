@@ -2,7 +2,10 @@
 // reads (romaji or kana), or the characters themselves with your IME. "Adaptive" shortens the flash
 // after each right answer and lengthens it after a miss. Not SRS: answers go to practice_log ('flash').
 import { useEffect, useRef, useState } from "react";
+import { useSearchParams } from "react-router-dom";
 import { api } from "../lib/api.ts";
+import { SaveDrill } from "../components/SaveDrill.tsx";
+import type { SavedDrill } from "../../server/savedDrills.ts";
 import { Button, ErrorNote, Page, Section, cx } from "../components/ui.tsx";
 import { wordAnswerOk, wordRomaji } from "../components/kana/logic.ts";
 import { RomajiPreview } from "./basics/shared.tsx";
@@ -23,6 +26,30 @@ const KEY = "jhq.flash";
 const load = (): Settings => { try { return { ...DEFAULTS, ...JSON.parse(localStorage.getItem(KEY) ?? "{}") }; } catch { return DEFAULTS; } };
 
 const TYPE_LABEL: Record<FlashType, string> = { kana: "Kana", kanji: "Kanji", word: "Words" };
+
+// A saved drill's link carries the setup; these read and write it.
+function fromParams(p: URLSearchParams, s: Settings): Settings {
+  const n = (k: string) => (p.has(k) ? Number(p.get(k)) : NaN);
+  const types = (p.get("types") ?? "").split(",").filter((t): t is FlashType => t in TYPE_LABEL);
+  return {
+    ...s,
+    ...(types.length ? { types } : {}),
+    ...(p.get("pool") === "studied" || p.get("pool") === "level" ? { pool: p.get("pool") as Settings["pool"] } : {}),
+    ...(n("level") >= 1 && n("level") <= 5 ? { level: n("level") } : {}),
+    ...(["hiragana", "katakana", "both"].includes(p.get("script") ?? "") ? { script: p.get("script") as Settings["script"] } : {}),
+    ...(n("length") >= 2 && n("length") <= 6 ? { length: n("length") } : {}),
+    ...(n("speed") >= 0 && n("speed") <= MAX_MS ? { speed: n("speed") } : {}),
+    ...(n("count") >= 1 && n("count") <= 100 ? { count: n("count") } : {}),
+  };
+}
+const toPath = (s: Settings) => `/flash?types=${s.types.join(",")}&pool=${s.pool}&level=${s.level}&script=${s.script}&length=${s.length}&speed=${s.speed}&count=${s.count}`;
+function describe(s: Settings) {
+  const parts = [s.types.map((t) => TYPE_LABEL[t]).join(" + ")];
+  if (s.types.includes("kana")) parts.push(`${s.script === "both" ? "hiragana + katakana" : s.script}, ${s.length} per flash`);
+  if (s.types.some((t) => t !== "kana")) parts.push(s.pool === "studied" ? "what I've studied" : `N${s.level}`);
+  parts.push(s.speed ? `${s.speed / 1000}s flash` : "adaptive", `${s.count} items`);
+  return parts.join(" · ");
+}
 const MIN_MS = 150, MAX_MS = 4000;
 
 // A longer string gets a little longer on screen: +35% per extra character.
@@ -38,20 +65,31 @@ export function answerOk(item: FlashItem, typed: string): boolean {
 interface Answer { item: FlashItem; typed: string; correct: boolean; ms: number; shown: number }
 
 export function Flash() {
-  const [s, setS] = useState<Settings>(load);
+  const [params] = useSearchParams();
+  const [s, setS] = useState<Settings>(() => fromParams(params, load()));
   const [deck, setDeck] = useState<{ items: FlashItem[]; fellBack: FlashType[] } | null>(null);
   const [answers, setAnswers] = useState<Answer[]>([]);
   const [error, setError] = useState<string | null>(null);
   const update = (p: Partial<Settings>) => setS((x) => { const n = { ...x, ...p }; localStorage.setItem(KEY, JSON.stringify(n)); return n; });
 
-  const start = async () => {
+  const start = async (set = s) => {
     try {
-      const qs = new URLSearchParams({ types: s.types.join(","), pool: s.pool, level: String(s.level), script: s.script, length: String(s.length), count: String(s.count) });
+      const qs = new URLSearchParams({ types: set.types.join(","), pool: set.pool, level: String(set.level), script: set.script, length: String(set.length), count: String(set.count) });
       const d = await api<{ items: FlashItem[]; fellBack: FlashType[] }>(`/flash/deck?${qs}`);
       setError(null); setAnswers([]); setDeck(d);
     } catch (e) { setError((e as Error).message); }
   };
   const restart = (items: FlashItem[]) => { setAnswers([]); setDeck({ items, fellBack: [] }); };
+  // Opened from Saved drills: a saved round replays its exact items; a saved setup starts a new round.
+  const [savedName, setSavedName] = useState<string | null>(null);
+  const [savedItems, setSavedItems] = useState<FlashItem[] | null>(null);
+  useEffect(() => {
+    const id = params.get("saved");
+    if (id) {
+      api<SavedDrill>(`/drills/${encodeURIComponent(id)}`).then((d) => { setSavedName(d.name); if (d.items?.length) { setSavedItems(d.items); restart(d.items); } })
+        .catch((e) => setError((e as Error).message));
+    } else if (params.get("go")) void start();
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
   let body;
   if (deck && deck.items.length && answers.length < deck.items.length) {
@@ -63,13 +101,23 @@ export function Flash() {
       onStop={() => setDeck({ ...deck, items: deck.items.slice(0, answers.length) })} />;
   } else if (deck && answers.length) {
     body = <Summary answers={answers} adaptive={!s.speed} base={s.base}
-      onMisses={(list) => restart(list)} onAgain={() => void start()} onDone={() => setDeck(null)} />;
+      onMisses={(list) => restart(list)} onAgain={() => (savedItems ? restart(savedItems) : void start())} onDone={() => { setDeck(null); setSavedItems(null); setSavedName(null); }}
+      againLabel={savedItems ? "Same items again" : undefined}
+      save={
+        <>
+          {!savedName && <SaveDrill label="Save these exact items" name={`Flash: ${answers.slice(0, 4).map((a) => a.item.text).join(" ")}…`}
+            desc={`The same ${answers.length} item${answers.length > 1 ? "s" : ""} every time · ${s.speed ? `${s.speed / 1000}s flash` : "adaptive"}`} path="/flash" items={answers.map((a) => a.item)} />}
+          <SaveDrill label="Save this setup" name={`Flash: ${describe(s).split(" · ").slice(0, 2).join(" · ")}`} desc={`${describe(s)} · new items each time`} path={toPath(s)} />
+        </>
+      } />;
   } else {
-    body = <Setup s={s} update={update} start={() => void start()} empty={!!deck && !deck.items.length} />;
+    body = <Setup s={s} update={update} start={() => void start()} empty={!!deck && !deck.items.length}
+      save={<SaveDrill key={toPath(s)} name={`Flash: ${describe(s).split(" · ").slice(0, 2).join(" · ")}`} desc={`${describe(s)} · new items each time`} path={toPath(s)} />} />;
   }
   return (
     <Page title={<>Flash reading <span className="jp text-ink-faint font-normal text-base">瞬読</span></>}>
       <ErrorNote error={error} />
+      {savedName && deck && <p className="text-xs text-ink-faint mb-2">Saved drill: {savedName}</p>}
       {body}
     </Page>
   );
@@ -93,7 +141,7 @@ function Row({ label, children }: { label: string; children: React.ReactNode }) 
   );
 }
 
-function Setup({ s, update, start, empty }: { s: Settings; update: (p: Partial<Settings>) => void; start: () => void; empty: boolean }) {
+function Setup({ s, update, start, empty, save }: { s: Settings; update: (p: Partial<Settings>) => void; start: () => void; empty: boolean; save: React.ReactNode }) {
   const toggle = (t: FlashType) => update({ types: s.types.includes(t) ? s.types.filter((x) => x !== t) : [...s.types, t] });
   const needsPool = s.types.some((t) => t !== "kana");
   return (
@@ -131,7 +179,10 @@ function Setup({ s, update, start, empty }: { s: Settings; update: (p: Partial<S
             {[20, 50].map((n) => <Pill key={n} on={s.count === n} onClick={() => update({ count: n })}>{n}</Pill>)}
           </Row>
           {empty && <p className="text-sm text-accent">Nothing to show for this choice.</p>}
-          <Button variant="primary" className="h-10 px-5" disabled={!s.types.length} onClick={start}>Start</Button>
+          <div className="flex flex-wrap items-center gap-2">
+            <Button variant="primary" className="h-10 px-5" disabled={!s.types.length} onClick={start}>Start</Button>
+            {s.types.length > 0 && save}
+          </div>
         </div>
       </Section>
       <Section title="How it works">
@@ -231,8 +282,8 @@ function Run({ items, answers, settings, fellBack, onAnswer, onStop }: {
   );
 }
 
-function Summary({ answers, adaptive, base, onMisses, onAgain, onDone }: {
-  answers: Answer[]; adaptive: boolean; base: number; onMisses: (items: FlashItem[]) => void; onAgain: () => void; onDone: () => void;
+function Summary({ answers, adaptive, base, onMisses, onAgain, onDone, save, againLabel }: {
+  answers: Answer[]; adaptive: boolean; base: number; onMisses: (items: FlashItem[]) => void; onAgain: () => void; onDone: () => void; save: React.ReactNode; againLabel?: string;
 }) {
   const right = answers.filter((a) => a.correct).length;
   const missed = answers.filter((a) => !a.correct);
@@ -261,9 +312,10 @@ function Summary({ answers, adaptive, base, onMisses, onAgain, onDone }: {
       )}
       <div className="flex flex-wrap gap-2">
         {missed.length > 0 && <Button variant="primary" onClick={() => onMisses(missed.map((a) => a.item))}>Flash the misses again</Button>}
-        <Button onClick={onAgain}>New round, same settings</Button>
+        <Button onClick={onAgain}>{againLabel ?? "New round, same settings"}</Button>
         <Button variant="ghost" onClick={onDone}>Change settings</Button>
       </div>
+      <div className="flex flex-wrap items-center gap-2">{save}</div>
     </div>
   );
 }

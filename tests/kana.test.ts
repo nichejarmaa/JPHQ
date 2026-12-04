@@ -175,8 +175,8 @@ describe("kana study and drills", () => {
     // The queue serves reading cards first; listening waits until reading was seen once.
     const q = queue(db, { limit: 50 });
     expect(q.cards.map((c) => c.dimension)).toEqual(Array(5).fill("kana_reading"));
-    expect(q.cards.map((c) => c.ref)).toEqual(row);
-    submitReview(db, { id: uid(), cardId: q.cards[0].id, rating: 3, reviewedAt: Date.now() });
+    expect(q.cards.map((c) => c.ref).sort()).toEqual([...row].sort()); // shown shuffled
+    submitReview(db, { id: uid(), cardId: q.cards.find((c) => c.ref === "か")!.id, rating: 3, reviewedAt: Date.now() });
     expect(queue(db, { limit: 50 }).cards.some((c) => c.dimension === "kana_listening" && c.ref === "か")).toBe(true);
 
     const p = kanaProgress(db);

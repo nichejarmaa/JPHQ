@@ -6,12 +6,13 @@ export interface Settings {
   rolloverHour: number;      // local hour when "today" starts
   kanjiReadingCards: boolean; // also create on'yomi/kun'yomi cards whenever a kanji is added
   autoAddKanji: boolean;      // adding a word also adds its not-yet-studied kanji (meaning card)
+  newInOrder: boolean;        // show today's new cards in the order they were added (default: shuffled)
   dictionaryProfile: "assisted" | "monolingual" | "immersion";
   furigana: "always" | "unknown" | "never";  // reader/review furigana: always, only on words you don't know, or never
 }
 
 export const DEFAULT_SETTINGS: Settings = {
-  newPerDay: 20, maxReviewsPerDay: 400, rolloverHour: 4, kanjiReadingCards: false, autoAddKanji: true,
+  newPerDay: 20, maxReviewsPerDay: 400, rolloverHour: 4, kanjiReadingCards: false, autoAddKanji: true, newInOrder: false,
   dictionaryProfile: "assisted", furigana: "unknown",
 };
 const CHOICES: Partial<Record<keyof Settings, readonly string[]>> = {

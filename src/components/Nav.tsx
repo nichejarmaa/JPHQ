@@ -18,6 +18,7 @@ const ICON = {
   reader: "M2 5c4-1 7 0 10 2c3-2 6-3 10-2v14c-4-1-7 0-10 2c-3-2-6-3-10-2zM12 7v14",
   listen: "M4 15v-3a8 8 0 0 1 16 0v3M4 15h3v5H4zM17 15h3v5h-3z",
   flash: "M13 2L4 14h7l-1 8 9-12h-7z",
+  star: "M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z",
   speak: "M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3zM5 11a7 7 0 0 0 14 0M12 18v3",
   jlpt: "M9 4h6v3H9zM7 5H5v16h14V5h-2M9 14l2 2 4-4",
   progress: "M4 20V10M10 20V4M16 20v-7M2 20h20",
@@ -59,6 +60,7 @@ export const GROUPS: Group[] = [
     { to: "/listen", label: "Listening", icon: "listen" },
     { to: "/speak", label: "Speaking", icon: "speak" },
     { to: "/flash", label: "Flash reading", icon: "flash" },
+    { to: "/drills", label: "Saved drills", icon: "star" },
   ] },
   { key: "jlpt", name: "JLPT", jp: "試験", items: [
     { to: "/practice", label: "Practice & mock exams", icon: "jlpt" },

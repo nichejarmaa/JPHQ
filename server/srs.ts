@@ -222,6 +222,7 @@ export interface QueueOptions {
   dimensions?: Dimension[];
   limit?: number;
   now?: number;
+  rng?: () => number;
 }
 
 // Due cards first (most overdue first), then new cards up to today's remaining new-card allowance.
@@ -255,6 +256,9 @@ export function queue(db: DB, o: QueueOptions = {}) {
      WHERE c.status = 'active' AND c.state = 0 ${where} AND ${NEW_READY}
      ORDER BY c.dimension IN (${gate}), i.created_at, i.id, c.dimension LIMIT ?`,
   ).all(...params, Math.min(newRoom, Math.max(0, limit - due.length))) as unknown as QueueCard[];
+  // Which cards are new today follows the order they were added (a kana row, a word list), but
+  // they are shown shuffled so the order itself gives nothing away, unless the learner wants order.
+  if (!s.newInOrder) shuffleNew(fresh, o.rng ?? Math.random);
 
   const counts = db.prepare(
     `SELECT sum(c.state != 0 AND c.due_at <= ?) due, sum(c.state = 0 AND ${NEW_READY}) new FROM cards c JOIN items i ON i.id = c.item_id
@@ -270,6 +274,13 @@ export function queue(db: DB, o: QueueOptions = {}) {
 }
 
 export type QueueCard = CardRow & { kind: ItemKind; ref: string };
+
+function shuffleNew(cards: QueueCard[], rng: () => number) {
+  for (let i = cards.length - 1; i > 0; i--) {
+    const j = Math.floor(rng() * (i + 1));
+    [cards[i], cards[j]] = [cards[j], cards[i]];
+  }
+}
 
 // Cards to drill without touching their schedule: most lapses / most recent Again first.
 export function weakCards(db: DB, limit = 30) {

@@ -1,9 +1,10 @@
 // Timed reading drill (not SRS): kana appear one after another, type the romaji. A right answer moves
 // on by itself; a wrong one shows the reading until Enter. Every answer goes to practice_log ('kana').
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { useSearchParams } from "react-router-dom";
 import { api, useApi } from "../../lib/api.ts";
 import { Button, Section, cx } from "../../components/ui.tsx";
+import { SaveDrill } from "../../components/SaveDrill.tsx";
 import { BASIC_ROWS, COMBO_ROWS, VOICED_ROWS, couldContinue, kanaOf, shuffle } from "../../components/kana/logic.ts";
 import type { KanaProgress } from "../../components/kana/KanaExamples.tsx";
 import { kanaAnswerOk, kanaInfo, type KanaGroup, type KanaScript } from "../../../shared/kana.ts";
@@ -14,11 +15,12 @@ const ALL_GROUPS: KanaGroup[] = ["basic", "voiced", "combo", "extended"];
 const GROUP_LABEL: Record<KanaGroup, string> = { basic: "Basic", voiced: "Voiced", combo: "Combinations", extended: "Extended" };
 const ROWS: Record<KanaGroup, string[]> = { basic: BASIC_ROWS, voiced: VOICED_ROWS, combo: COMBO_ROWS, extended: [] };
 
-// n kana from the pool, shuffled, repeating the pool if needed but never the same kana twice in a row.
-function deck(pool: string[], n: number): string[] {
+// n kana from the pool, shuffled (or in chart order), repeating the pool if needed but never the
+// same kana twice in a row.
+function deck(pool: string[], n: number, ordered = false): string[] {
   const out: string[] = [];
   while (out.length < n && pool.length) {
-    const round = shuffle(pool);
+    const round = ordered ? [...pool] : shuffle(pool);
     if (out.length && round[0] === out.at(-1) && round.length > 1) round.push(round.shift()!);
     out.push(...round);
   }
@@ -33,7 +35,8 @@ export function SpeedDrill() {
     return g.length ? g : ["basic"];
   });
   const [rows, setRows] = useState<string[]>(() => params.get("rows")?.split(",").filter(Boolean) ?? []);
-  const [count, setCount] = useState(20);
+  const [count, setCount] = useState(() => [20, 50, 100].includes(Number(params.get("n"))) ? Number(params.get("n")) : 20);
+  const [ordered, setOrdered] = useState(params.get("order") === "ordered");
   const [queue, setQueue] = useState<string[] | null>(null);
   const [answers, setAnswers] = useState<Answer[]>([]);
   const { data: progress, reload } = useApi<KanaProgress>("/kana/progress");
@@ -42,13 +45,23 @@ export function SpeedDrill() {
   const pool = kanaOf(script, usable, rows.length ? rows : undefined).map((k) => k.kana);
   const weak = (progress?.weak ?? []).filter((w) => kanaInfo(w.kana)?.script === script);
 
-  const start = (list: string[], n = count) => { setAnswers([]); setQueue(deck(list, n)); };
+  const start = (list: string[], n = count) => { setAnswers([]); setQueue(deck(list, n, ordered)); };
+  // Opened from Saved drills: start straight away.
+  useEffect(() => { if (params.get("go") && pool.length) start(pool); }, []); // eslint-disable-line react-hooks/exhaustive-deps
+
+  const scriptLabel = script === "hiragana" ? "Hiragana" : "Katakana";
+  const what = rows.length ? `rows ${rows.map((r) => (r === "n'" ? "n" : r)).join(" ")}` : usable.map((g) => GROUP_LABEL[g].toLowerCase()).join(" + ");
+  const save = (
+    <SaveDrill name={`${scriptLabel} ${what}`} desc={`${scriptLabel} · ${what} · ${count} kana · ${ordered ? "in order" : "shuffled"}`}
+      path={`/kana/drill?script=${script}&groups=${usable.join(",")}${rows.length ? `&rows=${encodeURIComponent(rows.join(","))}` : ""}&n=${count}${ordered ? "&order=ordered" : ""}`}
+      key={`${script}${usable}${rows}${count}${ordered}`} />
+  );
 
   if (queue && answers.length < queue.length) {
     return <Run queue={queue} answers={answers} onAnswer={(a) => setAnswers((x) => [...x, a])} onStop={() => setQueue(queue.slice(0, answers.length))} />;
   }
   if (queue && answers.length) {
-    return <Summary answers={answers} onAgain={() => start(queue, queue.length)} onMisses={(list) => start(list, Math.max(list.length * 2, 10))}
+    return <Summary save={save} answers={answers} onAgain={() => start(queue, queue.length)} onMisses={(list) => start(list, Math.max(list.length * 2, 10))}
       onDone={() => { setQueue(null); void reload(); }} />;
   }
 
@@ -75,7 +88,7 @@ export function SpeedDrill() {
           </div>
           {rowChoices.length > 0 && (
             <div>
-              <p className="text-xs text-ink-faint mb-1">Rows {rows.length ? "" : "(all)"}</p>
+              <p className="text-xs text-ink-faint mb-1">Rows: tap as many as you like {rows.length ? `(${rows.length} picked)` : "(none picked = all)"}</p>
               <div className="flex flex-wrap gap-1">
                 {rowChoices.map(({ g, r }) => {
                   const first = kanaOf(script, [g], [r])[0];
@@ -90,14 +103,23 @@ export function SpeedDrill() {
             </div>
           )}
           <div className="flex flex-wrap items-center gap-2">
+            <span className="text-sm text-ink-soft">Order</span>
+            {([[false, "Shuffled"], [true, "In order"]] as const).map(([v, label]) => (
+              <button key={label} onClick={() => setOrdered(v)} className={cx("h-8 px-3 rounded-md border text-sm", ordered === v ? "border-ink bg-ink text-paper" : "border-line bg-panel")}>{label}</button>
+            ))}
+          </div>
+          <div className="flex flex-wrap items-center gap-2">
             <span className="text-sm text-ink-soft">Length</span>
             {[20, 50, 100].map((n) => (
               <button key={n} onClick={() => setCount(n)} className={cx("h-8 px-3 rounded-md border text-sm", count === n ? "border-ink bg-ink text-paper" : "border-line bg-panel")}>{n}</button>
             ))}
           </div>
-          <Button variant="primary" className="h-10 px-5" disabled={!pool.length} onClick={() => start(pool)}>
-            Start · {pool.length} kana
-          </Button>
+          <div className="flex flex-wrap items-center gap-2">
+            <Button variant="primary" className="h-10 px-5" disabled={!pool.length} onClick={() => start(pool)}>
+              Start · {pool.length} kana
+            </Button>
+            {pool.length > 0 && save}
+          </div>
         </div>
       </Section>
       <Section title="Weak kana · 30 days">
@@ -190,7 +212,7 @@ function Run({ queue, answers, onAnswer, onStop }: { queue: string[]; answers: A
   );
 }
 
-function Summary({ answers, onAgain, onMisses, onDone }: { answers: Answer[]; onAgain: () => void; onMisses: (list: string[]) => void; onDone: () => void }) {
+function Summary({ save, answers, onAgain, onMisses, onDone }: { save: ReactNode; answers: Answer[]; onAgain: () => void; onMisses: (list: string[]) => void; onDone: () => void }) {
   const right = answers.filter((a) => a.correct).length;
   const avg = answers.reduce((s, a) => s + a.ms, 0) / answers.length;
   // Per kana: misses first, then the slowest.
@@ -231,6 +253,7 @@ function Summary({ answers, onAgain, onMisses, onDone }: { answers: Answer[]; on
         {weak.length > 0 && <Button variant="primary" onClick={() => onMisses(weak.map((w) => w.kana))}>Drill missed and slow</Button>}
         <Button onClick={onAgain}>Same drill again</Button>
         <Button variant="ghost" onClick={onDone}>New drill</Button>
+        {save}
       </div>
     </div>
   );

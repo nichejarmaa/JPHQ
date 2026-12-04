@@ -1,14 +1,22 @@
 // Pieces shared by the Basics drills: page frame, filter chips, choice buttons, feedback panel and
 // the keyboard flow (Enter submit · 1–4 choose · Space/Enter next · R replay).
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import { Link, useSearchParams } from "react-router-dom";
+import { Link, useLocation, useSearchParams } from "react-router-dom";
 import { toHiragana } from "wanakana";
 import { cx } from "../../components/ui.tsx";
 import { SYNTHETIC_LABEL } from "../../lib/speech.ts";
+import { SaveDrill } from "../../components/SaveDrill.tsx";
 
 export const MAX_COUNTED_MS = 90_000;
 
+// The drill's options in words, for a saved drill ("mode: context · kinds: sonkei").
+function describeParams(search: string) {
+  const p = [...new URLSearchParams(search)].filter(([k]) => k !== "go");
+  return p.length ? p.map(([k, v]) => `${k}: ${v.split(",").join(", ")}`).join(" · ") : "Default options";
+}
+
 export function DrillFrame({ title, jp, stats, filters, children }: { title: string; jp: string; stats: { n: number; correct: number }; filters?: ReactNode; children: ReactNode }) {
+  const { search } = useLocation();
   return (
     <div className="mx-auto w-full max-w-2xl px-4 py-4 md:py-6">
       <div className="flex items-center gap-3 mb-3">
@@ -17,6 +25,7 @@ export function DrillFrame({ title, jp, stats, filters, children }: { title: str
         <span className="ml-auto text-xs text-ink-faint tabular-nums whitespace-nowrap" aria-live="polite" title="Correct / answered this session">
           {stats.n ? `${stats.correct}/${stats.n}` : ""}<span className="hidden sm:inline">{stats.n ? " this session" : ""}</span>
         </span>
+        <SaveDrill key={search} name={title} desc={describeParams(search)} label="Save" />
       </div>
       {filters && <details className="mb-4 rounded-lg border border-line bg-panel px-3 py-2 text-sm group"><summary className="cursor-pointer text-ink-soft select-none">Options</summary><div className="pt-3 space-y-3">{filters}</div></details>}
       {children}

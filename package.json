@@ -1,7 +1,7 @@
 {
   "name": "japanese-hq",
   "private": true,
-  "version": "0.3.5",
+  "version": "0.3.6",
   "description": "Japanese study: kanji, vocabulary, reviews and progress.",
   "author": "Japanese HQ",
   "main": "out/desktop/main.mjs",
