@@ -6,6 +6,7 @@ import { api } from "../lib/api.ts";
 import { matchPages } from "../lib/pages.ts";
 import { cx } from "./ui.tsx";
 import { SessionChip } from "./SessionChip.tsx";
+import { toggleNotepad } from "./Notepad.tsx";
 
 const ICON = {
   home: "M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z",
@@ -33,6 +34,7 @@ const ICON = {
   more: "M5 12h.01M12 12h.01M19 12h.01",
   moon: "M20 14a8 8 0 1 1-10-10a7 7 0 0 0 10 10z",
   chevron: "M6 9l6 6 6-6",
+  note: "M5 3h10l4 4v14H5zM14 3v5h5M8 12h8M8 16h5",
 } as const;
 type IconName = keyof typeof ICON;
 
@@ -163,6 +165,9 @@ export function Sidebar({ pending }: { pending: number }) {
       <div className="shrink-0 p-3 border-t border-line flex flex-col gap-2">
         <SessionChip className="self-start" />
         {pending > 0 && <p className="text-[11px] text-m-learning px-1">{pending} review{pending > 1 ? "s" : ""} waiting to sync</p>}
+        <button type="button" onClick={toggleNotepad} className={cx(itemClass({ isActive: false }), "w-full")} title="A note shared with your phone that Claude can read">
+          <Icon name="note" size={17} />Notepad
+        </button>
         <div className="flex gap-1">
           <NavLink to="/settings" className={(s) => cx(itemClass(s), "flex-1")}><Icon name="settings" size={17} />Settings</NavLink>
           <button type="button" onClick={toggleTheme} aria-label="Switch light or dark theme" title="Light / dark"
@@ -286,7 +291,8 @@ export function MorePage() {
           </div>
         </section>
       ))}
-      <div className="grid grid-cols-2 gap-1.5 pt-1">
+      <div className="grid grid-cols-3 gap-1.5 pt-1">
+        <button type="button" onClick={toggleNotepad} className="flex items-center justify-center gap-2 h-11 rounded-xl border border-line text-sm"><Icon name="note" size={17} />Notepad</button>
         <NavLink to="/settings" className="flex items-center justify-center gap-2 h-11 rounded-xl border border-line text-sm"><Icon name="settings" size={17} />Settings</NavLink>
         <button type="button" onClick={toggleTheme} className="flex items-center justify-center gap-2 h-11 rounded-xl border border-line text-sm"><Icon name="moon" size={16} />Light / dark</button>
       </div>

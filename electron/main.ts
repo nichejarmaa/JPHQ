@@ -34,12 +34,13 @@ for (const level of ["log", "warn", "error"] as const) {
 }
 
 // ---------- Small persisted state: port and window bounds ----------
-interface DesktopState { port?: number; bounds?: Electron.Rectangle; maximized?: boolean }
+interface DesktopState { port?: number; bounds?: Electron.Rectangle; maximized?: boolean; notepadBounds?: Electron.Rectangle }
 const STATE = join(DATA_DIR, "desktop.json");
 const readState = (): DesktopState => { try { return JSON.parse(readFileSync(STATE, "utf8")); } catch { return {}; } };
 const saveState = (patch: DesktopState) => { try { writeFileSync(STATE, JSON.stringify({ ...readState(), ...patch })); } catch { /* ignore */ } };
 
 let win: BrowserWindow | null = null;
+let notepad: BrowserWindow | null = null;
 let tray: Tray | null = null;
 let running: Running | null = null;
 let server: ServerModule | null = null;
@@ -79,6 +80,7 @@ async function main() {
   createWindow(running.url, startHidden);
   createTray();
   ipcMain.on("show-window", showWindow);
+  ipcMain.on("open-notepad", openNotepad);
   ipcMain.on("keep-running", (_e, on: boolean) => { keepRunning = on; });
   ipcMain.handle("start-at-login", (_e, on?: boolean) => {
     if (typeof on === "boolean" && app.isPackaged) app.setLoginItemSettings({ openAtLogin: on, args: ["--hidden"] });
@@ -238,6 +240,24 @@ function showWindow() {
   win.focus();
 }
 
+// The notepad popped out of the app: a small window that stays on top of other windows (games,
+// video, a browser) and shows the same synced note as the in-app panel.
+function openNotepad() {
+  if (notepad) { notepad.show(); notepad.focus(); return; }
+  if (!running) return;
+  notepad = new BrowserWindow({
+    width: 340, height: 420, minWidth: 220, minHeight: 160, ...readState().notepadBounds,
+    title: "Notepad · Japanese HQ", icon: join(HERE, "icon.png"), backgroundColor: "#1b1a18", show: false, alwaysOnTop: true,
+    webPreferences: { preload: join(HERE, "app-preload.cjs"), contextIsolation: true, sandbox: true, spellcheck: false },
+  });
+  notepad.once("ready-to-show", () => notepad?.show());
+  notepad.webContents.setWindowOpenHandler(() => ({ action: "deny" }));
+  notepad.webContents.on("will-navigate", (e) => e.preventDefault());
+  notepad.on("close", () => { if (notepad) saveState({ notepadBounds: notepad.getBounds() }); });
+  notepad.on("closed", () => { notepad = null; });
+  void notepad.loadURL(`${running.url}/notepad`);
+}
+
 function createTray() {
   tray = new Tray(nativeImage.createFromPath(join(HERE, "tray.png")));
   tray.on("click", showWindow);
@@ -250,6 +270,7 @@ function refreshTray() {
   tray.setToolTip(referenceNote ? `Japanese HQ\n${referenceNote}` : "Japanese HQ");
   tray.setContextMenu(Menu.buildFromTemplate([
     { label: "Open Japanese HQ", click: showWindow },
+    { label: "Open notepad", click: openNotepad },
     ready
       ? { label: `Restart to update (${ready})`, click: () => updater?.restart() }
       : { label: "Check for updates", enabled: !!updater, click: () => updater?.check(true) },

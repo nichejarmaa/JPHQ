@@ -17,6 +17,7 @@ import { dayInput, resolveDay } from "./mcp-write.ts";
 import { readiness, history as practiceHistory } from "./jlpt.ts";
 import { DIMENSIONS, NON_COMPOSITIONAL_TAGS } from "../shared/model.ts";
 import { recentAnswers, spokenAttempts } from "./convo.ts";
+import { getNotepad } from "./notepad.ts";
 
 export class ToolError extends Error {}
 
@@ -271,6 +272,16 @@ export function tools(db: DB) {
       description: "What speech recognition heard when the learner spoke into the app (conversation answers: key convo:<ref>; Speaking practice sentences: key sentence:<Tatoeba id>), against the text they meant, newest first. understood = the readings match at least 80%.",
       input: { limit: z.number().int().min(1).max(100).default(20) },
       handler: ({ limit }) => spokenAttempts(db, { limit }).map((a) => ({ ...a, at: new Date(a.at).toISOString() })),
+    }),
+
+    get_notepad: tool({
+      title: "Read the learner's notepad",
+      description: "The learner's notepad: one free-text note they keep open in the app on the PC and phone (synced), for words they heard, questions for later, things to look up or ask about. Read it when they mention their notes or notepad (\"what's in my notepad\", \"go through my notes\").",
+      input: {},
+      handler: () => {
+        const n = getNotepad(db);
+        return { text: n.text, updatedAt: n.at ? new Date(n.at).toISOString() : null };
+      },
     }),
 
     get_audit_log: tool({

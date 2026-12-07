@@ -57,7 +57,7 @@ const sameDay = (a: Date, b: Date) => a.toDateString() === b.toDateString();
 
 // ---- Page host: desktop app and browser ----
 
-interface DesktopBridge { showWindow(): void; keepRunning(on: boolean): void; startAtLogin(on?: boolean): Promise<boolean> }
+interface DesktopBridge { showWindow(): void; keepRunning(on: boolean): void; startAtLogin(on?: boolean): Promise<boolean>; openNotepad?(): void }
 export const desktop = (globalThis as { jhqDesktop?: DesktopBridge }).jhqDesktop ?? null;
 
 let pageList: Reminder[] = [];

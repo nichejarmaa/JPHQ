@@ -79,7 +79,7 @@ describe("MCP tools", () => {
   it("are read-only and return domain data", () => {
     const t = tools(db);
     expect(Object.keys(t).sort()).toEqual([
-      "get_audit_log", "get_conversation_answers", "get_due_summary", "get_grammar", "get_jlpt_coverage", "get_jlpt_readiness", "get_kanji", "get_learning_path", "get_mined_sentences", "get_practice_history",
+      "get_audit_log", "get_conversation_answers", "get_due_summary", "get_grammar", "get_jlpt_coverage", "get_jlpt_readiness", "get_kanji", "get_learning_path", "get_mined_sentences", "get_notepad", "get_practice_history",
       "get_reading_history", "get_related_kanji", "get_review_history", "get_spoken_attempts", "get_study_schedule", "get_study_stats", "get_study_time", "get_weak_areas",
       "get_word", "list_grammar", "list_studied_items", "lookup_user_dictionaries", "recommend_kanji", "search_dictionary",
     ]);

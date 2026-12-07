@@ -34,6 +34,7 @@ import { DIMENSIONS, ITEM_KINDS, type Dimension, type ItemKind } from "../shared
 import { kanaInfo } from "../shared/kana.ts";
 import { wantedAudio, wantedWordAudio } from "./offlineAudio.ts";
 import { wordAudioForMany } from "./audio.ts";
+import { getNotepad, NOTEPAD_MAX, saveNotepad } from "./notepad.ts";
 
 const dimension = z.enum(Object.keys(DIMENSIONS) as [Dimension, ...Dimension[]]);
 const kind = z.enum(ITEM_KINDS);
@@ -77,7 +78,6 @@ export function api(db: DB, token?: string, extend?: (app: Hono) => void) {
   app.get("/audio/wanted", (c) => c.json({ ids: wantedAudio(db), words: wantedWordAudio(db) }));
   extend?.(app);
 
-  // Speaking practice (shadowing): how you rated your attempt at a native recording's sentence.
   // What a speech recogniser heard against the text you meant (server/speech.ts).
   app.post("/speech/compare", async (c) => {
     const b = z.object({
@@ -89,11 +89,19 @@ export function api(db: DB, token?: string, extend?: (app: Hono) => void) {
     if (b.key && check.heard) logSpoken(db, b.key, check.heard, b.expected, check.score);
     return c.json(check);
   });
+  // Speaking practice (shadowing): how you rated your attempt at a native recording's sentence.
   app.post("/speaking", async (c) => {
     const b = z.object({ sentenceId: z.number().int().positive(), ok: z.boolean(), score: z.number().int().min(0).max(100).nullable().optional() }).parse(await c.req.json());
     db.prepare(`INSERT INTO practice_log (drill, key, correct, answer, expected, ms, at) VALUES ('speaking', ?, ?, ?, NULL, NULL, ?)`)
       .run(String(b.sentenceId), b.ok ? 1 : 0, b.score == null ? null : `pitch match ${b.score}%`, Date.now());
     return c.json({ ok: true });
+  });
+
+  // The notepad shared by every device (server/notepad.ts).
+  app.get("/notepad", (c) => c.json(getNotepad(db)));
+  app.put("/notepad", async (c) => {
+    const b = z.object({ text: z.string().max(NOTEPAD_MAX) }).parse(await c.req.json());
+    return c.json(saveNotepad(db, b.text));
   });
 
   // Study reminders: reviews due at each upcoming reminder time (?at=ms,ms,...).

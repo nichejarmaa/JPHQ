@@ -32,6 +32,7 @@ import { Basics } from "./pages/Basics.tsx";
 import { startOfflineAudioSync } from "./lib/offlineAudio.ts";
 import { startReminders } from "./lib/reminders.ts";
 import { Progress } from "./pages/Progress.tsx";
+import { NotepadPanel, NotepadWindow } from "./components/Notepad.tsx";
 
 
 export function App() {
@@ -49,6 +50,7 @@ export function App() {
     return () => window.removeEventListener("jhq-signed-out", on);
   }, []);
   if (signedOut) return <SignIn />;
+  if (pathname === "/notepad") return <NotepadWindow />;
 
   return (
     <div className="flex h-full">
@@ -90,6 +92,7 @@ export function App() {
       </main>
 
       {!focus && <TabBar />}
+      <NotepadPanel />
     </div>
   );
 }
