@@ -9,7 +9,7 @@ import type { fsrsStatus, OptimizeResult } from "../../server/optimizer.ts";
 type Data = ReturnType<typeof progress>;
 type Fsrs = ReturnType<typeof fsrsStatus>;
 
-const KIND: Record<string, string> = { vocab: "Word", kanji: "Kanji", grammar: "Grammar", kana: "Kana" };
+const KIND: Record<string, string> = { vocab: "Word", kanji: "Kanji", grammar: "Grammar", kana: "Kana", convo: "Conversation" };
 const LAYERS = [
   { key: "mature", label: "Mature", color: "var(--color-m-mature)" },
   { key: "young", label: "Young", color: "var(--color-m-young)" },

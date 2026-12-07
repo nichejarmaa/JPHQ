@@ -37,7 +37,8 @@ export default defineConfig(({ mode }) => {
           navigateFallback: "/index.html",
           navigateFallbackDenylist: [/^\/api\//],
           // OCR files (~7 MB, see ocrAssets) are fetched from the server only when Scan text is used.
-          globIgnores: ["ocr/**"],
+          // The speech-recognition runtime (~27 MB) loads only when speech input is used.
+          globIgnores: ["ocr/**", "assets/ort-wasm-*"],
           // API reads: network first, cached copy when offline. Reviews made offline go to the
           // app's own outbox (src/lib/api.ts), not the service worker.
           runtimeCaching: [
@@ -95,3 +96,4 @@ function ocrAssets(): Plugin {
     },
   };
 }
+

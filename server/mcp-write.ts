@@ -12,6 +12,8 @@ import { DIMENSIONS, type Dimension } from "../shared/model.ts";
 import { SUBJECTS, setPlan, scalePlan, clearPlan, today } from "./study.ts";
 import { SECTIONS, DISCLAIMER, createTest } from "./jlpt.ts";
 import { ToolError, type ToolDef } from "./mcp-tools.ts";
+import { saveCheck } from "./convo.ts";
+import { HttpError } from "./srs.ts";
 
 const dimension = z.enum(Object.keys(DIMENSIONS) as [Dimension, ...Dimension[]]);
 const kind = z.enum(["kanji", "vocab", "grammar"]);
@@ -58,6 +60,18 @@ const block = z.object({
 
 export function writeTools(db: DB) {
   return {
+    check_conversation_answer: tool({
+      title: "Save a check of a conversation answer",
+      description: "Record your check of one of the learner's conversation answers (from get_conversation_answers). verdict 'natural' = correct and natural as written; 'fix' = give the corrected answer, keeping their meaning and level (change as little as needed). notes: short English explanation of what was wrong or why it's fine; mention anything they said aloud that went wrong. Shown in the app labelled as checked by Claude (AI); the learner decides whether to use the correction. Pass the answer exactly as you read it: if it changed since, the check is refused.",
+      input: {
+        ref: z.string().min(1).max(80), answer: z.string().min(1).max(500),
+        verdict: z.enum(["natural", "fix"]), corrected: z.string().max(500).optional(), notes: z.string().min(1).max(1000),
+      },
+      handler: (a) => audited(db, "check_conversation_answer", a, () => {
+        try { return saveCheck(db, a.ref, a); } catch (e) { if (e instanceof HttpError) throw new ToolError(e.message); throw e; }
+      }),
+    }),
+
     create_practice_quiz: tool({
       title: "Create a JLPT-style practice quiz",
       description: `Create a practice test the learner takes in the app (Practice page). Sections: ${SECTIONS.join(", ")} (grammar is experimental). Questions are generated from JMdict/Tatoeba and weighted toward the learner's weak words. ${DISCLAIMER}`,

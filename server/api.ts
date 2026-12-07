@@ -21,19 +21,22 @@ import { kanaRoutes } from "./routes/kana.ts";
 import { basicsRoutes } from "./routes/basics.ts";
 import { flashRoutes } from "./routes/flash.ts";
 import { savedDrillRoutes } from "./routes/savedDrills.ts";
+import { convoRoutes } from "./routes/convo.ts";
+import { convoExists, getConvo, logSpoken } from "./convo.ts";
+import { compareSpoken } from "./speech.ts";
 import { progressRoutes } from "./routes/progress.ts";
 import { syncRoutes } from "./routes/sync.ts";
 import { grammarCardContent, grammarDetail, listGrammar, setGrammarCheck } from "./grammar.ts";
 import { studyKanji, studyWord, nextWords, addNextWords, coverage } from "./learn.ts";
 import { getSettings, updateSettings } from "./settings.ts";
 import { exportLearnerData, reviewLogCsv, backup } from "./export.ts";
-import { DIMENSIONS, type Dimension } from "../shared/model.ts";
+import { DIMENSIONS, ITEM_KINDS, type Dimension, type ItemKind } from "../shared/model.ts";
 import { kanaInfo } from "../shared/kana.ts";
 import { wantedAudio, wantedWordAudio } from "./offlineAudio.ts";
 import { wordAudioForMany } from "./audio.ts";
 
 const dimension = z.enum(Object.keys(DIMENSIONS) as [Dimension, ...Dimension[]]);
-const kind = z.enum(["kanji", "vocab", "grammar", "kana"]);
+const kind = z.enum(ITEM_KINDS);
 const review = z.object({
   id: z.string().min(8).max(64),
   cardId: z.number().int().positive(),
@@ -75,6 +78,17 @@ export function api(db: DB, token?: string, extend?: (app: Hono) => void) {
   extend?.(app);
 
   // Speaking practice (shadowing): how you rated your attempt at a native recording's sentence.
+  // What a speech recogniser heard against the text you meant (server/speech.ts).
+  app.post("/speech/compare", async (c) => {
+    const b = z.object({
+      heard: z.array(z.string().max(500)).max(5), expected: z.string().max(500),
+      // Logs the attempt (Conversation: convo:<ref>, Speaking: sentence:<id>), so it can be looked at later.
+      key: z.string().regex(/^(convo|sentence):[\w:-]{1,80}$/).optional(),
+    }).parse(await c.req.json());
+    const check = await compareSpoken(b.heard, b.expected);
+    if (b.key && check.heard) logSpoken(db, b.key, check.heard, b.expected, check.score);
+    return c.json(check);
+  });
   app.post("/speaking", async (c) => {
     const b = z.object({ sentenceId: z.number().int().positive(), ok: z.boolean(), score: z.number().int().min(0).max(100).nullable().optional() }).parse(await c.req.json());
     db.prepare(`INSERT INTO practice_log (drill, key, correct, answer, expected, ms, at) VALUES ('speaking', ?, ?, ?, NULL, NULL, ?)`)
@@ -128,7 +142,7 @@ export function api(db: DB, token?: string, extend?: (app: Hono) => void) {
     let addedKanji: string[] = [];
     if (b.kind === "kanji") studyKanji(db, b.ref, { dimensions: b.dimensions });
     else if (b.kind === "vocab") addedKanji = studyWord(db, Number(b.ref), { dimensions: b.dimensions }).addedKanji;
-    else addItem(db, "grammar", b.ref, { dimensions: b.dimensions });
+    else addItem(db, b.kind, b.ref, { dimensions: b.dimensions });
     return c.json({ addedKanji, cards: itemCards(db, b.kind, b.ref).map((x) => ({ id: x.id, dimension: x.dimension, mastery: mastery(x) })) });
   });
   app.post("/items/bulk", async (c) => {
@@ -240,6 +254,7 @@ export function api(db: DB, token?: string, extend?: (app: Hono) => void) {
   app.route("/basics", basicsRoutes(db));
   app.route("/flash", flashRoutes(db));
   app.route("/drills", savedDrillRoutes(db));
+  app.route("/convo", convoRoutes(db));
   app.route("/progress", progressRoutes(db));
   app.route("/sync", syncRoutes(db));
 
@@ -266,8 +281,8 @@ export function api(db: DB, token?: string, extend?: (app: Hono) => void) {
   return app;
 }
 
-export function checkRef(db: DB, k: "kanji" | "vocab" | "grammar" | "kana", ref: string) {
-  const ok = k === "kanji"
+export function checkRef(db: DB, k: ItemKind, ref: string) {
+  const ok = k === "convo" ? convoExists(db, ref) : k === "kanji"
     ? db.prepare(`SELECT 1 FROM kanji WHERE literal = ?`).get(ref)
     : k === "grammar"
       ? db.prepare(`SELECT 1 FROM grammar_points WHERE id = ?`).get(ref)
@@ -290,6 +305,11 @@ function withContent(db: DB, card: QueueCard & { intervals?: Record<number, numb
   }
   if (card.kind === "grammar") return { ...base, grammar: grammarCardContent(db, card.ref) };
   if (card.kind === "kana") return base; // rendered client-side from shared/kana.ts
+  if (card.kind === "convo") {
+    // A question you deleted on another device leaves no card to show here.
+    const convo = getConvo(db, card.ref);
+    return convo && { ...base, convo };
+  }
   // A word synced from another device can be missing from this device's dictionary (the phone
   // keeps a smaller one): such cards are skipped here and reviewed where the word exists.
   const w = getWord(db, Number(card.ref));

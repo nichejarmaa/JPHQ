@@ -9,6 +9,8 @@ import { clipAvailable, clipBytes } from "../lib/clip.ts";
 import { contour, shapeMatch, type Contour } from "../lib/pitch.ts";
 import { credit, playNative, type NativeAudioInfo } from "../components/NativeAudio.tsx";
 import { Button, ErrorNote, Loading, Page, Section, cx } from "../components/ui.tsx";
+import { useHear } from "../lib/hear.ts";
+import { HearingNote, HeardResult, MicButton } from "../components/Voice.tsx";
 
 interface Sentence {
   id: number; jp: string; en: string | null; reading: string;
@@ -74,6 +76,7 @@ function Attempt({ s, n, of, next }: { s: Sentence; n: number; of: number; next:
   const [showEn, setShowEn] = useState(false);
   const [rate, setRate] = useState(1);
   const rec = useRef<{ r: MediaRecorder; stop: () => void } | null>(null);
+  const hear = useHear();
 
   // Native contour, worked out once per sentence.
   useEffect(() => {
@@ -153,6 +156,14 @@ function Attempt({ s, n, of, next }: { s: Sentence; n: number; of: number; next:
         {take && <Button onClick={() => void playBoth()}>▶ Native, then mine</Button>}
       </div>
       {recording && <p className="text-sm text-accent" aria-live="polite">Recording… say the sentence, then press Stop.</p>}
+      {hear.status && hear.status !== "unavailable" && (
+        <Section title="Was it understood?">
+          <p className="text-xs text-ink-soft mb-2">Say the sentence and see what speech recognition makes of it, compared by reading.</p>
+          <MicButton hear={hear} label="Say it" />
+          <div className="mt-2"><HearingNote hear={hear} /></div>
+          {hear.heard && hear.hearer && <div className="mt-2"><HeardResult heard={hear.heard} expected={s.jp} label={hear.hearer.label} logKey={`sentence:${s.id}`} /></div>}
+        </Section>
+      )}
       {micError && <p className="text-sm text-accent">{micError}</p>}
 
       <Section title="Pitch">

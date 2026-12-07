@@ -4,6 +4,7 @@ import { Button, ErrorNote, Loading, Page, Section } from "../components/ui.tsx"
 import { ThemeToggle } from "../App.tsx";
 import { SyncPanel } from "../components/SyncPanel.tsx";
 import { OfflineAudioPanel } from "../components/OfflineAudioPanel.tsx";
+import { SpeechInputPanel } from "../components/SpeechInputPanel.tsx";
 import { RemindersPanel } from "../components/RemindersPanel.tsx";
 
 interface SettingsData {
@@ -101,6 +102,7 @@ export function Settings() {
 
         <SyncPanel />
         <OfflineAudioPanel />
+        <SpeechInputPanel />
         <RemindersPanel />
 
         <AuditLog />

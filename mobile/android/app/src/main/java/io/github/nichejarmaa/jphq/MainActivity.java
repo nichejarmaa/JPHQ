@@ -11,6 +11,7 @@ public class MainActivity extends BridgeActivity {
         // App-local plugins must be registered before the bridge starts.
         registerPlugin(ApkInstallerPlugin.class);
         registerPlugin(ShareIntentPlugin.class);
+        registerPlugin(SpeechInputPlugin.class);
         super.onCreate(savedInstanceState);
         EdgeToEdge.enable(this);
     }

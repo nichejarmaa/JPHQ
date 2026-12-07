@@ -3,6 +3,7 @@
 // Also: manual rescheduling and resetting of single cards.
 import { DefaultScheduler } from "ts-fsrs";
 import { json, tx, type DB } from "./core/db.ts";
+import { getConvo } from "./convo.ts";
 import { DIMENSIONS, MATURE_STABILITY_DAYS, type Dimension, type ItemKind } from "../shared/model.ts";
 import { dayStart, HttpError, type CardRow } from "./srs.ts";
 import { getSettings } from "./settings.ts";
@@ -220,6 +221,10 @@ export function leeches(db: DB, perDimension = 5) {
       const g = db.prepare(`SELECT data FROM grammar_points WHERE id = ?`).get(r.ref) as { data: string } | undefined;
       const d = g ? json<{ pattern: string; meaning: string }>(g.data) : null;
       return { text: d?.pattern ?? r.ref, reading: null, gloss: d?.meaning ?? "", href: `/grammar/${encodeURIComponent(r.ref)}` };
+    }
+    if (r.kind === "convo") {
+      const q = getConvo(db, r.ref);
+      return { text: q?.jp ?? r.ref, reading: null, gloss: q?.en ?? "", href: `/convo?q=${encodeURIComponent(r.ref)}` };
     }
     return { text: r.ref, reading: null, gloss: "", href: "/kana" };
   };

@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "japanese-hq": {
+      "command": "node",
+      "args": ["--disable-warning=ExperimentalWarning", "server/mcp.ts"],
+      "env": { "JHQ_DATA_DIR": "${APPDATA}/Japanese HQ" }
+    }
+  }
+}

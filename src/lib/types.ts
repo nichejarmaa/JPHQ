@@ -4,6 +4,7 @@ import type { dashboard } from "../../server/stats.ts";
 import type { wordDetail } from "../../server/dict.ts";
 import type { nextWords, coverage } from "../../server/learn.ts";
 import type { grammarCardContent, grammarDetail, listGrammar } from "../../server/grammar.ts";
+import type { ConvoView } from "../../server/convo.ts";
 import type { Dimension, ItemKind, KanjiSummary, WordSummary, Mastery } from "../../shared/model.ts";
 
 export type KanjiDetail = NonNullable<ReturnType<typeof kanjiDetail>>;
@@ -40,6 +41,7 @@ export interface ReviewCard {
   };
   word?: WordDetail;
   grammar?: GrammarCard;
+  convo?: ConvoView;
 }
 
 export interface Queue { cards: ReviewCard[]; dueTotal: number; newAvailable: number; reviewLimitReached: boolean; unavailable?: number }

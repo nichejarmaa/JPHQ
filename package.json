@@ -1,7 +1,7 @@
 {
   "name": "japanese-hq",
   "private": true,
-  "version": "0.3.6",
+  "version": "0.3.7",
   "description": "Japanese study: kanji, vocabulary, reviews and progress.",
   "author": "Japanese HQ",
   "main": "out/desktop/main.mjs",
@@ -39,6 +39,7 @@
     "@capacitor/share": "^9.0.2",
     "@capacitor/status-bar": "^9.0.2",
     "@hono/node-server": "^2.1.11",
+    "@huggingface/transformers": "^4.3.2",
     "@modelcontextprotocol/sdk": "^1.32.2",
     "@open-spaced-repetition/binding": "^0.6.3",
     "@sqlite.org/sqlite-wasm": "^3.54.1-build1",

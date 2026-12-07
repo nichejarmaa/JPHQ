@@ -7,6 +7,7 @@ import { Filesystem, Directory, Encoding } from "@capacitor/filesystem";
 import { Share } from "@capacitor/share";
 import { TextToSpeech } from "@capacitor-community/text-to-speech";
 import { pickVoice, setNativeDialogue, setNativeSpeech } from "../lib/speech.ts";
+import { setNativeHearer } from "../lib/hear.ts";
 import { native } from "./releases.ts";
 
 export function setupNative() {
@@ -54,6 +55,19 @@ export function setupNative() {
     },
     stop: () => void TextToSpeech.stop().catch(() => {}),
   });
+  // Speech input: Android's own speech recogniser (SpeechInputPlugin.java).
+  setNativeHearer({
+    engine: "android",
+    label: "Heard by your phone's speech recognition",
+    status: () => SpeechInput.available().then((r) => (r.available ? "ready" : "unavailable"), () => "unavailable"),
+    listen: (o) => {
+      const sub = SpeechInput.addListener("partial", (e) => o.onPartial?.(e.text));
+      const done = SpeechInput.listen({ lang: "ja-JP" })
+        .then((r) => ({ texts: r.texts }))
+        .finally(() => void sub.then((h) => h.remove()));
+      return { done, stop: () => void SpeechInput.stop(), cancel: () => void SpeechInput.cancel() };
+    },
+  });
   setNativeSpeech({
     hasJapaneseVoice: () => japanese === true,
     ready: () => probe,
@@ -96,6 +110,15 @@ async function saveFromApi(path: string) {
   const { uri } = await Filesystem.writeFile({ directory: Directory.Cache, path: `exports/${name}`, data: text, encoding: Encoding.UTF8, recursive: true });
   await Share.share({ title: name, files: [uri], dialogTitle: "Save or send the export" });
 }
+
+// SpeechInputPlugin.java in the Android project.
+const SpeechInput = registerPlugin<{
+  available(): Promise<{ available: boolean; onDevice: boolean }>;
+  listen(o: { lang: string }): Promise<{ texts: string[]; onDevice: boolean }>;
+  stop(): Promise<void>;
+  cancel(): Promise<void>;
+  addListener(event: "partial", fn: (e: { text: string }) => void): Promise<PluginListenerHandle>;
+}>("SpeechInput");
 
 // ShareIntentPlugin.java in the Android project.
 interface Shared { text?: string; title?: string; via?: "share" | "selection" }

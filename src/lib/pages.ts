@@ -21,6 +21,7 @@ export const PAGES: PageEntry[] = [
   { to: "/reader/mined", label: "Mined sentences", where: "Practise · Reader", keywords: ["mined", "saved sentences", "sentence mining"] },
   { to: "/listen", label: "Listening", where: "Practise", keywords: ["listening", "audio", "dictation", "聴解"] },
   { to: "/speak", label: "Speaking", where: "Practise", keywords: ["speaking", "pronunciation", "shadowing", "pitch", "record", "microphone", "発音"] },
+  { to: "/convo", label: "Conversation", where: "Practise", keywords: ["conversation", "questions", "answer", "talk", "speaking", "personal", "about me", "会話"] },
   { to: "/flash", label: "Flash reading", where: "Practise", keywords: ["flash", "speed reading", "speed", "recognition", "quick", "glance", "reaction", "瞬読"] },
   { to: "/drills", label: "Saved drills", where: "Practise", keywords: ["saved", "favorite", "favourite", "favorites", "starred", "my drills", "redo", "お気に入り"] },
   { to: "/practice", label: "JLPT practice", where: "JLPT", keywords: ["jlpt", "practice test", "test", "exam", "模試"] },

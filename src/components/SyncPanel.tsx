@@ -96,7 +96,7 @@ export function SyncPanel() {
               <li>On github.com, open your picture → <b>Settings</b> → <b>Developer settings</b> → <b>Personal access tokens</b> → <b>Fine-grained tokens</b> → <b>Generate new token</b>.</li>
               <li>Name it (e.g. "Japanese HQ desktop") and set an <b>expiration</b> you're happy with. When it expires, sync shows an error until you paste a new one here.</li>
               <li>Repository access: <b>Only select repositories</b> → <b>{data.repo.split("/")[1] ?? "jphq-sync"}</b>.</li>
-              <li>Repository permissions → <b>Contents</b>: <b>Read and write</b> (Metadata: read-only is added automatically). Nothing else.</li>
+              <li>Permissions: <b>Add permissions</b> → <b>Contents</b>, then change its access from <b>Read-only</b> to <b>Read and write</b> (Metadata: read-only comes with it). Nothing else. The Contents permission only shows once the repository is picked in the step above.</li>
               <li><b>Generate token</b>, copy it (it starts with <code className="text-xs">github_pat_</code>) and paste it above. GitHub shows it only once.</li>
             </ol>
             <p className="text-xs text-ink-faint">

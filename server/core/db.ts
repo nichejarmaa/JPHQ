@@ -493,6 +493,43 @@ export const LEARNER_MIGRATIONS: string[] = [
       json_object('uid', OLD.uid));
   END;
   `,
+  // ---- 8: conversation cards (items.kind 'convo') ----
+  // items is rebuilt without a CHECK on kind (the API validates kinds), so later kinds need no
+  // rebuild. legacy_alter_table stops the rename from re-parsing the triggers on cards and
+  // review_logs that mention items; the triggers on items itself go with the old table and are
+  // recreated as they were.
+  `
+  PRAGMA legacy_alter_table = ON;
+  CREATE TABLE items_new (
+    id INTEGER PRIMARY KEY,
+    kind TEXT NOT NULL,
+    ref TEXT NOT NULL,
+    notes TEXT NOT NULL DEFAULT '',
+    origin TEXT NOT NULL DEFAULT 'app',
+    created_at INTEGER NOT NULL,
+    UNIQUE (kind, ref)
+  );
+  INSERT INTO items_new (id, kind, ref, notes, origin, created_at) SELECT id, kind, ref, notes, origin, created_at FROM items;
+  DROP TABLE items;
+  ALTER TABLE items_new RENAME TO items;
+  PRAGMA legacy_alter_table = OFF;
+
+  CREATE TRIGGER sync_items_ins AFTER INSERT ON items WHEN (SELECT enabled AND NOT applying FROM sync_control) BEGIN
+    INSERT INTO sync_outbox (at, type, reg, data) VALUES (CAST((julianday('now') - 2440587.5) * 86400000 AS INTEGER), 'item.add',
+      'item:' || NEW.kind || ':' || NEW.ref,
+      json_object('kind', NEW.kind, 'ref', NEW.ref, 'notes', NEW.notes, 'origin', NEW.origin, 'created_at', NEW.created_at));
+  END;
+  CREATE TRIGGER sync_items_del AFTER DELETE ON items WHEN (SELECT enabled AND NOT applying FROM sync_control) BEGIN
+    INSERT INTO sync_outbox (at, type, reg, data) VALUES (CAST((julianday('now') - 2440587.5) * 86400000 AS INTEGER), 'item.del',
+      'item:' || OLD.kind || ':' || OLD.ref, json_object('kind', OLD.kind, 'ref', OLD.ref));
+  END;
+  CREATE TRIGGER sync_items_notes AFTER UPDATE OF notes ON items
+    WHEN (SELECT enabled AND NOT applying FROM sync_control) AND OLD.notes IS NOT NEW.notes
+  BEGIN
+    INSERT INTO sync_outbox (at, type, reg, data) VALUES (CAST((julianday('now') - 2440587.5) * 86400000 AS INTEGER), 'item.notes',
+      'notes:' || NEW.kind || ':' || NEW.ref, json_object('kind', NEW.kind, 'ref', NEW.ref, 'notes', NEW.notes));
+  END;
+  `,
 ];
 
 // Runs pending learner migrations with foreign keys off (table rebuilds), checking references after

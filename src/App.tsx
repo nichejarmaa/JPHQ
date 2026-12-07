@@ -20,6 +20,7 @@ import { GrammarList, GrammarPage } from "./pages/Grammar.tsx";
 import { Reader } from "./pages/Reader.tsx";
 import { Listen } from "./pages/Listen.tsx";
 import { Speak } from "./pages/Speak.tsx";
+import { Convo } from "./pages/Convo.tsx";
 import { Flash } from "./pages/Flash.tsx";
 import { SavedDrills } from "./pages/SavedDrills.tsx";
 import { Practice } from "./pages/Practice.tsx";
@@ -73,6 +74,7 @@ export function App() {
           <Route path="/reader/*" element={<Reader />} />
           <Route path="/listen" element={<Listen />} />
           <Route path="/speak" element={<Speak />} />
+          <Route path="/convo" element={<Convo />} />
           <Route path="/flash" element={<Flash />} />
           <Route path="/drills" element={<SavedDrills />} />
           <Route path="/practice/*" element={<Practice />} />

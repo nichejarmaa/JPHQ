@@ -11,6 +11,7 @@ import { highlightSpan } from "./Grammar.tsx";
 import { speak, voicesReady } from "../lib/speech.ts";
 import { Pitch, formatKanjiReading, readingInWord } from "../components/Pitch.tsx";
 import { KanaReviewCard } from "../components/kana/KanaReviewCard.tsx";
+import { ConvoReviewCard } from "../components/ConvoReviewCard.tsx";
 
 const LEARN_AHEAD_MS = 20 * 60_000;   // short learning steps come back within the session
 const MAX_COUNTED_MS = 90_000;        // cap per-card time so a pause doesn't inflate study time
@@ -72,15 +73,15 @@ export function Review() {
   const header = (
     <div className="flex items-center gap-3 px-4 h-12 border-b border-line bg-panel">
       <Link to="/" className="text-sm text-ink-soft hover:text-ink" aria-label="End session">✕</Link>
-      <div className="flex gap-1 text-xs">
-        {[["", "All"], ["vocab", "Words"], ["kanji", "Kanji"], ["kana", "Kana"], ["grammar", "Grammar"]].map(([k, label]) => (
+      <div className="flex gap-1 text-xs min-w-0 overflow-x-auto whitespace-nowrap">
+        {[["", "All"], ["vocab", "Words"], ["kanji", "Kanji"], ["kana", "Kana"], ["grammar", "Grammar"], ["convo", "Conversation"]].map(([k, label]) => (
           <button key={k} onClick={() => setParams(k ? { kind: k } : {})}
             className={cx("px-2 h-7 rounded-md", !practice && kind === k ? "bg-paper font-medium" : "text-ink-soft hover:bg-paper")}>{label}</button>
         ))}
         <button onClick={() => setParams({ mode: "weak" })} title="Drill cards you often fail. Does not change their schedule."
           className={cx("px-2 h-7 rounded-md", practice ? "bg-paper font-medium" : "text-ink-soft hover:bg-paper")}>Weak spots</button>
       </div>
-      <div className="ml-auto text-xs text-ink-faint tabular-nums">
+      <div className="ml-auto shrink-0 text-xs text-ink-faint tabular-nums">
         {done.count} done{cards ? ` · ${cards.length} left` : ""}
       </div>
     </div>
@@ -119,6 +120,8 @@ export function Review() {
       {header}
       {current.kind === "kana"
         ? <KanaReviewCard key={`${current.id}-${done.count}`} card={current} practice={practice} onGrade={(r, ms) => void grade(current, r, ms)} />
+        : current.kind === "convo"
+        ? <ConvoReviewCard key={`${current.id}-${done.count}`} card={current} practice={practice} onGrade={(r, ms) => void grade(current, r, ms)} />
         : <CardView key={`${current.id}-${done.count}`} card={current} practice={practice} onGrade={(r, ms) => void grade(current, r, ms)} />}
     </div>
   );

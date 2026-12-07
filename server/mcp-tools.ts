@@ -16,6 +16,7 @@ import { getPlan, listTemplates, studyStats, currentSession } from "./study.ts";
 import { dayInput, resolveDay } from "./mcp-write.ts";
 import { readiness, history as practiceHistory } from "./jlpt.ts";
 import { DIMENSIONS, NON_COMPOSITIONAL_TAGS } from "../shared/model.ts";
+import { recentAnswers, spokenAttempts } from "./convo.ts";
 
 export class ToolError extends Error {}
 
@@ -253,6 +254,23 @@ export function tools(db: DB) {
       description: "Planned vs actual study minutes per subject per day over recent days (from timed sessions). Time is not effectiveness: pair with get_study_stats.",
       input: { days: z.number().int().min(1).max(90).default(14) },
       handler: ({ days }) => studyStats(db, days),
+    }),
+
+    get_conversation_answers: tool({
+      title: "Get the learner's conversation answers",
+      description: "The learner's own answers to conversation questions (Conversation page: everyday questions answered about themselves, then reviewed as cards), most recently answered or practised first, with what speech recognition heard when they said it aloud recently, and any earlier check. Use for requests like \"check my last few answers\"; then save each check with check_conversation_answer so it shows in the app.",
+      input: { limit: z.number().int().min(1).max(50).default(10), uncheckedOnly: z.boolean().default(false) },
+      handler: ({ limit, uncheckedOnly }) => ({
+        answers: recentAnswers(db, { limit, uncheckedOnly }),
+        note: "Answers are the learner's own Japanese and unchecked unless 'check' says otherwise. 'heard' is a speech recogniser's guess (Whisper on the PC, Android's recogniser on the phone): it may pick different kanji with the same reading; judge mistakes in what was said by reading, not kanji.",
+      }),
+    }),
+
+    get_spoken_attempts: tool({
+      title: "Get recent spoken attempts",
+      description: "What speech recognition heard when the learner spoke into the app (conversation answers: key convo:<ref>; Speaking practice sentences: key sentence:<Tatoeba id>), against the text they meant, newest first. understood = the readings match at least 80%.",
+      input: { limit: z.number().int().min(1).max(100).default(20) },
+      handler: ({ limit }) => spokenAttempts(db, { limit }).map((a) => ({ ...a, at: new Date(a.at).toISOString() })),
     }),
 
     get_audit_log: tool({

@@ -5,6 +5,7 @@
 import { tx, json, type DB } from "../core/db.ts";
 import { cardKey, cmpStamp, isLocalSetting, PHASE, type Op, type Stamp } from "./ops.ts";
 import { newCardJson, rebuildCards } from "./replay.ts";
+import { ITEM_KINDS } from "../../shared/model.ts";
 
 export interface ApplyResult { applied: number; skipped: number; errors: string[]; touchedCards: number; fsrsChanged: boolean }
 
@@ -124,6 +125,8 @@ export function applyOps(db: DB, ops: Op[], o: { me: string; join?: boolean; now
 
           case "item.add": {
             const kind = str(d, "kind"), ref = str(d, "ref"), createdAt = num(d, "created_at");
+            // An item kind this version doesn't know (from a newer app on another device) is skipped.
+            if (!(ITEM_KINDS as readonly string[]).includes(kind)) { ok = false; break; }
             const existing = item(d);
             if (wins(`item:${kind}:${ref}`, op) && !existing) {
               db.prepare(`INSERT INTO items (kind, ref, notes, origin, created_at) VALUES (?,?,?,?,?)`)
