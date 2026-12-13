@@ -35,6 +35,8 @@ export function Dashboard() {
         </Button>
       }
     >
+      <QuickStudy due={d.due} total={due} />
+
       {empty && (
         <div className="mb-4 rounded-lg border border-line bg-panel p-4 text-sm leading-relaxed">
           <p className="font-medium mb-1">Start with words.</p>
@@ -127,6 +129,47 @@ export function Dashboard() {
 
       </div>
     </Page>
+  );
+}
+
+// Quick study: a session any time, for everything or one area. It reviews what's due there, then
+// teaches new ones, adding the next kana row, words, kanji or grammar points itself when nothing new
+// is waiting. Practise goes over cards already learned without changing their schedule.
+const AREAS = [
+  { key: "all", label: "Everything", jp: "全部" },
+  { key: "kana", label: "Kana", jp: "かな" },
+  { key: "vocab", label: "Words", jp: "単語" },
+  { key: "kanji", label: "Kanji", jp: "漢字" },
+  { key: "grammar", label: "Grammar", jp: "文法" },
+] as const;
+
+function QuickStudy({ due, total }: { due: DashboardData["due"]; total: number }) {
+  return (
+    <div className="mb-4">
+      <h2 className="px-0.5 pb-1.5 text-[11px] font-semibold uppercase tracking-wider text-ink-faint">Quick study</h2>
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-2">
+        {AREAS.map((a) => {
+          const n = a.key === "all" ? total : due[a.key];
+          return (
+            <div key={a.key} className={cx("flex flex-col rounded-lg border bg-panel overflow-hidden", a.key === "all" ? "col-span-2 lg:col-span-4 border-accent/60" : "border-line")}>
+              <Link to={`/review?lesson=${a.key}`} className="group flex items-center justify-between gap-2 px-3.5 pt-3 pb-2 hover:bg-paper">
+                <span className="min-w-0">
+                  <span className="block font-semibold leading-tight">{a.label}</span>
+                  <span className={cx("block text-xs mt-0.5", n ? "text-accent" : "text-ink-faint")}>
+                    {a.key === "all" ? `${n ? `${n} due, then` : "A little of"} kana, words, kanji and grammar, with something new in each` : n ? `${n} due` : "Learn new ones"}
+                  </span>
+                </span>
+                <span lang="ja" className="jp text-xl shrink-0 text-ink-faint group-hover:text-accent">{a.jp}</span>
+              </Link>
+              <Link to={`/review?mode=known${a.key === "all" ? "" : `&kind=${a.key}`}`} title="Go over what you've already learned; doesn't change when cards are due"
+                className="border-t border-line px-3.5 h-8 flex items-center text-xs text-ink-soft hover:text-ink hover:bg-paper">
+                Practise what I know
+              </Link>
+            </div>
+          );
+        })}
+      </div>
+    </div>
   );
 }
 

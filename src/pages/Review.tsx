@@ -12,31 +12,50 @@ import { speak, voicesReady } from "../lib/speech.ts";
 import { Pitch, formatKanjiReading, readingInWord } from "../components/Pitch.tsx";
 import { KanaReviewCard } from "../components/kana/KanaReviewCard.tsx";
 import { ConvoReviewCard } from "../components/ConvoReviewCard.tsx";
+import { listeningOff, needsListening, setListeningOff, useListeningOff } from "../lib/listening.ts";
 
 const LEARN_AHEAD_MS = 20 * 60_000;   // short learning steps come back within the session
 const MAX_COUNTED_MS = 90_000;        // cap per-card time so a pause doesn't inflate study time
 
 type Pending = ReviewCard & { showAt: number };
+const LESSON_NAMES: Record<string, string> = { all: "Everything", kana: "Kana", vocab: "Words", kanji: "Kanji", grammar: "Grammar" };
 
 export function Review() {
   const [params, setParams] = useSearchParams();
   const kind = params.get("kind") ?? "";
-  const practice = params.get("mode") === "weak";
+  const mode = params.get("mode");
+  const known = mode === "known"; // Practise: go over cards you've already learned (all, or ?kind=)
+  const practice = mode === "weak" || known; // never changes the schedule
+  const lesson = params.get("lesson"); // quick study (Today, Kana): all | kana | vocab | kanji | grammar
+  const [added, setAdded] = useState<string | null>(null);
   const [cards, setCards] = useState<Pending[] | null>(null);
   const [meta, setMeta] = useState<Omit<Queue, "cards"> | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [done, setDone] = useState({ count: 0, again: 0 });
+  const [aside, setAside] = useState(0); // listening cards set aside by "Can't listen now"
+  const listenOffUntil = useListeningOff();
 
   const load = useCallback(async () => {
     setCards(null);
+    // While listening is off, listening cards stay out of the session (still due, not answered).
+    const keep = (all: ReviewCard[]) => {
+      const off = listeningOff();
+      setAside(off ? all.filter(needsListening).length : 0);
+      return all.filter((c) => !off || !needsListening(c)).map((c) => ({ ...c, showAt: 0 }));
+    };
     try {
       if (practice) {
-        const r = await api<{ cards: ReviewCard[] }>("/review/weak?limit=40");
-        setCards(r.cards.map((c) => ({ ...c, showAt: 0 })));
+        const r = await api<{ cards: ReviewCard[] }>(known ? `/review/known?limit=30${kind ? `&kind=${kind}` : ""}` : "/review/weak?limit=40");
+        setCards(keep(r.cards));
         setMeta(null);
+      } else if (lesson) {
+        const q = await api<Queue & { added: string | null }>(`/lesson/${lesson}`, { method: "POST" });
+        setCards(keep(q.cards));
+        setMeta(q);
+        setAdded((a) => q.added ?? a);
       } else {
         const q = await api<Queue>(`/review/queue?limit=100${kind ? `&kind=${kind}` : ""}`);
-        setCards(q.cards.map((c) => ({ ...c, showAt: 0 })));
+        setCards(keep(q.cards));
         setMeta(q);
       }
       setError(null);
@@ -44,7 +63,7 @@ export function Review() {
       setError((e as Error).message);
       setCards([]);
     }
-  }, [kind, practice]);
+  }, [kind, practice, known, lesson]);
   useEffect(() => { void load(); }, [load]);
 
   // Next card: anything ready now, else (learn-ahead) the soonest learning card.
@@ -70,17 +89,41 @@ export function Review() {
     }
   };
 
+  const cantListen = () => {
+    setListeningOff(true);
+    setAside((n) => n + (cards ?? []).filter(needsListening).length);
+    setCards((cs) => (cs ?? []).filter((c) => !needsListening(c)));
+  };
+
+  const addedBar = added && (
+    <div className="px-4 py-2 text-[13px] bg-accent-soft border-b border-line">
+      New for you: <span lang="ja" className="jp font-medium">{added}</span>
+    </div>
+  );
+
+  const listenBar = listenOffUntil > 0 && (
+    <div className="flex flex-wrap items-center gap-x-3 gap-y-1 px-4 py-2 text-[13px] bg-paper border-b border-line">
+      <span className="text-ink-soft">
+        Listening is off until {new Date(listenOffUntil).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" })}
+        {aside > 0 && ` · ${aside} listening card${aside > 1 ? "s" : ""} set aside, still due`}
+      </span>
+      <button className="text-accent hover:underline" onClick={() => { setListeningOff(false); void load(); }}>Turn listening back on</button>
+    </div>
+  );
+
   const header = (
     <div className="flex items-center gap-3 px-4 h-12 border-b border-line bg-panel">
       <Link to="/" className="text-sm text-ink-soft hover:text-ink" aria-label="End session">✕</Link>
-      <div className="flex gap-1 text-xs min-w-0 overflow-x-auto whitespace-nowrap">
+      {lesson || known ? <span className="text-sm font-medium">{lesson ? `Quick study · ${LESSON_NAMES[lesson] ?? lesson}` : `Practise · ${LESSON_NAMES[kind] ?? "everything you know"}`}</span> : <div className="flex gap-1 text-xs min-w-0 overflow-x-auto whitespace-nowrap">
         {[["", "All"], ["vocab", "Words"], ["kanji", "Kanji"], ["kana", "Kana"], ["grammar", "Grammar"], ["convo", "Conversation"]].map(([k, label]) => (
           <button key={k} onClick={() => setParams(k ? { kind: k } : {})}
             className={cx("px-2 h-7 rounded-md", !practice && kind === k ? "bg-paper font-medium" : "text-ink-soft hover:bg-paper")}>{label}</button>
         ))}
+        <button onClick={() => setParams({ mode: "known" })} title="Go over cards you've already learned, from every area. Does not change their schedule."
+          className="px-2 h-7 rounded-md text-ink-soft hover:bg-paper">Practise</button>
         <button onClick={() => setParams({ mode: "weak" })} title="Drill cards you often fail. Does not change their schedule."
           className={cx("px-2 h-7 rounded-md", practice ? "bg-paper font-medium" : "text-ink-soft hover:bg-paper")}>Weak spots</button>
-      </div>
+      </div>}
       <div className="ml-auto shrink-0 text-xs text-ink-faint tabular-nums">
         {done.count} done{cards ? ` · ${cards.length} left` : ""}
       </div>
@@ -93,7 +136,27 @@ export function Review() {
     return (
       <>
         {header}
+        {listenBar}
         <div className="max-w-md mx-auto p-8 text-center space-y-3">
+          {known ? (
+            <>
+              <p className="text-lg font-medium">{done.count ? "Practice round done" : `Nothing learned yet${kind ? ` in ${LESSON_NAMES[kind]?.toLowerCase() ?? kind}` : ""}`}</p>
+              <p className="text-sm text-ink-soft">{done.count ? `${done.count} cards · ${done.again} again. ` : ""}Practice never changes when cards are next due.</p>
+              <div className="flex justify-center gap-2 pt-2">
+                <Link to="/"><Button>Back to Today</Button></Link>
+                {done.count > 0 && <Button variant="primary" onClick={() => { setDone({ count: 0, again: 0 }); void load(); }}>Another round</Button>}
+              </div>
+            </>
+          ) : lesson ? (
+            <>
+              <p className="text-lg font-medium">{done.count ? "Nice, that's this round done" : `No ${LESSON_NAMES[lesson]?.toLowerCase() ?? "cards"} left to study`}</p>
+              {done.count > 0 && <p className="text-sm text-ink-soft">{done.count} cards · {done.again} again. Keep going for the next new ones.</p>}
+              <div className="flex justify-center gap-2 pt-2">
+                <Link to="/"><Button>Back to Today</Button></Link>
+                <Button variant="primary" onClick={() => { setDone({ count: 0, again: 0 }); void load(); }}>Keep going</Button>
+              </div>
+            </>
+          ) : <>
           <p className="text-lg font-medium">{done.count ? "Session complete" : practice ? "No weak cards yet" : "Nothing to review"}</p>
           {done.count > 0 && <p className="text-sm text-ink-soft">{done.count} reviews · {done.again} again</p>}
           {meta?.reviewLimitReached && <p className="text-sm text-ink-soft">Daily review limit reached (change it in Settings).</p>}
@@ -111,6 +174,7 @@ export function Review() {
             <Button onClick={() => void load()}>Check again</Button>
             <Link to="/"><Button variant="primary">Back to Today</Button></Link>
           </div>
+          </>}
         </div>
       </>
     );
@@ -118,11 +182,13 @@ export function Review() {
   return (
     <div className="flex flex-col h-full">
       {header}
+      {addedBar}
+      {listenBar}
       {current.kind === "kana"
-        ? <KanaReviewCard key={`${current.id}-${done.count}`} card={current} practice={practice} onGrade={(r, ms) => void grade(current, r, ms)} />
+        ? <KanaReviewCard key={`${current.id}-${done.count}`} card={current} practice={practice} onGrade={(r, ms) => void grade(current, r, ms)} onCantListen={cantListen} />
         : current.kind === "convo"
         ? <ConvoReviewCard key={`${current.id}-${done.count}`} card={current} practice={practice} onGrade={(r, ms) => void grade(current, r, ms)} />
-        : <CardView key={`${current.id}-${done.count}`} card={current} practice={practice} onGrade={(r, ms) => void grade(current, r, ms)} />}
+        : <CardView key={`${current.id}-${done.count}`} card={current} practice={practice} onGrade={(r, ms) => void grade(current, r, ms)} onCantListen={cantListen} />}
     </div>
   );
 }
@@ -141,7 +207,7 @@ function acceptedAnswers(card: ReviewCard): { answers: string[]; script: "hiraga
   return null;
 }
 
-function CardView({ card, practice, onGrade }: { card: ReviewCard; practice: boolean; onGrade: (r: 1 | 2 | 3 | 4, ms: number) => void }) {
+function CardView({ card, practice, onGrade, onCantListen }: { card: ReviewCard; practice: boolean; onGrade: (r: 1 | 2 | 3 | 4, ms: number) => void; onCantListen: () => void }) {
   const [revealed, setRevealed] = useState(false);
   const [verdict, setVerdict] = useState<boolean | null>(null);
   const started = useRef(Date.now());
@@ -241,9 +307,12 @@ function CardView({ card, practice, onGrade }: { card: ReviewCard; practice: boo
       <div className="border-t border-line bg-panel px-4 py-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]">
         <div className="max-w-2xl mx-auto">
           {!revealed ? (
-            <Button variant="primary" className="w-full h-12 text-base" onClick={reveal}>
-              Show answer <kbd className="!text-white/70 !border-white/30 ml-2">Space</kbd>
-            </Button>
+            <div className="flex gap-2">
+              {needsListening(card) && <Button className="h-12 shrink-0" onClick={onCantListen} title="Set listening cards aside for an hour; they stay due">Can't listen now</Button>}
+              <Button variant="primary" className="flex-1 h-12 text-base" onClick={reveal}>
+                Show answer <kbd className="!text-white/70 !border-white/30 ml-2">Space</kbd>
+              </Button>
+            </div>
           ) : (
             <div className="grid grid-cols-4 gap-2">
               {RATINGS.map((r) => (

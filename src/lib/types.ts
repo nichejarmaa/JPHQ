@@ -13,6 +13,7 @@ export type KanjiList = ReturnType<typeof listKanji>;
 export type Dashboard = ReturnType<typeof dashboard> & {
   recommended: Recommendation[];
   queue: { dueTotal: number; newAvailable: number };
+  due: Record<"kana" | "vocab" | "kanji" | "grammar", number>; // per quick-study area
   path: PathWord[];
   coverage: Coverage;
 };

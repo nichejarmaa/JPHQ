@@ -10,6 +10,7 @@ import { speak, voicesReady } from "../lib/speech.ts";
 import { micAvailable, useRecorder } from "../lib/recorder.ts";
 import { Button, cx } from "./ui.tsx";
 import { credit, playNative } from "./NativeAudio.tsx";
+import { listeningOff } from "../lib/listening.ts";
 import { PlayButton } from "./Pitch.tsx";
 import { useHear } from "../lib/hear.ts";
 import { HearingNote, HeardResult, MicButton } from "./Voice.tsx";
@@ -37,6 +38,7 @@ export function ConvoReviewCard({ card, practice, onGrade }: { card: ReviewCard;
   };
   // The question is asked aloud when the card arrives: its native recording, else the device voice.
   useEffect(() => {
+    if (listeningOff()) return;
     if (ask()) return;
     let live = true;
     void voicesReady().then((ok) => { if (live && ok) speak(q.jp); });

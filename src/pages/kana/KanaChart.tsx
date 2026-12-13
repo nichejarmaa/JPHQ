@@ -142,6 +142,22 @@ export function KanaChart() {
           </Button>
         </div>
 
+        <div className="flex flex-col sm:flex-row gap-2">
+          <Link to="/review?lesson=kana"
+            className="flex-1 flex items-center justify-between gap-3 rounded-lg bg-accent text-white px-4 py-3 hover:brightness-110">
+            <span>
+              <span className="block font-semibold">Study kana now</span>
+              <span className="block text-[13px] text-white/85">Reviews what's due, then teaches you the next row. Go as often as you like.</span>
+            </span>
+            <span aria-hidden="true" className="text-xl">→</span>
+          </Link>
+          <Link to="/review?mode=known&kind=kana" title="Doesn't change when cards are due"
+            className="sm:w-48 flex flex-col justify-center rounded-lg border border-line bg-panel px-4 py-3 hover:bg-paper">
+            <span className="block font-semibold text-sm">Practise what I know</span>
+            <span className="block text-[12px] text-ink-soft">Kana you've learned, any time</span>
+          </Link>
+        </div>
+
         <div className="rounded-lg border border-line bg-panel px-4 py-3 text-sm text-ink-soft space-y-1.5">
           <p>
             <b className="font-medium text-ink">Study</b> adds kana to Review (spaced repetition): after you answer a card it leaves Review

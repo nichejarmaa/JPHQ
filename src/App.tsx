@@ -56,8 +56,8 @@ export function App() {
     <div className="flex h-full">
       <Sidebar pending={pending} />
 
-      <main className={cx("flex-1 min-w-0 overflow-y-auto", !focus && "pb-16 md:pb-0")}>
-        <SessionChip className="md:hidden fixed right-3 bottom-[4.5rem] z-20 shadow-sm" />
+      <main className={cx("flex-1 min-w-0 overflow-y-auto", !focus && "pb-[calc(4.25rem+env(safe-area-inset-bottom))] md:pb-0")}>
+        <SessionChip className="md:hidden fixed right-3 bottom-[calc(4.5rem+env(safe-area-inset-bottom))] z-20 shadow-sm" />
         {pending > 0 && (
           <div className="md:hidden bg-m-learning/15 text-[12px] px-4 py-1">{pending} review{pending > 1 ? "s" : ""} waiting to sync</div>
         )}

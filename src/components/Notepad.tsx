@@ -97,7 +97,7 @@ export function NotepadPanel() {
   const small = state === "small";
   return (
     <section aria-label="Notepad"
-      className={cx("fixed z-30 right-3 bottom-[4.5rem] md:right-4 md:bottom-4 flex flex-col rounded-xl border border-line bg-panel shadow-lg",
+      className={cx("fixed z-30 right-3 bottom-[calc(4.5rem+env(safe-area-inset-bottom))] md:right-4 md:bottom-4 flex flex-col rounded-xl border border-line bg-panel shadow-lg",
         small ? "w-44" : "w-[calc(100%-1.5rem)] max-w-sm md:w-80 h-[45vh] md:h-80")}>
       <header className={cx("flex items-center gap-0.5 pl-3 pr-1 h-9 shrink-0", !small && "border-b border-line")}>
         <button type="button" onClick={() => set(small ? "open" : "small")} className="flex-1 text-left text-sm font-semibold"

@@ -16,7 +16,7 @@ import { listeningOptions, looksAlike } from "./logic.ts";
 
 const MAX_COUNTED_MS = 90_000;
 
-export function KanaReviewCard({ card, practice, onGrade }: { card: ReviewCard; practice: boolean; onGrade: (r: 1 | 2 | 3 | 4, ms: number) => void }) {
+export function KanaReviewCard({ card, practice, onGrade, onCantListen }: { card: ReviewCard; practice: boolean; onGrade: (r: 1 | 2 | 3 | 4, ms: number) => void; onCantListen?: () => void }) {
   const kana = card.ref;
   const info = kanaInfo(kana);
   const listening = card.dimension === "kana_listening";
@@ -165,9 +165,12 @@ export function KanaReviewCard({ card, practice, onGrade }: { card: ReviewCard; 
       <div className="border-t border-line bg-panel px-4 py-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]">
         <div className="max-w-2xl mx-auto">
           {!revealed ? (
-            <Button variant="primary" className="w-full h-12 text-base" onClick={reveal}>
-              {listening ? "Don't know — show" : "Check"} <kbd className="!text-white/70 !border-white/30 ml-2">{listening ? "Space" : "Enter"}</kbd>
-            </Button>
+            <div className="flex gap-2">
+              {listening && onCantListen && <Button className="h-12 shrink-0" onClick={onCantListen} title="Set listening cards aside for an hour; they stay due">Can't listen now</Button>}
+              <Button variant="primary" className="flex-1 h-12 text-base" onClick={reveal}>
+                {listening ? "Don't know — show" : "Check"} <kbd className="!text-white/70 !border-white/30 ml-2">{listening ? "Space" : "Enter"}</kbd>
+              </Button>
+            </div>
           ) : (
             <div className="grid grid-cols-4 gap-2">
               {RATINGS.map((r) => (

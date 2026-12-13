@@ -223,6 +223,7 @@ export interface QueueOptions {
   limit?: number;
   now?: number;
   rng?: () => number;
+  newLimit?: number; // new cards to offer instead of today's remaining allowance (quick study)
 }
 
 // Due cards first (most overdue first), then new cards up to today's remaining new-card allowance.
@@ -249,7 +250,7 @@ export function queue(db: DB, o: QueueOptions = {}) {
      ORDER BY c.due_at LIMIT ?`,
   ).all(now, ...params, Math.min(limit, reviewRoom)) as unknown as QueueCard[];
 
-  const newRoom = Math.max(0, s.newPerDay - newIntroducedToday(db, now));
+  const newRoom = o.newLimit ?? Math.max(0, s.newPerDay - newIntroducedToday(db, now));
   const gate = AFTER_MEANING.map((d) => `'${d}'`).join(",");
   const fresh = newRoom === 0 ? [] : db.prepare(
     `SELECT c.*, i.kind, i.ref FROM cards c JOIN items i ON i.id = c.item_id
@@ -280,6 +281,18 @@ function shuffleNew(cards: QueueCard[], rng: () => number) {
     const j = Math.floor(rng() * (i + 1));
     [cards[i], cards[j]] = [cards[j], cards[i]];
   }
+}
+
+// Cards you've already learned, to go over without touching their schedule ("Practise"): the ones
+// seen longest ago first. Practice answers count as seen, so each round moves on through the rest.
+export function knownCards(db: DB, o: { kind?: ItemKind; limit?: number; rng?: () => number } = {}) {
+  const cards = db.prepare(
+    `SELECT c.*, i.kind, i.ref FROM cards c JOIN items i ON i.id = c.item_id
+     WHERE c.status = 'active' AND c.state != 0 ${o.kind ? "AND i.kind = ?" : ""}
+     ORDER BY (SELECT max(r.reviewed_at) FROM review_logs r WHERE r.card_id = c.id), c.id LIMIT ?`,
+  ).all(...(o.kind ? [o.kind] : []), Math.min(o.limit ?? 30, 200)) as unknown as QueueCard[];
+  shuffleNew(cards, o.rng ?? Math.random);
+  return cards;
 }
 
 // Cards to drill without touching their schedule: most lapses / most recent Again first.

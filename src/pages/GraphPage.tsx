@@ -181,7 +181,7 @@ export function GraphPage() {
   };
 
   return (
-    <div className="flex flex-col md:flex-row h-[calc(100dvh-4rem)] md:h-full">
+    <div className="flex flex-col md:flex-row h-full">
       <div className="relative flex-1 min-h-0 min-w-0">
         {/* Cytoscape sets position: relative on its container, so size it explicitly. */}
         <div ref={box} className="w-full h-full" aria-label="Kanji relationship graph" role="img" />

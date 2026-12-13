@@ -5,7 +5,7 @@ import { getCookie, setCookie } from "hono/cookie";
 import { z } from "zod";
 import type { DB } from "./core/db.ts";
 import {
-  addItem, queue, submitReview, weakCards, setCardStatus, removeItem, previewIntervals, mastery, itemCards,
+  addItem, queue, submitReview, weakCards, knownCards, setCardStatus, removeItem, previewIntervals, mastery, itemCards,
   HttpError, type QueueCard,
 } from "./srs.ts";
 import { kanjiDetail, listKanji, graphFor, recommend } from "./kanji.ts";
@@ -35,6 +35,7 @@ import { kanaInfo } from "../shared/kana.ts";
 import { wantedAudio, wantedWordAudio } from "./offlineAudio.ts";
 import { wordAudioForMany } from "./audio.ts";
 import { getNotepad, NOTEPAD_MAX, saveNotepad } from "./notepad.ts";
+import { LESSON_AREAS, lesson } from "./lesson.ts";
 
 const dimension = z.enum(Object.keys(DIMENSIONS) as [Dimension, ...Dimension[]]);
 const kind = z.enum(ITEM_KINDS);
@@ -112,7 +113,8 @@ export function api(db: DB, token?: string, extend?: (app: Hono) => void) {
 
   app.get("/dashboard", (c) => {
     const { dueTotal, newAvailable } = queue(db, { limit: 0 });
-    return c.json({ ...dashboard(db), queue: { dueTotal, newAvailable }, recommended: recommend(db, 6), path: nextWords(db, { limit: 8 }), coverage: coverage(db) });
+    const due = Object.fromEntries(LESSON_AREAS.map((k) => [k, queue(db, { kind: k, limit: 0 }).dueTotal]));
+    return c.json({ ...dashboard(db), queue: { dueTotal, newAvailable }, due, recommended: recommend(db, 6), path: nextWords(db, { limit: 8 }), coverage: coverage(db) });
   });
 
   // ----- Review -----
@@ -124,12 +126,29 @@ export function api(db: DB, token?: string, extend?: (app: Hono) => void) {
     const ready = cards.filter((x) => x !== null);
     return c.json({ ...q, cards: ready, unavailable: cards.length - ready.length });
   });
+  // Quick study of one area (server/lesson.ts): may add the next kana row, words, kanji or grammar.
+  app.post("/lesson/:area", (c) => {
+    const q = lesson(db, z.enum([...LESSON_AREAS, "all"]).parse(c.req.param("area")));
+    const cards = q.cards.map((card) => withContent(db, card));
+    const ready = cards.filter((x) => x !== null);
+    return c.json({ ...q, cards: ready, unavailable: cards.length - ready.length });
+  });
   app.get("/review/weak", (c) => c.json({
     cards: weakCards(db, Number(c.req.query("limit") ?? 30)).flatMap((card) => {
       const content = withContent(db, card);
       return content ? [{ ...content, agains: card.agains, reviews: card.reviews, intervals: previewIntervals(card.fsrs) }] : [];
     }),
   }));
+  // Practise what you already know, everything or one kind (knownCards); never changes the schedule.
+  app.get("/review/known", (c) => {
+    const k = c.req.query("kind") ? kind.parse(c.req.query("kind")) : undefined;
+    return c.json({
+      cards: knownCards(db, { kind: k, limit: Number(c.req.query("limit") ?? 30) }).flatMap((card) => {
+        const content = withContent(db, card);
+        return content ? [{ ...content, intervals: previewIntervals(card.fsrs) }] : [];
+      }),
+    });
+  });
   // Accepts one review or {reviews: [...]} (the offline outbox). Each is idempotent by id.
   app.post("/review", async (c) => {
     const body = await c.req.json();
