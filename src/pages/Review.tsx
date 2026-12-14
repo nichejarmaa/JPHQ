@@ -27,7 +27,6 @@ export function Review() {
   const known = mode === "known"; // Practise: go over cards you've already learned (all, or ?kind=)
   const practice = mode === "weak" || known; // never changes the schedule
   const lesson = params.get("lesson"); // quick study (Today, Kana): all | kana | vocab | kanji | grammar
-  const [added, setAdded] = useState<string | null>(null);
   const [cards, setCards] = useState<Pending[] | null>(null);
   const [meta, setMeta] = useState<Omit<Queue, "cards"> | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -49,10 +48,9 @@ export function Review() {
         setCards(keep(r.cards));
         setMeta(null);
       } else if (lesson) {
-        const q = await api<Queue & { added: string | null }>(`/lesson/${lesson}`, { method: "POST" });
+        const q = await api<Queue>(`/lesson/${lesson}`, { method: "POST" });
         setCards(keep(q.cards));
         setMeta(q);
-        setAdded((a) => q.added ?? a);
       } else {
         const q = await api<Queue>(`/review/queue?limit=100${kind ? `&kind=${kind}` : ""}`);
         setCards(keep(q.cards));
@@ -94,12 +92,6 @@ export function Review() {
     setAside((n) => n + (cards ?? []).filter(needsListening).length);
     setCards((cs) => (cs ?? []).filter((c) => !needsListening(c)));
   };
-
-  const addedBar = added && (
-    <div className="px-4 py-2 text-[13px] bg-accent-soft border-b border-line">
-      New for you: <span lang="ja" className="jp font-medium">{added}</span>
-    </div>
-  );
 
   const listenBar = listenOffUntil > 0 && (
     <div className="flex flex-wrap items-center gap-x-3 gap-y-1 px-4 py-2 text-[13px] bg-paper border-b border-line">
@@ -182,7 +174,6 @@ export function Review() {
   return (
     <div className="flex flex-col h-full">
       {header}
-      {addedBar}
       {listenBar}
       {current.kind === "kana"
         ? <KanaReviewCard key={`${current.id}-${done.count}`} card={current} practice={practice} onGrade={(r, ms) => void grade(current, r, ms)} onCantListen={cantListen} />

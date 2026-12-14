@@ -4,7 +4,7 @@
 // points), like a teacher picking what's next. Asking for a session is asking for more, so its new
 // cards don't wait for today's new-card allowance.
 import type { DB } from "./core/db.ts";
-import type { ItemKind } from "../shared/model.ts";
+import { MEANING_DIMENSIONS, type ItemKind } from "../shared/model.ts";
 import { addItem, queue } from "./srs.ts";
 import { STUDYABLE, studyKana } from "./kana.ts";
 import { addNextWords, studyKanji } from "./learn.ts";
@@ -20,6 +20,16 @@ const KANA_ORDER = (["hiragana", "katakana"] as const).flatMap((script) =>
 
 function studying(db: DB, kind: ItemKind): Set<string> {
   return new Set((db.prepare(`SELECT ref FROM items WHERE kind = ?`).all(kind) as { ref: string }[]).map((r) => r.ref));
+}
+
+// Whether a new kana, word, kanji or grammar point is waiting to be met: its first card is still unseen.
+// Listening and reading cards left over from things already met don't count, or a backlog of them
+// would keep the next batch from ever arriving.
+function newItemWaiting(db: DB, kind: ItemKind): boolean {
+  return !!db.prepare(
+    `SELECT 1 FROM cards c JOIN items i ON i.id = c.item_id WHERE i.kind = ? AND c.status = 'active' AND c.state = 0
+       AND c.dimension IN (${MEANING_DIMENSIONS.map((d) => `'${d}'`).join(",")}) LIMIT 1`,
+  ).get(kind);
 }
 
 // Adds the next batch for an area; returns what was added, in words, or null when there's nothing left.
@@ -53,8 +63,7 @@ function addNext(db: DB, area: LessonArea): string | null {
 
 export function lesson(db: DB, area: LessonArea | "all", now = Date.now()) {
   if (area === "all") return mixedLesson(db, now);
-  const waiting = queue(db, { kind: area, limit: 0, newLimit: NEW_PER_LESSON, now }).newAvailable;
-  const added = waiting ? null : addNext(db, area);
+  const added = newItemWaiting(db, area) ? null : addNext(db, area);
   return { ...queue(db, { kind: area, limit: 100, newLimit: NEW_PER_LESSON, now }), added };
 }
 
@@ -64,7 +73,7 @@ const NEW_PER_AREA = 3;
 function mixedLesson(db: DB, now: number) {
   const added: string[] = [];
   const fresh = LESSON_AREAS.flatMap((area) => {
-    if (!queue(db, { kind: area, limit: 0, newLimit: NEW_PER_AREA, now }).newAvailable) {
+    if (!newItemWaiting(db, area)) {
       const a = addNext(db, area);
       if (a) added.push(a);
     }

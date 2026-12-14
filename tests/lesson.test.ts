@@ -26,6 +26,18 @@ describe("quick study", () => {
     expect(lesson(db, "kana").added).toBe("か き く け こ");
   });
 
+  it("kana: unseen listening cards of kana already learned don't hold back the next row", () => {
+    const db = fixtureDb();
+    lesson(db, "kana");
+    // The あ row has been read; its listening cards are still waiting.
+    db.prepare(`UPDATE cards SET state = 2, due_at = ? WHERE dimension = 'kana_reading'`).run(Date.now() + 86_400_000);
+    const next = lesson(db, "kana");
+    expect(next.added).toBe("か き く け こ");
+    const dims = next.cards.map((c) => `${c.dimension}:${c.ref}`);
+    expect(dims.filter((d) => d.startsWith("kana_reading:")).length).toBe(5); // the new row
+    expect(dims.filter((d) => d.startsWith("kana_listening:")).length).toBe(5); // the waiting listening cards
+  });
+
   it("isn't held to today's new-card allowance", () => {
     const db = fixtureDb();
     updateSettings(db, { newPerDay: 0 });
