@@ -28,7 +28,11 @@
   --font-jp-serif: "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", "MS Mincho", serif;
 }
 
+:root { color-scheme: light; }
+
+/* color-scheme makes scrollbars, dropdowns and other built-in controls follow the theme too. */
 .dark {
+  color-scheme: dark;
   --color-paper: #151413;
   --color-panel: #1e1d1b;
   --color-line: #33312d;
