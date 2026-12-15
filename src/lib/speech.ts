@@ -5,8 +5,8 @@ export const SYNTHETIC_LABEL = "Synthetic voice (your device's text-to-speech), 
 
 let cached: SpeechSynthesisVoice | null | undefined;
 
-// Phone app: Android's WebView has no speechSynthesis, so src/mobile/tts.ts plugs in the device's
-// own text-to-speech engine through Capacitor. Same labels: it is still a synthetic voice.
+// Phone app: Android's WebView has no speechSynthesis, so src/mobile/native.ts plugs in the phone's
+// own text-to-speech engines (JapaneseSpeechPlugin.java). Same labels: it is still a synthetic voice.
 export interface NativeSpeech { hasJapaneseVoice(): boolean; ready(): Promise<boolean>; speak(text: string, rate: number): void }
 let nativeSpeech: NativeSpeech | null = null;
 export function setNativeSpeech(s: NativeSpeech) {

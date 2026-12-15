@@ -5,7 +5,6 @@ import { registerPlugin, type PluginListenerHandle } from "@capacitor/core";
 import { StatusBar, Style } from "@capacitor/status-bar";
 import { Filesystem, Directory, Encoding } from "@capacitor/filesystem";
 import { Share } from "@capacitor/share";
-import { TextToSpeech } from "@capacitor-community/text-to-speech";
 import { pickVoice, setNativeDialogue, setNativeSpeech } from "../lib/speech.ts";
 import { setNativeHearer } from "../lib/hear.ts";
 import { native } from "./releases.ts";
@@ -41,19 +40,24 @@ export function setupNative() {
   syncBars();
   new MutationObserver(syncBars).observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
 
-  // Device text-to-speech (Android WebView has no speechSynthesis).
-  let japanese: boolean | null = null;
-  const probe = TextToSpeech.isLanguageSupported({ lang: "ja-JP" })
-    .then((r) => (japanese = r.supported))
-    .catch(() => (japanese = false));
-  // Dialogue for listening practice: a male/female voice when Android has them, else pitch.
-  const voices = TextToSpeech.getSupportedVoices().then((r) => r.voices.map((v) => (v.lang.toLowerCase().startsWith("ja") ? v.name : ""))).catch(() => [] as string[]);
+  // Device text-to-speech (Android WebView has no speechSynthesis): JapaneseSpeechPlugin.java picks
+  // whichever of the phone's engines has a Japanese voice. Checked again on returning to the app,
+  // in case a voice was installed meanwhile.
+  const none: SpeechStatus = { japanese: false, engine: "", voices: [] };
+  let speech: SpeechStatus | null = null;
+  let probe = JapaneseSpeech.status().catch(() => none).then((s) => (speech = s));
+  void App.addListener("resume", () => {
+    if (speech?.japanese) return;
+    probe = JapaneseSpeech.recheck().catch(() => none).then((s) => (speech = s));
+  });
+  // Dialogue for listening practice: a male/female voice when the engine has them, else pitch.
   setNativeDialogue({
     say: async (text, o) => {
-      const i = pickVoice(await voices, o.speaker);
-      await TextToSpeech.speak({ text, lang: "ja-JP", rate: o.rate, pitch: i >= 0 ? 1 : o.pitch, category: "playback", ...(i >= 0 ? { voice: i } : {}) });
+      const names = (await probe).voices;
+      const i = pickVoice(names, o.speaker);
+      await JapaneseSpeech.speak({ text, rate: o.rate, pitch: i >= 0 ? 1 : o.pitch, ...(i >= 0 ? { voice: names[i] } : {}) });
     },
-    stop: () => void TextToSpeech.stop().catch(() => {}),
+    stop: () => void JapaneseSpeech.stop().catch(() => {}),
   });
   // Speech input: Android's own speech recogniser (SpeechInputPlugin.java).
   setNativeHearer({
@@ -69,11 +73,9 @@ export function setupNative() {
     },
   });
   setNativeSpeech({
-    hasJapaneseVoice: () => japanese === true,
-    ready: () => probe,
-    speak: (text, rate) => {
-      void TextToSpeech.stop().catch(() => {}).then(() => TextToSpeech.speak({ text, lang: "ja-JP", rate, category: "playback" })).catch(() => {});
-    },
+    hasJapaneseVoice: () => speech?.japanese === true,
+    ready: () => probe.then((s) => s.japanese),
+    speak: (text, rate) => void JapaneseSpeech.speak({ text, rate }).catch(() => {}),
   });
 }
 
@@ -110,6 +112,15 @@ async function saveFromApi(path: string) {
   const { uri } = await Filesystem.writeFile({ directory: Directory.Cache, path: `exports/${name}`, data: text, encoding: Encoding.UTF8, recursive: true });
   await Share.share({ title: name, files: [uri], dialogTitle: "Save or send the export" });
 }
+
+// JapaneseSpeechPlugin.java in the Android project.
+interface SpeechStatus { japanese: boolean; engine: string; voices: string[] }
+const JapaneseSpeech = registerPlugin<{
+  status(): Promise<SpeechStatus>;
+  recheck(): Promise<SpeechStatus>;
+  speak(o: { text: string; rate: number; pitch?: number; voice?: string }): Promise<void>;
+  stop(): Promise<void>;
+}>("JapaneseSpeech");
 
 // SpeechInputPlugin.java in the Android project.
 const SpeechInput = registerPlugin<{

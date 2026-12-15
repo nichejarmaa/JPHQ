@@ -144,7 +144,7 @@ function NoVoice() {
       <p className="font-medium">No Japanese voice found on this device.</p>
       <ul className="list-disc pl-5 space-y-1 text-ink-soft">
         <li>Windows: Settings → Time &amp; language → Speech → Manage voices → Add voices → Japanese. Then restart the browser.</li>
-        <li>Android: Settings → System → Languages → Text-to-speech output (Speech Services by Google) → install Japanese voice data.</li>
+        <li>Android: install a Japanese voice for any of your phone's speech engines (Samsung's or Google's; search Settings for “text-to-speech”). The app finds it when you come back to it.</li>
         <li>iOS / iPadOS: Settings → Accessibility → Spoken Content → Voices → Japanese.</li>
         <li>macOS: System Settings → Accessibility → Spoken Content → System voice → Manage voices → Japanese.</li>
       </ul>

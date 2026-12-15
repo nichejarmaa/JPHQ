@@ -12,6 +12,7 @@ public class MainActivity extends BridgeActivity {
         registerPlugin(ApkInstallerPlugin.class);
         registerPlugin(ShareIntentPlugin.class);
         registerPlugin(SpeechInputPlugin.class);
+        registerPlugin(JapaneseSpeechPlugin.class);
         super.onCreate(savedInstanceState);
         EdgeToEdge.enable(this);
     }

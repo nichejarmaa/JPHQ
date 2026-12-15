@@ -1,7 +1,7 @@
 {
   "name": "japanese-hq",
   "private": true,
-  "version": "0.3.11",
+  "version": "0.3.12",
   "description": "Japanese study: kanji, vocabulary, reviews and progress.",
   "author": "Japanese HQ",
   "main": "out/desktop/main.mjs",
@@ -29,7 +29,6 @@
     "mobile-ref": "node scripts/build-mobile-ref.ts"
   },
   "dependencies": {
-    "@capacitor-community/text-to-speech": "^8.0.2",
     "@capacitor/android": "^9.0.0",
     "@capacitor/app": "^9.0.2",
     "@capacitor/core": "^9.0.0",

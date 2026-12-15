@@ -8,7 +8,6 @@ android {
 }
 
 dependencies {
-    implementation project(':capacitor-community-text-to-speech')
     implementation project(':capacitor-app')
     implementation project(':capacitor-file-transfer')
     implementation project(':capacitor-filesystem')
