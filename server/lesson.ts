@@ -9,8 +9,11 @@ import { addItem, queue } from "./srs.ts";
 import { STUDYABLE, studyKana } from "./kana.ts";
 import { addNextWords, studyKanji } from "./learn.ts";
 import { recommend } from "./kanji.ts";
+import { studyNextRadicals } from "./radicals.ts";
 
-export const LESSON_AREAS = ["kana", "vocab", "kanji", "grammar"] as const;
+export const LESSON_AREAS = ["kana", "vocab", "kanji", "grammar", "radical"] as const;
+// Everything mixes these; radicals are only studied when you ask for them.
+const MIXED_AREAS = ["kana", "vocab", "kanji", "grammar"] as const;
 export type LessonArea = (typeof LESSON_AREAS)[number];
 const NEW_PER_LESSON = 10;
 
@@ -49,6 +52,10 @@ function addNext(db: DB, area: LessonArea): string | null {
     const { words } = addNextWords(db, 5);
     return words.length ? words.join("、") : null;
   }
+  if (area === "radical") {
+    const next = studyNextRadicals(db, 5);
+    return next.length ? next.join(" ") : null;
+  }
   if (area === "kanji") {
     const next = recommend(db, 3).map((k) => k.literal);
     next.forEach((k) => studyKanji(db, k));
@@ -72,7 +79,7 @@ export function lesson(db: DB, area: LessonArea | "all", now = Date.now()) {
 const NEW_PER_AREA = 3;
 function mixedLesson(db: DB, now: number) {
   const added: string[] = [];
-  const fresh = LESSON_AREAS.flatMap((area) => {
+  const fresh = MIXED_AREAS.flatMap((area) => {
     if (!newItemWaiting(db, area)) {
       const a = addNext(db, area);
       if (a) added.push(a);

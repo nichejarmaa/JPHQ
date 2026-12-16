@@ -16,6 +16,12 @@ const pct = (x: number) => `${Math.round(x * 100)}%`;
 function practiseLink(drill: Drill, keys: string[]) {
   if (drill === "particle") return `/basics/particles?p=${encodeURIComponent(keys.join(","))}`;
   if (drill === "numbers") return `/basics/numbers?cats=${encodeURIComponent(keys.join(","))}`;
+  if (drill === "sounds") return `/basics/sounds?kinds=${keys.join(",")}`;
+  if (drill === "loanword") return "/basics/loanwords";
+  if (drill === "verbpair") return `/basics/verbpairs?pairs=${encodeURIComponent(keys.join(","))}`;
+  if (drill === "lookalike") return `/basics/lookalike?k=${encodeURIComponent(keys.join(","))}`;
+  if (drill === "unscramble") return "/basics/unscramble";
+  if (drill === "writing") return "/writing";
   if (drill === "keigo") return `/basics/keigo?kinds=${[...new Set(keys.map((k) => k.split(":")[1]))].join(",")}`;
   const listen = keys.filter((k) => k.startsWith("listen:"));
   if (listen.length === keys.length) return `/basics/conjugation?mode=listen&forms=${listen.map((k) => k.slice(7)).join(",")}`;
@@ -49,7 +55,7 @@ function Weakest({ drill, weakest }: { drill: Drill; weakest: KeyStat[] }) {
       {weakest.map((w, i) => (
         <span key={w.key}>
           {i > 0 && <span className="text-ink-faint"> · </span>}
-          <span className={cx(drill === "particle" && "jp")}>{w.label}</span> <span className="tabular-nums text-accent">{pct(w.accuracy)}</span>
+          <span className={cx(["particle", "lookalike", "writing", "verbpair", "loanword"].includes(drill) && "jp")}>{w.label}</span> <span className="tabular-nums text-accent">{pct(w.accuracy)}</span>
         </span>
       ))}
     </div>
@@ -114,6 +120,27 @@ export function BasicsHub() {
         <DrillCard to="/basics/keigo" title="Keigo" jp="敬語" drill="keigo" stat={d?.keigo}>
           Honorific (尊敬語) and humble (謙譲語) verbs: いらっしゃる・召し上がる・参る・申す・拝見する, お〜になる and お〜する.
           In a sentence, decide which one from who is doing it.
+        </DrillCard>
+        <DrillCard to="/basics/sounds" title="Sound pairs" jp="聞き分け" drill="sounds" stat={d?.sounds}>
+          Hear one of two real words that differ by a single sound and pick it: long vowels (おばさん・おばあさん), small っ (きて・きって),
+          small ゃゅょ (びょういん・びよういん) and voicing (てんき・でんき).
+        </DrillCard>
+        <DrillCard to="/basics/loanwords" title="Loanwords" jp="外来語" drill="loanword" stat={d?.loanword}>
+          A katakana word; pick or type the English behind it (コンピューター → computer). Most common first.
+        </DrillCard>
+        <DrillCard to="/basics/verbpairs" title="Verb pairs" jp="自動詞・他動詞" drill="verbpair" stat={d?.verbpair}>
+          開く or 開ける? 消える or 消す? Pick the one a real sentence uses, in its form. ドアが開いた vs ドアを開けた.
+        </DrillCard>
+        <DrillCard to="/basics/lookalike" title="Look-alike kanji" jp="似ている漢字" drill="lookalike" stat={d?.lookalike}>
+          待・持・特・時: pick the right kanji for a word, or guess a kanji's meaning from its parts. Every answer shows each kanji's
+          meaning part and sound part, so radicals become how you tell them apart.
+        </DrillCard>
+        <DrillCard to="/basics/unscramble" title="Unscramble" jp="並べ替え" drill="unscramble" stat={d?.unscramble}>
+          A real sentence in pieces (友達と · 映画を · 見に · 行きました); put them in order. Sentences with your words first.
+        </DrillCard>
+        <DrillCard to="/writing" title="Writing" jp="書く" drill="writing" stat={d?.writing}>
+          Write kana and your kanji stroke by stroke with your finger or mouse; each stroke's order and direction is checked.
+          Trace, write with hints, or from memory.
         </DrillCard>
         <LinkCard to="/grammar?level=5" title="Core N5 grammar" jp="文法">
           The patterns these drills lean on — each with real example sentences.

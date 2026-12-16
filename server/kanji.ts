@@ -3,7 +3,7 @@ import { json, type DB } from "./core/db.ts";
 import { masteryMap, itemCards, mastery } from "./srs.ts";
 import { wordSummaries } from "./dict.ts";
 import { isKanji } from "./import/components.ts";
-import { meaningPart, radicalName } from "./kanjiMeaning.ts";
+import { displayPart, meaningPart, radicalName } from "./kanjiMeaning.ts";
 import type {
   Dimension, Graph, GraphEdge, GraphNode, KanjiData, KanjiSummary, Mastery,
 } from "../shared/model.ts";
@@ -167,7 +167,8 @@ function soundHints(db: DB, literal: string) {
 function meaningHint(db: DB, literal: string, radical: string | null, parts: string[]) {
   const sound = (db.prepare(`SELECT component FROM kanji_components WHERE kanji = ? AND role = 'phonetic'`).all(literal) as { component: string }[]).map((r) => r.component);
   if (!sound.length || !radical) return null;
-  const part = meaningPart(radical, parts, sound);
+  const raw = meaningPart(radical, parts, sound);
+  const part = raw && displayPart(raw);
   const name = radicalName(radical);
   if (!part || !name) return null;
   const family = (db.prepare(

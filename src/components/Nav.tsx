@@ -35,6 +35,8 @@ const ICON = {
   moon: "M20 14a8 8 0 1 1-10-10a7 7 0 0 0 10 10z",
   chevron: "M6 9l6 6 6-6",
   note: "M5 3h10l4 4v14H5zM14 3v5h5M8 12h8M8 16h5",
+  write: "M4 20l4-1 11-11-3-3L5 16zM14 6l3 3",
+  radical: "M4 4h7v16H4zM14 4h6v7h-6zM14 14h6v6h-6z",
 } as const;
 type IconName = keyof typeof ICON;
 
@@ -54,9 +56,11 @@ export const GROUPS: Group[] = [
   { key: "learn", name: "Learn", jp: "学ぶ", items: [
     { to: "/dictionary", label: "Words", icon: "words" },
     { to: "/kanji", label: "Kanji", icon: "kanji" },
+    { to: "/radicals", label: "Radicals", icon: "radical" },
     { to: "/grammar", label: "Grammar", icon: "grammar" },
     { to: "/kana", label: "Kana", icon: "kana" },
     { to: "/basics", label: "Basics", icon: "basics" },
+    { to: "/writing", label: "Writing", icon: "write" },
   ] },
   { key: "practise", name: "Practise", jp: "練習", items: [
     { to: "/reader", label: "Reader", icon: "reader" },

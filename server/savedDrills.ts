@@ -18,7 +18,7 @@ export interface SavedDrill {
 
 const PREFIX = "drill.saved:";
 // Only drill pages can be saved, so a synced row can never point somewhere unexpected.
-const DRILL_PATHS = /^\/(kana\/drill|kana\/words|flash|basics\/(particles|conjugation|numbers|keigo))(\?[^#\s]*)?$/;
+const DRILL_PATHS = /^\/(kana\/drill|kana\/words|flash|basics\/(particles|conjugation|numbers|keigo|sounds|loanwords|verbpairs|lookalike|unscramble)|writing)(\?[^#\s]*)?$/;
 
 function put(db: DB, d: SavedDrill) {
   db.prepare(`INSERT INTO settings (key, value) VALUES (?, ?) ON CONFLICT(key) DO UPDATE SET value = excluded.value`).run(PREFIX + d.id, JSON.stringify(d));

@@ -49,9 +49,11 @@ db.exec(`
   INSERT OR IGNORE INTO keep_entry SELECT id FROM src.dict_entries WHERE common = 1 OR jlpt IS NOT NULL OR freq_rank IS NOT NULL;
   INSERT OR IGNORE INTO keep_entry SELECT entry_id FROM src.sentence_words;
 
-  -- Stroke order for the kanji a learner meets: school (grade), newspaper-frequent and old-JLPT kanji.
+  -- Stroke order for the kanji a learner meets (school (grade), newspaper-frequent and old-JLPT
+  -- kanji) and for every hiragana and katakana (the Writing tab).
   CREATE TEMP TABLE keep_strokes (literal TEXT PRIMARY KEY);
   INSERT INTO keep_strokes SELECT literal FROM src.kanji WHERE freq IS NOT NULL OR grade IS NOT NULL OR jlpt_old IS NOT NULL;
+  INSERT OR IGNORE INTO keep_strokes SELECT literal FROM src.kanji_strokes WHERE literal BETWEEN 'ぁ' AND 'ヺ';
 
   INSERT INTO ref_meta SELECT * FROM src.ref_meta;
   INSERT INTO sources SELECT * FROM src.sources;

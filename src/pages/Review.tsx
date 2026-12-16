@@ -18,7 +18,7 @@ const LEARN_AHEAD_MS = 20 * 60_000;   // short learning steps come back within t
 const MAX_COUNTED_MS = 90_000;        // cap per-card time so a pause doesn't inflate study time
 
 type Pending = ReviewCard & { showAt: number };
-const LESSON_NAMES: Record<string, string> = { all: "Everything", kana: "Kana", vocab: "Words", kanji: "Kanji", grammar: "Grammar" };
+const LESSON_NAMES: Record<string, string> = { all: "Everything", kana: "Kana", vocab: "Words", kanji: "Kanji", grammar: "Grammar", radical: "Radicals" };
 
 export function Review() {
   const [params, setParams] = useSearchParams();
@@ -107,7 +107,7 @@ export function Review() {
     <div className="flex items-center gap-3 px-4 h-12 border-b border-line bg-panel">
       <Link to="/" className="text-sm text-ink-soft hover:text-ink" aria-label="End session">✕</Link>
       {lesson || known ? <span className="text-sm font-medium">{lesson ? `Quick study · ${LESSON_NAMES[lesson] ?? lesson}` : `Practise · ${LESSON_NAMES[kind] ?? "everything you know"}`}</span> : <div className="flex gap-1 text-xs min-w-0 overflow-x-auto whitespace-nowrap">
-        {[["", "All"], ["vocab", "Words"], ["kanji", "Kanji"], ["kana", "Kana"], ["grammar", "Grammar"], ["convo", "Conversation"]].map(([k, label]) => (
+        {[["", "All"], ["vocab", "Words"], ["kanji", "Kanji"], ["kana", "Kana"], ["grammar", "Grammar"], ["radical", "Radicals"], ["convo", "Conversation"]].map(([k, label]) => (
           <button key={k} onClick={() => setParams(k ? { kind: k } : {})}
             className={cx("px-2 h-7 rounded-md", !practice && kind === k ? "bg-paper font-medium" : "text-ink-soft hover:bg-paper")}>{label}</button>
         ))}
@@ -259,7 +259,7 @@ function CardView({ card, practice, onGrade, onCantListen }: { card: ReviewCard;
         <div className="max-w-2xl mx-auto px-4 py-6 md:py-10">
           <div className="flex items-center justify-center gap-2 mb-6 text-xs">
             <span className={cx("px-2 py-0.5 rounded-full", card.dimension.includes("yomi") || card.dimension === "vocab_reading" ? "bg-reading-soft text-reading" : "bg-line/60 text-ink-soft")}>
-              {card.kind === "kanji" ? "Kanji" : card.kind === "grammar" ? "Grammar" : "Word"} · {dim.label}
+              {card.kind === "kanji" ? "Kanji" : card.kind === "grammar" ? "Grammar" : card.kind === "radical" ? "Radical" : "Word"} · {dim.label}
             </span>
             {card.state === 0 && <span className="px-2 py-0.5 rounded-full bg-accent-soft text-accent">New</span>}
             {practice && <span className="px-2 py-0.5 rounded-full bg-line/60 text-ink-soft">Practice — schedule unchanged</span>}
@@ -379,6 +379,13 @@ function Prompt({ card, cloze, voice }: { card: ReviewCard; cloze: ClozeExample;
   switch (card.dimension) {
     case "kanji_meaning":
       return <Big>{k!.literal}</Big>;
+    case "radical_meaning":
+      return (
+        <>
+          <Big>{card.radical!.form}</Big>
+          <p className="text-center text-sm text-ink-faint mt-2">What does this part mean when it&apos;s in a kanji?</p>
+        </>
+      );
     case "kanji_onyomi":
     case "kanji_kunyomi":
       return (
@@ -509,6 +516,15 @@ function Answer({ card, cloze }: { card: ReviewCard; cloze: ClozeExample }) {
             <p className={cx("text-2xl", card.dimension === "kanji_meaning" && "font-semibold")}>{k.meanings.slice(0, 4).join(", ")}</p>
           </div>
           <KanjiReadings card={card} />
+          {k.parts?.meaningPart && (
+            <p className="text-center text-sm">
+              <span className="jp text-lg" lang="ja">{k.parts.meaningPart}</span> <span className="text-ink-soft">{k.parts.meaningName}</span>
+              <span className="text-ink-faint text-xs"> (meaning)</span>
+              {k.parts.soundPart && <> + <span className="jp text-lg" lang="ja">{k.parts.soundPart}</span>
+                {k.parts.soundReadings.length > 0 && <span className="jp text-reading"> {k.parts.soundReadings.join("・")}</span>}
+                <span className="text-ink-faint text-xs"> (sound)</span></>}
+            </p>
+          )}
           {k.elements.length > 0 && (
             <p className="text-center text-sm text-ink-soft">
               Parts:{" "}
@@ -524,6 +540,20 @@ function Answer({ card, cloze }: { card: ReviewCard; cloze: ClozeExample }) {
           {k.notes && <p className="text-sm whitespace-pre-wrap rounded-md bg-paper p-2">{k.notes}</p>}
           <p className="text-center"><Link to={`/kanji/${k.literal}`} target="_blank" className="text-xs text-ink-faint hover:text-ink">Open kanji page ↗</Link></p>
         </>
+      )}
+      {card.radical && (
+        <div className="text-center space-y-3">
+          <p className="text-2xl font-semibold">{card.radical.name}</p>
+          {card.radical.forms.length > 1 && <p className="text-sm text-ink-soft">Written <span className="jp text-lg" lang="ja">{card.radical.forms.join("・")}</span></p>}
+          <div className="flex flex-wrap justify-center gap-2">
+            {card.radical.examples.map((x) => (
+              <span key={x.literal} className="rounded-md border border-line px-2 py-1 text-sm">
+                <span className="jp text-xl mr-1" lang="ja">{x.literal}</span><span className="text-ink-soft">{x.meanings[0]}</span>
+              </span>
+            ))}
+          </div>
+          <p><Link to={`/radicals/${encodeURIComponent(card.radical.radical)}`} target="_blank" className="text-xs text-ink-faint hover:text-ink">Every kanji built on it ↗</Link></p>
+        </div>
       )}
       {w && (
         <>

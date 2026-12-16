@@ -29,6 +29,8 @@ import { Dictionaries } from "./pages/Dictionaries.tsx";
 import { Inbox } from "./pages/Inbox.tsx";
 import { Kana } from "./pages/Kana.tsx";
 import { Basics } from "./pages/Basics.tsx";
+import { Writing } from "./pages/Writing.tsx";
+import { Radicals } from "./pages/Radicals.tsx";
 import { startOfflineAudioSync } from "./lib/offlineAudio.ts";
 import { startReminders } from "./lib/reminders.ts";
 import { Progress } from "./pages/Progress.tsx";
@@ -86,6 +88,8 @@ export function App() {
           <Route path="/scan" element={<Suspense fallback={null}><Scan /></Suspense>} />
           <Route path="/kana/*" element={<Kana />} />
           <Route path="/basics/*" element={<Basics />} />
+          <Route path="/writing" element={<Writing />} />
+          <Route path="/radicals/*" element={<Radicals />} />
           <Route path="/progress" element={<Progress />} />
           <Route path="*" element={<div className="p-6">Not found.</div>} />
         </Routes>

@@ -221,13 +221,19 @@ function PathSection({ words, onChange }: { words: PathWord[]; onChange: () => v
               {w.reading !== w.text && <span className="jp text-[13px] text-reading shrink-0">{w.reading}</span>}
               <span className="text-[13px] text-ink-soft truncate flex-1 min-w-0">{w.gloss}</span>
               {w.newKanji.length > 0 && <span className="jp text-[11px] text-accent shrink-0" title="New kanji this word brings">+{w.newKanji.join("")}</span>}
+              {w.radicals.length > 0 && (
+                <span className="jp text-[11px] text-m-mature shrink-0" title={`Moved up: built on radicals you know (${w.radicals.map((r) => `${r.kanji} ← ${r.form} ${r.name}`).join("; ")})`}>
+                  {w.radicals.map((r) => r.form).join("")}
+                </span>
+              )}
             </li>
           ))}
         </ul>
       ) : <p className="text-sm text-ink-faint">Every JLPT-listed word is already on your list.</p>}
       <p className="mt-3 text-[11px] text-ink-faint">
         Order: JLPT level (Waller's lists — unofficial, no official lists exist since 2010), then frequency in Japanese Wikipedia.
-        Red kanji are new and get a meaning card first.
+        Red kanji are new and get a meaning card first. Green parts: the word was moved up from a little further along because its new
+        kanji are built on <Link to="/radicals" className="underline">radicals</Link> you know.
       </p>
     </Section>
   );

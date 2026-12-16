@@ -12,6 +12,12 @@ import { NUMBER_MODES, answerNumbers, numbersQuestion } from "../basics/numbers-
 import { practiceStats } from "../basics/log.ts";
 import { KEIGO, KEIGO_KINDS, answerKeigo, keigoQuestion } from "../basics/keigo.ts";
 import { reference } from "../basics/reference.ts";
+import { SOUND_KINDS, answerSound, soundQuestion } from "../basics/sounds.ts";
+import { answerLoan, loanQuestion } from "../basics/loanwords.ts";
+import { answerVerbPair, verbPairQuestion } from "../basics/verbpairs.ts";
+import { LOOKALIKE_MODES, answerLookalike, lookalikeQuestion } from "../basics/lookalike.ts";
+import { answerUnscramble, unscrambleQuestion } from "../basics/unscramble.ts";
+import { WRITING_SOURCES, answerWriting, writingQuestion } from "../basics/writing.ts";
 
 const particle = z.enum(PARTICLES);
 const form = z.enum(FORMS);
@@ -82,6 +88,71 @@ export function basicsRoutes(db: DB) {
       mode: z.enum(NUMBER_MODES), answer: z.string().max(100), ms,
     }).parse(await c.req.json());
     return c.json(answerNumbers(db, b));
+  });
+
+  // ----- Sound pairs -----
+  app.get("/sounds/question", (c) => {
+    const q = z.object({ seed, kinds: list(z.enum(SOUND_KINDS)) }).parse(c.req.query());
+    return c.json(soundQuestion(db, { seed: q.seed, kinds: q.kinds }));
+  });
+  app.post("/sounds/answer", async (c) => {
+    const id = z.number().int().positive();
+    const b = z.object({ kind: z.enum(SOUND_KINDS), said: id, other: id, choice: id, ms }).parse(await c.req.json());
+    return c.json(answerSound(db, b));
+  });
+
+  // ----- Loanwords -----
+  app.get("/loanwords/question", (c) => {
+    const q = z.object({ seed, level: z.coerce.number().int().min(1).max(5).optional(), mode: z.enum(["choose", "type"]).default("choose") }).parse(c.req.query());
+    return c.json(loanQuestion(db, q));
+  });
+  app.post("/loanwords/answer", async (c) => {
+    const b = z.object({ id: z.number().int().positive(), choice: z.number().int().positive().optional(), typed: z.string().max(100).optional(), ms }).parse(await c.req.json());
+    return c.json(answerLoan(db, b));
+  });
+
+  // ----- Verb pairs (transitive / intransitive) -----
+  app.get("/verbpairs/question", (c) => {
+    const q = z.object({ seed, pairs: list(z.string().max(10)) }).parse(c.req.query());
+    return c.json(verbPairQuestion(db, { seed: q.seed, pairs: q.pairs }));
+  });
+  app.post("/verbpairs/answer", async (c) => {
+    const b = z.object({ sentenceId: z.number().int().positive(), pair: z.string().max(10), choice: z.string().max(30), ms }).parse(await c.req.json());
+    return c.json(answerVerbPair(db, b));
+  });
+
+  // ----- Look-alike kanji -----
+  const kanjiChar = z.string().min(1).max(2);
+  app.get("/lookalike/question", (c) => {
+    const q = z.object({ seed, mode: z.enum(LOOKALIKE_MODES).default("word"), k: list(kanjiChar) }).parse(c.req.query());
+    return c.json(lookalikeQuestion(db, { seed: q.seed, mode: q.mode, kanji: q.k }));
+  });
+  app.post("/lookalike/answer", async (c) => {
+    const b = z.object({
+      mode: z.enum(LOOKALIKE_MODES), target: kanjiChar, choice: kanjiChar, options: z.array(kanjiChar).min(2).max(4),
+      entryId: z.number().int().positive().optional(), ms,
+    }).parse(await c.req.json());
+    return c.json(answerLookalike(db, b));
+  });
+
+  // ----- Unscramble -----
+  app.get("/unscramble/question", async (c) => {
+    const q = z.object({ seed, size: z.enum(["short", "long"]).default("short") }).parse(c.req.query());
+    return c.json(await unscrambleQuestion(db, q));
+  });
+  app.post("/unscramble/answer", async (c) => {
+    const b = z.object({ sentenceId: z.number().int().positive(), order: z.array(z.string().max(60)).min(1).max(12), ms }).parse(await c.req.json());
+    return c.json(await answerUnscramble(db, b));
+  });
+
+  // ----- Writing -----
+  app.get("/writing/question", (c) => {
+    const q = z.object({ seed, source: z.enum(WRITING_SOURCES).default("hiragana"), chars: list(kanjiChar) }).parse(c.req.query());
+    return c.json(writingQuestion(db, q));
+  });
+  app.post("/writing/answer", async (c) => {
+    const b = z.object({ char: kanjiChar, mistakes: z.number().int().min(0).max(200), ms }).parse(await c.req.json());
+    return c.json(answerWriting(db, b));
   });
 
   return app;

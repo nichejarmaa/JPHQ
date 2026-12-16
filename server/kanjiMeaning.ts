@@ -27,7 +27,15 @@ const FORMS: Record<string, string[]> = {
 };
 
 // Radicals that only sort kanji by shape (a stroke, a lid, a box): never offered as a meaning part.
-const SHAPE_ONLY = new Set([..."一丨丶丿乙亅二亠儿入八冂冖几凵勹匕匚匸十卜卩厂厶又夂夊尢屮巛己干幺廴廾弋彐彡无爻爿"]);
+// 曰 "say" looks like 日 inside kanji, and the kanji filed under it (書 最 替) aren't about saying.
+const SHAPE_ONLY = new Set([..."一丨丶丿乙亅二亠儿入八冂冖几凵勹匕匚匸十卜卩厂厶又夂夊尢屮巛己干幺廴廾弋彐彡无爻爿曰"]);
+
+// KRADFILE writes some parts as CJK radical-supplement characters; show the everyday character.
+const DISPLAY: Record<string, string> = {
+  "⺡": "氵", "⺅": "亻", "⺘": "扌", "⺾": "艹", "⻌": "辶", "⻖": "阝", "⻏": "阝", "⺉": "刂", "⺨": "犭", "⺭": "礻",
+  "⻂": "衤", "⺖": "忄", "⺹": "耂",
+};
+export const displayPart = (part: string) => DISPLAY[part] ?? part;
 
 export const radicalName = (radical: string) => MEANING[radical] ?? NAMES.get(radical) ?? null;
 

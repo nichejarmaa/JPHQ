@@ -18,10 +18,11 @@ export const DIMENSIONS = {
   kana_reading: { kind: "kana", label: "Reading", prompt: "How is this read?", order: 0, defaultOn: true },
   kana_listening: { kind: "kana", label: "Listening", prompt: "Which kana did you hear?", order: 1, defaultOn: true },
   convo_answer: { kind: "convo", label: "Answer", prompt: "Answer the question", order: 0, defaultOn: true },
+  radical_meaning: { kind: "radical", label: "Meaning", prompt: "What does this part mean?", order: 0, defaultOn: true },
 } as const;
 
 export type Dimension = keyof typeof DIMENSIONS;
-export const ITEM_KINDS = ["kanji", "vocab", "grammar", "kana", "convo"] as const;
+export const ITEM_KINDS = ["kanji", "vocab", "grammar", "kana", "convo", "radical"] as const;
 export type ItemKind = (typeof ITEM_KINDS)[number];
 
 // Dimensions that are introduced only after the item's meaning card has been seen once.
@@ -30,7 +31,7 @@ export const AFTER_MEANING: Dimension[] = [
   "kana_listening",
 ];
 // The first card of each item kind; the others wait until it has been seen once.
-export const MEANING_DIMENSIONS: Dimension[] = ["kanji_meaning", "vocab_meaning", "grammar_meaning", "kana_reading", "convo_answer"];
+export const MEANING_DIMENSIONS: Dimension[] = ["kanji_meaning", "vocab_meaning", "grammar_meaning", "kana_reading", "convo_answer", "radical_meaning"];
 
 export function dimensionsFor(kind: ItemKind): Dimension[] {
   return (Object.keys(DIMENSIONS) as Dimension[])

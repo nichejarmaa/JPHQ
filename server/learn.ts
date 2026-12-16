@@ -7,6 +7,7 @@ import { addItem, HttpError } from "./srs.ts";
 import { getSettings } from "./settings.ts";
 import { wordSummaries, headword } from "./dict.ts";
 import { isKanji } from "./import/components.ts";
+import { knownRadicals, radicalFit } from "./radicals.ts";
 import type { Dimension, JmdictWord, KanjiData } from "../shared/model.ts";
 
 export function studyKanji(db: DB, literal: string, o: { origin?: string; now?: number; dimensions?: Dimension[] } = {}) {
@@ -46,25 +47,36 @@ export function studyWord(db: DB, id: number, o: { origin?: string; now?: number
 
 // ---------- The path ----------
 
+// How far ahead on the path a word may be pulled forward for being built on radicals you know:
+// words you'd meet within the next few sessions anyway, never words from much further down.
+export const RADICAL_WINDOW = 30;
+
+// The path: JLPT level (N5 first), then how common the word is. Within the next RADICAL_WINDOW
+// words of the same level, words whose new kanji are all built on radicals you know come first
+// (server/radicals.ts); when none fit, it's plain frequency order.
 export function nextWords(db: DB, o: { level?: number; limit?: number; offset?: number } = {}) {
   const limit = Math.min(o.limit ?? 20, 200);
+  const offset = o.offset ?? 0;
   const known = knownKanji(db);
+  const knownRad = knownRadicals(db);
   const rows = db.prepare(
     `SELECT e.id, e.jlpt, e.freq_rank, e.data FROM dict_entries e
      WHERE e.jlpt IS NOT NULL ${o.level ? "AND e.jlpt = ?" : ""}
        AND NOT EXISTS (SELECT 1 FROM items i WHERE i.kind = 'vocab' AND i.ref = CAST(e.id AS TEXT))
      ORDER BY e.jlpt DESC, e.freq_rank IS NULL, e.freq_rank, e.id LIMIT ? OFFSET ?`,
-  ).all(...(o.level ? [o.level] : []), limit, o.offset ?? 0) as { id: number; jlpt: number; freq_rank: number | null; data: string }[];
-  const summaries = new Map(wordSummaries(db, rows.map((r) => r.id)).map((s) => [s.id, s]));
-  return rows.map((r) => {
+  ).all(...(o.level ? [o.level] : []), Math.max(RADICAL_WINDOW, offset + limit), 0) as { id: number; jlpt: number; freq_rank: number | null; data: string }[];
+  const words = rows.map((r) => {
     const chars = [...new Set([...headword(json<JmdictWord>(r.data))].filter(isKanji))];
-    return {
-      ...summaries.get(r.id)!,
-      jlpt: r.jlpt,
-      freqRank: r.freq_rank,
-      newKanji: chars.filter((c) => !known.has(c)),
-    };
+    const newKanji = chars.filter((c) => !known.has(c));
+    const { fits, radicals } = radicalFit(db, newKanji, knownRad);
+    return { id: r.id, jlpt: r.jlpt, freqRank: r.freq_rank, newKanji, radicals: fits ? radicals : [] };
   });
+  // Stable: fitting words first, each group keeping its frequency order.
+  const head = words.slice(0, RADICAL_WINDOW).filter((w) => w.jlpt === words[0]?.jlpt);
+  const ordered = [...head.filter((w) => w.radicals.length), ...head.filter((w) => !w.radicals.length), ...words.slice(head.length)];
+  const page = ordered.slice(offset, offset + limit);
+  const summaries = new Map(wordSummaries(db, page.map((w) => w.id)).map((s) => [s.id, s]));
+  return page.map((w) => ({ ...summaries.get(w.id)!, jlpt: w.jlpt, freqRank: w.freqRank, newKanji: w.newKanji, radicals: w.radicals }));
 }
 
 // Kanji whose meaning card exists (any state) or was marked known: these are "on your list".

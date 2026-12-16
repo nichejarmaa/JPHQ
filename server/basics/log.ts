@@ -4,8 +4,9 @@ import type { DB } from "../core/db.ts";
 import { CATEGORY_LABEL, type NumberCategory } from "./numbers.ts";
 import { FORM_INFO, GROUP_LABEL, formLabel, type Form, type Group } from "./conjugate.ts";
 
-export type Drill = "particle" | "conjugation" | "numbers" | "keigo";
-export const DRILLS: Drill[] = ["particle", "conjugation", "numbers", "keigo"];
+export type Drill = "particle" | "conjugation" | "numbers" | "keigo" | "sounds" | "loanword" | "verbpair" | "lookalike" | "unscramble" | "writing";
+export const DRILLS: Drill[] = ["particle", "conjugation", "numbers", "keigo", "sounds", "loanword", "verbpair", "lookalike", "unscramble", "writing"];
+const SOUND_LABEL: Record<string, string> = { long: "Long vowels", sokuon: "Small っ", yoon: "Small ゃゅょ", voicing: "Voicing (゛)" };
 
 export interface LogEntry { drill: Drill; key: string; correct: boolean; answer: string | null; expected: string | null; ms?: number | null }
 
@@ -35,12 +36,23 @@ export function shuffle<T>(xs: T[], rand: () => number): T[] {
 }
 
 export function keyLabel(drill: Drill, key: string): string {
-  if (drill === "particle") return key;
+  if (drill === "particle" || drill === "lookalike" || drill === "writing") return key;
+  if (drill === "sounds") return SOUND_LABEL[key] ?? key;
+  if (drill === "unscramble") return `${key} pieces`;
+  if (drill === "verbpair") return key; // 開く・開ける
   if (drill === "numbers") return CATEGORY_LABEL[key as NumberCategory] ?? key;
   if (drill === "keigo") { const [verb, kind] = key.split(":"); return `${verb} → ${kind === "sonkei" ? "尊敬語" : "謙譲語"}`; }
   const [a, b] = key.split(":");
   if (a === "listen") return `${FORM_INFO[b as Form]?.ja ?? b} (listening)`;
   return FORM_INFO[a as Form] && GROUP_LABEL[b as Group] ? `${formLabel(a as Form, b as Group).ja} of ${GROUP_LABEL[b as Group]}` : key;
+}
+
+// Labels that need the database: a loanword's key is its JMdict id.
+function labelFor(db: DB, drill: Drill, key: string) {
+  if (drill === "loanword") {
+    return (db.prepare(`SELECT text FROM dict_forms WHERE entry_id = ? AND kind = 'kana' AND position = 0`).get(Number(key)) as { text: string } | undefined)?.text ?? key;
+  }
+  return keyLabel(drill, key);
 }
 
 export interface KeyStat { key: string; label: string; n: number; correct: number; accuracy: number }
@@ -54,7 +66,7 @@ export function practiceStats(db: DB, days = 30, now = Date.now()) {
   ).all(since) as { drill: Drill; key: string; n: number; correct: number }[];
   const out = {} as Record<Drill, { n: number; correct: number; accuracy: number | null; keys: KeyStat[]; weakest: KeyStat[] }>;
   for (const d of DRILLS) {
-    const keys = rows.filter((r) => r.drill === d).map((r) => ({ key: r.key, label: keyLabel(d, r.key), n: r.n, correct: r.correct, accuracy: r.correct / r.n }));
+    const keys = rows.filter((r) => r.drill === d).map((r) => ({ key: r.key, label: labelFor(db, d, r.key), n: r.n, correct: r.correct, accuracy: r.correct / r.n }));
     const n = keys.reduce((s, k) => s + k.n, 0), correct = keys.reduce((s, k) => s + k.correct, 0);
     keys.sort((a, b) => b.n - a.n);
     const weakest = keys.filter((k) => k.n >= 3 && k.accuracy < 0.85).sort((a, b) => a.accuracy - b.accuracy || b.n - a.n).slice(0, 4);

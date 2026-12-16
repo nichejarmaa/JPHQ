@@ -373,7 +373,7 @@ function DrillSection({ d }: { d: Data }) {
           {d.drills.map((x) => (
             <div key={x.drill}>
               <div className="flex items-baseline justify-between text-sm">
-                <span className="font-medium capitalize">{x.drill.replace(/[-_]/g, " ")}</span>
+                <span className="font-medium capitalize">{DRILL_NAME[x.drill] ?? x.drill.replace(/[-_]/g, " ")}</span>
                 <span className="tabular-nums text-ink-soft">{pct(x.rate)} <span className="text-ink-faint">of {x.n}</span></span>
               </div>
               <div className="mt-1.5">
@@ -498,3 +498,7 @@ function FsrsSection() {
     </Section>
   );
 }
+
+const DRILL_NAME: Record<string, string> = {
+  sounds: "Sound pairs", loanword: "Loanwords", verbpair: "Verb pairs", lookalike: "Look-alike kanji", kana_word: "Kana words",
+};

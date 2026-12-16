@@ -36,6 +36,8 @@ import { wantedAudio, wantedWordAudio } from "./offlineAudio.ts";
 import { wordAudioForMany } from "./audio.ts";
 import { getNotepad, NOTEPAD_MAX, saveNotepad } from "./notepad.ts";
 import { LESSON_AREAS, lesson } from "./lesson.ts";
+import { listRadicals, radicalCardContent, radicalDetail, radicalExists, studyNextRadicals } from "./radicals.ts";
+import { partsOf } from "./basics/lookalike.ts";
 
 const dimension = z.enum(Object.keys(DIMENSIONS) as [Dimension, ...Dimension[]]);
 const kind = z.enum(ITEM_KINDS);
@@ -231,6 +233,18 @@ export function api(db: DB, token?: string, extend?: (app: Hono) => void) {
   });
 
   // ----- Kanji -----
+  // ----- Radicals (server/radicals.ts): studied only when you choose to -----
+  app.get("/radicals", (c) => c.json({ radicals: listRadicals(db), due: queue(db, { kind: "radical", limit: 0 }).dueTotal }));
+  app.get("/radicals/:radical", (c) => {
+    const d = radicalDetail(db, c.req.param("radical"));
+    if (!d) throw new HttpError(404, "Unknown radical");
+    return c.json(d);
+  });
+  app.post("/radicals/next", async (c) => {
+    const b = z.object({ count: z.number().int().min(1).max(20) }).parse(await c.req.json());
+    return c.json({ added: studyNextRadicals(db, b.count) });
+  });
+
   app.get("/kanji", (c) => c.json(listKanji(db, {
     filter: c.req.query("filter") as never, value: Number(c.req.query("value")) || undefined, q: c.req.query("q"),
     limit: Number(c.req.query("limit") ?? 120), offset: Number(c.req.query("offset") ?? 0),
@@ -309,7 +323,7 @@ export function api(db: DB, token?: string, extend?: (app: Hono) => void) {
 }
 
 export function checkRef(db: DB, k: ItemKind, ref: string) {
-  const ok = k === "convo" ? convoExists(db, ref) : k === "kanji"
+  const ok = k === "convo" ? convoExists(db, ref) : k === "radical" ? radicalExists(db, ref) : k === "kanji"
     ? db.prepare(`SELECT 1 FROM kanji WHERE literal = ?`).get(ref)
     : k === "grammar"
       ? db.prepare(`SELECT 1 FROM grammar_points WHERE id = ?`).get(ref)
@@ -328,7 +342,11 @@ function withContent(db: DB, card: QueueCard & { intervals?: Record<number, numb
     return { ...base, kanji: { literal: d.literal, meanings: d.meanings, on: d.on, kun: d.kun, strokes: d.strokes,
       elements: d.elements, notes: d.notes, words: d.words.filter((w) => w.common).slice(0, 4),
       readings: d.readings.map((r) => ({ ...r, words: r.words.slice(0, 3) })), strokePaths: d.strokePaths,
-      lookalikes: d.lookalikes.map((l) => ({ literal: l.literal, meanings: l.meanings.slice(0, 2) })) } };
+      lookalikes: d.lookalikes.map((l) => ({ literal: l.literal, meanings: l.meanings.slice(0, 2) })), parts: partsOf(db, card.ref) } };
+  }
+  if (card.kind === "radical") {
+    const radical = radicalCardContent(db, card.ref);
+    return radical && { ...base, radical };
   }
   if (card.kind === "grammar") return { ...base, grammar: grammarCardContent(db, card.ref) };
   if (card.kind === "kana") return base; // rendered client-side from shared/kana.ts
