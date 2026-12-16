@@ -7,7 +7,7 @@ import type { grammarCardContent, grammarDetail, listGrammar } from "../../serve
 import type { ConvoView } from "../../server/convo.ts";
 import type { listRadicals, radicalCardContent, radicalDetail } from "../../server/radicals.ts";
 import type { Parts } from "../../server/basics/lookalike.ts";
-import type { Dimension, ItemKind, KanjiSummary, WordSummary, Mastery } from "../../shared/model.ts";
+import type { Dimension, ItemKind, KanjiSummary, WordSummary, Mastery, Section } from "../../shared/model.ts";
 
 export type KanjiDetail = NonNullable<ReturnType<typeof kanjiDetail>>;
 export type Recommendation = ReturnType<typeof recommend>[number];
@@ -15,7 +15,7 @@ export type KanjiList = ReturnType<typeof listKanji>;
 export type Dashboard = ReturnType<typeof dashboard> & {
   recommended: Recommendation[];
   queue: { dueTotal: number; newAvailable: number };
-  due: Record<"kana" | "vocab" | "kanji" | "grammar", number>; // per quick-study area
+  due: Record<Section, number>; // due now in each section
   path: PathWord[];
   coverage: Coverage;
 };

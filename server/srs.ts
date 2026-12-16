@@ -3,7 +3,7 @@ import { DefaultScheduler, type Grade } from "ts-fsrs";
 import { tx, json, type DB } from "./core/db.ts";
 import {
   AFTER_MEANING, DIMENSIONS, MEANING_DIMENSIONS, MATURE_STABILITY_DAYS, dimensionsFor,
-  type Dimension, type ItemKind, type Mastery, type ReviewSubmission,
+  type Dimension, type ItemKind, type Mastery, type ReviewSubmission, type Section,
 } from "../shared/model.ts";
 import { getSettings } from "./settings.ts";
 
@@ -217,8 +217,17 @@ const NEW_READY = `(c.dimension NOT IN (${AFTER_MEANING.map((d) => `'${d}'`).joi
   SELECT 1 FROM cards m WHERE m.item_id = c.item_id AND m.dimension IN (${MEANING_DIMENSIONS.map((d) => `'${d}'`).join(",")})
     AND m.state = 0 AND m.status = 'active'))`;
 
+// SQL narrowing items (alias i) to a section: a kind, or kana of one script (by the first character;
+// UTF-8 compares in code point order).
+export function sectionSql(section: Section | undefined): { sql: string; params: string[] } {
+  if (!section) return { sql: "", params: [] };
+  if (section === "hiragana") return { sql: "i.kind = 'kana' AND substr(i.ref, 1, 1) BETWEEN 'ぁ' AND 'ゟ'", params: [] };
+  if (section === "katakana") return { sql: "i.kind = 'kana' AND substr(i.ref, 1, 1) BETWEEN 'ァ' AND 'ヿ'", params: [] };
+  return { sql: "i.kind = ?", params: [section] };
+}
+
 export interface QueueOptions {
-  kind?: ItemKind;
+  kind?: Section;
   dimensions?: Dimension[];
   limit?: number;
   now?: number;
@@ -235,7 +244,8 @@ export function queue(db: DB, o: QueueOptions = {}) {
   const limit = Math.min(o.limit ?? 50, 200);
   const filters: string[] = [];
   const params: (string | number)[] = [];
-  if (o.kind) { filters.push("i.kind = ?"); params.push(o.kind); }
+  const sec = sectionSql(o.kind);
+  if (sec.sql) { filters.push(sec.sql); params.push(...sec.params); }
   if (o.dimensions?.length) { filters.push(`c.dimension IN (${o.dimensions.map(() => "?").join(",")})`); params.push(...o.dimensions); }
   const where = filters.length ? `AND ${filters.join(" AND ")}` : "";
 
@@ -285,12 +295,13 @@ function shuffleNew(cards: QueueCard[], rng: () => number) {
 
 // Cards you've already learned, to go over without touching their schedule ("Practise"): the ones
 // seen longest ago first. Practice answers count as seen, so each round moves on through the rest.
-export function knownCards(db: DB, o: { kind?: ItemKind; limit?: number; rng?: () => number } = {}) {
+export function knownCards(db: DB, o: { kind?: Section; limit?: number; rng?: () => number } = {}) {
+  const sec = sectionSql(o.kind);
   const cards = db.prepare(
     `SELECT c.*, i.kind, i.ref FROM cards c JOIN items i ON i.id = c.item_id
-     WHERE c.status = 'active' AND c.state != 0 ${o.kind ? "AND i.kind = ?" : ""}
+     WHERE c.status = 'active' AND c.state != 0 ${sec.sql ? `AND ${sec.sql}` : ""}
      ORDER BY (SELECT max(r.reviewed_at) FROM review_logs r WHERE r.card_id = c.id), c.id LIMIT ?`,
-  ).all(...(o.kind ? [o.kind] : []), Math.min(o.limit ?? 30, 200)) as unknown as QueueCard[];
+  ).all(...sec.params, Math.min(o.limit ?? 30, 200)) as unknown as QueueCard[];
   shuffleNew(cards, o.rng ?? Math.random);
   return cards;
 }

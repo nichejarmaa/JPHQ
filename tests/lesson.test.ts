@@ -38,6 +38,24 @@ describe("quick study", () => {
     expect(dims.filter((d) => d.startsWith("kana_listening:")).length).toBe(5); // the waiting listening cards
   });
 
+  it("hiragana and katakana: each adds and reviews only its own script", async () => {
+    const db = fixtureDb();
+    const kata = lesson(db, "katakana");
+    expect(kata.added).toBe("ア イ ウ エ オ"); // straight to katakana, no hiragana first
+    expect(kata.cards.every((c) => c.ref >= "ァ")).toBe(true);
+    expect(lesson(db, "hiragana").added).toBe("あ い う え お"); // katakana waiting doesn't hold it back
+    expect(lesson(db, "katakana").added).toBeNull();
+
+    // Seen and due again: each script's review and practice only show its own kana.
+    db.prepare(`UPDATE cards SET state = 2, due_at = ? WHERE dimension = 'kana_reading'`).run(Date.now() - 1000);
+    const app = api(db);
+    const due = await (await app.request("/review/due")).json() as Record<string, number>;
+    expect([due.hiragana, due.katakana, due.kana, due.all]).toEqual([5, 5, 10, 10]);
+    const queue = await (await app.request("/review/queue?kind=katakana")).json() as { cards: { ref: string }[] };
+    expect([...new Set(queue.cards.map((c) => c.ref))].sort()).toEqual(["ア", "イ", "ウ", "エ", "オ"]); // reading + now listening
+    expect(knownCards(db, { kind: "hiragana" }).map((c) => c.ref).sort()).toEqual(["あ", "い", "う", "え", "お"]);
+  });
+
   it("isn't held to today's new-card allowance", () => {
     const db = fixtureDb();
     updateSettings(db, { newPerDay: 0 });

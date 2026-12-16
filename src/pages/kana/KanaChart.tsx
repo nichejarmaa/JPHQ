@@ -143,18 +143,18 @@ export function KanaChart() {
         </div>
 
         <div className="flex flex-col sm:flex-row gap-2">
-          <Link to="/review?lesson=kana"
+          <Link to={`/review?lesson=${script}`}
             className="flex-1 flex items-center justify-between gap-3 rounded-lg bg-accent text-white px-4 py-3 hover:brightness-110">
             <span>
-              <span className="block font-semibold">Study kana now</span>
-              <span className="block text-[13px] text-white/85">Reviews what's due, then teaches you the next row. Go as often as you like.</span>
+              <span className="block font-semibold">Study {scriptName} now</span>
+              <span className="block text-[13px] text-white/85">Reviews the {scriptName} that's due, then teaches you the next row. Go as often as you like.</span>
             </span>
             <span aria-hidden="true" className="text-xl">→</span>
           </Link>
-          <Link to="/review?mode=known&kind=kana" title="Doesn't change when cards are due"
+          <Link to={`/review?mode=known&kind=${script}`} title="Doesn't change when cards are due"
             className="sm:w-48 flex flex-col justify-center rounded-lg border border-line bg-panel px-4 py-3 hover:bg-paper">
             <span className="block font-semibold text-sm">Practise what I know</span>
-            <span className="block text-[12px] text-ink-soft">Kana you've learned, any time</span>
+            <span className="block text-[12px] text-ink-soft">{script === "hiragana" ? "Hiragana" : "Katakana"} you've learned, any time</span>
           </Link>
         </div>
 

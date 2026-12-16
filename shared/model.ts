@@ -24,6 +24,9 @@ export const DIMENSIONS = {
 export type Dimension = keyof typeof DIMENSIONS;
 export const ITEM_KINDS = ["kanji", "vocab", "grammar", "kana", "convo", "radical"] as const;
 export type ItemKind = (typeof ITEM_KINDS)[number];
+// What a review or study session can be narrowed to: one kind, or kana of one script.
+export const SECTIONS = [...ITEM_KINDS, "hiragana", "katakana"] as const;
+export type Section = (typeof SECTIONS)[number];
 
 // Dimensions that are introduced only after the item's meaning card has been seen once.
 export const AFTER_MEANING: Dimension[] = [

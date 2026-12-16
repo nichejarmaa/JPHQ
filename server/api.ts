@@ -30,7 +30,7 @@ import { grammarCardContent, grammarDetail, listGrammar, setGrammarCheck } from 
 import { studyKanji, studyWord, nextWords, addNextWords, coverage } from "./learn.ts";
 import { getSettings, updateSettings } from "./settings.ts";
 import { exportLearnerData, reviewLogCsv, backup } from "./export.ts";
-import { DIMENSIONS, ITEM_KINDS, type Dimension, type ItemKind } from "../shared/model.ts";
+import { DIMENSIONS, ITEM_KINDS, SECTIONS, type Dimension, type ItemKind, type Section } from "../shared/model.ts";
 import { kanaInfo } from "../shared/kana.ts";
 import { wantedAudio, wantedWordAudio } from "./offlineAudio.ts";
 import { wordAudioForMany } from "./audio.ts";
@@ -41,6 +41,7 @@ import { partsOf } from "./basics/lookalike.ts";
 
 const dimension = z.enum(Object.keys(DIMENSIONS) as [Dimension, ...Dimension[]]);
 const kind = z.enum(ITEM_KINDS);
+const section = z.enum(SECTIONS);
 const review = z.object({
   id: z.string().min(8).max(64),
   cardId: z.number().int().positive(),
@@ -115,14 +116,16 @@ export function api(db: DB, token?: string, extend?: (app: Hono) => void) {
 
   app.get("/dashboard", (c) => {
     const { dueTotal, newAvailable } = queue(db, { limit: 0 });
-    const due = Object.fromEntries(LESSON_AREAS.map((k) => [k, queue(db, { kind: k, limit: 0 }).dueTotal]));
-    return c.json({ ...dashboard(db), queue: { dueTotal, newAvailable }, due, recommended: recommend(db, 6), path: nextWords(db, { limit: 8 }), coverage: coverage(db) });
+    return c.json({ ...dashboard(db), queue: { dueTotal, newAvailable }, due: dueBySection(), recommended: recommend(db, 6), path: nextWords(db, { limit: 8 }), coverage: coverage(db) });
   });
 
   // ----- Review -----
+  // Cards due now in each section (Review's filter chips, the quick-study cards).
+  const dueBySection = () => Object.fromEntries(SECTIONS.map((k) => [k, queue(db, { kind: k, limit: 0 }).dueTotal])) as Record<Section, number>;
+  app.get("/review/due", (c) => c.json({ all: queue(db, { limit: 0 }).dueTotal, ...dueBySection() }));
   app.get("/review/queue", (c) => {
     const dims = c.req.query("dims")?.split(",").filter(Boolean).map((d) => dimension.parse(d));
-    const k = c.req.query("kind") ? kind.parse(c.req.query("kind")) : undefined;
+    const k = c.req.query("kind") ? section.parse(c.req.query("kind")) : undefined;
     const q = queue(db, { kind: k, dimensions: dims, limit: Number(c.req.query("limit") ?? 50) });
     const cards = q.cards.map((card) => withContent(db, card));
     const ready = cards.filter((x) => x !== null);
@@ -143,7 +146,7 @@ export function api(db: DB, token?: string, extend?: (app: Hono) => void) {
   }));
   // Practise what you already know, everything or one kind (knownCards); never changes the schedule.
   app.get("/review/known", (c) => {
-    const k = c.req.query("kind") ? kind.parse(c.req.query("kind")) : undefined;
+    const k = c.req.query("kind") ? section.parse(c.req.query("kind")) : undefined;
     return c.json({
       cards: knownCards(db, { kind: k, limit: Number(c.req.query("limit") ?? 30) }).flatMap((card) => {
         const content = withContent(db, card);

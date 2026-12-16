@@ -137,21 +137,23 @@ export function Dashboard() {
 // is waiting. Practise goes over cards already learned without changing their schedule.
 const AREAS = [
   { key: "all", label: "Everything", jp: "全部" },
-  { key: "kana", label: "Kana", jp: "かな" },
+  { key: "hiragana", label: "Hiragana", jp: "ひらがな" },
+  { key: "katakana", label: "Katakana", jp: "カタカナ" },
   { key: "vocab", label: "Words", jp: "単語" },
   { key: "kanji", label: "Kanji", jp: "漢字" },
   { key: "grammar", label: "Grammar", jp: "文法" },
+  { key: "radical", label: "Radicals", jp: "部首" },
 ] as const;
 
 function QuickStudy({ due, total }: { due: DashboardData["due"]; total: number }) {
   return (
     <div className="mb-4">
       <h2 className="px-0.5 pb-1.5 text-[11px] font-semibold uppercase tracking-wider text-ink-faint">Quick study</h2>
-      <div className="grid grid-cols-2 lg:grid-cols-4 gap-2">
+      <div className="grid grid-cols-2 lg:grid-cols-3 gap-2">
         {AREAS.map((a) => {
           const n = a.key === "all" ? total : due[a.key];
           return (
-            <div key={a.key} className={cx("flex flex-col rounded-lg border bg-panel overflow-hidden", a.key === "all" ? "col-span-2 lg:col-span-4 border-accent/60" : "border-line")}>
+            <div key={a.key} className={cx("flex flex-col rounded-lg border bg-panel overflow-hidden", a.key === "all" ? "col-span-2 lg:col-span-3 border-accent/60" : "border-line")}>
               <Link to={`/review?lesson=${a.key}`} className="group flex items-center justify-between gap-2 px-3.5 pt-3 pb-2 hover:bg-paper">
                 <span className="min-w-0">
                   <span className="block font-semibold leading-tight">{a.label}</span>

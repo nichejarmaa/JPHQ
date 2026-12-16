@@ -18,7 +18,12 @@ const LEARN_AHEAD_MS = 20 * 60_000;   // short learning steps come back within t
 const MAX_COUNTED_MS = 90_000;        // cap per-card time so a pause doesn't inflate study time
 
 type Pending = ReviewCard & { showAt: number };
-const LESSON_NAMES: Record<string, string> = { all: "Everything", kana: "Kana", vocab: "Words", kanji: "Kanji", grammar: "Grammar", radical: "Radicals" };
+const LESSON_NAMES: Record<string, string> = {
+  all: "Everything", kana: "Kana", hiragana: "Hiragana", katakana: "Katakana", vocab: "Words", kanji: "Kanji", grammar: "Grammar", radical: "Radicals", convo: "Conversation",
+};
+// Review's filter chips: one section at a time, with what's due in each.
+const CHIPS = [["", "All"], ["vocab", "Words"], ["kanji", "Kanji"], ["kana", "Kana"], ["hiragana", "Hiragana"], ["katakana", "Katakana"],
+  ["grammar", "Grammar"], ["radical", "Radicals"], ["convo", "Conversation"]] as const;
 
 export function Review() {
   const [params, setParams] = useSearchParams();
@@ -33,6 +38,7 @@ export function Review() {
   const [done, setDone] = useState({ count: 0, again: 0 });
   const [aside, setAside] = useState(0); // listening cards set aside by "Can't listen now"
   const listenOffUntil = useListeningOff();
+  const [dueIn, setDueIn] = useState<Record<string, number> | null>(null);
 
   const load = useCallback(async () => {
     setCards(null);
@@ -52,9 +58,10 @@ export function Review() {
         setCards(keep(q.cards));
         setMeta(q);
       } else {
-        const q = await api<Queue>(`/review/queue?limit=100${kind ? `&kind=${kind}` : ""}`);
+        const [q, d] = await Promise.all([api<Queue>(`/review/queue?limit=100${kind ? `&kind=${kind}` : ""}`), api<Record<string, number>>("/review/due")]);
         setCards(keep(q.cards));
         setMeta(q);
+        setDueIn(d);
       }
       setError(null);
     } catch (e) {
@@ -81,6 +88,10 @@ export function Review() {
       return;
     }
     setCards(rest);
+    if (card.state !== 0 && card.showAt === 0) { // a due card answered: one less due in its sections
+      const script = card.kind === "kana" ? (card.ref < "゠" ? "hiragana" : "katakana") : null;
+      setDueIn((d) => d && Object.fromEntries(Object.entries(d).map(([k, n]) => [k, [card.kind, script, "all"].includes(k) ? Math.max(0, n - 1) : n])));
+    }
     const result = await sendReview({ id: crypto.randomUUID(), cardId: card.id, rating, reviewedAt: Date.now(), durationMs: ms });
     if (result?.ok && result.dueAt && result.dueAt - Date.now() < LEARN_AHEAD_MS) {
       setCards((cs) => [...(cs ?? []), { ...card, state: result.state ?? card.state, showAt: result.dueAt!, intervals: undefined }]);
@@ -106,11 +117,16 @@ export function Review() {
   const header = (
     <div className="flex items-center gap-3 px-4 h-12 border-b border-line bg-panel">
       <Link to="/" className="text-sm text-ink-soft hover:text-ink" aria-label="End session">✕</Link>
-      {lesson || known ? <span className="text-sm font-medium">{lesson ? `Quick study · ${LESSON_NAMES[lesson] ?? lesson}` : `Practise · ${LESSON_NAMES[kind] ?? "everything you know"}`}</span> : <div className="flex gap-1 text-xs min-w-0 overflow-x-auto whitespace-nowrap">
-        {[["", "All"], ["vocab", "Words"], ["kanji", "Kanji"], ["kana", "Kana"], ["grammar", "Grammar"], ["radical", "Radicals"], ["convo", "Conversation"]].map(([k, label]) => (
-          <button key={k} onClick={() => setParams(k ? { kind: k } : {})}
-            className={cx("px-2 h-7 rounded-md", !practice && kind === k ? "bg-paper font-medium" : "text-ink-soft hover:bg-paper")}>{label}</button>
-        ))}
+      {lesson || known ? <span className="text-sm font-medium">{lesson ? `Quick study · ${LESSON_NAMES[lesson] ?? lesson}` : `Practise · ${LESSON_NAMES[kind] ?? "everything you know"}`}</span> : <div className="flex gap-1 text-xs min-w-0 overflow-x-auto whitespace-nowrap [scrollbar-width:none]">
+        {CHIPS.map(([k, label]) => {
+          const n = dueIn?.[k || "all"];
+          return (
+            <button key={k} onClick={() => setParams(k ? { kind: k } : {})} title={n ? `${n} due` : "Nothing due"}
+              className={cx("px-2 h-7 rounded-md", !practice && kind === k ? "bg-paper font-medium" : n || k === "" ? "text-ink-soft hover:bg-paper" : "text-ink-faint hover:bg-paper")}>
+              {label}{n ? <span className="ml-1 text-accent tabular-nums">{n}</span> : null}
+            </button>
+          );
+        })}
         <button onClick={() => setParams({ mode: "known" })} title="Go over cards you've already learned, from every area. Does not change their schedule."
           className="px-2 h-7 rounded-md text-ink-soft hover:bg-paper">Practise</button>
         <button onClick={() => setParams({ mode: "weak" })} title="Drill cards you often fail. Does not change their schedule."
