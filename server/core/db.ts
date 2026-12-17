@@ -530,6 +530,32 @@ export const LEARNER_MIGRATIONS: string[] = [
       'notes:' || NEW.kind || ':' || NEW.ref, json_object('kind', NEW.kind, 'ref', NEW.ref, 'notes', NEW.notes));
   END;
   `,
+  // ---- 9: bury, undo and target retention ----
+  // buried_until: hidden from Review on this device until then (not synced: a "not today" here).
+  // review_undo: each card's state before a recent answer, so the answer can be taken back while it
+  // hasn't synced yet. review_logs.retention: the target retention the answer was scheduled with
+  // (NULL = 0.9), sent with the review so every device replays it the same way.
+  `
+  ALTER TABLE cards ADD COLUMN buried_until INTEGER;
+  CREATE TABLE review_undo (
+    review_id TEXT PRIMARY KEY,
+    card_id INTEGER NOT NULL,
+    fsrs TEXT NOT NULL, state INTEGER NOT NULL, due_at INTEGER NOT NULL, buried_until INTEGER,
+    at INTEGER NOT NULL
+  );
+  ALTER TABLE review_logs ADD COLUMN retention REAL;
+  DROP TRIGGER sync_reviews_ins;
+  CREATE TRIGGER sync_reviews_ins AFTER INSERT ON review_logs WHEN (SELECT enabled AND NOT applying FROM sync_control) BEGIN
+    UPDATE review_logs SET params_at = (SELECT created_at FROM fsrs_params WHERE active = 1 ORDER BY id DESC LIMIT 1) WHERE id = NEW.id;
+    INSERT INTO sync_outbox (at, type, reg, data)
+      SELECT CAST((julianday('now') - 2440587.5) * 86400000 AS INTEGER), 'review', NULL,
+        json_object('id', r.id, 'kind', i.kind, 'ref', i.ref, 'dim', c.dimension, 'rating', r.rating, 'reviewed_at', r.reviewed_at,
+          'mode', r.mode, 'duration_ms', r.duration_ms, 'state_before', r.state_before, 'stability_before', r.stability_before,
+          'stability_after', r.stability_after, 'due_after', r.due_after, 'origin', r.origin, 'created_at', r.created_at, 'params_at', r.params_at,
+          'retention', r.retention)
+      FROM review_logs r JOIN cards c ON c.id = r.card_id JOIN items i ON i.id = c.item_id WHERE r.id = NEW.id;
+  END;
+  `,
 ];
 
 // Runs pending learner migrations with foreign keys off (table rebuilds), checking references after

@@ -66,6 +66,15 @@ export async function sendReview(r: ReviewSubmission): Promise<ReviewResult | nu
   return results?.find((x) => x.id === r.id) ?? null;
 }
 
+// Takes back an answer: dropped from this device's outbox if it never reached the server,
+// otherwise undone there (which refuses once it has synced to other devices).
+export async function undoAnswer(id: string): Promise<void> {
+  if (flushing) await flushing.catch(() => null);
+  const pending = readOutbox();
+  if (pending.some((r) => r.id === id)) { writeOutbox(pending.filter((r) => r.id !== id)); return; }
+  await api(`/review/${encodeURIComponent(id)}/undo`, { method: "POST" });
+}
+
 let flushing: Promise<ReviewResult[] | null> | null = null;
 export function flushOutbox(): Promise<ReviewResult[] | null> {
   if (flushing) return flushing.then(() => flushOutbox());

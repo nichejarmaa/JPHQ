@@ -1,9 +1,9 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { toHiragana, toKatakana } from "wanakana";
-import { api, sendReview } from "../lib/api.ts";
+import { api, sendReview, undoAnswer } from "../lib/api.ts";
 import { interval } from "../lib/format.ts";
-import type { Queue, ReviewCard } from "../lib/types.ts";
+import type { NoteCard, Queue, ReviewCard } from "../lib/types.ts";
 import { Button, ErrorNote, Loading, cx } from "../components/ui.tsx";
 import { DIMENSIONS, RATINGS } from "../../shared/model.ts";
 import { NativeAudio, WordVoice, playNative, speakWord, type NativeAudioInfo } from "../components/NativeAudio.tsx";
@@ -19,11 +19,11 @@ const MAX_COUNTED_MS = 90_000;        // cap per-card time so a pause doesn't in
 
 type Pending = ReviewCard & { showAt: number };
 const LESSON_NAMES: Record<string, string> = {
-  all: "Everything", kana: "Kana", hiragana: "Hiragana", katakana: "Katakana", vocab: "Words", kanji: "Kanji", grammar: "Grammar", radical: "Radicals", convo: "Conversation",
+  all: "Everything", kana: "Kana", hiragana: "Hiragana", katakana: "Katakana", vocab: "Words", kanji: "Kanji", grammar: "Grammar", radical: "Radicals", convo: "Conversation", note: "My cards",
 };
 // Review's filter chips: one section at a time, with what's due in each.
 const CHIPS = [["", "All"], ["vocab", "Words"], ["kanji", "Kanji"], ["kana", "Kana"], ["hiragana", "Hiragana"], ["katakana", "Katakana"],
-  ["grammar", "Grammar"], ["radical", "Radicals"], ["convo", "Conversation"]] as const;
+  ["grammar", "Grammar"], ["radical", "Radicals"], ["convo", "Conversation"], ["note", "My cards"]] as const;
 
 export function Review() {
   const [params, setParams] = useSearchParams();
@@ -39,6 +39,9 @@ export function Review() {
   const [aside, setAside] = useState(0); // listening cards set aside by "Can't listen now"
   const listenOffUntil = useListeningOff();
   const [dueIn, setDueIn] = useState<Record<string, number> | null>(null);
+  // Answers given this session, newest last, so they can be undone in turn.
+  const [answered, setAnswered] = useState<{ card: Pending; reviewId: string; rating: number; dueCounted: boolean }[]>([]);
+  const [notice, setNotice] = useState<string | null>(null);
 
   const load = useCallback(async () => {
     setCards(null);
@@ -78,25 +81,72 @@ export function Review() {
     return cards.find((c) => c.showAt <= now) ?? [...cards].sort((a, b) => a.showAt - b.showAt)[0];
   }, [cards, now]);
 
+  // A due card answered (or un-answered): one less (more) due in its sections.
+  const countDue = (card: Pending, by: number) => {
+    const script = card.kind === "kana" ? (card.ref < "゠" ? "hiragana" : "katakana") : null;
+    setDueIn((d) => d && Object.fromEntries(Object.entries(d).map(([k, n]) => [k, [card.kind, script, "all"].includes(k) ? Math.max(0, n + by) : n])));
+  };
+
   const grade = async (card: Pending, rating: 1 | 2 | 3 | 4, ms: number) => {
     const rest = cards!.filter((c) => c !== card);
+    const reviewId = crypto.randomUUID();
+    const dueCounted = !practice && card.state !== 0 && card.showAt === 0;
     setDone((d) => ({ count: d.count + 1, again: d.again + (rating === 1 ? 1 : 0) }));
+    setAnswered((a) => [...a.slice(-49), { card, reviewId, rating, dueCounted }]);
+    setNotice(null);
     if (practice) {
       // Practice: failed cards come back later in this drill; nothing changes the FSRS schedule.
       setCards(rating === 1 ? [...rest, { ...card, showAt: Date.now() + 60_000 }] : rest);
-      void sendReview({ id: crypto.randomUUID(), cardId: card.id, rating, reviewedAt: Date.now(), durationMs: ms, mode: "practice" });
+      void sendReview({ id: reviewId, cardId: card.id, rating, reviewedAt: Date.now(), durationMs: ms, mode: "practice" });
       return;
     }
     setCards(rest);
-    if (card.state !== 0 && card.showAt === 0) { // a due card answered: one less due in its sections
-      const script = card.kind === "kana" ? (card.ref < "゠" ? "hiragana" : "katakana") : null;
-      setDueIn((d) => d && Object.fromEntries(Object.entries(d).map(([k, n]) => [k, [card.kind, script, "all"].includes(k) ? Math.max(0, n - 1) : n])));
-    }
-    const result = await sendReview({ id: crypto.randomUUID(), cardId: card.id, rating, reviewedAt: Date.now(), durationMs: ms });
+    if (dueCounted) countDue(card, -1);
+    const result = await sendReview({ id: reviewId, cardId: card.id, rating, reviewedAt: Date.now(), durationMs: ms });
     if (result?.ok && result.dueAt && result.dueAt - Date.now() < LEARN_AHEAD_MS) {
       setCards((cs) => [...(cs ?? []), { ...card, state: result.state ?? card.state, showAt: result.dueAt!, intervals: undefined }]);
     }
   };
+
+  // Undo the last answer: the card comes back first, as it was.
+  const undo = async () => {
+    const last = answered[answered.length - 1];
+    if (!last) return;
+    try {
+      await undoAnswer(last.reviewId);
+    } catch (e) {
+      setNotice((e as Error).message);
+      return;
+    }
+    setAnswered((a) => a.slice(0, -1));
+    setDone((d) => ({ count: Math.max(0, d.count - 1), again: Math.max(0, d.again - (last.rating === 1 ? 1 : 0)) }));
+    setCards((cs) => [{ ...last.card, showAt: 0 }, ...(cs ?? []).filter((c) => c.id !== last.card.id)]);
+    if (last.dueCounted) countDue(last.card, 1);
+    setNotice("Answer undone");
+  };
+
+  // Bury: out of Review until tomorrow (this device only).
+  const bury = async (card: Pending) => {
+    try {
+      await api("/cards/bury", { body: { ids: [card.id] } });
+    } catch (e) {
+      setNotice((e as Error).message);
+      return;
+    }
+    setCards((cs) => (cs ?? []).filter((c) => c.id !== card.id));
+    if (card.state !== 0 && card.showAt === 0 && !practice) countDue(card, -1);
+    setNotice("Buried until tomorrow");
+  };
+
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement) return;
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "z") { e.preventDefault(); void undo(); }
+      else if (e.key === "-" && current && !practice) { e.preventDefault(); void bury(current); }
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  });
 
   const cantListen = () => {
     setListeningOff(true);
@@ -111,6 +161,13 @@ export function Review() {
         {aside > 0 && ` · ${aside} listening card${aside > 1 ? "s" : ""} set aside, still due`}
       </span>
       <button className="text-accent hover:underline" onClick={() => { setListeningOff(false); void load(); }}>Turn listening back on</button>
+    </div>
+  );
+
+  const noticeBar = notice && (
+    <div className="flex items-center gap-3 px-4 py-1.5 text-[13px] bg-paper border-b border-line">
+      <span className="text-ink-soft">{notice}</span>
+      <button className="ml-auto text-ink-faint hover:text-ink" onClick={() => setNotice(null)} aria-label="Dismiss">✕</button>
     </div>
   );
 
@@ -132,8 +189,14 @@ export function Review() {
         <button onClick={() => setParams({ mode: "weak" })} title="Drill cards you often fail. Does not change their schedule."
           className={cx("px-2 h-7 rounded-md", practice ? "bg-paper font-medium" : "text-ink-soft hover:bg-paper")}>Weak spots</button>
       </div>}
-      <div className="ml-auto shrink-0 text-xs text-ink-faint tabular-nums">
-        {done.count} done{cards ? ` · ${cards.length} left` : ""}
+      <div className="ml-auto shrink-0 flex items-center gap-1">
+        {answered.length > 0 && (
+          <button onClick={() => void undo()} title="Undo the last answer (Ctrl+Z)" className="px-2 h-7 rounded-md text-xs text-ink-soft hover:bg-paper">↶ Undo</button>
+        )}
+        {current && !practice && (
+          <button onClick={() => void bury(current)} title="Hide this card until tomorrow, on this device (−)" className="px-2 h-7 rounded-md text-xs text-ink-soft hover:bg-paper">Bury</button>
+        )}
+        <span className="pl-1 text-xs text-ink-faint tabular-nums">{done.count} done{cards ? ` · ${cards.length} left` : ""}</span>
       </div>
     </div>
   );
@@ -144,6 +207,7 @@ export function Review() {
     return (
       <>
         {header}
+        {noticeBar}
         {listenBar}
         <div className="max-w-md mx-auto p-8 text-center space-y-3">
           {known ? (
@@ -190,6 +254,7 @@ export function Review() {
   return (
     <div className="flex flex-col h-full">
       {header}
+      {noticeBar}
       {listenBar}
       {current.kind === "kana"
         ? <KanaReviewCard key={`${current.id}-${done.count}`} card={current} practice={practice} onGrade={(r, ms) => void grade(current, r, ms)} onCantListen={cantListen} />
@@ -275,7 +340,7 @@ function CardView({ card, practice, onGrade, onCantListen }: { card: ReviewCard;
         <div className="max-w-2xl mx-auto px-4 py-6 md:py-10">
           <div className="flex items-center justify-center gap-2 mb-6 text-xs">
             <span className={cx("px-2 py-0.5 rounded-full", card.dimension.includes("yomi") || card.dimension === "vocab_reading" ? "bg-reading-soft text-reading" : "bg-line/60 text-ink-soft")}>
-              {card.kind === "kanji" ? "Kanji" : card.kind === "grammar" ? "Grammar" : card.kind === "radical" ? "Radical" : "Word"} · {dim.label}
+              {card.kind === "kanji" ? "Kanji" : card.kind === "grammar" ? "Grammar" : card.kind === "radical" ? "Radical" : card.kind === "note" ? "My card" : "Word"} · {dim.label}
             </span>
             {card.state === 0 && <span className="px-2 py-0.5 rounded-full bg-accent-soft text-accent">New</span>}
             {practice && <span className="px-2 py-0.5 rounded-full bg-line/60 text-ink-soft">Practice — schedule unchanged</span>}
@@ -393,6 +458,10 @@ function Prompt({ card, cloze, voice }: { card: ReviewCard; cloze: ClozeExample;
   const w = card.word;
   const g = card.grammar;
   switch (card.dimension) {
+    case "note_front":
+    case "note_back":
+    case "note_cloze":
+      return <NotePrompt note={card.note!} dimension={card.dimension} />;
     case "kanji_meaning":
       return <Big>{k!.literal}</Big>;
     case "radical_meaning":
@@ -523,6 +592,7 @@ function Answer({ card, cloze }: { card: ReviewCard; cloze: ClozeExample }) {
   const g = card.grammar;
   return (
     <div className="mt-8 border-t border-line pt-6 space-y-4">
+      {card.note && <NoteAnswer note={card.note} dimension={card.dimension} />}
       {k && (
         <>
           {card.dimension === "kanji_writing" && (k.strokePaths?.length
@@ -683,4 +753,40 @@ function KanjiReadings({ card }: { card: ReviewCard }) {
       )}
     </div>
   );
+}
+
+// ----- Cards you wrote yourself -----
+
+// Text as written: line breaks kept, bigger when short (a word) than when long (a sentence).
+function NoteText({ text, className }: { text: string; className?: string }) {
+  return <p lang="ja" className={cx("jp text-center whitespace-pre-wrap break-words", text.length <= 12 ? "text-4xl" : text.length <= 60 ? "text-2xl" : "text-lg text-left", className)}>{text}</p>;
+}
+
+function ClozeText({ note, reveal }: { note: Extract<NoteCard, { type: "cloze" }>; reveal: boolean }) {
+  const long = note.text.length > 60;
+  return (
+    <p lang="ja" className={cx("jp whitespace-pre-wrap break-words", long ? "text-lg" : "text-2xl text-center")}>
+      {note.parts.map((p, i) => "text" in p ? <span key={i}>{p.text}</span>
+        : !p.asked ? <span key={i}>{p.answer}</span>
+        : reveal ? <span key={i} className="text-accent font-semibold">{p.answer}</span>
+        : <span key={i} className="text-reading font-semibold">[{p.hint ?? "…"}]</span>)}
+    </p>
+  );
+}
+
+function NotePrompt({ note, dimension }: { note: NoteCard; dimension: string }) {
+  if (note.type === "cloze") return <ClozeText note={note} reveal={false} />;
+  return <NoteText text={dimension === "note_back" ? note.back : note.front} />;
+}
+
+function NoteAnswer({ note, dimension }: { note: NoteCard; dimension: string }) {
+  if (note.type === "cloze") {
+    return (
+      <div className="space-y-3">
+        <ClozeText note={note} reveal />
+        {note.extra && <p className="text-sm whitespace-pre-wrap text-ink-soft text-center">{note.extra}</p>}
+      </div>
+    );
+  }
+  return <NoteText text={dimension === "note_back" ? note.front : note.back} className="!text-2xl" />;
 }

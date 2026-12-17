@@ -6,6 +6,8 @@ import type { nextWords, coverage } from "../../server/learn.ts";
 import type { grammarCardContent, grammarDetail, listGrammar } from "../../server/grammar.ts";
 import type { ConvoView } from "../../server/convo.ts";
 import type { listRadicals, radicalCardContent, radicalDetail } from "../../server/radicals.ts";
+import type { getNote } from "../../server/custom.ts";
+import type { browseCards } from "../../server/browse.ts";
 import type { Parts } from "../../server/basics/lookalike.ts";
 import type { Dimension, ItemKind, KanjiSummary, WordSummary, Mastery, Section } from "../../shared/model.ts";
 
@@ -50,6 +52,14 @@ export interface ReviewCard {
   word?: WordDetail;
   grammar?: GrammarCard;
   convo?: ConvoView;
+  note?: NoteCard;
 }
+
+// A card you wrote yourself (server/custom.ts).
+export type ClozePart = { text: string } | { answer: string; hint: string | null; asked: boolean };
+export type NoteCard = { type: "basic"; front: string; back: string } | { type: "cloze"; text: string; extra: string; n: number; parts: ClozePart[] };
+export type Note = NonNullable<ReturnType<typeof getNote>>;
+export type BrowseResult = ReturnType<typeof browseCards>;
+export type BrowseCard = BrowseResult["cards"][number];
 
 export interface Queue { cards: ReviewCard[]; dueTotal: number; newAvailable: number; reviewLimitReached: boolean; unavailable?: number }

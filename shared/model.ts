@@ -19,10 +19,14 @@ export const DIMENSIONS = {
   kana_listening: { kind: "kana", label: "Listening", prompt: "Which kana did you hear?", order: 1, defaultOn: true },
   convo_answer: { kind: "convo", label: "Answer", prompt: "Answer the question", order: 0, defaultOn: true },
   radical_meaning: { kind: "radical", label: "Meaning", prompt: "What does this part mean?", order: 0, defaultOn: true },
+  // Cards you write yourself (server/custom.ts): front → back, optionally back → front, or cloze.
+  note_front: { kind: "note", label: "Front", prompt: "Front", order: 0, defaultOn: true },
+  note_back: { kind: "note", label: "Reverse", prompt: "Back", order: 1, defaultOn: false },
+  note_cloze: { kind: "note", label: "Cloze", prompt: "Fill in the blank", order: 2, defaultOn: false },
 } as const;
 
 export type Dimension = keyof typeof DIMENSIONS;
-export const ITEM_KINDS = ["kanji", "vocab", "grammar", "kana", "convo", "radical"] as const;
+export const ITEM_KINDS = ["kanji", "vocab", "grammar", "kana", "convo", "radical", "note"] as const;
 export type ItemKind = (typeof ITEM_KINDS)[number];
 // What a review or study session can be narrowed to: one kind, or kana of one script.
 export const SECTIONS = [...ITEM_KINDS, "hiragana", "katakana"] as const;
@@ -34,7 +38,7 @@ export const AFTER_MEANING: Dimension[] = [
   "kana_listening",
 ];
 // The first card of each item kind; the others wait until it has been seen once.
-export const MEANING_DIMENSIONS: Dimension[] = ["kanji_meaning", "vocab_meaning", "grammar_meaning", "kana_reading", "convo_answer", "radical_meaning"];
+export const MEANING_DIMENSIONS: Dimension[] = ["kanji_meaning", "vocab_meaning", "grammar_meaning", "kana_reading", "convo_answer", "radical_meaning", "note_front", "note_cloze"];
 
 export function dimensionsFor(kind: ItemKind): Dimension[] {
   return (Object.keys(DIMENSIONS) as Dimension[])
@@ -46,6 +50,11 @@ export function dimensionsFor(kind: ItemKind): Dimension[] {
 // as already known (no reviews), which is kept distinct from FSRS-earned maturity.
 export type Mastery = "none" | "new" | "learning" | "young" | "mature" | "known" | "suspended";
 export const MATURE_STABILITY_DAYS = 21;
+
+// Target retention choices: the chance of still remembering a card when it comes due. Higher
+// means shorter intervals and more reviews. 0.9 is the default (and what reviews without one used).
+export const RETENTIONS = [0.8, 0.85, 0.9, 0.95] as const;
+export const DEFAULT_RETENTION = 0.9;
 
 export const RATINGS = [
   { value: 1, label: "Again", key: "1" },

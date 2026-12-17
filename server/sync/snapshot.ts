@@ -34,7 +34,7 @@ export function enqueueSnapshot(db: DB, now = Date.now()) {
     q(`SELECT ?, 'review', NULL, json_object('id', r.id, 'kind', i.kind, 'ref', i.ref, 'dim', c.dimension, 'rating', r.rating,
          'reviewed_at', r.reviewed_at, 'mode', r.mode, 'duration_ms', r.duration_ms, 'state_before', r.state_before,
          'stability_before', r.stability_before, 'stability_after', r.stability_after, 'due_after', r.due_after, 'origin', r.origin,
-         'created_at', r.created_at, 'params_at', r.params_at)
+         'created_at', r.created_at, 'params_at', r.params_at, 'retention', r.retention)
        FROM review_logs r JOIN cards c ON c.id = r.card_id JOIN items i ON i.id = c.item_id ORDER BY r.reviewed_at, r.id`);
     q(`SELECT ?, 'practice', NULL, json_object('drill', drill, 'key', key, 'correct', correct, 'answer', answer, 'expected', expected, 'ms', ms, 'at', at)
        FROM practice_log ORDER BY at, id`);

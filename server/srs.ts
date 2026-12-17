@@ -2,7 +2,7 @@
 import { DefaultScheduler, type Grade } from "ts-fsrs";
 import { tx, json, type DB } from "./core/db.ts";
 import {
-  AFTER_MEANING, DIMENSIONS, MEANING_DIMENSIONS, MATURE_STABILITY_DAYS, dimensionsFor,
+  AFTER_MEANING, DEFAULT_RETENTION, DIMENSIONS, MEANING_DIMENSIONS, MATURE_STABILITY_DAYS, dimensionsFor,
   type Dimension, type ItemKind, type Mastery, type ReviewSubmission, type Section,
 } from "../shared/model.ts";
 import { getSettings } from "./settings.ts";
@@ -19,32 +19,36 @@ export const SCHEDULER_OPTIONS = {
 } as const;
 const defaultScheduler = await DefaultScheduler(SCHEDULER_OPTIONS);
 // The scheduler in use: FSRS-6 defaults, or the learner's own fitted weights (newest active
-// fsrs_params row). Building one is async in ts-fsrs, so it is cached and swapped by
-// refreshScheduler(); cards keep their memory state, only later reviews use the new weights.
+// fsrs_params row), aiming at the learner's target retention. Building one is async in ts-fsrs, so
+// it is cached and swapped by refreshScheduler(); cards keep their memory state, only later
+// reviews use the new weights or retention.
 let scheduler = defaultScheduler;
-let schedulerKey = "default"; // the weights JSON the cached scheduler was built from
+let schedulerKey = `${DEFAULT_RETENTION}|default`; // what the cached scheduler was built from
 let refreshing: Promise<void> | null = null;
 type FsrsCard = ReturnType<typeof scheduler.newCard>;
 
-function activeWeightsKey(db: DB) {
+function activeKey(db: DB) {
   const row = db.prepare(`SELECT weights FROM fsrs_params WHERE active = 1 ORDER BY id DESC LIMIT 1`).get() as { weights: string } | undefined;
-  return row?.weights ?? "default";
+  return `${getSettings(db).desiredRetention}|${row?.weights ?? "default"}`;
 }
 
-// Makes the cached scheduler match the database's active weights. Called at server start and after
-// an optimisation or reset; invalid stored weights fall back to the defaults.
+// Makes the cached scheduler match the database's active weights and target retention. Called at
+// server start, after an optimisation or reset and after the retention changes; invalid stored
+// weights fall back to the defaults.
 export async function refreshScheduler(db: DB) {
-  const key = activeWeightsKey(db);
+  const key = activeKey(db);
   if (key === schedulerKey) return;
-  let next = defaultScheduler;
-  if (key !== "default") {
+  const cut = key.indexOf("|");
+  const desiredRetention = Number(key.slice(0, cut)), weights = key.slice(cut + 1);
+  let next = await DefaultScheduler({ ...SCHEDULER_OPTIONS, desiredRetention });
+  if (weights !== "default") {
     try {
-      next = await DefaultScheduler({ ...SCHEDULER_OPTIONS, weights: json<number[]>(key) });
+      next = await DefaultScheduler({ ...SCHEDULER_OPTIONS, desiredRetention, weights: json<number[]>(weights) });
     } catch (e) {
       console.error(`Ignoring invalid FSRS weights: ${(e as Error).message}`);
     }
   }
-  if (activeWeightsKey(db) !== key) return; // changed again meanwhile; that refresh wins
+  if (activeKey(db) !== key) return; // changed again meanwhile; that refresh wins
   scheduler = next;
   schedulerKey = key;
 }
@@ -53,11 +57,14 @@ export async function refreshScheduler(db: DB) {
 export function schedulerWeights(): number[] {
   return [...scheduler.config.weights];
 }
+export function schedulerRetention(): number {
+  return Number(schedulerKey.slice(0, schedulerKey.indexOf("|")));
+}
 
 // Cheap check on the hot paths: if another process (or a reset) changed the active weights,
 // start rebuilding in the background so the following reviews use them.
 function checkScheduler(db: DB) {
-  if (refreshing || activeWeightsKey(db) === schedulerKey) return;
+  if (refreshing || activeKey(db) === schedulerKey) return;
   refreshing = refreshScheduler(db).catch((e) => console.error(e)).finally(() => { refreshing = null; });
 }
 
@@ -74,6 +81,7 @@ export interface CardRow {
   state: number;
   due_at: number;
   fsrs: string;
+  buried_until: number | null;
 }
 
 export function mastery(card: Pick<CardRow, "status" | "state" | "fsrs"> | undefined): Mastery {
@@ -170,16 +178,62 @@ export function submitReview(db: DB, s: ReviewSubmission, origin = "app") {
     let after = card;
     if (mode === "scheduled") {
       after = scheduler.review({ card, grade: s.rating as Grade, now: new Date(at) }).card;
-      db.prepare(`UPDATE cards SET fsrs = ?, state = ?, due_at = ?, updated_at = ? WHERE id = ?`)
+      db.prepare(`UPDATE cards SET fsrs = ?, state = ?, due_at = ?, buried_until = NULL, updated_at = ? WHERE id = ?`)
         .run(JSON.stringify(after), after.state, after.dueAt.getTime(), Date.now(), row.id);
     }
+    const retention = schedulerRetention();
     db.prepare(
       `INSERT INTO review_logs (id, card_id, rating, reviewed_at, mode, duration_ms, state_before, stability_before,
-                                stability_after, due_after, origin, created_at) VALUES (?,?,?,?,?,?,?,?,?,?,?,?)`,
+                                stability_after, due_after, origin, created_at, retention) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?)`,
     ).run(s.id, row.id, s.rating, s.reviewedAt, mode, s.durationMs ?? null, card.state, card.stability,
-      after.stability, after.dueAt.getTime(), origin, Date.now());
+      after.stability, after.dueAt.getTime(), origin, Date.now(), mode === "scheduled" && retention !== DEFAULT_RETENTION ? retention : null);
+    // What undoReview() needs to put the card back; kept for a day.
+    db.prepare(`DELETE FROM review_undo WHERE at < ?`).run(Date.now() - 86_400_000);
+    db.prepare(`INSERT OR REPLACE INTO review_undo (review_id, card_id, fsrs, state, due_at, buried_until, at) VALUES (?,?,?,?,?,?,?)`)
+      .run(s.id, row.id, row.fsrs, row.state, row.due_at, row.buried_until ?? null, Date.now());
     return { duplicate: false as const, dueAt: after.dueAt.getTime(), state: after.state, mastery: mastery({ status: row.status, state: after.state, fsrs: JSON.stringify(after) }) };
   });
+}
+
+// Takes back an answer: the review is forgotten and the card goes back to how it was. Only the
+// card's latest answer, and only while it hasn't been sent to other devices (still in the sync
+// outbox, or sync is off), since the others can't take it back.
+export function undoReview(db: DB, id: string) {
+  return tx(db, () => {
+    const log = db.prepare(`SELECT card_id, mode, reviewed_at FROM review_logs WHERE id = ?`).get(id) as { card_id: number; mode: string; reviewed_at: number } | undefined;
+    if (!log) throw new HttpError(404, "That answer isn't recorded (already undone?)");
+    const before = db.prepare(`SELECT * FROM review_undo WHERE review_id = ?`).get(id) as
+      { card_id: number; fsrs: string; state: number; due_at: number; buried_until: number | null } | undefined;
+    if (!before) throw new HttpError(409, "That answer is too old to undo.");
+    if (db.prepare(`SELECT 1 FROM review_logs WHERE card_id = ? AND (reviewed_at > ? OR (reviewed_at = ? AND created_at > (SELECT created_at FROM review_logs WHERE id = ?)))`)
+      .get(log.card_id, log.reviewed_at, log.reviewed_at, id)) {
+      throw new HttpError(409, "This card has been answered again since; undo that answer first.");
+    }
+    const syncing = (db.prepare(`SELECT enabled FROM sync_control`).get() as { enabled: number } | undefined)?.enabled;
+    const queued = db.prepare(`SELECT seq FROM sync_outbox WHERE type = 'review' AND json_extract(data, '$.id') = ?`).get(id) as { seq: number } | undefined;
+    if (syncing && !queued) throw new HttpError(409, "That answer has already synced to your other devices, so it can't be undone.");
+    if (queued) db.prepare(`DELETE FROM sync_outbox WHERE seq = ?`).run(queued.seq);
+    db.prepare(`DELETE FROM review_logs WHERE id = ?`).run(id);
+    if (log.mode === "scheduled") {
+      db.prepare(`UPDATE cards SET fsrs = ?, state = ?, due_at = ?, buried_until = ?, updated_at = ? WHERE id = ?`)
+        .run(before.fsrs, before.state, before.due_at, before.buried_until, Date.now(), log.card_id);
+    }
+    db.prepare(`DELETE FROM review_undo WHERE review_id = ?`).run(id);
+    return { cardId: log.card_id };
+  });
+}
+
+// Bury: keep cards out of Review until the next day starts (this device only; the schedule itself
+// doesn't change). until = null brings them back now.
+export function buryCards(db: DB, ids: number[], until: number | null = nextDayStart(db)) {
+  const r = db.prepare(`UPDATE cards SET buried_until = ? WHERE id IN (${ids.map(() => "?").join(",")})`).run(until, ...ids);
+  return { changed: Number(r.changes), until };
+}
+
+export function nextDayStart(db: DB, now = Date.now()) {
+  const d = new Date(dayStart(now, getSettings(db).rolloverHour));
+  d.setDate(d.getDate() + 1);
+  return d.getTime();
 }
 
 // Interval each rating would give right now, for the buttons ("Good · 3d").
@@ -247,7 +301,8 @@ export function queue(db: DB, o: QueueOptions = {}) {
   const sec = sectionSql(o.kind);
   if (sec.sql) { filters.push(sec.sql); params.push(...sec.params); }
   if (o.dimensions?.length) { filters.push(`c.dimension IN (${o.dimensions.map(() => "?").join(",")})`); params.push(...o.dimensions); }
-  const where = filters.length ? `AND ${filters.join(" AND ")}` : "";
+  filters.push("(c.buried_until IS NULL OR c.buried_until <= ?)"); params.push(now);
+  const where = `AND ${filters.join(" AND ")}`;
 
   const reviewedToday = (db.prepare(
     `SELECT count(*) n FROM review_logs WHERE mode='scheduled' AND state_before != 0 AND reviewed_at >= ?`,

@@ -20,6 +20,10 @@ function schemaV6(): DB {
   raw.exec("PRAGMA foreign_keys = OFF");
   for (const m of LEARNER_MIGRATIONS.slice(0, 6)) raw.exec(m);
   raw.exec("PRAGMA user_version = 6; PRAGMA foreign_keys = ON");
+  // Today's srs.ts writes these (migration 9); they're dropped again before the database is migrated.
+  raw.exec(`ALTER TABLE cards ADD COLUMN buried_until INTEGER; ALTER TABLE review_logs ADD COLUMN retention REAL;
+    CREATE TABLE review_undo (review_id TEXT PRIMARY KEY, card_id INTEGER NOT NULL, fsrs TEXT NOT NULL, state INTEGER NOT NULL,
+      due_at INTEGER NOT NULL, buried_until INTEGER, at INTEGER NOT NULL)`);
   return raw as unknown as DB;
 }
 
@@ -62,6 +66,7 @@ describe("sync of a pre-sync database", () => {
     const before = cards(L);
     expect(before[0].fsrs.cardId).not.toBe("kanji:火:kanji_meaning"); // random ids before migration 7
 
+    L.exec(`ALTER TABLE cards DROP COLUMN buried_until; ALTER TABLE review_logs DROP COLUMN retention; DROP TABLE review_undo`);
     migrateLearner(L);
     const after = cards(L);
     expect(after.map((x) => x.fsrs.cardId)).toEqual(["kanji:山:kanji_meaning", "kanji:火:kanji_meaning", "kanji:火:kanji_onyomi"]);

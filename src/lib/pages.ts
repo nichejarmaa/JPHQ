@@ -8,6 +8,7 @@ export const PAGES: PageEntry[] = [
   { to: "/review", label: "Review", where: "Study", keywords: ["review", "cards", "flashcards", "srs", "due", "復習"] },
   { to: "/dictionary", label: "Words", where: "Learn", keywords: ["words", "vocabulary", "vocab", "dictionary", "path", "単語"] },
   { to: "/kanji", label: "Kanji", where: "Learn", keywords: ["kanji", "characters", "漢字"] },
+  { to: "/cards", label: "Cards", where: "Learn", keywords: ["cards", "browse", "browser", "my cards", "own cards", "custom", "cloze", "anki", "suspend", "bury", "forget", "new card"] },
   { to: "/radicals", label: "Radicals", where: "Learn", keywords: ["radicals", "parts", "components", "meaning part", "bushu", "部首"] },
   { to: "/grammar", label: "Grammar", where: "Learn", keywords: ["grammar", "patterns", "文法"] },
   { to: "/kana", label: "Kana", where: "Learn", keywords: ["kana", "hiragana", "katakana", "chart", "仮名", "ひらがな", "カタカナ"] },

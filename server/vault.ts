@@ -25,7 +25,7 @@ import { DIMENSIONS, type Dimension, type ItemKind, type JmdictWord, type KanjiD
 export const VAULT_DIR = process.env.JHQ_VAULT_DIR ?? join(DATA_DIR, "vault");
 const MANIFEST = ".jhq-vault.json";
 const PERSONAL = "Personal notes";
-const ITEM_FOLDER: Record<ItemKind, string> = { vocab: "Vocabulary", kanji: "Kanji", grammar: "Grammar", kana: "Kana", convo: "Conversation", radical: "Radicals" }; // kana, conversation and radical items are not exported
+const ITEM_FOLDER: Record<ItemKind, string> = { vocab: "Vocabulary", kanji: "Kanji", grammar: "Grammar", kana: "Kana", convo: "Conversation", radical: "Radicals", note: "Cards" }; // kana, conversation, radical and your own cards are not exported
 
 interface ManifestEntry { hash: string; kind?: ItemKind; ref?: string; notesHash?: string }
 interface Manifest { version: 1; syncedAt: string; files: Record<string, ManifestEntry> }
@@ -335,7 +335,7 @@ export function exportVault(db: DB, dir = VAULT_DIR): ExportResult {
   const of = (k: ItemKind) => items.filter((i) => i.kind === k);
   const ctx: Ctx = {
     db, vocabPath: new Map(), kanjiStudied: new Set(of("kanji").map((i) => i.ref)),
-    mastery: { vocab: masteryMap(db, "vocab", of("vocab").map((i) => i.ref)), kanji: masteryMap(db, "kanji", of("kanji").map((i) => i.ref)), grammar: masteryMap(db, "grammar", of("grammar").map((i) => i.ref)), kana: new Map(), convo: new Map(), radical: new Map() },
+    mastery: { vocab: masteryMap(db, "vocab", of("vocab").map((i) => i.ref)), kanji: masteryMap(db, "kanji", of("kanji").map((i) => i.ref)), grammar: masteryMap(db, "grammar", of("grammar").map((i) => i.ref)), kana: new Map(), convo: new Map(), radical: new Map(), note: new Map() },
   };
   const entryData = db.prepare(`SELECT data FROM dict_entries WHERE id = ?`);
   for (const v of of("vocab")) {

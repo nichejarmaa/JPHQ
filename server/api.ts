@@ -6,9 +6,11 @@ import { z } from "zod";
 import type { DB } from "./core/db.ts";
 import {
   addItem, queue, submitReview, weakCards, knownCards, setCardStatus, removeItem, previewIntervals, mastery, itemCards,
-  HttpError, type QueueCard,
+  HttpError, refreshScheduler, undoReview, buryCards, type QueueCard,
 } from "./srs.ts";
 import { kanjiDetail, listKanji, graphFor, recommend } from "./kanji.ts";
+import { browseCards, bulkAction, BROWSE_SORTS, BROWSE_STATES, BULK_ACTIONS } from "./browse.ts";
+import { clozeParts, createNote, deleteNote, getNote, noteContent, updateNote, MAX_TEXT } from "./custom.ts";
 import { search, getWord, wordSummaries, wordDetail } from "./dict.ts";
 import { dashboard } from "./stats.ts";
 import { reminderCounts } from "./reminders.ts";
@@ -154,6 +156,39 @@ export function api(db: DB, token?: string, extend?: (app: Hono) => void) {
       }),
     });
   });
+  // ----- Cards you write yourself (server/custom.ts) -----
+  const noteInput = z.object({
+    type: z.enum(["basic", "cloze"]), front: z.string().max(MAX_TEXT).optional(), back: z.string().max(MAX_TEXT).optional(),
+    reverse: z.boolean().optional(), text: z.string().max(MAX_TEXT).optional(), extra: z.string().max(MAX_TEXT).optional(),
+  });
+  app.post("/notes", async (c) => c.json(createNote(db, noteInput.parse(await c.req.json()))));
+  app.get("/notes/:id", (c) => {
+    const n = getNote(db, c.req.param("id"));
+    if (!n) throw new HttpError(404, "No such card");
+    return c.json(n);
+  });
+  app.put("/notes/:id", async (c) => c.json(updateNote(db, c.req.param("id"), noteInput.parse(await c.req.json()))));
+  app.delete("/notes/:id", (c) => { deleteNote(db, c.req.param("id")); return c.json({ ok: true }); });
+
+  // ----- Card browser (server/browse.ts) -----
+  app.get("/browse", (c) => c.json(browseCards(db, {
+    q: c.req.query("q"), section: c.req.query("section") ? section.parse(c.req.query("section")) : undefined,
+    state: c.req.query("state") ? z.enum(BROWSE_STATES).parse(c.req.query("state")) : undefined,
+    sort: c.req.query("sort") ? z.enum(BROWSE_SORTS).parse(c.req.query("sort")) : undefined,
+    limit: Number(c.req.query("limit") ?? 100), offset: Number(c.req.query("offset") ?? 0),
+  })));
+  app.post("/browse/bulk", async (c) => {
+    const b = z.object({ ids: z.array(z.number().int()).min(1).max(5000), action: z.enum(BULK_ACTIONS) }).parse(await c.req.json());
+    return c.json(bulkAction(db, b.ids, b.action));
+  });
+
+  // Take back an answer (srs.ts undoReview: the card's latest, while it hasn't synced yet).
+  app.post("/review/:id/undo", (c) => c.json(undoReview(db, c.req.param("id"))));
+  // Bury cards until tomorrow, or {until: null} to bring them back.
+  app.post("/cards/bury", async (c) => {
+    const b = z.object({ ids: z.array(z.number().int()).min(1).max(5000), until: z.null().optional() }).parse(await c.req.json());
+    return c.json(buryCards(db, b.ids, b.until === null ? null : undefined));
+  });
   // Accepts one review or {reviews: [...]} (the offline outbox). Each is idempotent by id.
   app.post("/review", async (c) => {
     const body = await c.req.json();
@@ -213,6 +248,7 @@ export function api(db: DB, token?: string, extend?: (app: Hono) => void) {
   app.get("/path/coverage", (c) => c.json(coverage(db)));
   app.patch("/items/:kind/:ref", async (c) => {
     const b = z.object({ notes: z.string().max(20000) }).parse(await c.req.json());
+    if (c.req.param("kind") === "note") throw new HttpError(400, "Edit your own cards from Cards.");
     const r = db.prepare(`UPDATE items SET notes = ? WHERE kind = ? AND ref = ?`).run(b.notes, kind.parse(c.req.param("kind")), c.req.param("ref"));
     if (!r.changes) throw new HttpError(404, "Not studying this item");
     return c.json({ ok: true });
@@ -305,8 +341,11 @@ export function api(db: DB, token?: string, extend?: (app: Hono) => void) {
   // ----- Settings, data -----
   app.get("/settings", (c) => c.json(getSettings(db)));
   app.patch("/settings", async (c) => {
-    try { return c.json(updateSettings(db, await c.req.json())); }
+    let out;
+    try { out = updateSettings(db, await c.req.json()); }
     catch (e) { throw new HttpError(400, (e as Error).message); }
+    await refreshScheduler(db); // a new target retention applies from the next answer
+    return c.json(out);
   });
   app.get("/audit", (c) => c.json((db.prepare(`SELECT * FROM audit_log ORDER BY id DESC LIMIT 100`).all() as { payload: string }[])
     .map((r) => ({ ...r, payload: JSON.parse(r.payload) }))));
@@ -326,7 +365,7 @@ export function api(db: DB, token?: string, extend?: (app: Hono) => void) {
 }
 
 export function checkRef(db: DB, k: ItemKind, ref: string) {
-  const ok = k === "convo" ? convoExists(db, ref) : k === "radical" ? radicalExists(db, ref) : k === "kanji"
+  const ok = k === "note" ? noteContent(db, ref) : k === "convo" ? convoExists(db, ref) : k === "radical" ? radicalExists(db, ref) : k === "kanji"
     ? db.prepare(`SELECT 1 FROM kanji WHERE literal = ?`).get(ref)
     : k === "grammar"
       ? db.prepare(`SELECT 1 FROM grammar_points WHERE id = ?`).get(ref)
@@ -352,6 +391,11 @@ function withContent(db: DB, card: QueueCard & { intervals?: Record<number, numb
     return radical && { ...base, radical };
   }
   if (card.kind === "grammar") return { ...base, grammar: grammarCardContent(db, card.ref) };
+  if (card.kind === "note") {
+    const note = noteContent(db, card.ref);
+    if (!note) return null;
+    return { ...base, note: note.type === "basic" ? note : { ...note, parts: clozeParts(note.text, note.n) } };
+  }
   if (card.kind === "kana") return base; // rendered client-side from shared/kana.ts
   if (card.kind === "convo") {
     // A question you deleted on another device leaves no card to show here.

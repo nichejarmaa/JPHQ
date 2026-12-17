@@ -6,11 +6,13 @@ import { SyncPanel } from "../components/SyncPanel.tsx";
 import { OfflineAudioPanel } from "../components/OfflineAudioPanel.tsx";
 import { SpeechInputPanel } from "../components/SpeechInputPanel.tsx";
 import { RemindersPanel } from "../components/RemindersPanel.tsx";
+import { RETENTIONS } from "../../shared/model.ts";
 
 interface SettingsData {
   newPerDay: number; maxReviewsPerDay: number; rolloverHour: number;
   kanjiReadingCards: boolean; autoAddKanji: boolean; newInOrder: boolean;
   dictionaryProfile: "assisted" | "monolingual" | "immersion"; furigana: "always" | "unknown" | "never";
+  desiredRetention: number;
 }
 interface Source { id: string; name: string; kind: string; version: string; url: string; license: string; imported_at: string }
 
@@ -78,7 +80,15 @@ export function Settings() {
                 options={[["assisted", "English-assisted"], ["monolingual", "Japanese-first"], ["immersion", "Immersion (hide English)"]]} />
               <Choice label="Furigana" value={data.furigana} onChange={(v) => void save({ furigana: v as SettingsData["furigana"] })}
                 options={[["always", "Always"], ["unknown", "Unknown words only"], ["never", "Never"]]} />
-              <p className="text-xs text-ink-faint">Scheduler: FSRS-6 (ts-fsrs), 90% target retention, learning steps 1m/10m. {msg}</p>
+              <div>
+                <Choice label="Target retention" value={String(data.desiredRetention)} onChange={(v) => void save({ desiredRetention: Number(v) })}
+                  options={RETENTIONS.map((r) => [String(r), `${Math.round(r * 100)}%`])} />
+                <p className="text-xs text-ink-faint mt-1">
+                  How likely you should still remember a card when it comes back. Higher means shorter gaps and more reviews; lower means fewer
+                  reviews but more forgetting. 90% suits most learners; 95% before an exam. Applies from your next answer.
+                </p>
+              </div>
+              <p className="text-xs text-ink-faint">Scheduler: FSRS-6 (ts-fsrs), learning steps 1m/10m. {msg}</p>
               <ThemeToggle />
             </div>
           )}

@@ -3,12 +3,11 @@
 // Also: manual rescheduling and resetting of single cards.
 import { DefaultScheduler } from "ts-fsrs";
 import { json, tx, type DB } from "./core/db.ts";
-import { getConvo } from "./convo.ts";
 import { DIMENSIONS, MATURE_STABILITY_DAYS, type Dimension, type ItemKind } from "../shared/model.ts";
 import { dayStart, HttpError, type CardRow } from "./srs.ts";
 import { getSettings } from "./settings.ts";
 import { studyStats } from "./study.ts";
-import { wordSummaries } from "./dict.ts";
+import { itemLabels } from "./labels.ts";
 
 const DAY = 86_400_000;
 const LEARNING_MAX_MS = 12 * 3_600_000; // a scheduled interval shorter than this means the card is still in (re)learning steps
@@ -210,24 +209,8 @@ export function leeches(db: DB, perDimension = 5) {
     if (list.length < perDimension) byDim.set(r.dimension, [...list, r]);
   }
   const picked = [...byDim.values()].flat();
-  const words = new Map(wordSummaries(db, picked.filter((r) => r.kind === "vocab").map((r) => Number(r.ref))).map((w) => [String(w.id), w]));
-  const label = (r: (typeof rows)[number]) => {
-    if (r.kind === "vocab") { const w = words.get(r.ref); return { text: w?.text ?? r.ref, reading: w?.reading ?? null, gloss: w?.gloss ?? "", href: `/word/${r.ref}` }; }
-    if (r.kind === "kanji") {
-      const k = db.prepare(`SELECT data FROM kanji WHERE literal = ?`).get(r.ref) as { data: string } | undefined;
-      return { text: r.ref, reading: null, gloss: k ? json<{ meanings: string[] }>(k.data).meanings.slice(0, 3).join(", ") : "", href: `/kanji/${encodeURIComponent(r.ref)}` };
-    }
-    if (r.kind === "grammar") {
-      const g = db.prepare(`SELECT data FROM grammar_points WHERE id = ?`).get(r.ref) as { data: string } | undefined;
-      const d = g ? json<{ pattern: string; meaning: string }>(g.data) : null;
-      return { text: d?.pattern ?? r.ref, reading: null, gloss: d?.meaning ?? "", href: `/grammar/${encodeURIComponent(r.ref)}` };
-    }
-    if (r.kind === "convo") {
-      const q = getConvo(db, r.ref);
-      return { text: q?.jp ?? r.ref, reading: null, gloss: q?.en ?? "", href: `/convo?q=${encodeURIComponent(r.ref)}` };
-    }
-    return { text: r.ref, reading: null, gloss: "", href: "/kana" };
-  };
+  const labels = itemLabels(db, picked);
+  const label = (r: (typeof rows)[number]) => labels.get(`${r.kind}:${r.ref}`) ?? { text: r.ref, reading: null, gloss: "", href: "/" };
   const order = Object.keys(DIMENSIONS) as Dimension[];
   return [...byDim.entries()].sort(([a], [b]) => order.indexOf(a) - order.indexOf(b)).map(([dimension, list]) => ({
     dimension, kind: DIMENSIONS[dimension].kind as ItemKind, label: DIMENSIONS[dimension].label,

@@ -5,7 +5,7 @@
 import { tx, json, type DB } from "../core/db.ts";
 import { cardKey, cmpStamp, isLocalSetting, PHASE, type Op, type Stamp } from "./ops.ts";
 import { newCardJson, rebuildCards } from "./replay.ts";
-import { ITEM_KINDS } from "../../shared/model.ts";
+import { ITEM_KINDS, RETENTIONS } from "../../shared/model.ts";
 
 export interface ApplyResult { applied: number; skipped: number; errors: string[]; touchedCards: number; fsrsChanged: boolean }
 
@@ -29,6 +29,8 @@ const num = (d: Record<string, unknown>, k: string) => {
 };
 const optStr = (d: Record<string, unknown>, k: string) => (d[k] == null ? null : str(d, k));
 const optNum = (d: Record<string, unknown>, k: string) => (d[k] == null ? null : num(d, k));
+// A target retention the app doesn't offer is ignored (replayed with the default).
+const retentionOf = (r: number | null) => (r != null && (RETENTIONS as readonly number[]).includes(r) ? r : null);
 
 /**
  * `me`: this device's id (its unsent outbox ops count as its newest writes).
@@ -200,9 +202,10 @@ export function applyOps(db: DB, ops: Op[], o: { me: string; join?: boolean; now
             if (cardId == null) { ok = false; break; } // its item was deleted
             db.prepare(
               `INSERT INTO review_logs (id, card_id, rating, reviewed_at, mode, duration_ms, state_before, stability_before,
-                 stability_after, due_after, origin, created_at, params_at) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?)`,
+                 stability_after, due_after, origin, created_at, params_at, retention) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?)`,
             ).run(id, cardId, rating, reviewedAt, mode, optNum(d, "duration_ms"), optNum(d, "state_before"), optNum(d, "stability_before"),
-              optNum(d, "stability_after"), optNum(d, "due_after"), optStr(d, "origin") ?? "app", optNum(d, "created_at") ?? reviewedAt, optNum(d, "params_at"));
+              optNum(d, "stability_after"), optNum(d, "due_after"), optStr(d, "origin") ?? "app", optNum(d, "created_at") ?? reviewedAt, optNum(d, "params_at"),
+              retentionOf(optNum(d, "retention")));
             if (mode === "scheduled") touched.add(cardId);
             break;
           }
