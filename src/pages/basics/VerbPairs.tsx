@@ -9,6 +9,7 @@ import { audioUrl } from "../../../server/audio.ts";
 import type { answerVerbPair, verbPairQuestion } from "../../../server/basics/verbpairs.ts";
 import { ChoiceGrid, DrillFrame, NextBar, Verdict, useDrillKeys, useSession, useTimer } from "./shared.tsx";
 import { useSearchParams } from "react-router-dom";
+import { Key, hasKeyboard } from "../../components/Continue.tsx";
 
 type Question = Awaited<ReturnType<typeof verbPairQuestion>>;
 type Result = ReturnType<typeof answerVerbPair>;
@@ -61,7 +62,7 @@ export function VerbPairsDrill() {
             <div className="mt-4 flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-[11px] text-ink-faint">
               {q.audio && (
                 <>
-                  <button type="button" onClick={play} className="inline-flex items-center gap-1 h-7 px-2 rounded-md border border-line text-xs text-ink-soft hover:bg-paper">▶ Native recording <kbd>R</kbd></button>
+                  <button type="button" onClick={play} className="inline-flex items-center gap-1 h-7 px-2 rounded-md border border-line text-xs text-ink-soft hover:bg-paper">▶ Native recording <Key>R</Key></button>
                   <span>Recording by {q.audio.author ?? "a Tatoeba contributor"} (Tatoeba){q.audio.license ? ` · ${q.audio.license}` : ""}</span>
                 </>
               )}
@@ -91,7 +92,7 @@ export function VerbPairsDrill() {
             </Verdict>
           )}
           <NextBar answered={!!result} onNext={() => void load()} />
-          {!result && <p className="text-center text-[11px] text-ink-faint">Press <kbd>1</kbd> or <kbd>2</kbd> to answer{q.audio ? <>, <kbd>R</kbd> to play the recording</> : null}.</p>}
+          {!result && hasKeyboard() && <p className="text-center text-[11px] text-ink-faint">Press <kbd>1</kbd> or <kbd>2</kbd> to answer{q.audio ? <>, <kbd>R</kbd> to play the recording</> : null}.</p>}
         </div>
       )}
     </DrillFrame>

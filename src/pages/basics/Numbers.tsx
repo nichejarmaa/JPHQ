@@ -6,6 +6,7 @@ import { ErrorNote, Loading, cx } from "../../components/ui.tsx";
 import { CATEGORY_LABEL, NUMBER_CATEGORIES, type NumberCategory } from "../../../server/basics/numbers.ts";
 import type { numbersQuestion, answerNumbers, NumbersMode } from "../../../server/basics/numbers-drill.ts";
 import { Chips, DrillFrame, RomajiPreview, NextBar, Segmented, SyntheticNote, Verdict, useDrillKeys, useListParam, useParam, useSession, useTimer } from "./shared.tsx";
+import { hasKeyboard } from "../../components/Continue.tsx";
 
 type Question = ReturnType<typeof numbersQuestion>;
 type Result = ReturnType<typeof answerNumbers>;
@@ -92,7 +93,7 @@ export function NumbersDrill() {
             {q.hint && <div className="jp text-lg text-ink-soft">{q.hint}</div>}
             {q.counterUse && <div className="text-xs text-ink-faint mt-1">Counts {q.counterUse}</div>}
             <p className="mt-3 text-sm text-ink-soft">
-              {q.mode === "read" ? "How is this read? Type it in romaji or kana." : q.mode === "listen" ? <>Type the number you hear{clock ? " (e.g. 4:15)" : ""}. <kbd>R</kbd> replays.</> : `Type the number${clock ? " (e.g. 4:15)" : ""}.`}
+              {q.mode === "read" ? "How is this read? Type it in romaji or kana." : q.mode === "listen" ? <>Type the number you hear{clock ? " (e.g. 4:15)" : ""}.{hasKeyboard() && <> <kbd>R</kbd> replays.</>}</> : `Type the number${clock ? " (e.g. 4:15)" : ""}.`}
             </p>
           </div>
 

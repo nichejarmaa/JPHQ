@@ -6,6 +6,7 @@ import { playNative } from "../../components/NativeAudio.tsx";
 import { audioUrl } from "../../../server/audio.ts";
 import type { answerUnscramble, unscrambleQuestion } from "../../../server/basics/unscramble.ts";
 import { DrillFrame, NextBar, Segmented, Verdict, useDrillKeys, useParam, useSession, useTimer } from "./shared.tsx";
+import { Key } from "../../components/Continue.tsx";
 
 type Question = Awaited<ReturnType<typeof unscrambleQuestion>>;
 type Result = Awaited<ReturnType<typeof answerUnscramble>>;
@@ -88,7 +89,7 @@ export function UnscrambleDrill() {
               <p className="jp text-lg" lang="ja">{result.pieces.map((p, i) => <span key={i}><Furi p={p} on={furigana} />{i < result.pieces.length - 1 && <span className="text-ink-faint mx-0.5">·</span>}</span>)}{result.end}</p>
               {q.audio && (
                 <p className="flex flex-wrap items-center gap-2 text-[11px] text-ink-faint">
-                  <button type="button" onClick={play} className="inline-flex items-center gap-1 h-7 px-2 rounded-md border border-line text-xs text-ink-soft hover:bg-paper">▶ Native recording <kbd>R</kbd></button>
+                  <button type="button" onClick={play} className="inline-flex items-center gap-1 h-7 px-2 rounded-md border border-line text-xs text-ink-soft hover:bg-paper">▶ Native recording <Key>R</Key></button>
                   Recording by {q.audio.author ?? "a Tatoeba contributor"} (Tatoeba){q.audio.license ? ` · ${q.audio.license}` : ""}
                 </p>
               )}

@@ -6,6 +6,7 @@ import { toHiragana } from "wanakana";
 import { cx } from "../../components/ui.tsx";
 import { VoiceNote } from "../../components/VoiceNote.tsx";
 import { SaveDrill } from "../../components/SaveDrill.tsx";
+import { Key } from "../../components/Continue.tsx";
 
 export const MAX_COUNTED_MS = 90_000;
 
@@ -93,7 +94,7 @@ export function ChoiceGrid<T extends string>({ choices, render, onPick, picked, 
             correct === c ? "border-m-mature bg-m-mature/10" : picked === c ? "border-accent bg-accent-soft" : "border-line bg-panel hover:bg-paper",
             disabled && correct !== c && picked !== c && "opacity-60",
           )}>
-          <kbd className="absolute left-2 top-2">{i + 1}</kbd>
+          <Key className="absolute left-2 top-2">{i + 1}</Key>
           {render(c)}
         </button>
       ))}
@@ -115,11 +116,11 @@ export function NextBar({ answered, onSubmit, onNext, submitLabel = "Check", can
 }) {
   return answered ? (
     <button type="button" onClick={onNext} className="w-full h-12 rounded-md bg-accent text-white font-medium hover:brightness-110">
-      Next <kbd className="!text-white/70 !border-white/30 ml-2">Space</kbd>
+      Next <Key className="!text-white/70 !border-white/30 ml-2">Space</Key>
     </button>
   ) : onSubmit ? (
     <button type="button" onClick={onSubmit} disabled={!canSubmit} className="w-full h-12 rounded-md bg-ink text-paper font-medium disabled:opacity-40">
-      {submitLabel} <kbd className="!text-paper/70 !border-paper/30 ml-2">Enter</kbd>
+      {submitLabel} <Key className="!text-paper/70 !border-paper/30 ml-2">Enter</Key>
     </button>
   ) : null;
 }

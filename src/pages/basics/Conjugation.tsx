@@ -7,6 +7,7 @@ import { ErrorNote, Loading, cx } from "../../components/ui.tsx";
 import { FORMS, FORM_INFO, GROUP_LABEL, type Form, type Group } from "../../../server/basics/conjugate.ts";
 import type { conjugationQuestion, answerConjugation } from "../../../server/basics/conjugation.ts";
 import { ChoiceGrid, Chips, RomajiPreview, DrillFrame, NextBar, Segmented, SyntheticNote, Verdict, useDrillKeys, useListParam, useParam, useSession, useTimer } from "./shared.tsx";
+import { hasKeyboard } from "../../components/Continue.tsx";
 
 type Question = ReturnType<typeof conjugationQuestion> & { speak?: string; choices?: { form: Form; ja: string; en: string }[] };
 type Result = ReturnType<typeof answerConjugation>;
@@ -96,7 +97,7 @@ export function ConjugationDrill() {
               <div className="mt-4 flex flex-col items-center gap-2">
                 <button type="button" onClick={replay} aria-label="Play the conjugated form again (synthetic voice)"
                   className="size-16 rounded-full border border-line text-2xl text-ink-soft hover:bg-paper">▶</button>
-                <p className="text-sm text-ink-soft">Which form of this word did you hear? <kbd>R</kbd> replays.</p>
+                <p className="text-sm text-ink-soft">Which form of this word did you hear?{hasKeyboard() && <> <kbd>R</kbd> replays.</>}</p>
                 <SyntheticNote voice={voice} />
               </div>
             )}

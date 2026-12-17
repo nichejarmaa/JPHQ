@@ -1,10 +1,11 @@
 // Timed reading drill (not SRS): kana appear one after another, type the romaji. A right answer moves
-// on by itself; a wrong one shows the reading until Enter. Every answer goes to practice_log ('kana').
+// on by itself; a wrong one shows the reading until Enter, Continue or a tap on the card. Every answer goes to practice_log ('kana').
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { useSearchParams } from "react-router-dom";
 import { api, useApi } from "../../lib/api.ts";
 import { Button, Section, cx } from "../../components/ui.tsx";
 import { SaveDrill } from "../../components/SaveDrill.tsx";
+import { ContinueButton, TapToContinue, hasKeyboard } from "../../components/Continue.tsx";
 import { BASIC_ROWS, COMBO_ROWS, VOICED_ROWS, couldContinue, kanaOf, shuffle } from "../../components/kana/logic.ts";
 import type { KanaProgress } from "../../components/kana/KanaExamples.tsx";
 import { kanaAnswerOk, kanaInfo, type KanaGroup, type KanaScript } from "../../../shared/kana.ts";
@@ -71,7 +72,7 @@ export function SpeedDrill() {
     <div className="grid gap-4 md:grid-cols-[minmax(0,1fr)_280px]">
       <Section title="Speed drill">
         <div className="space-y-4">
-          <p className="text-sm text-ink-soft">Kana appear one after another: type the reading in romaji. A right answer moves on by itself; Enter submits. Not part of your review schedule.</p>
+          <p className="text-sm text-ink-soft">Kana appear one after another: type the reading in romaji. A right answer moves on by itself; {hasKeyboard() ? "Enter" : "Check"} submits. Not part of your review schedule.</p>
           <div className="flex rounded-md border border-line bg-paper p-0.5 w-fit">
             {(["hiragana", "katakana"] as const).map((s) => (
               <button key={s} onClick={() => setScript(s)} className={cx("px-3 h-8 rounded text-sm", script === s ? "bg-ink text-paper font-medium" : "text-ink-soft")}>
@@ -186,27 +187,32 @@ function Run({ queue, answers, onAnswer, onStop }: { queue: string[]; answers: A
         <button onClick={onStop} className="hover:text-ink">Stop</button>
       </div>
       <div className="h-1 rounded bg-line overflow-hidden"><div className="h-full bg-accent transition-all" style={{ width: `${(i / queue.length) * 100}%` }} /></div>
-      <div lang="ja" className={cx("jp text-8xl md:text-9xl leading-none py-4 transition-colors", flash && "text-m-mature", wrong && "text-accent")}>{kana}</div>
+      <TapToContinue active={!!wrong} onContinue={submit}>
+        <div lang="ja" className={cx("jp text-8xl md:text-9xl leading-none py-4 transition-colors", flash && "text-m-mature", wrong && "text-accent")}>{kana}</div>
+      </TapToContinue>
       <input
           ref={input}
           value={typed}
           onChange={(e) => change(e.target.value)}
           onKeyDown={(e) => { if (e.key === "Enter") { e.preventDefault(); submit(); } }}
-          readOnly={!!wrong}
+          enterKeyHint="next"
           autoComplete="off" autoCapitalize="off" autoCorrect="off" spellCheck={false}
           aria-label="Reading in romaji"
           placeholder="romaji"
           className={cx("w-full max-w-xs h-12 rounded-md border bg-panel text-center text-xl outline-none",
             wrong ? "border-accent" : flash ? "border-m-mature" : "border-line focus:border-ink-faint")}
       />
-      <div className="h-12">
+      {/* Kept editable after a miss: a read-only box closes the phone's keyboard, taking its Enter key with it. */}
+      <div className="space-y-3">
         {wrong && (
-          <p className="text-sm">
-            <span className="text-accent">{wrong.typed ? `“${wrong.typed}” — ` : ""}it's </span>
-            <span className="text-xl font-semibold">{kanaInfo(kana)?.romaji}</span>
-            <span className="block text-xs text-ink-faint">Enter to continue</span>
-          </p>
+          <TapToContinue active onContinue={submit}>
+            <p className="text-sm">
+              <span className="text-accent">{wrong.typed ? `“${wrong.typed}” — ` : ""}it's </span>
+              <span className="text-xl font-semibold">{kanaInfo(kana)?.romaji}</span>
+            </p>
+          </TapToContinue>
         )}
+        {wrong ? <ContinueButton onClick={submit} /> : <ContinueButton quiet label="Check" disabled={!typed.trim() || flash} onClick={submit} />}
       </div>
     </div>
   );

@@ -7,6 +7,7 @@ import { api } from "../../lib/api.ts";
 import { ErrorNote, Loading, cx } from "../../components/ui.tsx";
 import type { answerLookalike, lookalikeQuestion, Parts } from "../../../server/basics/lookalike.ts";
 import { ChoiceGrid, DrillFrame, NextBar, Segmented, Verdict, useDrillKeys, useParam, useSession, useTimer } from "./shared.tsx";
+import { hasKeyboard } from "../../components/Continue.tsx";
 
 type Question = ReturnType<typeof lookalikeQuestion>;
 type Result = ReturnType<typeof answerLookalike>;
@@ -105,7 +106,7 @@ export function LookalikeDrill() {
             </Verdict>
           )}
           <NextBar answered={!!result} onNext={() => void load()} />
-          {!result && <p className="text-center text-[11px] text-ink-faint">Press <kbd>1</kbd>–<kbd>{options.length}</kbd> to answer.</p>}
+          {!result && hasKeyboard() && <p className="text-center text-[11px] text-ink-faint">Press <kbd>1</kbd>–<kbd>{options.length}</kbd> to answer.</p>}
         </div>
       )}
     </DrillFrame>

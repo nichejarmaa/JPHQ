@@ -14,6 +14,7 @@ import { PlayButton } from "../Pitch.tsx";
 import { VoiceNote } from "../VoiceNote.tsx";
 import { KanaExamples } from "./KanaExamples.tsx";
 import { listeningOptions, looksAlike } from "./logic.ts";
+import { Key, hasKeyboard } from "../Continue.tsx";
 
 const MAX_COUNTED_MS = 90_000;
 
@@ -89,7 +90,7 @@ export function KanaReviewCard({ card, practice, onGrade, onCantListen }: { card
           {listening ? (
             <div className="flex flex-col items-center gap-3">
               <PlayButton big text={kana} />
-              <p className="text-sm text-ink-faint">Which {info.script} did you hear? <kbd>1</kbd>–<kbd>4</kbd> · <kbd>R</kbd> replays</p>
+              <p className="text-sm text-ink-faint">Which {info.script} did you hear?{hasKeyboard() && <> <kbd>1</kbd>–<kbd>4</kbd> · <kbd>R</kbd> replays</>}</p>
               <VoiceNote />
               {!voice && <p className="text-sm text-accent text-center">No Japanese voice is installed on this device. Add one in your system's speech settings; you can still reveal the answer.</p>}
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 w-full max-w-md mt-2">
@@ -107,7 +108,7 @@ export function KanaReviewCard({ card, practice, onGrade, onCantListen }: { card
                     )}
                   >
                     <span lang="ja">{o}</span>
-                    <kbd className="absolute left-1.5 top-1.5">{i + 1}</kbd>
+                    <Key className="absolute left-1.5 top-1.5">{i + 1}</Key>
                     {revealed && <span className="absolute right-1.5 bottom-1 text-[11px] text-ink-faint font-sans">{kanaInfo(o)?.romaji}</span>}
                   </button>
                 ))}
@@ -169,7 +170,7 @@ export function KanaReviewCard({ card, practice, onGrade, onCantListen }: { card
             <div className="flex gap-2">
               {listening && onCantListen && <Button className="h-12 shrink-0" onClick={onCantListen} title="Set listening cards aside for an hour; they stay due">Can't listen now</Button>}
               <Button variant="primary" className="flex-1 h-12 text-base" onClick={reveal}>
-                {listening ? "Don't know — show" : "Check"} <kbd className="!text-white/70 !border-white/30 ml-2">{listening ? "Space" : "Enter"}</kbd>
+                {listening ? "Don't know — show" : "Check"} <Key className="!text-white/70 !border-white/30 ml-2">{listening ? "Space" : "Enter"}</Key>
               </Button>
             </div>
           ) : (
@@ -185,7 +186,7 @@ export function KanaReviewCard({ card, practice, onGrade, onCantListen }: { card
                 >
                   {r.label}
                   <span className="text-[11px] font-normal opacity-70">
-                    {card.intervals?.[r.value] != null && !practice ? interval(card.intervals[r.value]) : <kbd>{r.key}</kbd>}
+                    {card.intervals?.[r.value] != null && !practice ? interval(card.intervals[r.value]) : <Key>{r.key}</Key>}
                   </span>
                 </button>
               ))}

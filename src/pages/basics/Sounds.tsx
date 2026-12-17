@@ -8,6 +8,7 @@ import { ErrorNote, Loading } from "../../components/ui.tsx";
 import { WordAudioCredit, speakWord } from "../../components/NativeAudio.tsx";
 import type { answerSound, soundQuestion, SoundKind } from "../../../server/basics/sounds.ts";
 import { ChoiceGrid, Chips, DrillFrame, NextBar, SyntheticNote, Verdict, useDrillKeys, useListParam, useSession, useTimer } from "./shared.tsx";
+import { Key, hasKeyboard } from "../../components/Continue.tsx";
 
 type Question = ReturnType<typeof soundQuestion>;
 type Result = ReturnType<typeof answerSound>;
@@ -62,7 +63,7 @@ export function SoundsDrill() {
           <div className="rounded-lg border border-line bg-panel px-4 py-6 text-center space-y-3">
             <p className="text-sm text-ink-soft">Which word did you hear? They differ only by {SHORT[q.kind]}.</p>
             <button type="button" onClick={() => play()} className="inline-flex items-center gap-2 h-12 px-5 rounded-full border border-line text-base hover:bg-paper">
-              ▶ Play again <kbd>R</kbd>
+              ▶ Play again <Key>R</Key>
             </button>
             {q.audio ? <WordAudioCredit audio={q.audio} className="justify-center" /> : <SyntheticNote voice={voice} />}
           </div>
@@ -83,7 +84,7 @@ export function SoundsDrill() {
             </Verdict>
           )}
           <NextBar answered={!!result} onNext={() => void load()} />
-          {!result && <p className="text-center text-[11px] text-ink-faint">Press <kbd>1</kbd> or <kbd>2</kbd> to answer, <kbd>R</kbd> to hear it again.</p>}
+          {!result && hasKeyboard() && <p className="text-center text-[11px] text-ink-faint">Press <kbd>1</kbd> or <kbd>2</kbd> to answer, <kbd>R</kbd> to hear it again.</p>}
         </div>
       )}
     </DrillFrame>

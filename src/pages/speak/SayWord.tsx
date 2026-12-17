@@ -12,6 +12,7 @@ import { HearingNote, MicButton } from "../../components/Voice.tsx";
 import { WordVoice, speakWord } from "../../components/NativeAudio.tsx";
 import { Pitch } from "../../components/Pitch.tsx";
 import { SpeakTabs } from "./shared.tsx";
+import { hasKeyboard } from "../../components/Continue.tsx";
 
 type Result = SpokenCheck & { correct: boolean; reading: string };
 
@@ -102,7 +103,7 @@ export function SayWord() {
           {!answered && hear.state === "idle" && <Button variant="ghost" onClick={() => setShown(true)}>Show the answer</Button>}
         </div>
         <div className="mt-2 text-center"><HearingNote hear={hear} /></div>
-        {!answered && <p className="mt-2 text-center text-xs text-ink-faint"><kbd>Space</kbd> speak / done</p>}
+        {!answered && hasKeyboard() && <p className="mt-2 text-center text-xs text-ink-faint"><kbd>Space</kbd> speak / done</p>}
       </Section>
 
       {err && <ErrorNote error={err} />}
@@ -136,7 +137,7 @@ export function SayWord() {
             <Button variant="primary" onClick={next}>Next</Button>
             {result && !result.correct && <Button onClick={again}>Try again</Button>}
           </div>
-          <p className="mt-2 text-xs text-ink-faint"><kbd>Enter</kbd> next · <kbd>R</kbd> hear it</p>
+          {hasKeyboard() && <p className="mt-2 text-xs text-ink-faint"><kbd>Enter</kbd> next · <kbd>R</kbd> hear it</p>}
           {result && hear.hearer && (
             <p className="mt-3 text-[11px] text-ink-faint">
               {hear.hearer.label}. Checked by reading, so a word that sounds the same counts (橋 for 箸), and pitch accent isn't judged here; the Pitch accent tab does that.

@@ -9,6 +9,7 @@ import type { SavedDrill } from "../../server/savedDrills.ts";
 import { Button, ErrorNote, Page, Section, cx } from "../components/ui.tsx";
 import { wordAnswerOk, wordRomaji } from "../components/kana/logic.ts";
 import { RomajiPreview } from "./basics/shared.tsx";
+import { ContinueButton, TapToContinue } from "../components/Continue.tsx";
 import type { FlashItem, FlashType } from "../../server/flash.ts";
 
 interface Settings {
@@ -191,7 +192,7 @@ function Setup({ s, update, start, empty, save }: { s: Settings; update: (p: Par
           <li>Longer strings stay up a little longer (+35% per extra character).</li>
           <li>Kanji take any of their readings (on'yomi or kun'yomi). Words take their dictionary readings.</li>
           <li>Pool “N5”–“N1” uses the Waller JLPT word lists; kanji are the jōyō kanji used in that level's common words. “What I've studied” uses words and kanji you've reviewed at least once.</li>
-          <li>Keys: Enter checks, Enter again moves on.</li>
+          <li>Keys: Enter checks, Enter again moves on. On a phone: Check, then Continue or tap the card.</li>
         </ul>
       </Section>
     </div>
@@ -246,7 +247,8 @@ function Run({ items, answers, settings, fellBack, onAnswer, onStop }: {
       {i === 0 && fellBack.length > 0 && (
         <p className="text-xs text-ink-faint">Not enough studied {fellBack.map((t) => TYPE_LABEL[t].toLowerCase()).join(" or ")} yet: filled in from N{settings.level}.</p>
       )}
-      <div className="h-40 flex flex-col items-center justify-center rounded-lg border border-line bg-panel" aria-live="polite">
+      <TapToContinue active={!!result && !result.correct} onContinue={submit} className="h-40 flex flex-col items-center justify-center rounded-lg border border-line bg-panel">
+      <div aria-live="polite" className="contents">
         {phase === "ready" && <span className="text-3xl text-ink-faint">+</span>}
         {phase === "flash" && <span lang="ja" className={cx("jp leading-none", big)}>{item.text}</span>}
         {phase === "hidden" && !result && <span className="text-sm text-ink-faint">{TYPE_LABEL[item.type].replace(/s$/, "").toLowerCase()} · {[...item.text].length} character{[...item.text].length > 1 ? "s" : ""}</span>}
@@ -257,10 +259,11 @@ function Run({ items, answers, settings, fellBack, onAnswer, onStop }: {
           </>
         )}
       </div>
+      </TapToContinue>
       <div>
         <input ref={input} lang="ja" value={typed} onChange={(e) => !result && setTyped(e.target.value)}
           onKeyDown={(e) => { if (e.key === "Enter" && !e.nativeEvent.isComposing) { e.preventDefault(); submit(); } }}
-          readOnly={!!result} autoComplete="off" autoCapitalize="off" autoCorrect="off" spellCheck={false}
+          enterKeyHint="next" autoComplete="off" autoCapitalize="off" autoCorrect="off" spellCheck={false}
           aria-label="What it reads" placeholder="romaji or kana"
           className={cx("jp w-full max-w-xs h-12 rounded-md border bg-panel text-center text-xl outline-none",
             result ? (result.correct ? "border-m-mature" : "border-accent") : "border-line focus:border-ink-faint")} />
@@ -273,11 +276,13 @@ function Run({ items, answers, settings, fellBack, onAnswer, onStop }: {
             <span className="font-semibold">{item.readings[0]}</span>
             {item.type === "kana" && <span className="text-ink-faint"> ({wordRomaji(item.text)})</span>}
             {item.gloss && <span className="block text-ink-soft">{item.gloss}</span>}
-            <span className="block text-xs text-ink-faint mt-1">Enter to continue</span>
           </p>
         )}
         {result?.correct && item.gloss && <p className="text-ink-soft">{item.gloss}</p>}
       </div>
+      {result && !result.correct
+        ? <ContinueButton onClick={submit} />
+        : !result && <ContinueButton quiet label="Check" disabled={phase === "ready" || !typed.trim()} onClick={submit} />}
     </div>
   );
 }

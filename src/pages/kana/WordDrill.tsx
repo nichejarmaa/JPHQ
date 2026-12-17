@@ -12,6 +12,7 @@ import { SaveDrill } from "../../components/SaveDrill.tsx";
 import { NativeAudio, WordVoice, credit, playNative } from "../../components/NativeAudio.tsx";
 import { wordAnswerOk, wordRomaji } from "../../components/kana/logic.ts";
 import type { KanaWord } from "../../components/kana/KanaExamples.tsx";
+import { ContinueButton, Key, hasKeyboard } from "../../components/Continue.tsx";
 
 interface Result { id: number; text: string; typed: string; correct: boolean; ms: number }
 
@@ -123,6 +124,7 @@ function WordCard({ word, pos, total, onNext }: { word: KanaWord; pos: number; t
       <input
         ref={input}
         disabled={!!result}
+        enterKeyHint="go"
         autoComplete="off" autoCapitalize="off" autoCorrect="off" spellCheck={false}
         aria-label="Reading in romaji"
         placeholder="type the reading in romaji"
@@ -136,6 +138,8 @@ function WordCard({ word, pos, total, onNext }: { word: KanaWord; pos: number; t
           </p>
           <p className="text-2xl font-semibold">{expected}</p>
           <p className="text-lg">{word.gloss}</p>
+          {/* Straight under the answer, so it's on screen on a phone without scrolling. */}
+          <ContinueButton label="Next" onClick={check} />
           <div className="flex flex-wrap items-center justify-center gap-2">
             <WordVoice text={word.text} audio={word.audio} />
             <Link to={`/word/${word.id}`} target="_blank" className="text-xs text-ink-faint hover:text-ink">Word page ↗</Link>
@@ -151,12 +155,11 @@ function WordCard({ word, pos, total, onNext }: { word: KanaWord; pos: number; t
             </div>
           )}
           {!s && !word.audio && <p className="text-[11px] text-ink-faint">No native recording with this word yet; the play button uses a synthetic voice<VoiceCredit className="ml-1" />.</p>}
-          <Button variant="primary" className="h-10 px-6" onClick={check}>Next <kbd className="!text-white/70 !border-white/30 ml-1">Enter</kbd></Button>
         </div>
       ) : (
         <div className="space-y-2">
-          <Button variant="primary" className="h-10 px-6" onClick={check}>Check <kbd className="!text-white/70 !border-white/30 ml-1">Enter</kbd></Button>
-          <p className="text-xs text-ink-faint">Long vowels: koohii, kōhī or ko-hi- all work. Empty + Enter shows the answer.</p>
+          <Button variant="primary" className="h-10 px-6" onClick={check}>Check <Key className="!text-white/70 !border-white/30 ml-1">Enter</Key></Button>
+          <p className="text-xs text-ink-faint">Long vowels: koohii, kōhī or ko-hi- all work. Empty + {hasKeyboard() ? "Enter" : "Check"} shows the answer.</p>
         </div>
       )}
     </div>

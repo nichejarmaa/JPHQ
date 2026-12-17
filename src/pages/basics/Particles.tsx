@@ -8,6 +8,7 @@ import type { particleQuestion, answerParticle } from "../../../server/basics/pa
 import { playNative } from "../../components/NativeAudio.tsx";
 import { audioUrl } from "../../../server/audio.ts";
 import { ChoiceGrid, Chips, DrillFrame, NextBar, Segmented, Verdict, useDrillKeys, useListParam, useParam, useSession, useTimer } from "./shared.tsx";
+import { Key, hasKeyboard } from "../../components/Continue.tsx";
 
 type Question = Awaited<ReturnType<typeof particleQuestion>>;
 type Result = Awaited<ReturnType<typeof answerParticle>>;
@@ -85,7 +86,7 @@ export function ParticleDrill() {
               {q.audio && (
                 <>
                   <button type="button" onClick={play} className="inline-flex items-center gap-1 h-7 px-2 rounded-md border border-line text-xs text-ink-soft hover:bg-paper">
-                    ▶ Native recording <kbd>R</kbd>
+                    ▶ Native recording <Key>R</Key>
                   </button>
                   <span>Recording by {q.audio.author ?? "a Tatoeba contributor"} (Tatoeba){q.audio.license ? ` · ${q.audio.license}` : ""}</span>
                 </>
@@ -118,7 +119,7 @@ export function ParticleDrill() {
             </Verdict>
           )}
           <NextBar answered={!!result} onNext={() => void load()} />
-          {!result && <p className="text-center text-[11px] text-ink-faint">Press <kbd>1</kbd>–<kbd>4</kbd> to answer{q.audio ? <>, <kbd>R</kbd> to play the recording</> : null}.</p>}
+          {!result && hasKeyboard() && <p className="text-center text-[11px] text-ink-faint">Press <kbd>1</kbd>–<kbd>4</kbd> to answer{q.audio ? <>, <kbd>R</kbd> to play the recording</> : null}.</p>}
         </div>
       )}
     </DrillFrame>
