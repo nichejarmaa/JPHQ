@@ -9,7 +9,8 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { Link, Route, Routes, useSearchParams } from "react-router-dom";
 import { api } from "../lib/api.ts";
 import { clipAvailable, clipBytes } from "../lib/clip.ts";
-import { decodeContour as decode, shapeMatch, type Contour } from "../lib/pitch.ts";
+import { decodeContour as decode, hasVoice, shapeMatch, type Contour } from "../lib/pitch.ts";
+import { openMic, silentMessage } from "../lib/mic.ts";
 import { PitchChart, Swatch as Sw, tempo } from "../components/PitchChart.tsx";
 import { SpeakTabs } from "./speak/shared.tsx";
 import { SayWord } from "./speak/SayWord.tsx";
@@ -115,15 +116,8 @@ function Attempt({ s, n, of, next }: { s: Sentence; n: number; of: number; next:
 
   const start = async () => {
     setMicError(null);
-    let stream: MediaStream;
-    try {
-      stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true } });
-    } catch (e) {
-      setMicError((e as Error).name === "NotAllowedError"
-        ? "Microphone access was refused. Allow it for Japanese HQ (system or app settings) and try again."
-        : `No microphone: ${(e as Error).message}`);
-      return;
-    }
+    let stream: MediaStream, mic: string;
+    try { ({ stream, label: mic } = await openMic(() => rec.current?.stop())); } catch (e) { setMicError((e as Error).message); return; }
     const r = new MediaRecorder(stream);
     const chunks: Blob[] = [];
     const began = performance.now();
@@ -134,6 +128,7 @@ function Attempt({ s, n, of, next }: { s: Sentence; n: number; of: number; next:
       const blob = new Blob(chunks, { type: r.mimeType });
       try {
         const c = await decode(await blob.arrayBuffer());
+        if (!hasVoice(c)) { setMicError(silentMessage(mic)); return; }
         setTake({ url: URL.createObjectURL(blob), contour: c, ms: performance.now() - began });
       } catch (e) { setMicError(`Couldn't read the recording: ${(e as Error).message}`); }
     };

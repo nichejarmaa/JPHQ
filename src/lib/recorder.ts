@@ -1,6 +1,7 @@
 // Record yourself from the microphone and play it back. The recording stays in memory on this
 // device and is dropped when the component goes away; nothing is uploaded or saved.
 import { useEffect, useRef, useState } from "react";
+import { openMic } from "./mic.ts";
 
 export const micAvailable = () => typeof navigator !== "undefined" && !!navigator.mediaDevices?.getUserMedia && typeof MediaRecorder !== "undefined";
 
@@ -16,14 +17,7 @@ export function useRecorder(limitMs = 30_000) {
   const start = async () => {
     setError(null);
     let stream: MediaStream;
-    try {
-      stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true } });
-    } catch (e) {
-      setError((e as Error).name === "NotAllowedError"
-        ? "Microphone access was refused. Allow it for Japanese HQ (system or app settings) and try again."
-        : `No microphone: ${(e as Error).message}`);
-      return;
-    }
+    try { ({ stream } = await openMic(() => rec.current?.stop())); } catch (e) { setError((e as Error).message); return; }
     const r = new MediaRecorder(stream);
     const chunks: Blob[] = [];
     r.ondataavailable = (e) => chunks.push(e.data);

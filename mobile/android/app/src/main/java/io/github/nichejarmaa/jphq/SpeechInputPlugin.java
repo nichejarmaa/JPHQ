@@ -167,6 +167,8 @@ public class SpeechInputPlugin extends Plugin {
             case SpeechRecognizer.ERROR_LANGUAGE_NOT_SUPPORTED:
             case SpeechRecognizer.ERROR_LANGUAGE_UNAVAILABLE:
                 return "This phone's speech service doesn't have Japanese. Add Japanese in its settings (Google voice typing → languages).";
+            case SpeechRecognizer.ERROR_AUDIO:
+                return "Couldn't record from the microphone. Another app may be using it; close it and try again.";
             case SpeechRecognizer.ERROR_RECOGNIZER_BUSY:
                 return "The speech service is busy. Try again in a moment.";
             default:

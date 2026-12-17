@@ -93,7 +93,7 @@ const GODAN: Record<string, [string, string, string, string, string, string]> = 
   む: ["ま", "み", "め", "も", "んで", "んだ"],
   る: ["ら", "り", "れ", "ろ", "って", "った"],
 };
-const GODAN_END: Partial<Record<ConjClass, string>> = {
+export const GODAN_END: Partial<Record<ConjClass, string>> = {
   v5u: "う", "v5u-s": "う", v5k: "く", "v5k-s": "く", v5g: "ぐ", v5s: "す", v5t: "つ", v5n: "ぬ", v5b: "ぶ", v5m: "む",
   v5r: "る", "v5r-i": "る", v5aru: "る",
 };

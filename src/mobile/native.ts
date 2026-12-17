@@ -7,6 +7,7 @@ import { Filesystem, Directory, Encoding } from "@capacitor/filesystem";
 import { Share } from "@capacitor/share";
 import { pickVoice, setNativeDialogue, setNativeSpeech } from "../lib/speech.ts";
 import { setNativeHearer } from "../lib/hear.ts";
+import { releaseMic, setRecogniserStop } from "../lib/mic.ts";
 import { native } from "./releases.ts";
 
 export function setupNative() {
@@ -59,16 +60,24 @@ export function setupNative() {
     },
     stop: () => void JapaneseSpeech.stop().catch(() => {}),
   });
-  // Speech input: Android's own speech recogniser (SpeechInputPlugin.java).
+  // Speech input: Android's own speech recogniser (SpeechInputPlugin.java). It and a recording
+  // (shadowing, the pitch drill, conversation cards) can't both have the microphone: starting one
+  // stops the other.
+  let listening = false, forRecording = false;
+  setRecogniserStop(() => { if (listening) { forRecording = true; void SpeechInput.cancel(); } });
   setNativeHearer({
     engine: "android",
     label: "Heard by your phone's speech recognition",
     status: () => SpeechInput.available().then((r) => (r.available ? "ready" : "unavailable"), () => "unavailable"),
     listen: (o) => {
+      releaseMic();
+      listening = true; forRecording = false;
       const sub = SpeechInput.addListener("partial", (e) => o.onPartial?.(e.text));
       const done = SpeechInput.listen({ lang: "ja-JP" })
-        .then((r) => ({ texts: r.texts }))
-        .finally(() => void sub.then((h) => h.remove()));
+        .then((r) => ({ texts: r.texts }), (e) => {
+          throw forRecording ? new Error("Stopped listening: a recording started, and they can't share the microphone.") : e;
+        })
+        .finally(() => { listening = false; void sub.then((h) => h.remove()); });
       return { done, stop: () => void SpeechInput.stop(), cancel: () => void SpeechInput.cancel() };
     },
   });

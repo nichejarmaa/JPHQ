@@ -3,6 +3,7 @@
 // (WebGPU) or, without one, the processor. Downloaded once, when you ask (Settings → Speech input),
 // and kept in the app's cache; after that it works offline and nothing you say leaves the device.
 import type { Hearer, Heard, HearStatus, Listening } from "./hear.ts";
+import { openMic, silentMessage } from "./mic.ts";
 
 export const WHISPER = {
   model: "onnx-community/whisper-small",
@@ -94,17 +95,11 @@ export function transcribe(audio: Float32Array): Promise<string> {
 }
 
 // Records until you stop, or until about 1.5 s of quiet after you've spoken (max 20 s).
-function record(): { done: Promise<{ blob: Blob; spoke: boolean }>; stop(): void; cancel(): void } {
+// mic: the microphone it came from (Settings → Speech input), for messages.
+function record(): { done: Promise<{ blob: Blob; spoke: boolean; mic: string }>; stop(): void; cancel(): void } {
   let stopNow = () => {}, cancelled = false;
   const done = (async () => {
-    let stream: MediaStream;
-    try {
-      stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true } });
-    } catch (e) {
-      throw new Error((e as Error).name === "NotAllowedError"
-        ? "Microphone access was refused. Allow it for Japanese HQ (system or app settings) and try again."
-        : `No microphone: ${(e as Error).message}`);
-    }
+    const { stream, label: mic } = await openMic();
     const ctx = new AudioContext();
     const analyser = ctx.createAnalyser();
     analyser.fftSize = 1024;
@@ -135,7 +130,7 @@ function record(): { done: Promise<{ blob: Blob; spoke: boolean }>; stop(): void
     stopNow = () => { if (r.state === "recording") r.stop(); };
     r.start();
     if (cancelled) stopNow();
-    return { blob: await finished, spoke };
+    return { blob: await finished, spoke, mic };
   })();
   return { done, stop: () => stopNow(), cancel: () => { cancelled = true; stopNow(); } };
 }
@@ -159,10 +154,10 @@ export function whisperHearer(): Hearer {
       const rec = record();
       const done = (async (): Promise<Heard> => {
         const model = loadWhisper(); // warms up while you speak
-        const { blob, spoke } = await rec.done;
+        const { blob, spoke, mic } = await rec.done;
         if (cancelled) throw new Error("Cancelled");
         // Whisper invents words for silence ("ご視聴ありがとうございました"): don't ask it.
-        if (!spoke) throw new Error("Didn't hear anything. Check the microphone and speak a little louder.");
+        if (!spoke) throw new Error(silentMessage(mic));
         o.onWorking?.();
         await model;
         const text = (await transcribe(await to16k(blob))).trim();

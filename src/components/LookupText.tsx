@@ -3,6 +3,7 @@
 // click a word (or use the arrow keys and Enter) for a popover with meaning, reading, pitch and
 // actions. Used by the Reader and the Lookup inbox.
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { Tags } from "./WordType.tsx";
 import { Link } from "react-router-dom";
 import { api } from "../lib/api.ts";
 import type { WordDetail } from "../lib/types.ts";
@@ -315,7 +316,7 @@ function Meanings({ w, profile, hideEnglish }: { w: WordDetail; profile: Diction
         <li key={i} className="flex gap-2 text-sm">
           <span className="text-ink-faint tabular-nums w-3 shrink-0">{i + 1}</span>
           <div>
-            {s.partOfSpeech.length > 0 && <span className="text-[10.5px] text-ink-faint mr-1.5">{s.partOfSpeech.slice(0, 2).join(" · ")}</span>}
+            {s.partOfSpeech.length > 0 && <Tags className="text-[10.5px] text-ink-faint mr-1.5" tags={s.partOfSpeech.slice(0, 2)} />}
             {s.gloss.map((g) => g.text).join("; ")}
           </div>
         </li>

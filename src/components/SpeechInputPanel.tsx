@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import { useHear } from "../lib/hear.ts";
 import { Button, Section } from "./ui.tsx";
 import { HearingNote, HeardResult, MicButton } from "./Voice.tsx";
+import { MicPicker } from "./MicPicker.tsx";
 
 type W = typeof import("../lib/whisper.ts");
 
@@ -32,7 +33,7 @@ export function SpeechInputPanel() {
   };
 
   return (
-    <div id="speech">
+    <div>
       <Section id="speech" title="Speech input">
         <div className="space-y-3 text-sm">
           {hear.hearer?.engine === "android" && (
@@ -71,6 +72,11 @@ export function SpeechInputPanel() {
           )}
           {hear.status === "unavailable" && <p className="text-ink-soft">Speech input isn't available here: this device or browser has no microphone access.</p>}
           {err && <p className="text-sm text-accent">{err}</p>}
+
+          {/* The microphone for every recording on the PC (Whisper, speaking drills, conversation cards). */}
+          {import.meta.env.VITE_TARGET !== "mobile" && hear.status && hear.status !== "unavailable" && (
+            <div className="rounded-md border border-line p-3"><MicPicker /></div>
+          )}
 
           {hear.status === "ready" && (
             <div className="space-y-2 rounded-md border border-line p-3">

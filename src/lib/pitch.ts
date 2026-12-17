@@ -128,6 +128,9 @@ export function shapeMatch(a: Contour, b: Contour): number | null {
   return Math.round(100 * Math.max(0, Math.min(1, 1 - (gap - 0.3) / 2.5)));
 }
 
+// Any voice in it at all? Under a tenth of a second of voiced sound counts as silence (wrong mic).
+export const hasVoice = (c: Contour) => c.frames.filter((f) => f.st !== null).length >= 10;
+
 // A recording's contour (browser: decodes with Web Audio).
 export async function decodeContour(buf: ArrayBuffer): Promise<Contour> {
   const ctx = new AudioContext();

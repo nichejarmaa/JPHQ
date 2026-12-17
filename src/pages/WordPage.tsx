@@ -7,6 +7,8 @@ import { StudyControls } from "../components/StudyControls.tsx";
 import { Pitch, PlayButton, formatKanjiReading, readingInWord } from "../components/Pitch.tsx";
 import { NativeAudio, WordVoice } from "../components/NativeAudio.tsx";
 import type { Dimension } from "../../shared/model.ts";
+import { tagLabel, wordType } from "../lib/wordType.ts";
+import { LookalikeNote, MainForms, Tags } from "../components/WordType.tsx";
 
 export function WordPage() {
   const { id = "" } = useParams();
@@ -21,6 +23,7 @@ export function WordPage() {
   const { word } = w;
   const unavailable: Dimension[] = word.kanji.length ? [] : ["vocab_reading"];
   const examples = word.sense.flatMap((s) => s.examples ?? []);
+  const type = wordType(w.headword, word.kana[0]?.text ?? w.headword, word.sense[0]?.partOfSpeech ?? []);
 
   return (
     <Page title={<span className="text-ink-soft font-normal text-base">Word</span>}>
@@ -46,9 +49,11 @@ export function WordPage() {
             {w.usuallyKana ? (
               <p className="jp mt-2 text-sm text-ink-soft">Usually written in kana. Kanji spelling (rare): {word.kanji.map((k) => k.text).join("、")}</p>
             ) : word.kanji.filter((k) => k.text !== w.headword).length > 0 && (
-              <p className="jp mt-2 text-sm text-ink-soft">Other spellings: {word.kanji.filter((k) => k.text !== w.headword).map((k) => k.text + (k.tags.length ? ` (${k.tags.join(", ")})` : "")).join("、")}</p>
+              <p className="jp mt-2 text-sm text-ink-soft">Other spellings: {word.kanji.filter((k) => k.text !== w.headword).map((k) => k.text + (k.tags.length ? ` (${k.tags.map(tagLabel).join(", ")})` : "")).join("、")}</p>
             )}
+            {type && <LookalikeNote type={type} headword={w.headword} />}
             <Definitions w={w} profile={profile} />
+            {type && <MainForms type={type} />}
           </div>
 
           {w.kanji.length > 0 && (
@@ -158,7 +163,7 @@ function Definitions({ w, profile }: { w: WordDetail; profile: Profile }) {
         <li key={i} className="flex gap-3">
           <span className="text-ink-faint tabular-nums text-sm w-4 shrink-0">{i + 1}</span>
           <div>
-            <div className="text-[11px] text-ink-faint">{[...s.partOfSpeech, ...s.misc, ...s.field, ...s.dialect].join(" · ")}</div>
+            <Tags className="block text-[11px] text-ink-faint" tags={[...s.partOfSpeech, ...s.misc, ...s.field, ...s.dialect]} />
             <div>{s.gloss.map((g) => g.text).join("; ")}</div>
             {s.info.length > 0 && <div className="text-xs text-ink-soft">{s.info.join("; ")}</div>}
           </div>

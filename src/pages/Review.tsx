@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { Tags } from "../components/WordType.tsx";
 import { Link, useSearchParams } from "react-router-dom";
 import { toHiragana, toKatakana } from "wanakana";
 import { api, sendReview, undoAnswer } from "../lib/api.ts";
@@ -570,7 +571,7 @@ function RecallPrompt({ card, note }: { card: ReviewCard; note?: string }) {
   return (
     <div className="text-center space-y-2">
       <p className="text-2xl">{w.word.sense[0]?.gloss.map((g) => g.text).join(", ")}</p>
-      <p className="text-sm text-ink-faint">{w.word.sense[0]?.partOfSpeech.join(", ")}</p>
+      <Tags className="block text-sm text-ink-faint" sep=", " tags={w.word.sense[0]?.partOfSpeech ?? []} />
       {note && <p className="text-xs text-ink-faint">{note}</p>}
     </div>
   );
@@ -677,7 +678,7 @@ function Answer({ card, cloze }: { card: ReviewCard; cloze: ClozeExample }) {
           <ol className="space-y-1.5 text-[15px]">
             {w.word.sense.slice(0, 5).map((s, i) => (
               <li key={i}>
-                <span className="text-ink-faint text-xs mr-2">{s.partOfSpeech.join(", ")}</span>
+                <Tags className="text-ink-faint text-xs mr-2" sep=", " tags={s.partOfSpeech} />
                 {s.gloss.map((gl) => gl.text).join("; ")}
               </li>
             ))}
