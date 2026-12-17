@@ -22,6 +22,9 @@ function practiseLink(drill: Drill, keys: string[]) {
   if (drill === "lookalike") return `/basics/lookalike?k=${encodeURIComponent(keys.join(","))}`;
   if (drill === "unscramble") return "/basics/unscramble";
   if (drill === "writing") return "/writing";
+  if (drill === "sayword") return "/speak/words";
+  if (drill === "shadow") return "/speak/shadow";
+  if (drill === "pitch") return "/speak/pitch";
   if (drill === "keigo") return `/basics/keigo?kinds=${[...new Set(keys.map((k) => k.split(":")[1]))].join(",")}`;
   const listen = keys.filter((k) => k.startsWith("listen:"));
   if (listen.length === keys.length) return `/basics/conjugation?mode=listen&forms=${listen.map((k) => k.slice(7)).join(",")}`;
@@ -55,7 +58,7 @@ function Weakest({ drill, weakest }: { drill: Drill; weakest: KeyStat[] }) {
       {weakest.map((w, i) => (
         <span key={w.key}>
           {i > 0 && <span className="text-ink-faint"> · </span>}
-          <span className={cx(["particle", "lookalike", "writing", "verbpair", "loanword"].includes(drill) && "jp")}>{w.label}</span> <span className="tabular-nums text-accent">{pct(w.accuracy)}</span>
+          <span className={cx(["particle", "lookalike", "writing", "verbpair", "loanword", "sayword", "shadow", "pitch"].includes(drill) && "jp")}>{w.label}</span> <span className="tabular-nums text-accent">{pct(w.accuracy)}</span>
         </span>
       ))}
     </div>
@@ -141,6 +144,16 @@ export function BasicsHub() {
         <DrillCard to="/writing" title="Writing" jp="書く" drill="writing" stat={d?.writing}>
           Write kana and your kanji stroke by stroke with your finger or mouse; each stroke's order and direction is checked.
           Trace, write with hints, or from memory.
+        </DrillCard>
+        <DrillCard to="/speak/words" title="Say the word" jp="発音" drill="sayword" stat={d?.sayword}>
+          A word you study in Japanese or English; say it out loud and speech recognition checks it by reading. Weak and due words first.
+        </DrillCard>
+        <DrillCard to="/speak/shadow" title="Shadowing" jp="シャドーイング" drill="shadow" stat={d?.shadow}>
+          Listen to a word or short sentence, say it the same way, and compare pitch charts: native recordings where there are some,
+          otherwise a synthetic voice.
+        </DrillCard>
+        <DrillCard to="/speak/pitch" title="Pitch accent" jp="アクセント" drill="pitch" stat={d?.pitch}>
+          Say a word with が and see whether your pitch drops where it should: flat (heiban), first mora (atamadaka), middle (nakadaka) or onto the particle (odaka).
         </DrillCard>
         <LinkCard to="/grammar?level=5" title="Core N5 grammar" jp="文法">
           The patterns these drills lean on — each with real example sentences.

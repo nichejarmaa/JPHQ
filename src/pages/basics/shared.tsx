@@ -4,7 +4,7 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Link, useLocation, useSearchParams } from "react-router-dom";
 import { toHiragana } from "wanakana";
 import { cx } from "../../components/ui.tsx";
-import { SYNTHETIC_LABEL } from "../../lib/speech.ts";
+import { VoiceNote } from "../../components/VoiceNote.tsx";
 import { SaveDrill } from "../../components/SaveDrill.tsx";
 
 export const MAX_COUNTED_MS = 90_000;
@@ -156,7 +156,7 @@ export function useTimer() {
 
 export function SyntheticNote({ voice }: { voice: boolean | null }) {
   if (voice === false) return <p className="text-xs text-accent">This device has no Japanese text-to-speech voice, so listening questions can't play.</p>;
-  return <p className="text-[11px] text-ink-faint" title={SYNTHETIC_LABEL}>Synthetic voice (device text-to-speech), not a native recording.</p>;
+  return <VoiceNote />;
 }
 
 // Romaji is converted on submit (and by the server), not while typing: live IME-style conversion

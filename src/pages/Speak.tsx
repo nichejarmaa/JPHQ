@@ -1,14 +1,22 @@
-// Speaking practice (shadowing): hear a native recording of a sentence made of words you study,
+// Speaking practice. Tabs (src/pages/speak/): shadow native sentences (this file), say the word,
+// shadow anything, pitch accent. All are drills: logged to practice_log, never the review schedule.
+//
+// Shadow sentences: hear a native recording of a sentence made of words you study,
 // record yourself saying it, and compare: both recordings back to back, and both pitch contours
 // (the rise and fall of Japanese pitch accent) on one chart. You judge the result; the chart and
 // the rough "pitch shape match" help you hear what to fix. Nothing leaves the device.
 import { useCallback, useEffect, useRef, useState } from "react";
-import { Link, useSearchParams } from "react-router-dom";
+import { Link, Route, Routes, useSearchParams } from "react-router-dom";
 import { api } from "../lib/api.ts";
 import { clipAvailable, clipBytes } from "../lib/clip.ts";
-import { contour, shapeMatch, type Contour } from "../lib/pitch.ts";
+import { decodeContour as decode, shapeMatch, type Contour } from "../lib/pitch.ts";
+import { PitchChart, Swatch as Sw, tempo } from "../components/PitchChart.tsx";
+import { SpeakTabs } from "./speak/shared.tsx";
+import { SayWord } from "./speak/SayWord.tsx";
+import { ShadowAnything } from "./speak/ShadowAnything.tsx";
+import { PitchDrill } from "./speak/PitchDrill.tsx";
 import { credit, playNative, type NativeAudioInfo } from "../components/NativeAudio.tsx";
-import { Button, ErrorNote, Loading, Page, Section, cx } from "../components/ui.tsx";
+import { Button, ErrorNote, Loading, Page, Section } from "../components/ui.tsx";
 import { useHear } from "../lib/hear.ts";
 import { HearingNote, HeardResult, MicButton } from "../components/Voice.tsx";
 
@@ -20,8 +28,21 @@ interface Sentence {
 interface Take { url: string; contour: Contour; ms: number }
 
 const ROUND = 10;
+const Swatch = ({ native = false }: { native?: boolean }) => <Sw model={native} />;
 
 export function Speak() {
+  return (
+    <Routes>
+      <Route index element={<ShadowSentences />} />
+      <Route path="words" element={<SayWord />} />
+      <Route path="shadow" element={<ShadowAnything />} />
+      <Route path="pitch" element={<PitchDrill />} />
+      <Route path="*" element={<div className="p-6">Not found.</div>} />
+    </Routes>
+  );
+}
+
+function ShadowSentences() {
   const [params] = useSearchParams();
   const word = Number(params.get("word")) || undefined;
   const [list, setList] = useState<Sentence[] | null>(null);
@@ -38,23 +59,23 @@ export function Speak() {
   useEffect(() => { void load(); }, [load]);
 
   if (!clipAvailable()) {
-    return <Page title="Speaking"><p className="text-sm text-ink-soft">Speaking practice needs the desktop app, the phone app, or the app served by your PC.</p></Page>;
+    return <Page title="Speaking"><SpeakTabs /><p className="text-sm text-ink-soft">Speaking practice needs the desktop app, the phone app, or the app served by your PC.</p></Page>;
   }
-  if (error) return <Page title="Speaking"><ErrorNote error={error} /></Page>;
-  if (!list) return <Page title="Speaking"><Loading /></Page>;
+  if (error) return <Page title="Speaking"><SpeakTabs /><ErrorNote error={error} /></Page>;
+  if (!list) return <Page title="Speaking"><SpeakTabs /><Loading /></Page>;
   if (!list.length) {
     return (
-      <Page title="Speaking">
+      <Page title="Speaking"><SpeakTabs />
         <p className="text-sm text-ink-soft">
           No recorded sentences use the words you study yet{word ? " (with this word)" : ""}. Add words from <Link className="underline" to="/dictionary">Words</Link> first;
-          sentences with a native Tatoeba recording show up here.
+          sentences with a native Tatoeba recording show up here. <Link className="underline" to="/speak/shadow">Shadow anything</Link> works without recordings.
         </p>
       </Page>
     );
   }
   const s = list[i];
   return (
-    <Page title="Speaking">
+    <Page title="Speaking"><SpeakTabs />
       <p className="text-sm text-ink-soft mb-4 max-w-2xl">
         Listen, then say the sentence the same way: same rhythm, same rise and fall. Record yourself and compare.
         Sentences use words you study, each with a native recording from Tatoeba. Your recordings stay on this device and are discarded when you move on.
@@ -169,7 +190,7 @@ function Attempt({ s, n, of, next }: { s: Sentence; n: number; of: number; next:
       <Section title="Pitch">
         {nativeError
           ? <p className="text-sm text-ink-soft">Couldn't load the native recording for the chart ({nativeError}). You can still listen and compare by ear.</p>
-          : <PitchChart native={native} mine={take?.contour ?? null} />}
+          : <PitchChart native={native ?? undefined} mine={take?.contour ?? null} />}
         <div className="mt-2 flex flex-wrap gap-x-6 gap-y-1 text-xs text-ink-soft">
           {native && <span><Swatch native /> Native · {native.duration.toFixed(1)} s</span>}
           {take && <span><Swatch /> You · {take.contour.duration.toFixed(1)} s{native ? ` (${tempo(native.duration, take.contour.duration)})` : ""}</span>}
@@ -190,46 +211,5 @@ function Attempt({ s, n, of, next }: { s: Sentence; n: number; of: number; next:
       )}
       {!take && <button className="text-xs text-ink-soft underline" onClick={next}>Skip this sentence</button>}
     </div>
-  );
-}
-
-async function decode(buf: ArrayBuffer): Promise<Contour> {
-  const ctx = new AudioContext();
-  try {
-    const audio = await ctx.decodeAudioData(buf);
-    return contour(audio.getChannelData(0), audio.sampleRate);
-  } finally { void ctx.close(); }
-}
-
-const tempo = (native: number, mine: number) => {
-  const r = mine / native;
-  return Math.abs(r - 1) < 0.15 ? "about the same pace" : r > 1 ? `${Math.round((r - 1) * 100)}% slower` : `${Math.round((1 - r) * 100)}% faster`;
-};
-
-const Swatch = ({ native = false }: { native?: boolean }) =>
-  <span className={cx("inline-block w-3 h-0.5 align-middle mr-1", native ? "bg-m-mature" : "bg-accent")} />;
-
-// Both contours on one chart, each stretched to the full width so timing differences don't hide the shape.
-function PitchChart({ native, mine }: { native: Contour | null; mine: Contour | null }) {
-  const W = 600, H = 160, R = 6; // ±6 semitones
-  const path = (c: Contour) => {
-    let d = "";
-    let pen = false;
-    for (const f of c.frames) {
-      if (f.st === null) { pen = false; continue; }
-      const x = (f.t / c.duration) * W, y = H / 2 - (Math.max(-R, Math.min(R, f.st)) / R) * (H / 2 - 6);
-      d += `${pen ? "L" : "M"}${x.toFixed(1)},${y.toFixed(1)}`;
-      pen = true;
-    }
-    return d;
-  };
-  if (!native) return <Loading />;
-  return (
-    <svg viewBox={`0 0 ${W} ${H}`} className="w-full h-40 rounded-md bg-paper" role="img"
-      aria-label={mine ? "Pitch contours of the native recording and yours" : "Pitch contour of the native recording"}>
-      <line x1={0} x2={W} y1={H / 2} y2={H / 2} className="stroke-line" strokeDasharray="4 4" />
-      <path d={path(native)} fill="none" className="stroke-m-mature" strokeWidth={3} strokeLinecap="round" strokeLinejoin="round" />
-      {mine && <path d={path(mine)} fill="none" className="stroke-accent" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" />}
-    </svg>
   );
 }

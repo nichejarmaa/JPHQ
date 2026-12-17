@@ -78,7 +78,7 @@ export function App() {
           <Route path="/more" element={<MorePage />} />
           <Route path="/reader/*" element={<Reader />} />
           <Route path="/listen" element={<Listen />} />
-          <Route path="/speak" element={<Speak />} />
+          <Route path="/speak/*" element={<Speak />} />
           <Route path="/convo" element={<Convo />} />
           <Route path="/flash" element={<Flash />} />
           <Route path="/drills" element={<SavedDrills />} />

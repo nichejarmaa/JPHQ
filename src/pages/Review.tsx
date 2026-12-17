@@ -9,7 +9,8 @@ import { DIMENSIONS, RATINGS } from "../../shared/model.ts";
 import { NativeAudio, WordVoice, playNative, speakWord, type NativeAudioInfo } from "../components/NativeAudio.tsx";
 import { highlightSpan } from "./Grammar.tsx";
 import { speak, voicesReady } from "../lib/speech.ts";
-import { Pitch, formatKanjiReading, readingInWord } from "../components/Pitch.tsx";
+import { VoiceNote } from "../components/VoiceNote.tsx";
+import { Pitch, accentKana, formatKanjiReading, readingInWord } from "../components/Pitch.tsx";
 import { KanaReviewCard } from "../components/kana/KanaReviewCard.tsx";
 import { ConvoReviewCard } from "../components/ConvoReviewCard.tsx";
 import { listeningOff, needsListening, setListeningOff, useListeningOff } from "../lib/listening.ts";
@@ -288,13 +289,14 @@ function CardView({ card, practice, onGrade, onCantListen }: { card: ReviewCard;
   const cloze = useMemo(() => (card.dimension === "vocab_cloze" || card.dimension === "vocab_context" ? pickCloze(card) : null), [card]);
   const [voice, setVoice] = useState(true);
   const listenText = card.word?.word.kana[0]?.text ?? card.word?.headword ?? "";
+  const listenAccent = card.word?.pitch.find((p) => p.reading === listenText)?.patterns[0];
 
   // Listening cards play the word once on arrival: its native recording if there is one, else the device voice.
   useEffect(() => {
     if (card.dimension !== "vocab_listening") return;
     if (card.word?.wordAudio) { void playNative(card.word.wordAudio); return; }
     let live = true;
-    void voicesReady().then((ok) => { if (!live) return; setVoice(ok); if (ok) speak(listenText); });
+    void voicesReady().then((ok) => { if (!live) return; setVoice(ok); if (ok) speak(listenText, { kana: accentKana(listenText, listenAccent) }); });
     return () => { live = false; };
   }, [card.id]); // eslint-disable-line react-hooks/exhaustive-deps
 
@@ -321,7 +323,7 @@ function CardView({ card, practice, onGrade, onCantListen }: { card: ReviewCard;
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (e.target instanceof HTMLTextAreaElement) return;
-      if ((e.key === "r" || e.key === "R") && !(e.target instanceof HTMLInputElement) && card.word) { e.preventDefault(); speakWord(listenText, card.word.wordAudio); return; }
+      if ((e.key === "r" || e.key === "R") && !(e.target instanceof HTMLInputElement) && card.word) { e.preventDefault(); speakWord(listenText, card.word.wordAudio, listenAccent); return; }
       if (!revealed && (e.key === "Enter" || (e.key === " " && !(e.target instanceof HTMLInputElement)))) { e.preventDefault(); reveal(); return; }
       if (revealed) {
         const r = RATINGS.find((x) => x.key === e.key);
@@ -502,9 +504,9 @@ function Prompt({ card, cloze, voice }: { card: ReviewCard; cloze: ClozeExample;
     case "vocab_listening":
       return (
         <div className="flex flex-col items-center gap-3">
-          <WordVoice big text={w!.word.kana[0]?.text ?? w!.headword} audio={w!.wordAudio} />
+          <WordVoice big text={w!.word.kana[0]?.text ?? w!.headword} audio={w!.wordAudio} accent={w!.pitch.find((p) => p.reading === w!.word.kana[0]?.text)?.patterns[0]} />
           <p className="text-sm text-ink-faint">What does this word mean? <kbd>R</kbd> replays</p>
-          {!w!.wordAudio && <p className="text-[11px] text-ink-faint">Synthetic voice from your device, not a native recording.</p>}
+          {!w!.wordAudio && <VoiceNote />}
           {!voice && !w!.wordAudio && <p className="text-sm text-accent">No Japanese voice is installed on this device. Add one in your system's speech settings; you can still reveal the answer.</p>}
         </div>
       );
@@ -659,7 +661,7 @@ function Answer({ card, cloze }: { card: ReviewCard; cloze: ClozeExample }) {
           {(card.dimension === "vocab_context" && cloze) && <Big small={w.headword.length > 3}>{w.headword}</Big>}
           <div className="flex flex-wrap items-center justify-center gap-3">
             <p className="jp text-2xl text-reading">{w.word.kana.map((x) => x.text).join("、")}</p>
-            <WordVoice text={w.word.kana[0]?.text ?? w.headword} audio={w.wordAudio} />
+            <WordVoice text={w.word.kana[0]?.text ?? w.headword} audio={w.wordAudio} accent={w.pitch.find((p) => p.reading === w.word.kana[0]?.text)?.patterns[0]} />
           </div>
           {card.dimension === "vocab_listening" && w.recordedSentences[0] && (
             <p className="text-center text-sm">

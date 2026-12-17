@@ -4,8 +4,8 @@ import type { DB } from "../core/db.ts";
 import { CATEGORY_LABEL, type NumberCategory } from "./numbers.ts";
 import { FORM_INFO, GROUP_LABEL, formLabel, type Form, type Group } from "./conjugate.ts";
 
-export type Drill = "particle" | "conjugation" | "numbers" | "keigo" | "sounds" | "loanword" | "verbpair" | "lookalike" | "unscramble" | "writing";
-export const DRILLS: Drill[] = ["particle", "conjugation", "numbers", "keigo", "sounds", "loanword", "verbpair", "lookalike", "unscramble", "writing"];
+export type Drill = "particle" | "conjugation" | "numbers" | "keigo" | "sounds" | "loanword" | "verbpair" | "lookalike" | "unscramble" | "writing" | "sayword" | "shadow" | "pitch";
+export const DRILLS: Drill[] = ["particle", "conjugation", "numbers", "keigo", "sounds", "loanword", "verbpair", "lookalike", "unscramble", "writing", "sayword", "shadow", "pitch"];
 const SOUND_LABEL: Record<string, string> = { long: "Long vowels", sokuon: "Small っ", yoon: "Small ゃゅょ", voicing: "Voicing (゛)" };
 
 export interface LogEntry { drill: Drill; key: string; correct: boolean; answer: string | null; expected: string | null; ms?: number | null }
@@ -36,7 +36,8 @@ export function shuffle<T>(xs: T[], rand: () => number): T[] {
 }
 
 export function keyLabel(drill: Drill, key: string): string {
-  if (drill === "particle" || drill === "lookalike" || drill === "writing") return key;
+  // Speaking drills (server/speaking.ts) are keyed by the word or sentence itself.
+  if (drill === "particle" || drill === "lookalike" || drill === "writing" || drill === "sayword" || drill === "shadow" || drill === "pitch") return key;
   if (drill === "sounds") return SOUND_LABEL[key] ?? key;
   if (drill === "unscramble") return `${key} pieces`;
   if (drill === "verbpair") return key; // 開く・開ける

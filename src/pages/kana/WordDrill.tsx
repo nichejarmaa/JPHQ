@@ -6,6 +6,7 @@ import { useEffect, useRef, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { api, useApi } from "../../lib/api.ts";
 import { speak } from "../../lib/speech.ts";
+import { VoiceCredit } from "../../components/VoiceNote.tsx";
 import { Button, ErrorNote, Loading, Section, cx } from "../../components/ui.tsx";
 import { SaveDrill } from "../../components/SaveDrill.tsx";
 import { NativeAudio, WordVoice, credit, playNative } from "../../components/NativeAudio.tsx";
@@ -149,7 +150,7 @@ function WordCard({ word, pos, total, onNext }: { word: KanaWord; pos: number; t
               </div>
             </div>
           )}
-          {!s && !word.audio && <p className="text-[11px] text-ink-faint">No native recording with this word yet; the play button uses your device's synthetic voice.</p>}
+          {!s && !word.audio && <p className="text-[11px] text-ink-faint">No native recording with this word yet; the play button uses a synthetic voice<VoiceCredit className="ml-1" />.</p>}
           <Button variant="primary" className="h-10 px-6" onClick={check}>Next <kbd className="!text-white/70 !border-white/30 ml-1">Enter</kbd></Button>
         </div>
       ) : (

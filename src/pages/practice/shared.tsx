@@ -1,6 +1,7 @@
 // Types and small pieces shared by the JLPT practice screens.
 import { useEffect, useRef, useState } from "react";
 import { cx } from "../../components/ui.tsx";
+import { VoiceCredit } from "../../components/VoiceNote.tsx";
 import { pause, sayLine, stopDialogue, voicesReady, type Speaker } from "../../lib/speech.ts";
 
 export type SectionId = "kanji_reading" | "orthography" | "context" | "grammar" | "language" | "reading" | "listening";
@@ -164,7 +165,7 @@ export function ListenPlayer({ l, question, choices, once, played, onPlayed, lev
         {state === "playing" ? `Playing… ${line === "M" ? "(man)" : line === "F" ? "(woman)" : ""}` : played ? (blocked ? "Played (once only, like the real test)" : "▶ Play again") : "▶ Play"}
       </button>
       {state === "novoice" && <span className="text-xs text-accent">This device has no Japanese text-to-speech voice. Install one (system settings) to use listening items.</span>}
-      <span className="text-[11px] text-ink-faint">{l.voice}</span>
+      <span className="text-[11px] text-ink-faint">{l.voice}<VoiceCredit dialogue className="ml-1" /></span>
     </div>
   );
 }

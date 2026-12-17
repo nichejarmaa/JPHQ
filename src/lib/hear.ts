@@ -18,12 +18,13 @@ export interface Hearer {
   listen(o: { onPartial?: (text: string) => void; onWorking?: () => void }): Listening;
 }
 
+// Set by the phone app (its own recogniser); a test can plug in a stand-in the same way.
 let nativeHearer: Hearer | null = null;
 export function setNativeHearer(h: Hearer) { nativeHearer = h; }
 
 let whisper: Promise<Hearer | null> | null = null;
 export function getHearer(): Promise<Hearer | null> {
-  if (import.meta.env.VITE_TARGET === "mobile") return Promise.resolve(nativeHearer);
+  if (import.meta.env.VITE_TARGET === "mobile" || nativeHearer) return Promise.resolve(nativeHearer);
   // Loaded on first use: the Whisper engine is large and most pages never need it.
   return (whisper ??= import("./whisper.ts").then((m) => m.whisperHearer()).catch(() => null));
 }

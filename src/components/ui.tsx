@@ -21,9 +21,10 @@ export function Button({ variant = "default", className, ...p }: ButtonHTMLAttri
   );
 }
 
-export function Section({ title, right, children, className }: { title: ReactNode; right?: ReactNode; children: ReactNode; className?: string }) {
+// id: an anchor for links like /settings#speech.
+export function Section({ id, title, right, children, className }: { id?: string; title: ReactNode; right?: ReactNode; children: ReactNode; className?: string }) {
   return (
-    <section className={cx("border border-line bg-panel rounded-lg", className)}>
+    <section id={id} className={cx("border border-line bg-panel rounded-lg scroll-mt-4", className)}>
       <header className="flex items-center justify-between gap-2 px-4 h-10 border-b border-line">
         <h2 className="text-[13px] font-semibold tracking-wide text-ink-soft uppercase">{title}</h2>
         {right}

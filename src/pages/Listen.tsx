@@ -7,7 +7,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { bind, unbind, toHiragana, toRomaji } from "wanakana";
 import { api } from "../lib/api.ts";
-import { speak, voicesReady, SYNTHETIC_LABEL } from "../lib/speech.ts";
+import { isSpeaking, speak, stopSpeech, useVoice, voicesReady } from "../lib/speech.ts";
 import { playNative, credit, type Recording, type WordAudio } from "../components/NativeAudio.tsx";
 import type { listeningSentences } from "../../server/reader.ts";
 import type { WordSummary } from "../../shared/model.ts";
@@ -34,6 +34,7 @@ export function Listen() {
   const [i, setI] = useState(0);
   const [voice, setVoice] = useState<boolean | null>(null);
   const [rate, setRate] = useState(0.9);
+  const { label: voiceLabel } = useVoice();
   const [loop, setLoop] = useState(false);
 
   useEffect(() => { void voicesReady().then(setVoice); }, []);
@@ -72,15 +73,15 @@ export function Listen() {
     if (!loop || !voice || !item || item.audio) return; // native recordings loop by themselves
     let quietSince = 0;
     const t = setInterval(() => {
-      if (speechSynthesis.speaking) { quietSince = 0; return; }
+      if (isSpeaking()) { quietSince = 0; return; }
       quietSince ||= Date.now();
       if (Date.now() - quietSince > 900) { quietSince = 0; play(); }
     }, 200);
     return () => clearInterval(t);
   }, [loop, voice, item, play]);
-  useEffect(() => () => { if (typeof speechSynthesis !== "undefined") speechSynthesis.cancel(); }, []);
+  useEffect(() => () => stopSpeech(), []);
 
-  const next = () => { speechSynthesis?.cancel(); setI((n) => n + 1); };
+  const next = () => { stopSpeech(); setI((n) => n + 1); };
 
   return (
     <Page title="Listening" actions={
@@ -92,7 +93,7 @@ export function Listen() {
       <p className="mb-4 text-xs text-ink-faint" role="note">
         {item?.audio
           ? <span className="text-m-mature">🔈 {"page" in item.audio ? <a href={item.audio.page} target="_blank" rel="noreferrer" className="hover:underline">{credit(item.audio)}</a> : credit(item.audio)}</span>
-          : <>🔈 {SYNTHETIC_LABEL}. Pitch and rhythm can be wrong.</>}
+          : <>🔈 {voiceLabel}. Pitch and rhythm can be wrong.</>}
         {source === "words" && " Words use a native recording where one exists (Tofugu / WaniKani, Lingua Libre and other Wikimedia Commons files), otherwise the synthetic voice."}
       </p>
       {voice === false && <NoVoice />}
@@ -143,7 +144,7 @@ function NoVoice() {
     <div className="mb-4 rounded-lg border border-m-learning/50 bg-m-learning/10 p-4 text-sm space-y-2">
       <p className="font-medium">No Japanese voice found on this device.</p>
       <ul className="list-disc pl-5 space-y-1 text-ink-soft">
-        <li>Windows: Settings → Time &amp; language → Speech → Manage voices → Add voices → Japanese. Then restart the browser.</li>
+        <li>Windows: Settings → Time &amp; language → Speech → Manage voices → Add voices → Japanese. Then restart the browser. For a far more natural voice, install the free VOICEVOX and pick it in Settings → Voice.</li>
         <li>Android: install a Japanese voice for any of your phone's speech engines (Samsung's or Google's; search Settings for “text-to-speech”). The app finds it when you come back to it.</li>
         <li>iOS / iPadOS: Settings → Accessibility → Spoken Content → Voices → Japanese.</li>
         <li>macOS: System Settings → Accessibility → Spoken Content → System voice → Manage voices → Japanese.</li>

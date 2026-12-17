@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState } from "react";
 import { audioSrc, type AudioKey } from "../lib/offlineAudio.ts";
 import type { WordAudio } from "../../server/audio.ts";
-import { PlayButton } from "./Pitch.tsx";
-import { speak } from "../lib/speech.ts";
+import { PlayButton, accentKana } from "./Pitch.tsx";
+import { speak, stopSpeech } from "../lib/speech.ts";
 
 export interface NativeAudioInfo {
   audioId: number;
@@ -23,7 +23,7 @@ const keyOf = (a: Recording): AudioKey => (isWord(a) ? a.key : a.audioId);
 let current: HTMLAudioElement | null = null;
 export async function playNative(a: Recording, rate = 1) {
   current?.pause();
-  if (typeof speechSynthesis !== "undefined") speechSynthesis.cancel(); // never on top of the synthetic voice
+  stopSpeech(); // never on top of the synthetic voice
   const el = new Audio(await audioSrc(keyOf(a), a.url));
   current?.pause(); // another play may have started while the source was looked up
   current = el;
@@ -81,10 +81,10 @@ export function WordAudioCredit({ audio, className = "" }: { audio: WordAudio; c
 
 // How a single word is spoken: its native recording when there is one (credited),
 // otherwise the device's synthetic voice (labelled as such).
-export function WordVoice({ text, audio, big = false, credit: showCredit = true, autoPlay = false, className = "" }: {
-  text: string; audio: WordAudio | null | undefined; big?: boolean; credit?: boolean; autoPlay?: boolean; className?: string;
+export function WordVoice({ text, audio, accent, big = false, credit: showCredit = true, autoPlay = false, className = "" }: {
+  text: string; audio: WordAudio | null | undefined; accent?: number; big?: boolean; credit?: boolean; autoPlay?: boolean; className?: string;
 }) {
-  if (!audio) return <PlayButton text={text} big={big} className={className} />;
+  if (!audio) return <PlayButton text={text} accent={accent} big={big} className={className} />;
   return (
     <span className={`inline-flex items-center gap-2 ${big ? "flex-col" : "flex-wrap"} ${className}`}>
       <NativeAudio audio={audio} big={big} autoPlay={autoPlay} />
@@ -94,8 +94,9 @@ export function WordVoice({ text, audio, big = false, credit: showCredit = true,
 }
 
 // Plays a word: the native recording if there is one, else the synthetic voice. Returns false
-// when neither could start (no recording and no Japanese voice on the device).
-export function speakWord(text: string, audio: WordAudio | null | undefined): boolean {
+// when neither could start (no recording and no Japanese voice on the device). accent: its pitch
+// pattern when known (text is then its kana reading), so VOICEVOX says it that way.
+export function speakWord(text: string, audio: WordAudio | null | undefined, accent?: number): boolean {
   if (audio) { void playNative(audio); return true; }
-  return speak(text);
+  return speak(text, { kana: accentKana(text, accent) });
 }

@@ -29,6 +29,9 @@ export const PAGES: PageEntry[] = [
   { to: "/reader/mined", label: "Mined sentences", where: "Practise · Reader", keywords: ["mined", "saved sentences", "sentence mining"] },
   { to: "/listen", label: "Listening", where: "Practise", keywords: ["listening", "audio", "dictation", "聴解"] },
   { to: "/speak", label: "Speaking", where: "Practise", keywords: ["speaking", "pronunciation", "shadowing", "pitch", "record", "microphone", "発音"] },
+  { to: "/speak/words", label: "Say the word", where: "Practise · Speaking", keywords: ["say the word", "say", "pronounce", "pronunciation", "speak words", "speech recognition", "mic", "発音"] },
+  { to: "/speak/shadow", label: "Shadow anything", where: "Practise · Speaking", keywords: ["shadowing", "shadow", "repeat", "imitate", "シャドーイング"] },
+  { to: "/speak/pitch", label: "Pitch accent drill", where: "Practise · Speaking", keywords: ["pitch accent", "pitch", "accent", "heiban", "atamadaka", "nakadaka", "odaka", "アクセント", "高低"] },
   { to: "/convo", label: "Conversation", where: "Practise", keywords: ["conversation", "questions", "answer", "talk", "speaking", "personal", "about me", "会話"] },
   { to: "/flash", label: "Flash reading", where: "Practise", keywords: ["flash", "speed reading", "speed", "recognition", "quick", "glance", "reaction", "瞬読"] },
   { to: "/drills", label: "Saved drills", where: "Practise", keywords: ["saved", "favorite", "favourite", "favorites", "starred", "my drills", "redo", "お気に入り"] },
@@ -45,6 +48,8 @@ export const PAGES: PageEntry[] = [
   { to: "/settings", label: "Settings", where: "Settings", keywords: ["settings", "preferences", "options", "設定"] },
   { to: "/settings", label: "Study reminders", where: "Settings", keywords: ["reminders", "notifications", "alarm"] },
   { to: "/settings", label: "Sync between devices", where: "Settings", keywords: ["sync", "phone", "github", "devices"] },
+  { to: "/settings#speech", label: "Speech input (Whisper)", where: "Settings", keywords: ["speech input", "whisper", "microphone", "mic", "speech recognition", "voice input", "dictation", "download", "音声入力"] },
+  { to: "/settings#voice", label: "Voice (VOICEVOX)", where: "Settings", keywords: ["voicevox", "voice", "tts", "text to speech", "synthetic voice", "speaker", "narrator", "読み上げ"] },
   { to: "/settings", label: "Offline recordings", where: "Settings", keywords: ["offline", "download", "recordings", "audio"] },
   { to: "/settings", label: "Export and backup", where: "Settings", keywords: ["export", "backup", "data"] },
 ];

@@ -127,3 +127,98 @@ export function shapeMatch(a: Contour, b: Contour): number | null {
   const gap = D[n][m] / L[n][m]; // mean semitones apart along the best alignment
   return Math.round(100 * Math.max(0, Math.min(1, 1 - (gap - 0.3) / 2.5)));
 }
+
+// A recording's contour (browser: decodes with Web Audio).
+export async function decodeContour(buf: ArrayBuffer): Promise<Contour> {
+  const ctx = new AudioContext();
+  try {
+    const audio = await ctx.decodeAudioData(buf);
+    return contour(audio.getChannelData(0), audio.sampleRate);
+  } finally { void ctx.close(); }
+}
+
+// ---- Pitch accent of one word (+ particle) ----
+// Pattern n (as in Kanjium and src/components/Pitch.tsx): the mora after which pitch drops, 0 = no
+// drop (heiban). Said with a particle after it (やまが), n = the word's mora count (odaka) drops
+// onto the particle, which is what tells it apart from heiban.
+
+export type AccentKind = "heiban" | "atamadaka" | "nakadaka" | "odaka";
+export function accentKind(pattern: number, morae: number): AccentKind {
+  if (pattern === 0) return "heiban";
+  if (pattern === 1) return "atamadaka";
+  return pattern >= morae ? "odaka" : "nakadaka";
+}
+export const ACCENT_LABEL: Record<AccentKind, string> = {
+  heiban: "Heiban (flat): low, then high, staying high on the particle",
+  atamadaka: "Atamadaka: high on the first mora, then low",
+  nakadaka: "Nakadaka: rises, then drops inside the word",
+  odaka: "Odaka: rises, stays high to the end of the word, drops on the particle",
+};
+
+// Your pitch on each of n morae: the voiced span cut into n equal parts (Japanese morae are roughly
+// even in length) and each part's median, in semitones. null: too little voice in that part.
+export function moraLevels(c: Contour, n: number): (number | null)[] {
+  const out: (number | null)[] = [];
+  for (let i = 0; i < n; i++) {
+    const a = (i / n) * c.duration, b = ((i + 1) / n) * c.duration;
+    // The middle of each part: its edges blur into the neighbouring morae.
+    const lo = a + (b - a) * 0.2, hi = b - (b - a) * 0.2;
+    const v = c.frames.filter((f) => f.st !== null && f.t >= lo && f.t < hi).map((f) => f.st!).sort((x, y) => x - y);
+    out.push(v.length >= 2 ? v[Math.floor(v.length / 2)] : null);
+  }
+  return out;
+}
+
+// Fills gaps from the neighbours (voiceless morae like す in です); null if under half the morae have voice.
+export function fillLevels(levels: (number | null)[]): number[] | null {
+  const known = levels.filter((x) => x !== null).length;
+  if (known < Math.max(2, Math.ceil(levels.length / 2))) return null;
+  return levels.map((x, i) => {
+    if (x !== null) return x;
+    let a = i - 1, b = i + 1;
+    while (a >= 0 && levels[a] === null) a--;
+    while (b < levels.length && levels[b] === null) b++;
+    const l = a >= 0 ? levels[a]! : null, r = b < levels.length ? levels[b]! : null;
+    return l !== null && r !== null ? l + ((r - l) * (i - a)) / (b - a) : (l ?? r)!;
+  });
+}
+
+// Where the pitch drops: after mora k (1-based) if the biggest fall from one mora to the next is at
+// least `minFall` semitones, else 0 (no drop). Speech drifts down anyway, flat words too, so small
+// falls don't count (on native recordings, 1.5 called a fifth of flat words dropping; 2 a sixteenth).
+export function findDrop(levels: number[], minFall = 2): number {
+  let best = 0, at = 0;
+  for (let k = 1; k < levels.length; k++) {
+    const fall = levels[k - 1] - levels[k];
+    if (fall > best) { best = fall; at = k; }
+  }
+  return best >= minFall ? at : 0;
+}
+
+// The drop heard in mora levels. Atamadaka's peak often comes late, so its fall shows after the
+// second mora; but it's the one pattern that doesn't rise from the first mora to the second (all
+// others start low), so a fall right after a start with no rise counts as after the first mora.
+// On 119 native recordings of single words with one dictionary pattern (Tofugu and Lingua Libre),
+// this agreed with the dictionary on 80%: flat 72 of 77, atamadaka 12 of 14, a drop inside the word
+// 11 of 28 to the exact mora (often one late, or missed at the very end).
+export function heardDrop(levels: number[]): number {
+  const d = findDrop(levels);
+  return (d === 1 || d === 2) && levels[1] - levels[0] < 0.5 ? 1 : d;
+}
+
+export type AccentVerdict = "match" | "close" | "different" | "unclear";
+export interface AccentCheck { levels: (number | null)[]; filled: number[] | null; drop: number; expected: number; verdict: AccentVerdict }
+
+// Your recording of the word + particle against its pattern(s) (any of them counts).
+export function judgeAccent(c: Contour, morae: number, patterns: number[]): AccentCheck {
+  const levels = moraLevels(c, morae + 1);
+  const filled = fillLevels(levels);
+  const expected = patterns[0] ?? 0;
+  if (!filled) return { levels, filled, drop: 0, expected, verdict: "unclear" };
+  const drop = heardDrop(filled);
+  if (patterns.includes(drop)) return { levels, filled, drop, expected: drop, verdict: "match" };
+  // One mora off, later in the word, may just be where the equal split put the boundary. A drop
+  // after the first mora (atamadaka) is never "close": it's the whole difference between 箸 and 橋.
+  const near = patterns.find((p) => p >= 2 && drop >= 2 && Math.abs(p - drop) === 1);
+  return { levels, filled, drop, expected: near ?? expected, verdict: near !== undefined ? "close" : "different" };
+}

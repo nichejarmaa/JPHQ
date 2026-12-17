@@ -1,4 +1,5 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { useLocation } from "react-router-dom";
 import { api, useApi } from "../lib/api.ts";
 import { Button, ErrorNote, Loading, Page, Section } from "../components/ui.tsx";
 import { ThemeToggle } from "../App.tsx";
@@ -6,6 +7,7 @@ import { SyncPanel } from "../components/SyncPanel.tsx";
 import { OfflineAudioPanel } from "../components/OfflineAudioPanel.tsx";
 import { SpeechInputPanel } from "../components/SpeechInputPanel.tsx";
 import { RemindersPanel } from "../components/RemindersPanel.tsx";
+import { VoicePanel } from "../components/VoicePanel.tsx";
 import { RETENTIONS } from "../../shared/model.ts";
 
 interface SettingsData {
@@ -26,6 +28,13 @@ export function Settings() {
   const { data, error, setData } = useApi<SettingsData>("/settings");
   const sources = useApi<Source[]>("/sources");
   const [msg, setMsg] = useState<string | null>(null);
+  // /settings#speech, #voice: scroll to that panel once the page is laid out (again on each visit).
+  const { hash, key } = useLocation();
+  useEffect(() => {
+    if (!hash || !data) return;
+    const t = setTimeout(() => document.getElementById(hash.slice(1))?.scrollIntoView({ block: "start", behavior: "smooth" }), 50);
+    return () => clearTimeout(t);
+  }, [hash, key, !data]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const save = async (patch: Partial<SettingsData>) => {
     try { setData(await api<SettingsData>("/settings", { method: "PATCH", body: patch })); setMsg("Saved."); }
@@ -110,6 +119,7 @@ export function Settings() {
           </div>
         </Section>
 
+        <VoicePanel />
         <SyncPanel />
         <OfflineAudioPanel />
         <SpeechInputPanel />

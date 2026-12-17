@@ -14,6 +14,7 @@ import { startAutoSync } from "./sync/engine.ts";
 import { audioStoreRoutes } from "./audioStore.ts";
 import { audioClipRoutes } from "./audioClip.ts";
 import { wordAudioUrl } from "./audio.ts";
+import { voicevoxRoutes } from "./voicevox.ts";
 
 export interface ServerOptions {
   /** Folder holding jhq.db (and reference.db next to it). Default: JHQ_DATA_DIR / JHQ_DB, else data/.
@@ -58,6 +59,8 @@ export function startServer(o: ServerOptions = {}): Promise<RunningServer> {
   app.route("/api", api(db, token, (a) => {
     a.route("/audio/saved", audioStoreRoutes(audioDir, fetch, (key) => wordAudioUrl(db, key)));
     a.route("/audio/clip", audioClipRoutes(audioDir));
+    // VOICEVOX voice when the learner runs it; its clips are kept in <data folder>/voicevox.
+    a.route("/voicevox", voicevoxRoutes(join(o.dataDir ?? DATA_DIR, "voicevox")));
   }));
   // Yomitan/Kotobapop talk to this like AnkiConnect; it checks its own key (= JHQ_TOKEN) instead of the cookie.
   app.route("/ankiconnect", ankiConnectRoutes(db, token));

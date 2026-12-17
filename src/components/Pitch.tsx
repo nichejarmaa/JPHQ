@@ -1,6 +1,6 @@
 // Pitch accent as a high/low line over the morae of a kana reading. Pattern n = the mora after
 // which pitch drops (0 = heiban: no drop, a following particle stays high). Data: Kanjium.
-import { speak, SYNTHETIC_LABEL } from "../lib/speech.ts";
+import { speak, useVoice } from "../lib/speech.ts";
 
 const SMALL = new Set([..."ゃゅょぁぃぅぇぉゎャュョァィゥェォヮ"]);
 
@@ -23,6 +23,40 @@ export function pitchLevels(count: number, pattern: number): boolean[] {
     else levels.push(mora !== 1 && mora <= pattern);
   }
   return levels;
+}
+
+// A kana reading with a known pattern in VOICEVOX's kana notation (katakana, ' after the mora the
+// pitch falls from; for heiban, after the last mora), so VOICEVOX says exactly that pattern instead
+// of guessing (alone, kana often gets the wrong one: みず as みˈず; and 山が comes out as さんが).
+// particle: kana said after the word (が). null when the reading isn't plain kana or the pattern
+// doesn't fit it.
+const VOWEL: [string, string][] = [
+  ["ア", "アカサタナハマヤラワガザダバパァャヮヵ"], ["イ", "イキシチニヒミリギジヂビピィ"], ["ウ", "ウクスツヌフムユルグズヅブプゥュヴ"],
+  ["エ", "エケセテネヘメレゲゼデベペェヶ"], ["オ", "オコソトノホモヨロヲゴゾドボポォョ"],
+];
+const toKata = (s: string) => [...s].map((c) => { const cp = c.codePointAt(0)!; return cp >= 0x3041 && cp <= 0x3096 ? String.fromCodePoint(cp + 0x60) : c; }).join("");
+export function accentKana(reading: string, pattern: number | undefined, particle = ""): string | null {
+  const kata = toKata(reading + particle);
+  if (pattern === undefined || !/^[ァ-ヶー]+$/.test(kata)) return null;
+  const ms = morae(kata);
+  for (let i = 0; i < ms.length; i++) {
+    if (ms[i] !== "ー") continue; // VOICEVOX's kana has no ー: the vowel it lengthens instead
+    const prev = ms[i - 1]?.at(-1);
+    const v = prev && VOWEL.find(([, row]) => row.includes(prev))?.[0];
+    if (!v) return null;
+    ms[i] = v;
+  }
+  const n = ms.length - morae(particle).length;
+  if (!Number.isInteger(pattern) || pattern < 0 || pattern > n || n < 1) return null;
+  const at = pattern === 0 ? ms.length : pattern;
+  return ms.slice(0, at).join("") + "'" + ms.slice(at).join("");
+}
+
+// Did VOICEVOX read the word as this reading? Its morae (katakana) against the reading's; it writes
+// long vowels as the vowel (キョオ for きょう, センセエ for せんせい).
+export function readsAs(reading: string, moras: string[]): boolean {
+  const want = morae(toKata(reading));
+  return want.length === moras.length && want.every((m, i) => m === moras[i] || ("ウイー".includes(m) && "アイウエオ".includes(moras[i])));
 }
 
 const CREDIT = "Pitch accent: Kanjium (CC BY-SA 4.0)";
@@ -94,12 +128,14 @@ export function readingInWord(base: string, wordKana: string): { text: string; c
   return hit ? { text: hit, changed: true } : { text: base, changed: false };
 }
 
-export function PlayButton({ text, className = "", big = false }: { text: string; className?: string; big?: boolean }) {
+// accent: the word's pitch pattern when known (text is then its kana reading), for VOICEVOX.
+export function PlayButton({ text, accent, className = "", big = false }: { text: string; accent?: number; className?: string; big?: boolean }) {
+  const { label } = useVoice();
   return (
     <button
       type="button"
-      onClick={(e) => { e.stopPropagation(); speak(text); }}
-      title={SYNTHETIC_LABEL}
+      onClick={(e) => { e.stopPropagation(); speak(text, { kana: accentKana(text, accent) }); }}
+      title={label}
       aria-label={`Play ${text} (synthetic voice)`}
       className={`inline-flex items-center gap-1 border border-line hover:bg-paper text-ink-soft ${big ? "h-20 w-20 justify-center text-3xl rounded-full" : "h-7 px-2 text-xs rounded-md"} ${className}`}
     >

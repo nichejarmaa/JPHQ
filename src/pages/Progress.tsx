@@ -501,4 +501,5 @@ function FsrsSection() {
 
 const DRILL_NAME: Record<string, string> = {
   sounds: "Sound pairs", loanword: "Loanwords", verbpair: "Verb pairs", lookalike: "Look-alike kanji", kana_word: "Kana words",
+  sayword: "Say the word", shadow: "Shadowing", pitch: "Pitch accent", speaking: "Shadow sentences", speech: "Speech",
 };

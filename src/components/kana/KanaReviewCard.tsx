@@ -11,6 +11,7 @@ import { interval } from "../../lib/format.ts";
 import { speak, voicesReady } from "../../lib/speech.ts";
 import { Button, cx } from "../ui.tsx";
 import { PlayButton } from "../Pitch.tsx";
+import { VoiceNote } from "../VoiceNote.tsx";
 import { KanaExamples } from "./KanaExamples.tsx";
 import { listeningOptions, looksAlike } from "./logic.ts";
 
@@ -89,7 +90,7 @@ export function KanaReviewCard({ card, practice, onGrade, onCantListen }: { card
             <div className="flex flex-col items-center gap-3">
               <PlayButton big text={kana} />
               <p className="text-sm text-ink-faint">Which {info.script} did you hear? <kbd>1</kbd>–<kbd>4</kbd> · <kbd>R</kbd> replays</p>
-              <p className="text-[11px] text-ink-faint">Synthetic voice from your device, not a native recording.</p>
+              <VoiceNote />
               {!voice && <p className="text-sm text-accent text-center">No Japanese voice is installed on this device. Add one in your system's speech settings; you can still reveal the answer.</p>}
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 w-full max-w-md mt-2">
                 {options.map((o, i) => (

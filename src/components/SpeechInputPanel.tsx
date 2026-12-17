@@ -33,7 +33,7 @@ export function SpeechInputPanel() {
 
   return (
     <div id="speech">
-      <Section title="Speech input">
+      <Section id="speech" title="Speech input">
         <div className="space-y-3 text-sm">
           {hear.hearer?.engine === "android" && (
             <p className="text-ink-soft">
