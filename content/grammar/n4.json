@@ -30,6 +30,35 @@
     "match": "[てで]しま[うったいわおえ]|[ちじ]ゃ(?:う|った|って|いま(?:す|した))"
   },
   {
+    "id": "n4-chau",
+    "level": 4,
+    "pattern": "〜ちゃう / 〜じゃう",
+    "meaning": "casual てしまう: end up doing; do completely (often 'oops')",
+    "formation": [
+      "Vて形(−て) + ちゃう (食べて → 食べちゃう)",
+      "Vで形(−で) + じゃう (飲んで → 飲んじゃう)",
+      "Past: 〜ちゃった / 〜じゃった"
+    ],
+    "explanation": "ちゃう and じゃう are the everyday spoken forms of てしまう and でしまう, and they conjugate like the godan verb う: ちゃった, ちゃって, ちゃいます. 忘れちゃった is the natural way to say 'oops, I forgot', and 全部食べちゃおう means 'let's just finish it all off'. The meaning is the same as てしまう (completion, or something unintended or regrettable), but the tone is light, so it suits friends and family, not formal speech or writing.",
+    "register": "casual spoken",
+    "mistakes": [
+      "Forming じゃう from a て-verb (食べじゃう ✗) → じゃう only replaces でしまう: 読んじゃう, 死んじゃう",
+      "Using ちゃった in formal writing or with superiors → てしまいました"
+    ],
+    "similar": [
+      "n4-te-shimau",
+      "n4-teru-toku",
+      "n4-cha-dame"
+    ],
+    "contrasts": [
+      {
+        "with": "n4-cha-dame",
+        "difference": "ちゃう/ちゃった is contracted てしまう ('end up doing'); ちゃだめ/ちゃいけない is contracted てはだめ ('must not'). Both start with ちゃ, so listen for what follows."
+      }
+    ],
+    "match": "(?<!めっ|めち)(?<=[っしきみりえけせねべめれげびち]|[見寝出来着])ちゃ(?:う|った|って|お[うっ]|いま)|(?<=[んい])じゃ(?:う|った|って|お[うっ]|いま)"
+  },
+  {
     "id": "n4-te-oku",
     "level": 4,
     "pattern": "〜ておく",
@@ -58,6 +87,63 @@
       }
     ],
     "match": "[てで]お(?:く|き|い[てた]|か[なれ]|こう|け)|(?<=[っし])と(?:く(?![さ])|い[てた]|か[なれ]|こう)|(?<=ん)ど(?:く|い[てた]|こう)"
+  },
+  {
+    "id": "n4-teru-toku",
+    "level": 4,
+    "pattern": "〜てる / 〜とく",
+    "meaning": "casual ている (is doing / is in a state) and ておく (do in advance)",
+    "formation": [
+      "Vて形 + る (ている → てる: 見てる, 読んでる)",
+      "Vて形(−て) + とく / Vで形(−で) + どく (ておく → とく: 買っとく, 読んどく)"
+    ],
+    "explanation": "In speech the い of ている drops (何してる？ 'what are you doing?', 知ってた 'I knew'), and ておく shrinks to とく (or どく after ん): 冷蔵庫に入れとくね 'I'll put it in the fridge (for later)'. Both keep their full conjugations: てた, てない, とかない, といて. These forms are everywhere in conversation, manga and chat, so recognising them matters as much as producing them; in formal speech and writing use the full ている / ておく.",
+    "register": "casual spoken",
+    "mistakes": [
+      "Hearing 買っとく as 買って 'and' + something → it is 買っておく 'buy in advance'",
+      "Confusing とく (ておく) with とき 'when' or with the particle と → とく follows a て-form stem: 見とく, 書いとく"
+    ],
+    "similar": [
+      "n5-te-iru",
+      "n4-te-oku",
+      "n4-chau"
+    ],
+    "contrasts": [
+      {
+        "with": "n4-te-oku",
+        "difference": "Same meaning: とく is simply the spoken contraction of ておく. てる is a different contraction, of ている (state or ongoing action)."
+      }
+    ],
+    "match": "(?:(?<=[っいしきちにみりびえけせねべめれげじ見寝着出来])て|(?<=ん)で)(?:る(?=[。、よねのんかしじ？！」]|$)|た(?=[。、よねのんか？！」]|$|っけ))|(?<=[っし])とく(?=[。、よね？！」]|$|から)|(?<=[っし])と(?:いた|いて)|(?<=ん)どく(?=[。、よね？！」]|$)"
+  },
+  {
+    "id": "n4-transitive-pairs",
+    "level": 4,
+    "pattern": "自動詞 / 他動詞 (開く・開ける)",
+    "meaning": "intransitive vs transitive verb pairs: something happens vs someone does it",
+    "formation": [
+      "N が + 自動詞 (ドアが開く)",
+      "N を + 他動詞 (ドアを開ける)",
+      "Common pairs: 開く/開ける, 閉まる/閉める, 始まる/始める, 付く/付ける, 消える/消す, 落ちる/落とす, 壊れる/壊す, 入る/入れる"
+    ],
+    "explanation": "Japanese has many verb pairs that share a root: the intransitive one describes something happening by itself and takes が (電気が消えた 'the light went out'), the transitive one describes someone acting on it and takes を (電気を消した 'I turned off the light'). Choosing the intransitive version is also a polite way to avoid blaming anyone: 皿が割れた sounds less accusing than 皿を割った. The pairs connect to other grammar: てある uses the transitive verb (窓が開けてある), ている after the intransitive gives a state (窓が開いている).",
+    "register": "neutral",
+    "mistakes": [
+      "Using を with an intransitive verb (ドアを開いた for 'I opened the door' → ドアを開けた)",
+      "Using a transitive verb with ている for a plain state (窓が開けている ✗ → 窓が開いている / 窓が開けてある)"
+    ],
+    "similar": [
+      "n4-te-aru",
+      "n5-te-iru",
+      "n4-ku-suru"
+    ],
+    "contrasts": [
+      {
+        "with": "n4-te-aru",
+        "difference": "Intransitive + ている (開いている) just reports the state; transitive + てある (開けてある) says someone left it that way on purpose."
+      }
+    ],
+    "match": "が(?:開[いくきか]|閉ま|始ま|止ま|付[いくきか]|消え|壊れ|落ち|入[っりるら]|変わ|決ま|見つか|集ま|上が|下が|起き|直[っりるら]|治[っりるら]|割れ|倒れ|残[っりるら]|続[いくきか]|届[いくきか]|増え|減[っりるら]|冷え|沸[いくきか]|切れ|折れ|曲が|並[んびぶば]|焼け|溶け|汚れ)|を(?:開け|閉め|始め|止め|付け|消[しすさせ]|壊[しすさせ]|落と|入れ|変え|決め|見つけ|集め|上げ|下げ|起こ|直[しすさせ]|治[しすさせ]|割[っりる]|倒[しすさせ]|残[しすさせ]|続け|届け|増や|減ら|冷や|沸か|切[っりる]|折[っりる]|曲げ|並べ|焼[いくきか]|溶か|汚[しすさせ])"
   },
   {
     "id": "n4-te-aru",
@@ -160,6 +246,67 @@
     "match": "(?:て|んで)(?:くる|き[たてま]|来[るたて]|こな|こよう)"
   },
   {
+    "id": "n4-giving-things",
+    "level": 4,
+    "pattern": "あげる / くれる / もらう (giving and receiving things)",
+    "meaning": "give (to others) / give (to me or my side) / receive",
+    "formation": [
+      "A は B に N を あげる (A gives to B, B is not me)",
+      "A が (私に) N を くれる (A gives to me / my side)",
+      "B は A に/から N を もらう (B receives from A)"
+    ],
+    "explanation": "Japanese chooses the giving verb by direction, not just by who gives. あげる is for giving away from the speaker's side (私は妹に本をあげた), くれる is for giving toward the speaker or the speaker's in-group (友達が私に本をくれた), and もらう takes the receiver's point of view (私は友達に本をもらった). The giver is marked with に (or から) with もらう. The same three verbs later attach to て-forms for doing favours, so getting the directions right here pays off.",
+    "register": "neutral",
+    "mistakes": [
+      "Using あげる when someone gives to you (友達が私にあげた ✗ → くれた)",
+      "Using くれる between two outsiders (田中さんは山田さんにくれた ✗ → あげた)"
+    ],
+    "similar": [
+      "n4-polite-giving",
+      "n4-te-ageru",
+      "n4-te-kureru",
+      "n4-te-morau"
+    ],
+    "contrasts": [
+      {
+        "with": "n4-te-kureru",
+        "difference": "くれる alone gives an object (本をくれた); てくれる gives an action as a favour (本を貸してくれた)."
+      }
+    ],
+    "match": "(?<=に[^。、]{0,15}を)あげ(?:る|ます|まし|た(?!い)|て|よう|ない)|(?<!途方)(?<=[をにがはも])くれ(?:る|ます|まし|た|て|ない|ませ)|(?<=[をはも])(?:もら|貰)(?:う|い|っ|え|わ)"
+  },
+  {
+    "id": "n4-polite-giving",
+    "level": 4,
+    "pattern": "さしあげる / くださる / いただく / やる (polite and plain giving)",
+    "meaning": "humble give / honorific give (to me) / humble receive / give (to inferiors, animals, plants)",
+    "formation": [
+      "さしあげる: humble あげる (to a superior)",
+      "くださる: honorific くれる (ます-form くださいます)",
+      "いただく: humble もらう",
+      "やる: plain あげる toward children, animals, plants"
+    ],
+    "explanation": "Each giving verb has a politeness partner. When the receiver is someone you respect, あげる becomes さしあげる; when a superior gives to you, くれる becomes くださる (先生が本をくださった); and when you receive from a superior, もらう becomes いただく (先生に本をいただいた). At the other end, やる is used for giving to animals and plants (花に水をやる) or, in blunt speech, to people below you. The direction rules stay exactly the same as for あげる / くれる / もらう.",
+    "register": "さしあげる/いただく humble; くださる honorific; やる plain or rough",
+    "mistakes": [
+      "Saying さしあげます directly to the person you are giving to, which can sound like showing off a favour → offering phrases such as どうぞ or お持ちしましょうか",
+      "Writing くださいます as くださります (non-standard) → くださいます"
+    ],
+    "similar": [
+      "n4-giving-things",
+      "n4-te-sashiageru",
+      "n4-kenjougo-verbs",
+      "n4-sonkeigo-verbs"
+    ],
+    "contrasts": [
+      {
+        "with": "n4-giving-things",
+        "difference": "Same directions; these verbs only add respect toward the other person (さしあげる, くださる, いただく) or plainness toward inferiors (やる)."
+      }
+    ],
+    "match": "を(?:さしあげ|差し上げ|くださ(?:る|っ|いま[しす]|いませ)|下さ(?:る|っ|いま[しす])|いただ(?:く|き|い|け)|頂(?:く|き|い|け))|(?:水|みず|えさ|餌|エサ|ミルク|肥料)をや(?:る|り|っ|ら|ろう)"
+  },
+  {
     "id": "n4-te-ageru",
     "level": 4,
     "pattern": "〜てあげる",
@@ -250,6 +397,92 @@
     "match": "[てで](?:もら|いただ|頂)"
   },
   {
+    "id": "n4-te-yaru",
+    "level": 4,
+    "pattern": "〜てやる",
+    "meaning": "do (something) for someone below you; (rough) I'll do it to you / I'll show you",
+    "formation": [
+      "Vて形 + やる"
+    ],
+    "explanation": "てやる is the plain counterpart of てあげる: it is used when doing something for children, animals or people clearly below you (犬を散歩に連れて行ってやった), or by men speaking bluntly. It also has a hostile use: said about doing something to someone, it expresses spite or a threat, such as 'I'll show you' (絶対に勝ってやる, 文句を言ってやる). Because of these overtones it is best avoided when you simply want to sound kind; use てあげる for that.",
+    "register": "casual/rough; hostile in threats",
+    "mistakes": [
+      "Using it for favours to equals or superiors, which sounds condescending → てあげる (or humble お〜する for superiors)",
+      "Reading every てやる as a favour → in 言ってやる / 勝ってやる it is usually defiance ('I'll show them')"
+    ],
+    "similar": [
+      "n4-te-ageru",
+      "n4-polite-giving"
+    ],
+    "contrasts": [
+      {
+        "with": "n4-te-ageru",
+        "difference": "てあげる is a neutral favour to others; てやる is the same direction but plain, toward inferiors, or rough and even threatening."
+      }
+    ],
+    "match": "(?:て|(?<=ん)で)や(?:る(?!気)|り(?:ま|た)|っ(?:た|て)(?!い|く|来|き)|ろう|らな)"
+  },
+  {
+    "id": "n4-te-sashiageru",
+    "level": 4,
+    "pattern": "〜てさしあげる / 〜てくださる / 〜ていただく",
+    "meaning": "polite favour verbs: do for a superior / a superior does for me / receive a superior's favour",
+    "formation": [
+      "Vて形 + さしあげる (humble てあげる)",
+      "Vて形 + くださる (honorific てくれる)",
+      "Vて形 + いただく (humble てもらう)"
+    ],
+    "explanation": "When a favour involves someone you respect, the three favour verbs switch to their polite partners. 先生が説明してくださった raises the teacher who did the favour, and 先生に説明していただいた humbly receives it; both are very common in thanks: 来てくださってありがとうございます. てさしあげる exists but, like てあげる, it stresses your own kindness, so face to face Japanese prefers humble お〜します (お持ちします). In polite requests ていただけますか is the safe default.",
+    "register": "formal/polite",
+    "mistakes": [
+      "Saying 〜てさしあげましょうか to a superior (sounds patronising) → お〜しましょうか",
+      "Mixing up directions: 先生が教えていただいた ✗ → 先生が教えてくださった / 先生に教えていただいた"
+    ],
+    "similar": [
+      "n4-te-ageru",
+      "n4-te-kureru",
+      "n4-te-morau",
+      "n4-polite-giving"
+    ],
+    "contrasts": [
+      {
+        "with": "n4-request-kuremasenka",
+        "difference": "This point is about describing favours politely; the request forms (〜ていただけませんか) use the same verbs in the potential or negative to ask for one."
+      }
+    ],
+    "match": "(?:て|(?<=ん)で)(?:さしあげ|差し上げ|くださ(?:る|っ|いま[しす]|ら)|下さ(?:る|っ|いま[しす]|ら)|いただ(?:く|き|い|け|か)|頂(?:く|き|い|け|か))"
+  },
+  {
+    "id": "n4-request-kuremasenka",
+    "level": 4,
+    "pattern": "〜てくれませんか / 〜てもらえませんか / 〜ていただけませんか",
+    "meaning": "would you (please) do ...? (requests, from casual to very polite)",
+    "formation": [
+      "Vて形 + くれない？ / くれませんか",
+      "Vて形 + もらえない？ / もらえませんか",
+      "Vて形 + くださいませんか / いただけませんか / いただけないでしょうか"
+    ],
+    "explanation": "Turning a favour verb into a question makes a softer request than てください. The scale runs from casual 手伝ってくれない？ through 手伝ってくれませんか and 手伝ってもらえませんか to 手伝っていただけませんか, and 〜ていただけないでしょうか is the most careful. Negative questions (〜ませんか) sound gentler than positive ones (〜ますか) because they leave room to refuse. もらえる / いただける are potential forms: literally 'can I receive your doing ...?'",
+    "register": "casual (くれない？) to very polite (いただけないでしょうか)",
+    "mistakes": [
+      "Using てください to ask a superior a favour, which is a directive → 〜ていただけませんか",
+      "Mixing verbs: 〜てくれていただけますか ✗ → pick one: 〜ていただけますか"
+    ],
+    "similar": [
+      "n5-te-kudasai",
+      "n4-te-kureru",
+      "n4-te-morau",
+      "n5-masen-ka"
+    ],
+    "contrasts": [
+      {
+        "with": "n5-te-kudasai",
+        "difference": "てください tells the listener to do something (polite but directive); these question forms ask whether they would be willing, so they suit favours."
+      }
+    ],
+    "match": "(?:て|(?<=ん)で)(?:くれ|もらえ|いただけ|頂け)(?:ません|ない|ます|る)(?:でしょう)?(?:か|[？?])|(?:て|(?<=ん)で)(?:くださいません|下さいません)(?:でしょう)?か"
+  },
+  {
     "id": "n4-tsumori",
     "level": 4,
     "pattern": "〜つもりだ",
@@ -277,6 +510,35 @@
     "match": "つもり"
   },
   {
+    "id": "n4-volitional",
+    "level": 4,
+    "pattern": "〜(よ)う (plain volitional: let's)",
+    "meaning": "let's (do); I'll (do) (plain form of ましょう)",
+    "formation": [
+      "五段: う段 → お段 + う (行く → 行こう, 飲む → 飲もう)",
+      "一段: る → よう (食べる → 食べよう)",
+      "する → しよう; 来る → 来(こ)よう"
+    ],
+    "explanation": "The volitional form is the plain-speech version of ましょう. Said to friends it means 'let's' (一緒に帰ろう), with か it offers or wonders (手伝おうか 'shall I help?', どうしよう 'what shall I do?'), and alone it can state a decision the speaker is making on the spot (よし、やろう). It is also the base of other patterns: 〜(よ)うと思う 'I'm thinking of', 〜(よ)うとする 'try to'. Only verbs have it; for adjectives or nouns use でしょう / だろう for guesses.",
+    "register": "casual (plain form of ましょう)",
+    "mistakes": [
+      "Making the volitional of an ichidan verb like a godan one (食べろう ✗ → 食べよう)",
+      "Using it for invitations to superiors → 〜ませんか / 〜ましょうか"
+    ],
+    "similar": [
+      "n5-mashou",
+      "n4-you-to-omou",
+      "n3-you-to-suru"
+    ],
+    "contrasts": [
+      {
+        "with": "n4-you-to-omou",
+        "difference": "The bare volitional is said in the moment (let's / I'll); 〜(よ)うと思う reports an intention, often one formed earlier or still being considered."
+      }
+    ],
+    "match": "(?:(?<=[一-龯])[おこごぼもろ]う|(?<=[話返消貸探渡直押戻回隠許試起残])そう|(?<=[待持立打勝])とう|死のう|(?<=[一-龯](?:[ぁ-ん]?[いきちにひみりびえけせてねべめれげ]))よう|(?<=[見寝着出来])よう|(?<![同])しよう|こよう)(?=[。！？!?」]|か[。！？」]|よ[。！」]|ぜ|って|$)"
+  },
+  {
     "id": "n4-you-to-omou",
     "level": 4,
     "pattern": "〜(よ)うと思う",
@@ -301,6 +563,62 @@
       }
     ],
     "match": "[おこそとのほもよろごぞどぼ]うと(?:思|おも|考え)"
+  },
+  {
+    "id": "n4-imperative",
+    "level": 4,
+    "pattern": "命令形 (imperative)",
+    "meaning": "do it! (blunt command)",
+    "formation": [
+      "五段: う段 → え段 (行く → 行け, 待つ → 待て)",
+      "一段: る → ろ (食べる → 食べろ; written よ: 食べよ)",
+      "する → しろ / せよ; 来る → 来(こ)い"
+    ],
+    "explanation": "The plain imperative is a blunt order. In real conversation it is used by men among close friends, in anger, by coaches and drill sergeants, and in shouts of encouragement (頑張れ！). It also appears on road signs (止まれ), in exam instructions (written せよ form: 答えよ), and in reported orders (早く来いと言われた). For everyday requests use てください, なさい or て alone; the imperative is mainly a form to recognise, and to use only with care.",
+    "register": "blunt/rough; written せよ forms in instructions",
+    "mistakes": [
+      "Using it as an ordinary request, which sounds aggressive → てください / て",
+      "Forming ichidan imperatives with え (食べれ ✗ in standard Japanese → 食べろ)"
+    ],
+    "similar": [
+      "n4-nasai",
+      "n4-na-prohibitive",
+      "n5-te-kudasai"
+    ],
+    "contrasts": [
+      {
+        "with": "n4-nasai",
+        "difference": "なさい is a firm but polite-sounding command from a parent or teacher; the bare imperative is rough and used among equals, in anger, or in signs and cheers."
+      }
+    ],
+    "match": "(?:行け|書け|聞け|歩け|働け|急げ|泳げ|待て|立て|持て|勝て|読め|飲め|休め|進め|帰れ|走れ|黙れ|座れ|止まれ|頑張れ|がんばれ|乗れ|眠れ|謝れ|守れ|作れ|払え|言え|買え|笑え|歌え|戦え|使え|手伝え|話せ|出せ|返せ|消せ|許せ|探せ|渡せ|離せ|死ね|呼べ|遊べ|選べ|落ち着け|失せろ|しろ|せよ|来い|こい|やめろ|(?<=[一-龯](?:[ぁ-ん]?[いきちにひみりびえけせてねべめれげじ])|[見寝着出])ろ)(?=[。！!」]|よ(?![うりく])|って|と(?:言|いう|命|叫|怒)|$)"
+  },
+  {
+    "id": "n4-na-prohibitive",
+    "level": 4,
+    "pattern": "〜な (don't!)",
+    "meaning": "don't (do)! (blunt prohibition)",
+    "formation": [
+      "V辞書形 + な (行くな, 忘れるな, するな)"
+    ],
+    "explanation": "Dictionary form + な is the negative of the plain imperative: a strong, blunt 'don't'. It is used by men in casual speech, in anger or warnings (触るな！), and on signs and in slogans (入るな, 押すな). Be careful with intonation: a long, soft な after a verb can also be a sentence-ending exclamation (よく食べるなあ 'you really eat a lot'), which has nothing to do with prohibition. For a polite 'please don't' use ないでください.",
+    "register": "blunt/rough",
+    "mistakes": [
+      "Attaching な to the ます-form (行きな is a casual soft command, not 'don't go') → 行くな",
+      "Confusing it with exclamatory な / なあ after a plain verb → a short, sharp な forbids; a drawn-out なあ exclaims"
+    ],
+    "similar": [
+      "n4-imperative",
+      "n5-naide-kudasai",
+      "n5-te-wa-ikenai"
+    ],
+    "contrasts": [
+      {
+        "with": "n5-naide-kudasai",
+        "difference": "ないでください politely asks someone not to do something; 〜な flatly forbids it."
+      }
+    ],
+    "match": "(?<!よく、?[^。]{0,12})(?<!(?:[てで]|[てで]い|あ)る)(?<![ろよこそとのもごぼおぞどほ]う)(?<=[るうくすつぬむぶぐ])な(?=[。！!」]|よ[。！]|$)"
   },
   {
     "id": "n4-yotei",
@@ -454,7 +772,8 @@
     ],
     "similar": [
       "n4-causative-passive",
-      "n4-potential"
+      "n4-potential",
+      "n4-meiwaku-ukemi"
     ],
     "contrasts": [
       {
@@ -462,7 +781,34 @@
         "difference": "Both can have the receiver as subject, but the passive is neutral or adverse, while てもらう implies a welcome favour."
       }
     ],
-    "match": "(?<![生産分])[かさたまばわ]れ(?:る|ます|まし|た|て|ない|ず)|(?<![くけ])られ(?:る|ます|まし|た|て)"
+    "match": "(?:(?<![わ浮う分、。がはもか掛]|(?<![りみいき])つ)かれ|され|(?<![もこわが])たれ|(?<![生産うと止泊集決始捕])まれ|(?<![がはもをに、。]|^|がん)ばれ|(?<![こ現表変代終関加伝教さす]|あら)われ)(?:る|ます|まし|た|て|ない|ず)|(?<![くけ来居得]|[てでに]お|[にく]な|[てでにず]い|生き|耐え|借り|変え)られ(?:た|て|まし)|(?<![くけ来居得]|[てでに]お|[にく]な|[てでにず]い|食べ|生き|耐え|借り|変え)られ(?:る|ます)(?!か)"
+  },
+  {
+    "id": "n4-meiwaku-ukemi",
+    "level": 4,
+    "pattern": "〜に〜られる (suffering passive)",
+    "meaning": "be adversely affected by (someone's action or an event)",
+    "formation": [
+      "(私は) N に + V受身形 (雨に降られた, 子供に泣かれた)",
+      "(私は) N に + N を + V受身形 (財布を盗まれた, 足を踏まれた)"
+    ],
+    "explanation": "Japanese can use the passive for anyone who is troubled by an event, even when nothing was done to them directly. Intransitive verbs can then become passive: 雨に降られた 'I got caught in the rain', 夜中に赤ちゃんに泣かれた 'the baby cried on me all night'. With transitive verbs the affected person is the subject and the thing affected stays with を: 電車で足を踏まれた, 弟にケーキを食べられた. The nuance is nearly always annoyance or loss, so it conveys the speaker's feelings without saying them.",
+    "register": "neutral",
+    "mistakes": [
+      "Making the stolen thing the subject when it happened to you (私の財布が盗まれた is possible but impersonal → 私は財布を盗まれた)",
+      "Using it for welcome actions → てもらう / てくれる"
+    ],
+    "similar": [
+      "n4-passive",
+      "n4-te-morau"
+    ],
+    "contrasts": [
+      {
+        "with": "n4-te-morau",
+        "difference": "Both put the affected person first; the suffering passive says the action troubled you, てもらう says it was a favour."
+      }
+    ],
+    "match": "(?<=に)(?:降ら|泣か|死な|騒が|来ら|立た|逃げら|入ら|座ら|居座ら|辞めら|やめら|休ま|帰ら|怒ら)れ(?:た|て|る|ます|まし)|(?<=を)(?:盗ま|踏ま|取ら|とら|壊さ|笑わ|見ら|読ま|汚さ|使わ|蹴ら|刺さ|噛ま|かま|叩か|たたか|殴ら|切ら|奪わ|折ら|捨てら|開けら|消さ|掏ら|すら|知ら|破ら|割ら|触ら|さわら|引っ張ら|かじら|邪魔さ)れ"
   },
   {
     "id": "n4-causative",
@@ -491,6 +837,34 @@
       }
     ],
     "match": "(?<![合知幸果併])(?:さ|[かがたまらばわ])せ(?:る|ます|まし|た|て|ない|ら|よう)"
+  },
+  {
+    "id": "n4-sasete-kudasai",
+    "level": 4,
+    "pattern": "〜させてください / 〜させてもらう (let me)",
+    "meaning": "please let me (do); be allowed to (do)",
+    "formation": [
+      "V使役て形 + ください (行かせてください, 休ませてください)",
+      "V使役て形 + もらう / くれる / いただく"
+    ],
+    "explanation": "The causative in its 'let' sense combines with favour verbs to ask for or describe permission. 少し考えさせてください is 'please let me think about it a little', 帰らせてもらえませんか asks 'could you let me go home?', and 父が留学させてくれた means 'my father let me study abroad'. In business Japanese 〜させていただきます is a very common humble way to announce your own action. The person who gives permission is the one doing the favour.",
+    "register": "neutral; させていただく humble",
+    "mistakes": [
+      "Dropping the causative (考えてください = 'please think', not 'let me think' → 考えさせてください)",
+      "Forming the godan causative with させ (行かさせて ✗, a common slip → 行かせて)"
+    ],
+    "similar": [
+      "n4-causative",
+      "n4-te-morau",
+      "n3-sasete-itadaku"
+    ],
+    "contrasts": [
+      {
+        "with": "n4-causative",
+        "difference": "The bare causative can be forcing or permitting; with ください / もらう / くれる it is clearly 'let me / let us'."
+      }
+    ],
+    "match": "(?:させ|(?<!知ら|しら|合わ|あわ|まか|任)(?<=[かがたなばまらわ])せ)て(?:ください|下さい|くれ|もら|いただ|頂|ほし|欲し)"
   },
   {
     "id": "n4-causative-passive",
@@ -546,6 +920,33 @@
       }
     ],
     "match": "(?<!しかし|生まれ)[いきしちにひみりぎびえけせてねめれべげじ]ながら"
+  },
+  {
+    "id": "n4-nai-de-without",
+    "level": 4,
+    "pattern": "〜ないで (without doing)",
+    "meaning": "without doing; instead of doing",
+    "formation": [
+      "Vない形 + で (朝ご飯を食べないで出かけた)"
+    ],
+    "explanation": "Vないで, followed by another clause, says the second action happens without the first: 傘を持たないで出かけた 'I went out without an umbrella', 辞書を使わないで読める 'I can read it without a dictionary'. It can also mean 'instead of': 寝ないで勉強した 'I studied instead of sleeping'. At the end of a sentence ないで is a casual 'please don't' (ないでください with ください dropped), and the formal written equivalent of 'without' is ずに.",
+    "register": "neutral; ずに is more formal",
+    "mistakes": [
+      "Using なくて for 'without' (食べなくて出かけた ✗ → 食べないで出かけた)",
+      "Reading a sentence-final ないで as 'without' when it is a casual request (行かないで！ 'don't go!')"
+    ],
+    "similar": [
+      "n3-zu-ni",
+      "n5-naide-kudasai",
+      "n4-nakute"
+    ],
+    "contrasts": [
+      {
+        "with": "n4-nakute",
+        "difference": "ないで links an action done without another (食べないで寝た); なくて gives a cause or a 'not A, B' contrast (食べられなくて困った)."
+      }
+    ],
+    "match": "(?<!じゃ|では|く|つ)ないで(?![はもくほ欲いおす済ねしあ。？！」]|$|下さ|ください|もら|頂|いただ|よ)"
   },
   {
     "id": "n4-sugiru",
@@ -615,6 +1016,90 @@
     "similar": [],
     "contrasts": [],
     "match": "(?:[言使買払洗習扱会違迷吸歌笑思]い|[きしちにひみりぎびえけせてねめれべげじ見])(?:方|かた)(?!が(?:いい|よ|良|まし|ず|好|上|楽|便|大|多|少|早))"
+  },
+  {
+    "id": "n4-hodo-nai",
+    "level": 4,
+    "pattern": "〜ほど〜ない (not as … as)",
+    "meaning": "not as ... as; not to the extent that",
+    "formation": [
+      "N1 は N2 ほど + adjective/verb (negative)",
+      "V普通形 + ほど〜ない (思ったほど高くない)"
+    ],
+    "explanation": "Nほど followed by a negative compares two things by saying the first doesn't reach the level of the second: 今年の夏は去年ほど暑くない 'this summer isn't as hot as last year'. After a verb it means 'not as much as': 思ったほど難しくなかった 'it wasn't as hard as I thought'. それほど / そんなに〜ない means 'not that ...'. ほど must be followed by a negative in this pattern; for positive comparisons use より.",
+    "register": "neutral",
+    "mistakes": [
+      "Using ほど with a positive predicate to mean 'as ... as' (彼は私ほど背が高い ✗) → 彼は私と同じくらい背が高い",
+      "Reversing the comparison → in AはBほど〜ない, B has more (東京は大阪ほど暑くない: Osaka is hotter)"
+    ],
+    "similar": [
+      "n5-yori-hou-ga",
+      "n3-hodo",
+      "n3-hodo-wa-nai"
+    ],
+    "contrasts": [
+      {
+        "with": "n5-yori-hou-ga",
+        "difference": "より compares directly (AはBより高い); ほど〜ない only says A falls short of B, which is softer and often used for modest statements."
+      }
+    ],
+    "match": "(?<!なる|先|後|余|身の|よ)ほど(?![かけい])(?![^。、？]{0,12}?(?:もの|者|人|男|女|こと|所|ところ|奴|やつ|誰)(?:は|も))(?![^。、？]{0,15}?[一-龯ァ-ヴーのと](?:は|も)(?:ほかに|他に)?(?:ない|いない|ありませ|なかった))(?:は|も)?(?=[^。、？]{1,10}?(?<!危|少|汚|つまら|情け|あぶ|すく|切)(?:ない|ありません|ません|なかった))"
+  },
+  {
+    "id": "n4-number-mo",
+    "level": 4,
+    "pattern": "Number + も (as many as)",
+    "meaning": "as many/much/long as (emphasises a large amount)",
+    "formation": [
+      "Number + counter + も (三時間も, 十冊も)",
+      "何 + counter + も (何度も, 何時間も = many times, for hours)"
+    ],
+    "explanation": "Putting も right after a number and counter shows that the speaker finds the amount large: 駅で一時間も待った 'I waited a whole hour at the station', ケーキを五つも食べた 'ate as many as five cakes'. 何 + counter + も means 'many' or 'for ages': 何度も電話した 'I called again and again'. With a negative and the smallest amount the meaning flips to 'not even': 一度も行ったことがない 'I've never been even once'.",
+    "register": "neutral",
+    "mistakes": [
+      "Reading 一つも / 一度も + negative as 'as many as' → it means 'not even one'",
+      "Putting も before the counter (三も時間 ✗ → 三時間も)"
+    ],
+    "similar": [
+      "n5-shika-nai",
+      "n5-dake",
+      "n5-mo"
+    ],
+    "contrasts": [
+      {
+        "with": "n5-shika-nai",
+        "difference": "Number + も stresses that the amount is large; number + しか〜ない stresses that it is small (三人しか来なかった)."
+      }
+    ],
+    "match": "(?:[0-9０-９]+|[二三四五六七八九十百千万]+|何)(?:[人本冊個杯台匹枚回度時間日年分円歳月週ヶ箇か所軒頭羽]|時間|週間|か月|ヶ月|キロ|メートル|ドル|ページ|万円|千円|百円)+も(?![のうしっらろ])"
+  },
+  {
+    "id": "n4-zutsu",
+    "level": 4,
+    "pattern": "〜ずつ",
+    "meaning": "each; at a time; little by little",
+    "formation": [
+      "Number/amount + ずつ (一人一つずつ, 二人ずつ)",
+      "少し + ずつ (little by little)"
+    ],
+    "explanation": "ずつ attaches to a quantity to say it is divided evenly or repeated per unit: 一人に二枚ずつ配る 'hand out two sheets to each person', 一つずつ説明する 'explain one at a time', 毎日十ページずつ読む 'read ten pages a day'. 少しずつ means 'little by little, gradually'. It goes after the number and counter, never after a plain noun. The older spelling づつ also appears in some texts.",
+    "register": "neutral",
+    "mistakes": [
+      "Attaching it to a noun without a quantity (学生ずつ ✗ → 学生一人ずつ)",
+      "Using it for 'every' with time words (毎日ずつ ✗ → 毎日)"
+    ],
+    "similar": [
+      "n5-dake",
+      "n4-number-mo",
+      "n3-goto-ni"
+    ],
+    "contrasts": [
+      {
+        "with": "n3-goto-ni",
+        "difference": "ずつ divides an amount evenly (一人三つずつ); ごとに marks each unit at which something happens (一時間ごとに 'every hour')."
+      }
+    ],
+    "match": "(?<!必)(?:ずつ|づつ)"
   },
   {
     "id": "n4-sou-appearance",
@@ -716,6 +1201,34 @@
       }
     ],
     "match": "(?<![どこそあ]の)(?<=[のるたいなうずぬ])よう(?:だ|です|である|な|で(?!き))"
+  },
+  {
+    "id": "n4-ga-suru",
+    "level": 4,
+    "pattern": "〜がする (音 / におい / 味 / 気がする: sense)",
+    "meaning": "there is a (sound / smell / taste / feeling) of ...",
+    "formation": [
+      "N(音・声・におい・味・感じ) + が + する",
+      "modifier + N + がする (変な音がする, レモンの味がする)"
+    ],
+    "explanation": "Sensations that reach you by themselves are described with がする: 隣の部屋から音がする 'there's a noise from next door', いいにおいがする 'something smells good', このお茶はレモンの味がする 'this tea tastes of lemon'. The noun is the subject and the person sensing it is usually left out. The same frame gives 寒気がする 'I feel a chill', めまいがする 'I feel dizzy', and 気がする 'I have a feeling that' (studied separately at N3).",
+    "register": "neutral",
+    "mistakes": [
+      "Translating 'smell/taste' with を and a transitive verb when you mean a sensation (においをする ✗ → においがする; 'sniff something' is においをかぐ)",
+      "Making the person the subject (私は変な音がする ✗ for 'I hear a strange noise' → 変な音がする / 変な音が聞こえる)"
+    ],
+    "similar": [
+      "n3-ki-ga-suru",
+      "n4-sou-appearance",
+      "n4-you-da"
+    ],
+    "contrasts": [
+      {
+        "with": "n3-ki-ga-suru",
+        "difference": "Plain がする reports a physical sensation (音がする); 気がする reports an impression or hunch ('I feel that ...')."
+      }
+    ],
+    "match": "(?:音|におい|匂い|臭い|味|声|香り|感じ|寒気|吐き気|めまい|頭痛|気配|予感|胸騒ぎ|悪寒)が(?:する|します|した|して|しま|しない|しませ)"
   },
   {
     "id": "n4-mitai",
@@ -842,6 +1355,91 @@
     "match": "かもしれ|かも知れ|かも(?=[。？！ね]|$)"
   },
   {
+    "id": "n4-kana",
+    "level": 4,
+    "pattern": "〜かな / 〜かしら (I wonder)",
+    "meaning": "I wonder (if/whether ...); (soft question or request)",
+    "formation": [
+      "普通形 + かな (ナA/N: だ is dropped → 元気かな)",
+      "普通形 + かしら (same; traditionally feminine)"
+    ],
+    "explanation": "かな turns a plain-form statement into a question the speaker asks themselves: 明日は晴れるかな 'I wonder if it'll be sunny tomorrow'. Said to someone, it softens a question or request: ちょっと手伝ってくれないかな 'could you maybe help me?'. With the volitional it expresses a passing thought: そろそろ帰ろうかな 'maybe I'll head home'. かしら means the same and is traditionally used by women, now mostly in older or fictional speech. In polite speech use でしょうか.",
+    "register": "casual; かしら feminine/old-fashioned",
+    "mistakes": [
+      "Keeping だ before かな (元気だかな ✗ → 元気かな)",
+      "Using it in formal speech → 〜でしょうか / 〜かと思います"
+    ],
+    "similar": [
+      "n4-kamoshirenai",
+      "n5-deshou",
+      "n5-ka"
+    ],
+    "contrasts": [
+      {
+        "with": "n5-deshou",
+        "difference": "でしょうか is the polite way to wonder aloud; かな is the casual, self-directed version."
+      }
+    ],
+    "match": "(?<![ばわずら静確豊穏暖温愚僅])かな(?:あ|ぁ|ー)?(?=[。？！?!」…]|$)|かしら"
+  },
+  {
+    "id": "n4-ja-nai-ka",
+    "level": 4,
+    "pattern": "〜じゃない(か) (isn't it?)",
+    "meaning": "isn't it ...? / see, ... (seeking agreement or reproaching)",
+    "formation": [
+      "普通形 + じゃない(か) / じゃん (casual)",
+      "普通形 + じゃないですか (polite)",
+      "ナA/N: だ is dropped (きれいじゃない？)"
+    ],
+    "explanation": "With rising intonation, じゃない？ asks for agreement: このケーキおいしいじゃない？ 'isn't this cake good?'. Falling じゃないか points out something the listener should notice or already knew, often with surprise or reproach: 言ったじゃないか 'I told you, didn't I!'. じゃないですか is the polite form (often overused in speech), じゃん is a very casual version, and written ではないか can be a formal rhetorical question. Intonation separates these from plain negation (これは私の本じゃない).",
+    "register": "casual; じゃないですか polite; ではないか written",
+    "mistakes": [
+      "Reading every じゃない as a negation → check intonation and context",
+      "Overusing じゃないですか to superiors, which can sound like you're telling them something obvious → 〜ですよね"
+    ],
+    "similar": [
+      "n5-yo-ne",
+      "n3-no-de-wa-nai-ka",
+      "n4-no-question"
+    ],
+    "contrasts": [
+      {
+        "with": "n3-no-de-wa-nai-ka",
+        "difference": "じゃないか after a plain form asserts or seeks agreement; んじゃないか / のではないか adds の and expresses the speaker's guess ('I suspect that ...')."
+      }
+    ],
+    "match": "(?<![んの])(?:じゃ|では)(?:ない(?:です)?|ありません)(?:か(?![らもっ])|[？?])|(?<![んの])じゃん(?=[。！？!?」、]|$|か|ね)"
+  },
+  {
+    "id": "n4-no-question",
+    "level": 4,
+    "pattern": "〜の？ (casual question)",
+    "meaning": "(casual question asking for an explanation)",
+    "formation": [
+      "普通形 + の？ (行くの？, 行ったの？)",
+      "ナA/N + な + の？ (暇なの？, 学生なの？)"
+    ],
+    "explanation": "In casual speech a rising の at the end of a plain sentence asks a question, with the same nuance as んですか: the speaker has noticed something and wants it explained. どうしたの？ 'what's wrong?', もう帰るの？ 'you're leaving already?', 本当なの？ 'is it true?'. After nouns and な-adjectives, な is inserted. The falling statement version (〜の。) gives an explanation, as in 頭が痛いの 'it's that my head hurts', and is soft and slightly feminine.",
+    "register": "casual",
+    "mistakes": [
+      "Dropping な after a noun or な-adjective (学生の？ ✗ → 学生なの？)",
+      "Using it to superiors → 〜んですか / 〜ますか"
+    ],
+    "similar": [
+      "n5-n-desu",
+      "n5-ka",
+      "n4-ja-nai-ka"
+    ],
+    "contrasts": [
+      {
+        "with": "n5-ka",
+        "difference": "か (with ます/です) is a neutral question; casual の？ asks for an explanation of something the speaker has noticed, like んですか."
+      }
+    ],
+    "match": "(?<=[るたいなうくすつぬむぶぐ])の[？?]"
+  },
+  {
     "id": "n4-ba",
     "level": 4,
     "pattern": "〜ば",
@@ -905,6 +1503,33 @@
       }
     ],
     "match": "(?:[っいしきみりえけせてねめれべげじか]|ん)[ただ]ら(?![しれけ])"
+  },
+  {
+    "id": "n4-tara-ta",
+    "level": 4,
+    "pattern": "〜たら〜た (discovery: when I did X, I found)",
+    "meaning": "when I did X, (I found that / it turned out) Y",
+    "formation": [
+      "Vた形 + ら, + past clause (家に帰ったら、母が来ていた)"
+    ],
+    "explanation": "When たら is followed by a past-tense clause, it often describes a discovery or an unexpected result: 窓を開けたら、雪が降っていた 'when I opened the window, it was snowing', 薬を飲んだら、すぐ治った 'I took the medicine, and it got better at once'. The second clause is something the speaker found or experienced, not something they did on purpose. This use cannot be replaced by ば, and と in this role is mainly used in stories and written narration.",
+    "register": "neutral (と is the narrative alternative)",
+    "mistakes": [
+      "Putting a deliberate action of the same subject in the result (家に帰ったら、宿題をした ✗ → 家に帰って / 帰ってから宿題をした)",
+      "Using ば for past discoveries (開ければ、雪が降っていた ✗)"
+    ],
+    "similar": [
+      "n4-tara",
+      "n4-to-conditional",
+      "n3-ta-tokoro"
+    ],
+    "contrasts": [
+      {
+        "with": "n4-to-conditional",
+        "difference": "Both can report a discovery; たら is the everyday spoken choice, と sounds more like narration."
+      }
+    ],
+    "match": "(?<!どうし)(?:[っいしきみりえけせてねべめれげじ]|ん)[ただ]ら(?![しれけ])(?![^。]*?(?:よかった|良かった|よい|良い|どう|いい|のに|だろう|でしょう))(?=、?[^。？?]{1,25}?(?:た|でした|だった)[。！])"
   },
   {
     "id": "n4-to-conditional",
@@ -1029,6 +1654,34 @@
     "match": "ので(?![すしはあもき])"
   },
   {
+    "id": "n4-nakute",
+    "level": 4,
+    "pattern": "〜なくて (because not)",
+    "meaning": "because (something) doesn't/didn't happen; not ..., and",
+    "formation": [
+      "Vない形(−い) + くて (わからなくて, 会えなくて)",
+      "イA(−い) + くなくて; ナA/N + じゃなくて"
+    ],
+    "explanation": "なくて is the て-form of ない, so it joins a negative clause to what follows. Most often it gives a cause, especially for feelings and states: 会えなくて寂しい 'I'm lonely because I can't see you', バスが来なくて困った 'the bus didn't come and I was stuck'. With nouns, じゃなくて means 'not A but B' (コーヒーじゃなくて紅茶). The second clause is usually an emotion or a situation, not a command or a request.",
+    "register": "neutral",
+    "mistakes": [
+      "Using なくて for 'without doing' (歯を磨かなくて寝た ✗ → 磨かないで寝た)",
+      "Following it with a request or volition (時間がなくて、急いでください ✗ → 時間がないので、急いでください)"
+    ],
+    "similar": [
+      "n4-nai-de-without",
+      "n5-te-sequence",
+      "n4-node"
+    ],
+    "contrasts": [
+      {
+        "with": "n4-nai-de-without",
+        "difference": "なくて = 'since not' (a reason); ないで = 'without' or 'instead of' (a manner)."
+      }
+    ],
+    "match": "(?<!じゃ|では|く|が|は|も)なくて(?![もはい])"
+  },
+  {
     "id": "n4-shi",
     "level": 4,
     "pattern": "〜し",
@@ -1054,6 +1707,36 @@
       }
     ],
     "match": "(?:[るいただす]|ない)し[、。](?!か)"
+  },
+  {
+    "id": "n4-sorede-soreni",
+    "level": 4,
+    "pattern": "それで / それに / それなら / すると",
+    "meaning": "so, and then / besides / in that case / then (and what happened was)",
+    "formation": [
+      "Sentence。それで、〜 (result or 'and so?')",
+      "それに、〜 (adds a further point)",
+      "それなら、〜 (reacts to what the other person said)",
+      "すると、〜 (what happened next, narrative)"
+    ],
+    "explanation": "These connectors start a new sentence and tell the listener how it relates to the last one. それで gives a consequence (寝坊した。それで、遅刻した) or asks 'and then?'. それに adds another point in the same direction (安いし、それにおいしい). それなら reacts to new information: 'if that's so, then ...' (それなら、私が行きます). すると describes what followed, often something unexpected, and is mostly used in stories: ドアを開けた。すると、猫が飛び出した.",
+    "register": "neutral; すると narrative/written",
+    "mistakes": [
+      "Using それで to give your own suggestion or command (それで、行きましょう ✗ → それなら / じゃあ、行きましょう)",
+      "Using すると for something you did deliberately afterwards → それから"
+    ],
+    "similar": [
+      "n5-conjunctions",
+      "n4-shi",
+      "n4-nara"
+    ],
+    "contrasts": [
+      {
+        "with": "n5-conjunctions",
+        "difference": "そして / それから just continue a sequence; それで marks a result, それに adds a reason or point, それなら draws a conclusion from what was said."
+      }
+    ],
+    "match": "(?<=^|[。！？」])(?:それで(?=、|彼|私|僕|俺|君|あなた|もう|今|みんな|皆)|それに(?=、|彼|私|僕|俺|君|あなた|もう|今|みんな|皆)|それなら|すると(?=、|彼|私|僕|俺|君|あなた|もう|今|みんな|皆))"
   },
   {
     "id": "n4-tame-ni",
@@ -1111,6 +1794,62 @@
       }
     ],
     "match": "(?<!ている|ていた|た)(?:[るうくすつぬむぶぐ]|ない)ように(?!な|し|言|いう|頼|注意|伝|命|願|祈|お願|見え|思え|感じ|聞こえ)"
+  },
+  {
+    "id": "n4-masu-you-ni",
+    "level": 4,
+    "pattern": "〜ますように (I hope, may …)",
+    "meaning": "I hope that ...; may ... (a wish or prayer)",
+    "formation": [
+      "Vます形 + ように (合格できますように)",
+      "Vません + ように (雨が降りませんように)"
+    ],
+    "explanation": "Ending a sentence with ますように expresses a heartfelt wish, as when praying at a shrine, writing on a tanabata strip, or wishing someone well: 試験に合格できますように 'please let me pass the exam', 早く元気になりますように 'I hope you get well soon'. The negative ませんように wishes that something won't happen. It is a set expression, so the polite ます form is kept even though the sentence has no other polite verb.",
+    "register": "polite set phrase (prayers, cards, wishes)",
+    "mistakes": [
+      "Using a plain form (合格できるように) at the end of a wish → ますように",
+      "Using it for your own intentions (毎日勉強しますように ✗ → 毎日勉強するようにします)"
+    ],
+    "similar": [
+      "n4-you-ni",
+      "n4-you-ni-suru",
+      "n5-tai"
+    ],
+    "contrasts": [
+      {
+        "with": "n4-you-ni",
+        "difference": "ように inside a sentence gives a purpose ('so that'); ますように at the end is a wish or prayer."
+      }
+    ],
+    "match": "ま(?:す|せん)ように(?=[。！!」]|$|と|、)"
+  },
+  {
+    "id": "n4-ku-suru",
+    "level": 4,
+    "pattern": "〜くする / 〜にする (make something …)",
+    "meaning": "make (something) ...; change (something) to ...",
+    "formation": [
+      "イA(−い) + くする (部屋を明るくする)",
+      "ナA / N + にする (部屋をきれいにする)"
+    ],
+    "explanation": "する after the adverb form of an adjective means making something change: 音を小さくしてください 'please turn the sound down', 部屋をきれいにした 'I tidied the room'. It is the transitive partner of 〜くなる / 〜になる, which describe the change happening by itself. With people it can describe behaviour: 静かにしなさい 'be quiet', 優しくする 'be kind (to someone)'. いい becomes よくする.",
+    "register": "neutral",
+    "mistakes": [
+      "Using the plain adjective (部屋をきれいだする ✗ → きれいにする)",
+      "Using なる when someone causes the change (音を小さくなった ✗ → 音を小さくした / 音が小さくなった)"
+    ],
+    "similar": [
+      "n5-ku-naru",
+      "n5-ni-suru",
+      "n4-transitive-pairs"
+    ],
+    "contrasts": [
+      {
+        "with": "n5-ku-naru",
+        "difference": "くなる: something becomes ... (on its own); くする: someone makes it ... (deliberately)."
+      }
+    ],
+    "match": "(?<![なっ失亡無全らやかぞ尽若せよつたび])(?<=[一-龯ぁ-ん])く(?:する|します|しま|した|して|しな|しよう|しろ|しなさい)|(?:静か|きれい|綺麗|大切|大事|簡単|便利|元気|楽|安全|清潔|幸せ|自由|明らか|丁寧|快適|豊か|有名|立派|平ら|真っ白|真っ赤)に(?:する|します|しま|した|して|しな|しよう|しろ)"
   },
   {
     "id": "n4-you-ni-naru",
@@ -1300,6 +2039,35 @@
     "match": "と(?:思|おも)(?:う|い|っ|わ|え)"
   },
   {
+    "id": "n4-to-iu-quote",
+    "level": 4,
+    "pattern": "〜と言う / 〜と言っていた (quoting speech)",
+    "meaning": "say (that ...); (someone) said that ...",
+    "formation": [
+      "「direct quote」 + と言う",
+      "普通形 + と言う (indirect quote)",
+      "〜と言っていた (passing on what someone said)"
+    ],
+    "explanation": "と marks what was said, either word for word in quotation marks (「おはよう」と言った) or as reported speech in plain form (先生は明日テストがあると言った). When passing on a message, 〜と言っていました is natural: 田中さんが遅れると言っていましたよ 'Tanaka said he'd be late'. In casual speech と becomes って: 行くって言ってた. Other verbs of reporting use the same と: 聞く, 書く, 伝える, 答える.",
+    "register": "neutral; って casual",
+    "mistakes": [
+      "Using を to mark the quoted content (行くを言った ✗ → 行くと言った)",
+      "Keeping polite forms inside an indirect quote where plain form is usual (彼は行きますと言った sounds like a direct quote → 彼は行くと言った)"
+    ],
+    "similar": [
+      "n4-to-omou",
+      "n4-to-iu",
+      "n3-tte"
+    ],
+    "contrasts": [
+      {
+        "with": "n4-to-iu",
+        "difference": "と言う as a verb reports speech; という (usually in kana) links a name or content to a noun ('called', 'the fact that')."
+      }
+    ],
+    "match": "(?:と|って)言(?:った|って(?![もは])|いま(?:す|した|せん)|う(?=[。、んか]|よ(?!り)|$)|わなかった|わない(?=[。、よでの]|$)|おう|いなさい)"
+  },
+  {
     "id": "n4-to-iu",
     "level": 4,
     "pattern": "〜という",
@@ -1346,6 +2114,34 @@
     ],
     "contrasts": [],
     "match": "かどうか"
+  },
+  {
+    "id": "n4-embedded-question",
+    "level": 4,
+    "pattern": "疑問詞 + 〜か (embedded question)",
+    "meaning": "(know/ask/decide) what, where, when, who ... (indirect question)",
+    "formation": [
+      "疑問詞 + 普通形 + か + わかる / 知る / 教える / 聞く ...",
+      "ナA/N: だ is dropped (何が問題か)"
+    ],
+    "explanation": "A question with a question word can be placed inside a larger sentence by ending it with か: 彼がどこに住んでいるか知りません 'I don't know where he lives', 何時に始まるか教えてください 'please tell me what time it starts'. The embedded question uses the plain form, and だ is dropped after nouns. Particles like を or が can follow か, but are often omitted. For yes/no questions with no question word, use かどうか instead.",
+    "register": "neutral",
+    "mistakes": [
+      "Using かどうか with a question word (どこに行くかどうか ✗ → どこに行くか)",
+      "Keeping polite forms inside (どこにありますか知りません ✗ → どこにあるか知りません)"
+    ],
+    "similar": [
+      "n4-ka-dou-ka",
+      "n5-question-words",
+      "n5-ka"
+    ],
+    "contrasts": [
+      {
+        "with": "n4-ka-dou-ka",
+        "difference": "Question word + か for open questions (誰が来るか); かどうか for yes/no questions (来るかどうか)."
+      }
+    ],
+    "match": "(?:何|なに|誰|だれ|いつ|どこ|どれ|どの|どう|どんな|なぜ|どうして|いくら|いくつ|どちら|どっち)[^。、？]{0,15}?(?:[るたいうくすつぬむぶぐだ]|ない|の)か(?=(?:[はをもが])?(?:分か|わか|知|教え|覚え|聞|訊|尋|考え|決め|調べ|気に|忘れ|確か|言っ|説明|思い出))"
   },
   {
     "id": "n4-hou-ga-ii",
@@ -1407,6 +2203,91 @@
     "match": "(?<![と]|どうし|とし|にし|それで)(?:て|(?<!な)[んい]で|くて)も(?!らう|ら|いい|良|よい|かまわ|構わ|よろし|大丈夫)"
   },
   {
+    "id": "n4-question-te-mo",
+    "level": 4,
+    "pattern": "疑問詞 + 〜ても (no matter what/who)",
+    "meaning": "no matter what / who / how much ...",
+    "formation": [
+      "疑問詞 + Vて形 + も (何を食べても, 誰が来ても)",
+      "いくら / どんなに + Vて形/イAくて/ナAで + も"
+    ],
+    "explanation": "Combining a question word with ても makes 'no matter ...': 何を言っても聞かない 'he won't listen whatever you say', いつ行っても混んでいる 'it's crowded whenever you go'. いくら and どんなに intensify an amount or degree: いくら食べても太らない 'no matter how much I eat, I don't gain weight', どんなに忙しくても電話する. The main clause states what stays true regardless. どうしても is a fixed phrase meaning 'whatever happens / just can't'.",
+    "register": "neutral",
+    "mistakes": [
+      "Using a conditional instead of ても (何を言えば聞かない ✗ → 何を言っても)",
+      "Forgetting the question word, which leaves a plain 'even if' (言っても聞かない = 'even if you tell him')"
+    ],
+    "similar": [
+      "n4-te-mo",
+      "n4-question-demo",
+      "n3-tatte"
+    ],
+    "contrasts": [
+      {
+        "with": "n4-te-mo",
+        "difference": "Plain ても is 'even if' one thing happens; with a question word it covers every possibility ('whatever / whoever')."
+      }
+    ],
+    "match": "(?:何(?![もかでとな])|(?<![あこそど]ん)なに(?![もかで])|誰(?![もかで])|だれ(?![もかで])|(?<![あこそど])いつ(?![もかで])|どこ(?![もかで])|どれ(?![もかで])|どう(?![もかやで])|いくら|どんなに|どれだけ|どれほど|何度(?!も)|何回(?!も))(?:[^。、？]{1,12}?)(?:て|(?<=[んい])で|くて)も(?![らう]|いい|良|よい|かまわ|構わ)"
+  },
+  {
+    "id": "n4-question-demo",
+    "level": 4,
+    "pattern": "疑問詞 + でも (何でも, いつでも)",
+    "meaning": "anything, anytime, anyone, anywhere (any at all)",
+    "formation": [
+      "何 / 誰 / いつ / どこ / どれ + でも",
+      "疑問詞 + particle + でも (どこにでも, 誰とでも)",
+      "どんな / どの + N + でも"
+    ],
+    "explanation": "でも after a question word means 'any ... at all': 何でも食べます 'I eat anything', いつでも来てください 'come anytime', 誰でもできる 'anyone can do it'. Particles other than が and を go before でも: どこにでもある 'it's everywhere', 誰とでも話せる. With どんな / どの it means 'any ... whatever': どんな仕事でもいい. Compare 何も (with a negative) 'nothing' and 何か 'something'.",
+    "register": "neutral",
+    "mistakes": [
+      "Confusing 何でも 'anything' with 何も + negative 'nothing'",
+      "Putting the particle after でも (どこでもに ✗ → どこにでも)"
+    ],
+    "similar": [
+      "n5-nanimo",
+      "n5-nanika",
+      "n4-question-te-mo"
+    ],
+    "contrasts": [
+      {
+        "with": "n5-nanika",
+        "difference": "何か = some (unspecified) thing; 何でも = any thing at all, without restriction."
+      }
+    ],
+    "match": "(?:何|なん|なに|誰|だれ|いつ|どこ|どれ|どちら|どっち)(?:に|と|から)?でも(?!ない|ありませ|なかっ|ねえ|いい|良い|よい)|(?:どんな|どの)[一-龯ァ-ヴー]{1,4}でも"
+  },
+  {
+    "id": "n4-demo-or-something",
+    "level": 4,
+    "pattern": "〜でも (… or something)",
+    "meaning": "... or something (soft example in suggestions)",
+    "formation": [
+      "N + でも + suggestion/invitation (お茶でも飲みませんか)",
+      "N + particle + でも (公園にでも行こう)"
+    ],
+    "explanation": "でも after a noun can soften a suggestion by presenting the noun as just one example: お茶でも飲みませんか 'how about a cup of tea or something?', 映画でも見に行こう 'let's go and see a film or something'. It sounds casual and considerate, because the listener is free to propose something else. This でも typically comes before invitations, suggestions and wishes; in other sentences Nでも usually means 'even N' (子供でもわかる).",
+    "register": "neutral",
+    "mistakes": [
+      "Reading every Nでも as 'even N' → before an invitation it usually means 'or something'",
+      "Using it in a plain statement of fact (昨日お茶でも飲んだ sounds odd → お茶を飲んだ)"
+    ],
+    "similar": [
+      "n4-question-demo",
+      "n3-toka",
+      "n3-nado-nanka"
+    ],
+    "contrasts": [
+      {
+        "with": "n3-toka",
+        "difference": "でも offers one soft example in a suggestion; とか lists examples (お茶とかコーヒーとか)."
+      }
+    ],
+    "match": "(?<![何誰])(?<=[一-龯ァ-ヴー])でも(?=[^。、]{0,10}?(?:ませんか|ましょう|(?<!だ|でしょ)[こそとのもろごぼ]う[。かよ！]|(?<!でしょ)よう[。かよ！]|どう|いかが|しない[か？]))"
+  },
+  {
     "id": "n4-nakute-mo-ii",
     "level": 4,
     "pattern": "〜なくてもいい",
@@ -1438,6 +2319,93 @@
     "match": "なくても(?:いい|良い|よい|かまわ|構わ|大丈夫|よろし)"
   },
   {
+    "id": "n4-te-mo-kamawanai",
+    "level": 4,
+    "pattern": "〜てもかまわない",
+    "meaning": "it's all right to / I don't mind if (you) ...",
+    "formation": [
+      "Vて形 + もかまわない (帰ってもかまわない)",
+      "イA(−い) + くてもかまわない; ナA/N + でもかまわない",
+      "Polite: 〜てもかまいません(か)"
+    ],
+    "explanation": "てもかまわない gives or asks permission, like てもいい but with a nuance of 'it doesn't bother me': 窓を開けてもかまいませんか 'would you mind if I opened the window?', 明日でもかまいません 'tomorrow is fine too'. It sounds a little more formal and more neutral than てもいい, which can imply that the option is actually good. The negative version なくてもかまわない means 'you don't have to'.",
+    "register": "neutral to polite",
+    "mistakes": [
+      "Answering いいえ English-style ('no, I don't mind') to give permission → はい、どうぞ / ええ、かまいません",
+      "Dropping も (帰ってかまわない ✗ → 帰ってもかまわない)"
+    ],
+    "similar": [
+      "n5-te-mo-ii",
+      "n4-nakute-mo-ii",
+      "n2-te-mo-sashitsukaenai"
+    ],
+    "contrasts": [
+      {
+        "with": "n5-te-mo-ii",
+        "difference": "てもいい = 'it's fine/good to'; てもかまわない = 'I don't mind if you', slightly more distant and polite."
+      }
+    ],
+    "match": "(?:て|で)も(?:かまわ|構わ|かまいま|構いま)"
+  },
+  {
+    "id": "n4-nakya",
+    "level": 4,
+    "pattern": "〜なきゃ / 〜なくちゃ / 〜ないと (casual must)",
+    "meaning": "have to; must (casual)",
+    "formation": [
+      "Vない形(−ない) + なきゃ (なければ)",
+      "Vない形(−ない) + なくちゃ (なくては)",
+      "Vない形 + と (ないと)",
+      "+ (いけない / ならない) is often dropped"
+    ],
+    "explanation": "In conversation the long obligation patterns shrink: なければならない → なきゃ(ならない), なくてはいけない → なくちゃ(いけない), and ないといけない → ないと. Usually the second half is dropped altogether, so the sentence simply ends: もう行かなきゃ 'I've got to go', 宿題しなくちゃ 'I need to do my homework', 早く寝ないと 'I'd better get to bed'. All three mean the same; なくちゃ sounds slightly softer and なきゃ is the most common in speech.",
+    "register": "casual spoken",
+    "mistakes": [
+      "Using these in formal speech or writing → なければなりません / なくてはいけません",
+      "Attaching なきゃ to the dictionary form (行くなきゃ ✗ → 行かなきゃ)"
+    ],
+    "similar": [
+      "n5-nakereba-naranai",
+      "n4-cha-dame",
+      "n4-chau"
+    ],
+    "contrasts": [
+      {
+        "with": "n5-nakereba-naranai",
+        "difference": "Same meaning; なきゃ / なくちゃ / ないと are the spoken contractions, usually with the ending left off."
+      }
+    ],
+    "match": "(?:なきゃ|なくちゃ|なけりゃ)(?=[。！？!、」…]|ね|な|よ|いけ|なら|だめ|駄目|ダメ|$)|ないと(?=[。！？!」]|ね|な[。！]|$)"
+  },
+  {
+    "id": "n4-cha-dame",
+    "level": 4,
+    "pattern": "〜ちゃだめ / 〜ちゃいけない (casual must not)",
+    "meaning": "must not; you can't (do) (casual)",
+    "formation": [
+      "Vて形(−て) + ちゃだめ / ちゃいけない (食べちゃだめ)",
+      "Vで形(−で) + じゃだめ / じゃいけない (飲んじゃだめ)"
+    ],
+    "explanation": "In speech ては contracts to ちゃ and では to じゃ, so てはいけない becomes ちゃいけない and てはだめ becomes ちゃだめ: ここで遊んじゃだめだよ 'you mustn't play here', 忘れちゃいけない 'mustn't forget'. Parents, teachers and friends use these all the time. ちゃだめ? as a question asks permission softly: 行っちゃだめ？ 'can't I go?'. The same contraction appears in ちゃう (てしまう), so pay attention to the ending.",
+    "register": "casual spoken",
+    "mistakes": [
+      "Mixing ちゃ and じゃ (飲んちゃ ✗ → 飲んじゃ; 食べじゃ ✗ → 食べちゃ)",
+      "Hearing ちゃだめ as ちゃった (completion) → the ending decides: だめ / いけない = prohibition"
+    ],
+    "similar": [
+      "n5-te-wa-ikenai",
+      "n4-chau",
+      "n4-nakya"
+    ],
+    "contrasts": [
+      {
+        "with": "n4-chau",
+        "difference": "ちゃう/ちゃった (てしまう) = end up doing; ちゃだめ/ちゃいけない (てはだめ) = must not."
+      }
+    ],
+    "match": "(?<=[っしきみりえけせねべめれげびち見寝出来着])ちゃ(?:だめ|駄目|ダメ|いけ|あ?いかん)|(?<=[んい])じゃ(?:だめ|駄目|ダメ|いけ)"
+  },
+  {
     "id": "n4-sonkeigo",
     "level": 4,
     "pattern": "お〜になる (尊敬語)",
@@ -1466,6 +2434,35 @@
     "match": "お[一-龯][ぁ-ん]{0,2}に(?:なる|なり|なっ|なれ)|ご[一-龯]{1,2}に(?:なる|なり|なっ)|いらっしゃ|おっしゃ|召し上が|めしあが"
   },
   {
+    "id": "n4-sonkeigo-verbs",
+    "level": 4,
+    "pattern": "いらっしゃる / おっしゃる / 召し上がる / ご覧になる (special honorific verbs)",
+    "meaning": "special respectful verbs: be/go/come, say, eat/drink, see ...",
+    "formation": [
+      "いる・行く・来る → いらっしゃる (いらっしゃいます)",
+      "言う → おっしゃる; する → なさる; 食べる・飲む → 召し上がる",
+      "見る → ご覧になる; 知っている → ご存じだ; くれる → くださる"
+    ],
+    "explanation": "The most common verbs don't use お〜になる; they have their own honorific replacements, used for the actions of customers, teachers and superiors. 先生は研究室にいらっしゃいます, 社長がそうおっしゃいました, どうぞ召し上がってください, この資料をご覧ください. いらっしゃる, おっしゃる, なさる, くださる are irregular in the ます-form: いらっしゃいます, not いらっしゃります. These verbs are never used for your own actions.",
+    "register": "formal/honorific",
+    "mistakes": [
+      "Using them for yourself (私はそうおっしゃいました ✗ → 申しました)",
+      "Conjugating as いらっしゃります / おっしゃります ✗ → いらっしゃいます / おっしゃいます"
+    ],
+    "similar": [
+      "n4-sonkeigo",
+      "n4-kenjougo-verbs",
+      "n4-polite-giving"
+    ],
+    "contrasts": [
+      {
+        "with": "n4-kenjougo-verbs",
+        "difference": "These raise the other person's actions (いらっしゃる); the humble verbs lower your own (参る, 申す)."
+      }
+    ],
+    "match": "いらっしゃ|おっしゃ|召し上が|めしあが|ご覧(?:に|くだ|下)|ご存(?:じ|知)|(?<![おつ])なさ(?:る|っ|いま|ら)|お見えに"
+  },
+  {
     "id": "n4-kenjougo",
     "level": 4,
     "pattern": "お〜する (謙譲語)",
@@ -1491,6 +2488,63 @@
       }
     ],
     "match": "お[一-龯][ぁ-ん]{0,2}(?:する|します|しま|した|して|いたし|致し|申し上げ)|ご[一-龯]{1,2}(?:いたし|致し|申し上げ)|(?:申し|おり|参り|伺い|伺っ|拝見し)(?:ます|まし)"
+  },
+  {
+    "id": "n4-kenjougo-verbs",
+    "level": 4,
+    "pattern": "参る / 申す / いたす / 拝見する (special humble verbs)",
+    "meaning": "special humble verbs: go/come, say, do, see ...",
+    "formation": [
+      "行く・来る → 参る; いる → おる",
+      "言う → 申す / 申し上げる; する → いたす",
+      "見る → 拝見する; 聞く・訪ねる → 伺う; 知っている → 存じている"
+    ],
+    "explanation": "For your own actions, common verbs have special humble forms. 明日また参ります 'I'll come again tomorrow', 山田と申します 'my name is Yamada', 私がいたします 'I'll do it', 資料を拝見しました 'I looked at the materials', 明日伺います 'I'll visit tomorrow'. 参ります, おります, いたします, 申します are also used simply to sound formal in announcements, even when no particular person is being honoured (電車が参ります).",
+    "register": "formal/humble",
+    "mistakes": [
+      "Using humble verbs for the listener's action (どうぞ拝見してください ✗ → ご覧ください)",
+      "Using humble 存じる about the listener (存じていますか ✗ → ご存じですか)"
+    ],
+    "similar": [
+      "n4-kenjougo",
+      "n4-sonkeigo-verbs",
+      "n4-polite-giving"
+    ],
+    "contrasts": [
+      {
+        "with": "n4-sonkeigo-verbs",
+        "difference": "Humble verbs describe my side's actions (申す, 参る); honorific verbs describe the respected person's (おっしゃる, いらっしゃる)."
+      }
+    ],
+    "match": "参(?:り(?:ます|まし|ませ)|ろう)|申(?:し(?:ます|まし|ません|上げ)|す)|(?:いた|致)し(?:ます|まし|ません|て|た)|拝見|拝借|伺(?:い|う|っ|え|わ)|存じ(?:て|ま|あげ|上げ)|(?<=[てで])おり(?:ます|まし|ませ)"
+  },
+  {
+    "id": "n4-o-kudasai",
+    "level": 4,
+    "pattern": "お〜ください (polite request)",
+    "meaning": "please (do) (polite request to customers or superiors)",
+    "formation": [
+      "お + Vます形 + ください (お待ちください, お入りください)",
+      "ご + 漢語N + ください (ご注意ください, ご連絡ください)"
+    ],
+    "explanation": "お + ます-stem + ください is the honorific request form heard in shops, stations and offices: 少々お待ちください 'please wait a moment', こちらにお名前をお書きください 'please write your name here'. Sino-Japanese verbs take ご: ご確認ください, ご遠慮ください 'please refrain'. It is more respectful than てください, which can sound like an instruction. Verbs with special honorific forms use those instead: ご覧ください, 召し上がってください.",
+    "register": "formal/honorific",
+    "mistakes": [
+      "Inserting する (お待ちしてください ✗, which mixes in the humble form → お待ちください)",
+      "Using お with Sino-Japanese verbs (お注意ください ✗ → ご注意ください)"
+    ],
+    "similar": [
+      "n5-te-kudasai",
+      "n4-sonkeigo",
+      "n4-request-kuremasenka"
+    ],
+    "contrasts": [
+      {
+        "with": "n5-te-kudasai",
+        "difference": "てください is polite but directive; お〜ください is honorific and the standard request to customers."
+      }
+    ],
+    "match": "お[一-龯](?:[ぁ-ん]?[いきしちにひみりぎびえけせてねべめれげじ])(?:ください|下さい)|ご[一-龯]{1,2}(?:ください|下さい)"
   },
   {
     "id": "n4-garu",
@@ -1593,6 +2647,31 @@
     "match": "(?!てはじめ)(?:[いきしちにひみりぎびえけせてねめれべげじ]|見|来|寝|出)(?:始め|はじめ|終わ|終え|おわ|続け|つづけ)"
   },
   {
+    "id": "n4-dasu",
+    "level": 4,
+    "pattern": "〜出す (start suddenly)",
+    "meaning": "suddenly start (doing); burst out (doing)",
+    "formation": [
+      "Vます形 + 出す (泣き出す, 降り出す, 笑い出す)"
+    ],
+    "explanation": "Attached to a ます-stem, 出す means an action starts suddenly or without warning: 子供が急に泣き出した 'the child suddenly burst into tears', 雨が降り出した 'it started to rain', みんな笑い出した. It suits events you witness, especially uncontrolled ones (crying, laughing, rain), and is less natural for a deliberate start, where 始める fits better. Some 出す compounds have a separate meaning of 'out', like 思い出す 'remember' and 取り出す 'take out'.",
+    "register": "neutral",
+    "mistakes": [
+      "Using it for planned starts (来月から日本語を勉強し出す sounds odd → 勉強し始める)",
+      "Using it for your own intention or invitation (食べ出しましょう ✗ → 食べ始めましょう)"
+    ],
+    "similar": [
+      "n4-hajimeru-owaru"
+    ],
+    "contrasts": [
+      {
+        "with": "n4-hajimeru-owaru",
+        "difference": "始める is a neutral start and can be deliberate; 出す stresses a sudden, often uncontrollable start."
+      }
+    ],
+    "match": "(?:泣き|なき|笑い|わらい|降り|走り|はしり|歩き|あるき|怒り|騒ぎ|言い|動き|うごき|鳴き|震え|ふるえ|咲き|吠え|ほえ|しゃべり|喋り|踊り|叫び|暴れ|食べ|飲み|働き|燃え|光り|泣きじゃくり|笑い転げ|書き)(?:出|だ)(?:す|し|さ|そ|せ)"
+  },
+  {
     "id": "n4-no-nominalizer",
     "level": 4,
     "pattern": "〜の / 〜こと (nominalizers)",
@@ -1613,6 +2692,61 @@
     ],
     "contrasts": [],
     "match": "(?:[るうくすつぬむぶぐたい])の(?:が|を|は)(?:好き|嫌い|上手|下手|得意|苦手|大変|難し|楽し|面白|見え|聞こえ|忘れ|手伝|待|やめ|止め|早|遅|怖|大好き|見|聞|感じ|好|いや)"
+  },
+  {
+    "id": "n4-no-wa-da",
+    "level": 4,
+    "pattern": "〜のは〜だ (it's X that …)",
+    "meaning": "it is X that ...; the one who/what/when ... is X (emphasis)",
+    "formation": [
+      "普通形 + のは + N + だ (ナA/N + な + のは)",
+      "〜のは〜からだ (the reason is ...)"
+    ],
+    "explanation": "This pattern turns a sentence around to put the focus on one piece of information at the end: 昨日来たのは田中さんだ 'it was Tanaka who came yesterday', 日本に来たのは2010年です 'it was in 2010 that I came to Japan'. With から it states a reason: 遅れたのは電車が止まったからです 'the reason I was late is that the trains stopped'. Whatever comes before のは is treated as known; the part before だ is the new, important answer.",
+    "register": "neutral",
+    "mistakes": [
+      "Leaving the focused element inside the の-clause (田中さんが来たのは… ✗ when Tanaka is the point → 来たのは田中さんだ)",
+      "Ending a reason with ので (のは〜ので ✗ → のは〜からだ)"
+    ],
+    "similar": [
+      "n4-no-nominalizer",
+      "n5-wa",
+      "n5-n-desu"
+    ],
+    "contrasts": [
+      {
+        "with": "n4-no-nominalizer",
+        "difference": "The nominaliser の just makes a clause into a noun (泳ぐのが好き); のは〜だ uses it to spotlight the final element."
+      }
+    ],
+    "match": "(?<=[るたいなうくすつぬむぶぐ])のは(?=[^。、]{1,15}?(?:から|ため|だけ|彼|私|僕|俺|君|あなた|誰|何|いつ|どこ|さん|ちゃん|先生|曜日|これ|それ|あれ|ここ|そこ|あそこ|[0-9０-９]+[年月日時])(?:だ|です|でした|だった|なのです|なんです)(?:[。！？よね」]|$))"
+  },
+  {
+    "id": "n4-sa-nominalizer",
+    "level": 4,
+    "pattern": "〜さ (adjective → noun)",
+    "meaning": "-ness; degree of (高さ height, 大切さ importance)",
+    "formation": [
+      "イA(−い) + さ (高い → 高さ, 寒い → 寒さ; いい → よさ)",
+      "ナA + さ (静か → 静かさ, 大切 → 大切さ)"
+    ],
+    "explanation": "さ turns an adjective into a noun for its degree or quality: 高さ 'height', 長さ 'length', 重さ 'weight', 寒さ 'the cold', 美しさ 'beauty', 大切さ 'importance'. It is used to measure things (この橋の長さは500メートルだ) and to talk about a quality as a thing (家族の大切さがわかった). For a few adjectives み gives a more emotional or concrete noun (甘み, 楽しみ), but さ works with almost any adjective.",
+    "register": "neutral",
+    "mistakes": [
+      "Forming it from the full adjective (高いさ ✗ → 高さ)",
+      "Using the adjective where a noun is needed (高いは50メートル ✗ → 高さは50メートル)"
+    ],
+    "similar": [
+      "n4-no-nominalizer",
+      "n4-kata"
+    ],
+    "contrasts": [
+      {
+        "with": "n4-no-nominalizer",
+        "difference": "さ makes a noun from an adjective (速さ 'speed'); の / こと make a noun from a whole clause (速く走るのは難しい)."
+      }
+    ],
+    "match": "(?:高|長|深|重|大き|広|厚|強|寒|暑|美し|優し|やさし|難し|大切|大事|便利|静か|楽し|面白|おもしろ|悲し|寂し|さびし|嬉し|うれし|明る|暗|速|遅|厳し|暖か|温か|冷た|甘|痛|怖|恐ろし|うるさ|親切|丁寧|正確|正し|新し|若|賢|偉|素晴らし|すばらし|美味し|おいし|弱|鋭|激し|豊か|複雑|簡単|大胆|勇敢|愚か|ありがた|有難|懐かし|恥ずかし|悔し|苦し|忙し|危な|大変|退屈)さ(?=[はがをもにのでと、。]|え)"
   },
   {
     "id": "n4-te-hoshii",

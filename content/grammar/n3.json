@@ -185,6 +185,63 @@
     "match": "(?<![どこそあ次]の|た)ように(?:言|いう|いわ|いっ|頼|注意|伝え|命じ|お願い|求め|指示|勧め|忠告|警告)"
   },
   {
+    "id": "n3-te-moraitai",
+    "level": 3,
+    "pattern": "〜てもらいたい / 〜ていただきたい",
+    "meaning": "I want (someone) to do; I would like you to",
+    "formation": [
+      "N(person) + に + Vて形 + もらいたい",
+      "Vて形 + いただきたい (humble/polite)"
+    ],
+    "explanation": "てもらいたい combines てもらう with たい: the speaker wants to receive an action from someone (先生に説明してもらいたい). It is close to てほしい but a little more formal, and ていただきたい is the polite version heard in business, speeches and announcements: ご理解いただきたい 'we ask for your understanding'. Said directly to the listener it can sound like a firm demand, so for asking a favour ていただけませんか is softer.",
+    "register": "neutral; ていただきたい formal",
+    "mistakes": [
+      "Marking the person who does the action with が (→ に: 彼に来てもらいたい)",
+      "Using it face to face to ask a superior for a favour (→ 〜ていただけませんか)"
+    ],
+    "similar": [
+      "n4-te-hoshii",
+      "n4-te-morau",
+      "n3-sasete-itadaku"
+    ],
+    "contrasts": [
+      {
+        "with": "n4-te-hoshii",
+        "difference": "Same core meaning; てほしい is more casual and personal, てもらいたい / ていただきたい sound more formal and are common in public statements."
+      }
+    ],
+    "match": "[てで](?:もらいた|いただきた|頂きた)(?:い|く|かっ)"
+  },
+  {
+    "id": "n3-sasete-itadaku",
+    "level": 3,
+    "pattern": "〜させていただく",
+    "meaning": "(humbly) allow me to; I will (do)",
+    "formation": [
+      "使役形 (Vさせる) のて形 + いただく",
+      "Vさせていただきます",
+      "Vさせていただけませんか (asking permission)"
+    ],
+    "explanation": "させていただく literally means 'receive permission to do', and is a very polite way of talking about one's own action: 本日は休ませていただきます 'I will be taking today off'. With ませんか it asks for permission: このペンを使わせていただけませんか 'may I use this pen?'. It is used heavily in business Japanese, sometimes even when nobody's permission is really involved, which some people find stiff or excessive.",
+    "register": "polite / humble",
+    "mistakes": [
+      "Building the causative wrongly (読みさせていただく ✗ → 読ませていただく)",
+      "Using it for every action; お〜します or plain ます is often enough"
+    ],
+    "similar": [
+      "n4-causative",
+      "n4-kenjougo",
+      "n3-te-moraitai"
+    ],
+    "contrasts": [
+      {
+        "with": "n4-kenjougo",
+        "difference": "お〜する lowers an action done for the other person; させていただく frames your action as done with their permission, so it fits announcing decisions and asking to do something."
+      }
+    ],
+    "match": "(?:さ|[かがたなまらばわ])せて(?:いただ|頂)(?:き|く|け|い|か)"
+  },
+  {
     "id": "n3-mama",
     "level": 3,
     "pattern": "〜まま",
@@ -214,6 +271,34 @@
     "match": "(?<!わが|我)(?:まま|儘)(?!ごと)"
   },
   {
+    "id": "n3-kiri",
+    "level": 3,
+    "pattern": "〜きり / 〜っきり",
+    "meaning": "only; just (that many); (did X) and never since",
+    "formation": [
+      "N(数量) / これ・それ・あれ + きり / っきり",
+      "Vた形 + きり (+ 否定)"
+    ],
+    "explanation": "きり limits something to the amount stated: 二人きり 'just the two of us', 一度きりの人生 'a life you only live once'. In speech it often becomes っきり (これっきり 'this is the last time'). After a past verb it means one thing happened and nothing followed: 出かけたきり帰ってこない 'went out and never came back'. That use is followed by a negative or a state that has lasted ever since. それっきり means 'and that was the last of it'.",
+    "register": "neutral; っきり conversational",
+    "mistakes": [
+      "Following たきり with a positive result (行ったきり帰ってきた ✗)",
+      "Confusing it with 切る compounds such as 疲れきる 'exhausted'"
+    ],
+    "similar": [
+      "n5-dake",
+      "n3-mama",
+      "n2-kiru"
+    ],
+    "contrasts": [
+      {
+        "with": "n3-mama",
+        "difference": "まま says a state stays unchanged; たきり says something happened once and nothing has followed since, usually with a negative."
+      }
+    ],
+    "match": "(?:それ|これ|あれ|[人度回])っ?きり|(?<=[っいんし][ただ])きり(?!が?な|ん)"
+  },
+  {
     "id": "n3-uchi-ni",
     "level": 3,
     "pattern": "〜うちに",
@@ -239,6 +324,36 @@
       }
     ],
     "match": "(?:[るいな]|の|ない|ている)うちに(?!(?:帰|来|遊|泊|おいで|いらっしゃ|寄))"
+  },
+  {
+    "id": "n3-baai",
+    "level": 3,
+    "pattern": "〜場合(は)",
+    "meaning": "in the case of; if (a situation arises)",
+    "formation": [
+      "V辞書形 / Vた形 / Vない形 + 場合(は)",
+      "イA + 場合(は)",
+      "ナA + な + 場合(は)",
+      "N + の + 場合(は)"
+    ],
+    "explanation": "場合は sets up a possible situation and says what to do or what happens if it arises: 雨の場合は中止です 'in case of rain it is cancelled', 遅れる場合は連絡してください 'if you will be late, let us know'. It is typical of rules, notices and instructions, and sounds more formal and impersonal than たら. It fits situations that may or may not occur, not events certain to happen. 場合によっては means 'depending on circumstances, possibly'.",
+    "register": "neutral to formal; common in notices",
+    "mistakes": [
+      "Using it for something certain to happen (明日になった場合 ✗ → 明日になったら)",
+      "Dropping の after a noun (雨場合 ✗ → 雨の場合)"
+    ],
+    "similar": [
+      "n4-tara",
+      "n4-toki",
+      "n3-ni-yotte-wa"
+    ],
+    "contrasts": [
+      {
+        "with": "n4-tara",
+        "difference": "たら is the everyday conditional and also covers one-off events; 場合は is more formal and frames a hypothetical case, typical of instructions and rules."
+      }
+    ],
+    "match": "(?<=[ぁ-ん])(?:場合|ばあい)(?!によって)"
   },
   {
     "id": "n3-tame-cause",
@@ -333,6 +448,34 @@
     "match": "(?<=[のたいな])せい(?:で|だ|か|に|です)"
   },
   {
+    "id": "n3-sei-ka",
+    "level": 3,
+    "pattern": "〜せいか",
+    "meaning": "perhaps because; maybe due to",
+    "formation": [
+      "普通形 + せいか",
+      "ナA + な + せいか",
+      "N + の + せいか"
+    ],
+    "explanation": "せいか gives a possible cause the speaker is not sure about, usually for an unwelcome result: 寝不足のせいか頭が痛い 'maybe it's lack of sleep, but my head hurts'. The か adds the uncertainty that plain せいで lacks. It is sometimes used for neutral or even good results (薬を飲んだせいか、よく眠れた), though おかげか is preferred for clear positives. 気のせいか means 'maybe it's just my imagination'.",
+    "register": "neutral",
+    "mistakes": [
+      "Using it for a cause you are sure of (→ せいで / ので)",
+      "Dropping の after a noun (寝不足せいか ✗ → 寝不足のせいか)"
+    ],
+    "similar": [
+      "n3-sei-de",
+      "n3-okage-de"
+    ],
+    "contrasts": [
+      {
+        "with": "n3-sei-de",
+        "difference": "せいで states a cause and puts the blame on it; せいか only suggests a possible cause."
+      }
+    ],
+    "match": "(?<=[のたいなるだ])せいか(?![くつい]|もし|と思)"
+  },
+  {
     "id": "n3-ni-yoru-to",
     "level": 3,
     "pattern": "〜によると",
@@ -392,6 +535,32 @@
       }
     ],
     "match": "に(?:よっ|よる|より|拠っ|因っ|依っ|因る|よります)(?!と|ますと|ば)"
+  },
+  {
+    "id": "n3-ni-yotte-wa",
+    "level": 3,
+    "pattern": "〜によっては",
+    "meaning": "depending on (the case); in some (cases)",
+    "formation": [
+      "N + によっては"
+    ],
+    "explanation": "によっては picks out some of the possible cases and says that in those, something particular is true: 人によっては嫌がる 'some people dislike it', 場合によっては中止もある 'depending on the circumstances it may be cancelled'. Plain によって just says things vary by N (人によって違う); adding は focuses on the particular cases where something happens. The main clause often ends with こともある, かもしれない or similar.",
+    "register": "neutral",
+    "mistakes": [
+      "Using it for plain variation (国によっては違う → 国によって違う)",
+      "Ending with a statement that applies to every case"
+    ],
+    "similar": [
+      "n3-ni-yotte",
+      "n3-baai"
+    ],
+    "contrasts": [
+      {
+        "with": "n3-ni-yotte",
+        "difference": "によって = it varies with N; によっては = in some of those cases (only those), a particular thing happens."
+      }
+    ],
+    "match": "に(?:よって|拠って|依って|因って)は"
   },
   {
     "id": "n3-ni-tsuite",
@@ -459,6 +628,33 @@
       }
     ],
     "match": "に(?:対し|たいし|対す)"
+  },
+  {
+    "id": "n3-ni-mukatte",
+    "level": 3,
+    "pattern": "〜に向かって / 〜に向けて",
+    "meaning": "toward; facing; aimed at (a goal)",
+    "formation": [
+      "N + に向かって",
+      "N + に向けて / に向けた + N"
+    ],
+    "explanation": "に向かって describes facing or moving toward a place or person: 駅に向かって歩く 'walk toward the station', 親に向かってそんな口をきくな 'don't talk like that to your parents'. に向けて points an action at a target or goal: 試験に向けて勉強する 'study for the exam', 海外に向けた商品 'products aimed at overseas markets'. Both follow nouns, and に向けた + N modifies a noun.",
+    "register": "neutral",
+    "mistakes": [
+      "Using に向けて for physically facing someone (→ に向かって)",
+      "Confusing it with the suffix 向け 'intended for' (子供向けの本)"
+    ],
+    "similar": [
+      "n3-muke",
+      "n3-ni-taishite"
+    ],
+    "contrasts": [
+      {
+        "with": "n3-muke",
+        "difference": "向け is a suffix meaning 'made for (a group)'; に向けて is a phrase meaning 'toward, in preparation for (a goal or target)'."
+      }
+    ],
+    "match": "に(?:向かっ|向け|むかっ|むけ)(?:て|た)"
   },
   {
     "id": "n3-ni-kanshite",
@@ -549,6 +745,33 @@
     "match": "に(?:とっ|取っ)て(?!代|かわ)"
   },
   {
+    "id": "n3-kara-miru-to",
+    "level": 3,
+    "pattern": "〜から見ると / 〜から見れば",
+    "meaning": "from the point of view of; judging from",
+    "formation": [
+      "N + から見ると / から見れば / から見て / から見たら"
+    ],
+    "explanation": "から見ると introduces a point of view or a basis for judging: 子供から見ると、大人は不思議だ 'from a child's point of view, adults are strange', 彼の様子から見て、何か知っているようだ 'judging from how he acts, he seems to know something'. It can refer to a person's standpoint or to evidence. The main clause is a judgment or evaluation, not a plain fact. どこから見ても means 'any way you look at it'.",
+    "register": "neutral",
+    "mistakes": [
+      "Following it with a plain fact instead of a judgment",
+      "Confusing it with literally seeing from a place (窓から見る)"
+    ],
+    "similar": [
+      "n3-ni-totte",
+      "n2-kara-suru-to",
+      "n2-kara-iu-to"
+    ],
+    "contrasts": [
+      {
+        "with": "n3-ni-totte",
+        "difference": "にとって is about what something means to someone; から見ると is about how it looks or is judged from their position."
+      }
+    ],
+    "match": "(?<!窓|上|下|横|空|外|中|遠く|デッキ|機|屋上|山|丘|側|前|後ろ|方)から(?:見|み)(?:ると|れば|て|たら)"
+  },
+  {
     "id": "n3-ni-kurabete",
     "level": 3,
     "pattern": "〜に比べて",
@@ -572,6 +795,34 @@
     ],
     "contrasts": [],
     "match": "[にと](?:比べ|くらべ)"
+  },
+  {
+    "id": "n3-ni-kakete",
+    "level": 3,
+    "pattern": "〜から〜にかけて",
+    "meaning": "from ... through ...; over (a span of time or area)",
+    "formation": [
+      "N1 + から + N2 + にかけて",
+      "N(time) + にかけて"
+    ],
+    "explanation": "から〜にかけて gives a stretch of time or an area whose edges are rough rather than exact: 今夜から明日にかけて雨 'rain from tonight into tomorrow', 関東から東北にかけて 'across Kanto and Tohoku'. Compared with から〜まで, it suggests something spread over the range rather than precise start and end points. It is very common in weather forecasts and news. にかけて alone can follow a time noun (週末にかけて 'into the weekend').",
+    "register": "neutral; common in forecasts and news",
+    "mistakes": [
+      "Using it for exact points (9時から5時にかけて働く → 9時から5時まで)",
+      "Mixing it up with にかけては 'when it comes to' (N2)"
+    ],
+    "similar": [
+      "n5-kara-made",
+      "n2-ni-watatte",
+      "n2-ni-kakete-wa"
+    ],
+    "contrasts": [
+      {
+        "with": "n5-kara-made",
+        "difference": "から〜まで marks exact start and end points; から〜にかけて gives a looser span for something spread across it."
+      }
+    ],
+    "match": "(?<=から[^。、]{1,12}|上旬|中旬|下旬|週末|年末|年始|夜|朝|夕方|春|夏|秋|冬|[月日])にかけて"
   },
   {
     "id": "n3-ni-tsurete",
@@ -723,6 +974,228 @@
     "match": "(?<!空|から|し|尻)っぽ(?:い|く|さ|かっ)"
   },
   {
+    "id": "n3-marude",
+    "level": 3,
+    "pattern": "まるで〜ようだ / みたいだ",
+    "meaning": "just like; as if",
+    "formation": [
+      "まるで + N + の + ようだ / みたいだ",
+      "まるで + 普通形 + ようだ / みたいだ",
+      "まるで + 〜かのように"
+    ],
+    "explanation": "まるで strengthens a comparison made with ようだ or みたいだ, stressing that something is extremely like something it is not: まるで夢のようだ 'it's just like a dream', まるで子供みたいに泣く 'cries just like a child'. It signals that the comparison is figurative, not a guess about the facts. With a negative verb, まるで means 'not at all' (まるでわからない), which is a separate use.",
+    "register": "neutral",
+    "mistakes": [
+      "Using まるで with ようだ for a real inference (まるで雨が降るようだ → どうやら雨が降るようだ)",
+      "Forgetting the ようだ / みたいだ ending"
+    ],
+    "similar": [
+      "n4-you-da",
+      "n4-mitai",
+      "n2-ka-no-you-ni"
+    ],
+    "contrasts": [
+      {
+        "with": "n2-ka-no-you-ni",
+        "difference": "かのように itself says 'as if (though it isn't)'; まるで is an adverb that adds emphasis to ようだ, みたいだ or かのように."
+      }
+    ],
+    "match": "まるで(?=[^。]*?(?:よう|みたい))"
+  },
+  {
+    "id": "n3-fuu-ni",
+    "level": 3,
+    "pattern": "〜ふうに / 〜ふうな",
+    "meaning": "in (this/that) way; in the manner of; -style",
+    "formation": [
+      "こんな / そんな / あんな / どんな + ふうに / ふうな",
+      "普通形 + ふうに",
+      "N + 風 (style: 日本風)"
+    ],
+    "explanation": "ふう means 'way, manner, style'. こんなふうに / そんなふうに 'like this / like that' describe how something is done: こんなふうに書いてください 'please write it like this'. どんなふうに asks 'in what way'. After a clause, ふうに describes a manner (知らないふうに振る舞う 'act as if you don't know'). As a suffix on nouns, 風 means 'style': 日本風の部屋, 学生風の男. It is a little softer and more conversational than ように / ような.",
+    "register": "neutral; conversational",
+    "mistakes": [
+      "Inserting の after こんな (こんなのふうに ✗ → こんなふうに)",
+      "Reading 風 as かぜ 'wind' in compounds like 和風 (わふう)"
+    ],
+    "similar": [
+      "n4-you-da",
+      "n3-you-ni-as"
+    ],
+    "contrasts": [
+      {
+        "with": "n3-you-ni-as",
+        "difference": "ように points to a model being followed ('as stated'); ふうに describes the manner or style in which something is done."
+      }
+    ],
+    "match": "(?:こんな|そんな|あんな|どんな|という|ような)(?:ふう|風)(?:に|な|で)|(?<=[ぁ-んァ-ヴー一-龯])ふう(?:に|な|で)"
+  },
+  {
+    "id": "n3-you-ni-as",
+    "level": 3,
+    "pattern": "〜ように (as: 次のように)",
+    "meaning": "as; in the way (shown or said)",
+    "formation": [
+      "N + の + ように (次のように, ご存じのように)",
+      "V普通形 + ように (前に言ったように)"
+    ],
+    "explanation": "ように can point to a model that the following statement follows: 次のように 'as follows', 前にも言ったように 'as I said before', ご存じのように 'as you know'. Here it refers to information rather than expressing purpose or a simile. It is common in explanations, presentations and written instructions, and とおり is often a near-synonym (次のとおり). The verb before it is usually 言う, 書く, 述べる, 説明する or similar, often in the past tense.",
+    "register": "neutral to formal",
+    "mistakes": [
+      "Confusing it with purpose ように 'so that'",
+      "Using みたいに in formal explanations (→ 次のように)"
+    ],
+    "similar": [
+      "n3-toori",
+      "n4-you-da",
+      "n4-you-ni"
+    ],
+    "contrasts": [
+      {
+        "with": "n3-toori",
+        "difference": "Often interchangeable (次のように / 次のとおり); とおり stresses exact agreement with the model, ように is a looser 'along these lines'."
+      }
+    ],
+    "match": "(?:次|以下|上記|前述|ご存[知じ]|御存[知じ]|周知|例)のように|(?<=(?:言っ|いっ|述べ|話し|書い|知っ|思っ|説明し|予想し|約束し|教え|習っ|おっしゃっ|申し上げ)た)ように(?![なし言])"
+  },
+  {
+    "id": "n3-toori",
+    "level": 3,
+    "pattern": "〜とおり(に) / 〜どおり(に)",
+    "meaning": "as; exactly as; in line with",
+    "formation": [
+      "V辞書形 / Vた形 + とおり(に)",
+      "N + の + とおり(に)",
+      "N + どおり(に)"
+    ],
+    "explanation": "とおり means doing or happening in exactly the same way as a model, plan or statement: 言われたとおりにする 'do as you were told', 予定どおり 'as scheduled', 思ったとおりだ 'just as I thought'. After a verb or の it is read とおり; joined directly to a noun it becomes どおり. In kanji it is 通り, which can also mean 'street', so context matters. その通りです means 'exactly right'.",
+    "register": "neutral",
+    "mistakes": [
+      "Writing 予定のどおり (→ 予定どおり or 予定のとおり)",
+      "Reading 通り as 'street' when it follows a verb or の (言ったとおり = as I said)"
+    ],
+    "similar": [
+      "n3-you-ni-as",
+      "n3-mama"
+    ],
+    "contrasts": [
+      {
+        "with": "n3-you-ni-as",
+        "difference": "とおり stresses matching the model exactly; ように is looser, 'along the lines of'."
+      }
+    ],
+    "match": "(?<=[るたの])(?:とおり|どおり)(?![すぬゃ過抜])|(?<=[るた]|次の|下記の|以下の|上記の|ご覧の|見ての|周知の|知っての|前述の)通り(?=[、。にだ]|です|の|$)(?!の(?:向こう|つきあたり|モーテル))|(?<=その|この)通り(?=です|だ|。|、|でござ|に(?!沿|面))|(?<=[一-龯])どおり|(?<=予定|時間|計画|期待|指示|命令|約束|文字|言葉|規則|普段|いつも|思い|希望|注文|定刻)通り(?![すぬゃ過抜をは])"
+  },
+  {
+    "id": "n3-ki-ga-suru",
+    "level": 3,
+    "pattern": "〜気がする",
+    "meaning": "have a feeling that; it seems (to me) that",
+    "formation": [
+      "普通形 + 気がする",
+      "ナA + な + 気がする",
+      "N + の + ような気がする"
+    ],
+    "explanation": "気がする describes a vague personal impression or hunch rather than a reasoned conclusion: 誰かに見られている気がする 'I feel like someone is watching me', 前に会ったような気がする 'I feel I've met you before'. It often follows ような and is softer and more subjective than と思う. In the negative, 〜気がしない means having no sense of something (勝てる気がしない 'I don't feel I can win').",
+    "register": "neutral",
+    "mistakes": [
+      "Using it for clear facts or firm opinions (→ と思う)",
+      "Confusing it with 気がつく 'notice' or 気にする 'worry about'"
+    ],
+    "similar": [
+      "n4-to-omou",
+      "n4-you-da"
+    ],
+    "contrasts": [
+      {
+        "with": "n4-to-omou",
+        "difference": "と思う states an opinion or judgment; 気がする is an intuition the speaker can't fully justify."
+      }
+    ],
+    "match": "気が(?:する|します|した|して|しま|しな)"
+  },
+  {
+    "id": "n3-furi",
+    "level": 3,
+    "pattern": "〜ふりをする",
+    "meaning": "pretend to; act as if",
+    "formation": [
+      "V普通形 + ふりをする",
+      "ナA + な + ふりをする",
+      "N + の + ふりをする"
+    ],
+    "explanation": "ふりをする means behaving so that others believe something that is not true: 寝たふりをする 'pretend to be asleep', 知らないふりをする 'pretend not to know', 医者のふりをする 'pose as a doctor'. The verb before it is often in the た or ている form. In casual speech を is dropped (見ないふりして). It is about deceiving others, unlike たつもり, which is about one's own belief.",
+    "register": "neutral",
+    "mistakes": [
+      "Using the dictionary form for a pretended state (寝るふり → 寝たふり / 寝ているふり)",
+      "Confusing it with たつもり (genuinely believing something)"
+    ],
+    "similar": [
+      "n3-ta-tsumori",
+      "n3-marude"
+    ],
+    "contrasts": [
+      {
+        "with": "n3-ta-tsumori",
+        "difference": "ふりをする deceives others on purpose; たつもり is what the speaker (perhaps wrongly) believes or imagines."
+      }
+    ],
+    "match": "(?<=[るたいなの])(?:ふり|振り)(?:を|する|して|した|しな)"
+  },
+  {
+    "id": "n3-ta-tsumori",
+    "level": 3,
+    "pattern": "〜たつもり / 〜つもりで",
+    "meaning": "thought (one had done); as if; meant as",
+    "formation": [
+      "Vた形 + つもり(だ / で)",
+      "Vている + つもり",
+      "N + の + つもり(だ / で)"
+    ],
+    "explanation": "With a past verb, つもり is about belief rather than intention: 鍵をかけたつもりだった 'I thought I had locked it (but I hadn't)'. つもりで can mean acting as if something were so: 旅行したつもりで貯金する 'save the money as if you had gone on the trip'. Nのつもり means 'meant as N' (冗談のつもりだった 'it was meant as a joke'). The belief often doesn't match reality, which is usually the point.",
+    "register": "neutral",
+    "mistakes": [
+      "Reading it as a plan (→ dictionary form + つもり = intend to)",
+      "Confusing it with ふりをする (pretending to others)"
+    ],
+    "similar": [
+      "n4-tsumori",
+      "n3-furi"
+    ],
+    "contrasts": [
+      {
+        "with": "n4-tsumori",
+        "difference": "Dictionary form + つもり = intention for the future; た form + つもり = what one believes one has done, or imagines."
+      }
+    ],
+    "match": "(?:(?<=[ただ])|(?<![そこあど])(?<=の))(?:つもり|積もり)"
+  },
+  {
+    "id": "n3-sou-ni-nai",
+    "level": 3,
+    "pattern": "〜そうにない / 〜そうもない",
+    "meaning": "doesn't look like (it will); unlikely to",
+    "formation": [
+      "Vます形 + そうにない / そうもない / そうにありません"
+    ],
+    "explanation": "The negative of verb stem + そうだ ('looks like it will') is そうにない or そうもない: 雨はやみそうにない 'the rain doesn't look like stopping', 間に合いそうもない 'it doesn't look like I'll make it'. It is a judgment based on what the speaker sees or knows right now. そうもない is a little more emphatic, and a potential verb is common before it (できそうにない 'I doubt I can do it').",
+    "register": "neutral",
+    "mistakes": [
+      "Saying 降らないそう for 'doesn't look like rain' (that means 'I hear it won't rain' → 降りそうにない / 降らなそうだ)",
+      "Using the dictionary form (降るそうにない ✗)"
+    ],
+    "similar": [
+      "n4-sou-appearance"
+    ],
+    "contrasts": [
+      {
+        "with": "n4-sou-appearance",
+        "difference": "Vます + そうだ = looks like it will; Vます + そうにない is its negative, 'doesn't look like it will'."
+      }
+    ],
+    "match": "(?<=[いきしちにひみりぎびえけせてねめれべげじ見来出寝])そう(?:に|も)(?:な[いくか]|ありません)"
+  },
+  {
     "id": "n3-kke",
     "level": 3,
     "pattern": "〜っけ",
@@ -795,6 +1268,35 @@
     "match": "ということ(?:だ|です|である|らしい)|とのこと"
   },
   {
+    "id": "n3-to-wa-definition",
+    "level": 3,
+    "pattern": "〜とは / 〜というのは (what is meant by)",
+    "meaning": "(what is meant by) X is ...; X means ...",
+    "formation": [
+      "N + とは + 〜(のこと)だ",
+      "N + というのは + 〜(のこと)だ",
+      "N + って (casual)"
+    ],
+    "explanation": "とは and というのは take a word or idea as the topic in order to define or explain it: 「積ん読」とは、本を買っても読まないことだ. The sentence usually ends with のことだ, という意味だ or ものだ. というのは is more conversational, and って is the casual version (Nって何？). とは also appears with sayings to mean 'this is exactly what X means': 灯台下暗しとはこのことだ.",
+    "register": "とは formal/written; というのは neutral; って casual",
+    "mistakes": [
+      "Ending a definition without のこと / という意味 when defining a word",
+      "Confusing it with とは expressing surprise after a clause (N1)"
+    ],
+    "similar": [
+      "n3-tte",
+      "n4-to-iu",
+      "n1-to-wa-surprise"
+    ],
+    "contrasts": [
+      {
+        "with": "n1-to-wa-surprise",
+        "difference": "Definition とは follows a noun and is then explained; surprise とは follows a whole clause and expresses astonishment."
+      }
+    ],
+    "match": "(?:(?<=[一-龯ァ-ヴー])とは|(?<=[^。、])(?:というのは|って(?:いう|言う)のは))(?=[^。]{0,25}?(?:何|なに|こと(?:です|だ|である)|意味|もの(?:です|だ|である)))"
+  },
+  {
     "id": "n3-to-iu-yori",
     "level": 3,
     "pattern": "〜というより",
@@ -802,7 +1304,7 @@
     "formation": [
       "普通形 / N + というより (むしろ)"
     ],
-    "explanation": "というより corrects or refines a description: 'it's not so much X as Y'. むしろ often follows (寒いというより痛い).",
+    "explanation": "というより corrects or refines a description: 'it's not so much X as Y'. The speaker accepts X as a possible way to put it but offers Y as more accurate: 寒いというより痛い 'it's less cold than painful', 先生というより友達みたいだ. むしろ often follows to stress the better description. It attaches to the plain form of verbs and adjectives and to nouns. In casual speech it becomes っていうか, which can also just mean 'or rather / I mean'.",
     "register": "neutral",
     "mistakes": [
       "Using it for comparisons of degree between two things (→ より)"
@@ -902,7 +1404,7 @@
     "formation": [
       "V辞書形 / Vない形 + ことになっている"
     ],
-    "explanation": "ことになっている describes rules, customs or schedules decided by others or by an organisation: 脱ぐことになっている, 始まることになっている.",
+    "explanation": "ことになっている describes rules, customs or schedules decided by others or by an organisation, not by the speaker: 家に入るときは靴を脱ぐことになっている, 会議は3時に始まることになっている. It presents the arrangement as already fixed. In the negative (〜ないことになっている) it states a prohibition politely and indirectly: ここではタバコを吸わないことになっています. It differs from ことにしている, which is a rule the speaker made for themself.",
     "register": "neutral",
     "mistakes": [
       "Using it for personal habits (→ ことにしている)"
@@ -1007,6 +1509,64 @@
     "match": "(?:もの|もん)(?:だから|ですから)"
   },
   {
+    "id": "n3-no-da-kara",
+    "level": 3,
+    "pattern": "〜のだから / 〜んだから",
+    "meaning": "since (after all); given that",
+    "formation": [
+      "普通形 + のだから / んだから",
+      "ナA / N + な + のだから"
+    ],
+    "explanation": "のだから gives a reason that both people already know or should accept, and uses it to push a conclusion: 子供なんだから、わからなくても仕方ない 'he's only a child, after all, so it can't be helped'. The main clause is often advice, an order, a judgment or criticism (約束したんだから守りなさい 'you promised, so keep it'). Said on its own at the end of a sentence it scolds or complains (もう、だめなんだから).",
+    "register": "neutral; んだから conversational",
+    "mistakes": [
+      "Using it for a reason the listener doesn't know yet (→ から / ので)",
+      "Mistaking past tense + から for this pattern (読んだから = because I read)"
+    ],
+    "similar": [
+      "n5-kara-reason",
+      "n4-node",
+      "n2-kara-ni-wa"
+    ],
+    "contrasts": [
+      {
+        "with": "n5-kara-reason",
+        "difference": "から just gives a reason; のだから treats the reason as an accepted fact and pushes the listener toward the conclusion."
+      }
+    ],
+    "match": "(?:(?<!も)の|(?<=[るたいなうくすつぬむぐぶ])ん)(?:だ|です)から(?!と|こそ)"
+  },
+  {
+    "id": "n3-ba-ii",
+    "level": 3,
+    "pattern": "〜ばいい / 〜たらいい",
+    "meaning": "all you have to do is; should; what should I ...?",
+    "formation": [
+      "Vば形 + いい",
+      "Vた形 + ら + いい",
+      "疑問詞 + Vば / Vたら + いいですか"
+    ],
+    "explanation": "ばいい recommends an action as enough or as the right thing: 駅で聞けばいい 'you can just ask at the station'. In questions it asks for advice: どうすればいいですか 'what should I do?', 何を持っていったらいい？ 'what should I bring?'. たらいい is more conversational and ばよい / ばよろしい more formal. In the past (ばよかった) it becomes regret, and with のに it becomes a wish.",
+    "register": "neutral",
+    "mistakes": [
+      "Mixing it up with てもいい (聞いてもいい = 'may I ask'; 聞けばいい = 'you just need to ask')",
+      "Treating it as strong advice; ほうがいい is firmer"
+    ],
+    "similar": [
+      "n4-hou-ga-ii",
+      "n3-ba-yokatta",
+      "n3-ba-ii-noni",
+      "n3-tara-dou"
+    ],
+    "contrasts": [
+      {
+        "with": "n4-hou-ga-ii",
+        "difference": "ほうがいい gives firmer advice, comparing it with not doing it; ばいい says this is all that's needed or the way to go."
+      }
+    ],
+    "match": "(?:[けせてねめれべげえ]ば|[ただ]ら)(?:いい|良い|よい|よろしい)(?!のに)"
+  },
+  {
     "id": "n3-ba-yokatta",
     "level": 3,
     "pattern": "〜ばよかった",
@@ -1030,6 +1590,34 @@
     ],
     "contrasts": [],
     "match": "[けせてねめれべげえ]ば(?:よかっ|良かっ)た|たら(?:よかっ|良かっ)た|[けせてねめれべげえ]ば(?:いい|よい)のに"
+  },
+  {
+    "id": "n3-ba-ii-noni",
+    "level": 3,
+    "pattern": "〜ばいいのに / 〜たらいいのに",
+    "meaning": "I wish ...; it would be nice if ...; (you) should just ...",
+    "formation": [
+      "Vば形 + いいのに",
+      "Vた形 + ら + いいのに"
+    ],
+    "explanation": "ばいいのに expresses a wish that things were different from how they are now: 雨がやめばいいのに 'I wish the rain would stop'. Said about another person it becomes mild criticism or a hint: もっと早く寝ればいいのに 'you should just go to bed earlier'. The のに adds a note of frustration that reality doesn't match. For things that didn't happen in the past, ばよかったのに is used.",
+    "register": "conversational",
+    "mistakes": [
+      "Using it for your own regrets about the past (→ ばよかった)",
+      "Using it as a polite suggestion to a superior; it can sound critical"
+    ],
+    "similar": [
+      "n3-ba-ii",
+      "n3-ba-yokatta",
+      "n4-noni"
+    ],
+    "contrasts": [
+      {
+        "with": "n3-ba-yokatta",
+        "difference": "ばいいのに wishes for something now or later; ばよかった regrets something in the past."
+      }
+    ],
+    "match": "(?:[けせてねめれべげえ]ば|[ただ]ら)(?:いい|良い|よい)のに"
   },
   {
     "id": "n3-ba-hodo",
@@ -1085,6 +1673,34 @@
       }
     ],
     "match": "(?<!なる|先|後|余|身の|よ)ほど(?!ほど)"
+  },
+  {
+    "id": "n3-hodo-wa-nai",
+    "level": 3,
+    "pattern": "〜ほど〜はない",
+    "meaning": "nothing is as ... as; there is no ... like",
+    "formation": [
+      "N + ほど + A + N + はない / はいない",
+      "V辞書形 + ほど + A + ことはない"
+    ],
+    "explanation": "Nほど〜はない names N as the extreme case by saying nothing else reaches its level: 健康ほど大切なものはない 'nothing is as important as health', 彼ほど親切な人はいない 'there is nobody as kind as him'. It is a strong, often emotional way to express a superlative, and くらい / ぐらい can replace ほど. With a verb: 一人で食べるほど寂しいことはない 'nothing is lonelier than eating alone'.",
+    "register": "neutral",
+    "mistakes": [
+      "Confusing it with ほど〜ない 'not as ... as' between two things",
+      "Using ない for people (→ いない: 彼ほど親切な人はいない)"
+    ],
+    "similar": [
+      "n3-hodo",
+      "n3-kurai",
+      "n5-ichiban"
+    ],
+    "contrasts": [
+      {
+        "with": "n5-ichiban",
+        "difference": "一番 states the superlative directly; ほど〜はない says it indirectly and more emphatically."
+      }
+    ],
+    "match": "(?<!それ|これ|あれ|どれ|なる|よ|先|後|程)ほど(?=[^。、]{1,15}?(?<![でてくにと])は(?:ない|ありません|いない|いません|な[いか]))"
   },
   {
     "id": "n3-kurai",
@@ -1143,6 +1759,35 @@
     "match": "(?<![押抑]|おさ|こしら|かか)さえ(?![ぎずるたてな])"
   },
   {
+    "id": "n3-made-even",
+    "level": 3,
+    "pattern": "〜まで (even)",
+    "meaning": "even; (go) as far as",
+    "formation": [
+      "N + まで",
+      "N + にまで",
+      "N + までして"
+    ],
+    "explanation": "Besides 'until / up to', まで can mean 'even', adding an unexpected item to those already affected: 子供まで笑った 'even the kids laughed', 親友にまで裏切られた 'I was betrayed even by my best friend'. It implies things went further than expected, often with surprise or complaint. It replaces が / を and follows other particles such as に. Nまでして means 'going as far as N' (借金までして買った 'bought it, even going into debt').",
+    "register": "neutral",
+    "mistakes": [
+      "Reading it as 'until' when it follows a person (彼まで来た = even he came)",
+      "Missing the surprised or negative tone it usually carries"
+    ],
+    "similar": [
+      "n3-sae",
+      "n1-sura",
+      "n1-te-made"
+    ],
+    "contrasts": [
+      {
+        "with": "n3-sae",
+        "difference": "さえ singles out an extreme example (the least likely one); まで says the effect has spread even this far, adding it to the others."
+      }
+    ],
+    "match": "(?:彼女|彼|私|僕|俺|君|あなた|あんた|子供|子ども|親|両親|母|父|先生|友達|友人|家族|妻|夫|兄|姉|弟|妹|犬|猫|お前|みんな)(?:に|で)?まで(?![にで]|は|の|待|行|来|送|歩|走|ついて|付いて|連れ|帰|ご|お)|(?<=[一-龯ァ-ヴー])までして"
+  },
+  {
     "id": "n3-tsuide-ni",
     "level": 3,
     "pattern": "〜ついでに",
@@ -1189,6 +1834,88 @@
     "match": "(?:[るの])(?:たび|度)(?:に|ごと)"
   },
   {
+    "id": "n3-goto-ni",
+    "level": 3,
+    "pattern": "〜ごとに",
+    "meaning": "every; each; with each",
+    "formation": [
+      "N + ごとに",
+      "V辞書形 + ごとに"
+    ],
+    "explanation": "ごとに means 'each / every' unit, with something happening or being done for each one: 一時間ごとに 'every hour', 駅ごとに止まる 'stops at every station'. After a verb it means each time the action happens, close to たびに (会うごとに). It also expresses gradual change unit by unit: 日ごとに暖かくなる 'it gets warmer day by day'. Some texts write it 毎に.",
+    "register": "neutral",
+    "mistakes": [
+      "Confusing 一日ごとに (every day) with 一日おきに (every other day)",
+      "Using it with a one-off event (it needs repetition)"
+    ],
+    "similar": [
+      "n3-oki-ni",
+      "n3-tabi-ni"
+    ],
+    "contrasts": [
+      {
+        "with": "n3-tabi-ni",
+        "difference": "たびに follows actions and stresses every occasion, often with feeling; ごとに mostly follows nouns of time, place or units and sounds matter-of-fact."
+      }
+    ],
+    "match": "(?:ごと|毎)に"
+  },
+  {
+    "id": "n3-oki-ni",
+    "level": 3,
+    "pattern": "〜おきに",
+    "meaning": "every other; at intervals of",
+    "formation": [
+      "数量 + おきに",
+      "数量 + おきの + N"
+    ],
+    "explanation": "おきに after a number and counter describes a regular interval. With days and single units it means skipping one: 一日おきに 'every other day'. With hours or minutes it gives the gap between occurrences: 2時間おきに薬を飲む 'take the medicine every two hours'. With distance it gives spacing: 5メートルおきに木が植えてある 'trees are planted every five metres'. Before a noun it becomes おきの.",
+    "register": "neutral",
+    "mistakes": [
+      "Reading 一日おきに as 'every day' (→ 毎日 / 一日ごとに)",
+      "Using it without a number (週おきに ✗ → 一週間おきに)"
+    ],
+    "similar": [
+      "n3-goto-ni",
+      "n3-tabi-ni"
+    ],
+    "contrasts": [
+      {
+        "with": "n3-goto-ni",
+        "difference": "With days, 一日おきに skips a day while 一日ごとに means every day; with hours or distances the two often mean nearly the same."
+      }
+    ],
+    "match": "(?<=[0-9０-９一二三四五六七八九十百千日週月年間分秒個本人つルロ])(?:おき|置き)に"
+  },
+  {
+    "id": "n3-buri",
+    "level": 3,
+    "pattern": "〜ぶり (for the first time in; manner)",
+    "meaning": "for the first time in (a period); (someone's) way of doing",
+    "formation": [
+      "時間 + ぶり(に / の)",
+      "Vます形 / N + ぶり (manner)",
+      "Vます形 + っぷり (casual)"
+    ],
+    "explanation": "After a length of time, ぶり says something happens again for the first time after that gap: 3年ぶりに国へ帰った 'went home for the first time in three years', 久しぶり 'it's been a while'. After a verb stem or an action noun it describes how someone does something: 話しぶり 'way of talking', 仕事ぶり 'how someone works'. っぷり is a casual, vivid version (いい食べっぷり 'what a hearty eater').",
+    "register": "neutral",
+    "mistakes": [
+      "Using it for the first-ever time (→ 初めて)",
+      "Using it for a duration (3年ぶり勉強した ✗ → 3年間勉強した)"
+    ],
+    "similar": [
+      "n4-kata",
+      "n3-oki-ni"
+    ],
+    "contrasts": [
+      {
+        "with": "n4-kata",
+        "difference": "〜方 is the method of doing something; 〜ぶり describes the observed manner or style of a particular person."
+      }
+    ],
+    "match": "(?:(?<=[年月日週間度回秒分]|久し|ひさし)ぶり|(?<=仕事|話し|暮らし|生活|働き|勉強|食べ|飲み|書き|言い|運転|口)(?:ぶり|振り|っぷり))(?![返向回払込子切分])"
+  },
+  {
     "id": "n3-ta-tokoro",
     "level": 3,
     "pattern": "〜たところ",
@@ -1217,6 +1944,65 @@
       }
     ],
     "match": "[ただ](?:ところ|所)(?:、|が)"
+  },
+  {
+    "id": "n3-tokoro-datta",
+    "level": 3,
+    "pattern": "〜ところだった",
+    "meaning": "almost (did); nearly (happened)",
+    "formation": [
+      "V辞書形 + ところだった",
+      "もう少しで / 危うく + V辞書形 + ところだった"
+    ],
+    "explanation": "Dictionary form + ところだった says something very nearly happened but in the end did not: もう少しで遅れるところだった 'I was nearly late'. It usually describes a narrow escape from something bad, often with もう少しで or 危うく, and is said with relief. After ている or た, ところだった has different meanings: 'was in the middle of' or 'had just done'.",
+    "register": "neutral",
+    "mistakes": [
+      "Using the た form for 'almost' (遅れたところだった ✗ → 遅れるところだった)",
+      "Using it for something that actually happened"
+    ],
+    "similar": [
+      "n4-tokoro",
+      "n3-tokoro-ni"
+    ],
+    "contrasts": [
+      {
+        "with": "n4-tokoro",
+        "difference": "ところだ places you at a point in an action (about to, during, just after); ところだった with the dictionary form looks back on something that almost happened but didn't."
+      }
+    ],
+    "match": "(?<=[うくすつぬむぶぐる])(?:ところ|所)(?:だった|でした)"
+  },
+  {
+    "id": "n3-tokoro-ni",
+    "level": 3,
+    "pattern": "〜ところに / 〜ところへ",
+    "meaning": "just when; just as (something else happened)",
+    "formation": [
+      "V辞書形 / Vている / Vた形 + ところに / ところへ"
+    ],
+    "explanation": "ところに and ところへ say that something happened at the exact moment of another action, often interrupting it or arriving at just that point: 出かけようとしているところへ電話がかかってきた 'the phone rang just as I was about to go out'; 困っているところに先輩が来てくれた. The first part describes the situation someone was in (ている, ようとしている, た); the second part is what came along, so verbs like 来る, 現れる, 電話がある and 帰ってくる are typical. ところを, used when someone is seen or caught in the middle of something, is its own N2 point.",
+    "register": "neutral; ところを also polite set phrases",
+    "mistakes": [
+      "Confusing it with literal ところ 'place' (彼のところに行く)",
+      "Using ところで, which means 'by the way' or 'even if' (N1)"
+    ],
+    "similar": [
+      "n4-tokoro",
+      "n3-ta-tokoro",
+      "n3-tokoro-datta",
+      "n2-tokoro-wo"
+    ],
+    "contrasts": [
+      {
+        "with": "n3-ta-tokoro",
+        "difference": "たところ reports what was found after doing something; ところに / へ / を describe something colliding with an action in progress."
+      },
+      {
+        "with": "n2-tokoro-wo",
+        "difference": "ところに/ところへ: something comes along at that moment (a visitor, a call). ところを: someone acts on the person in that situation (is seen, caught or helped), or a polite apology for interrupting it."
+      }
+    ],
+    "match": "(?:ている|ていた|てる|た|(?<!あ)る|しい)(?:ところ|所)(?:へ|に(?=、|[^。、]{0,8}?(?:来|き[たてま]|現|電話|帰|入っ|やって|戻)))"
   },
   {
     "id": "n3-to-ieba",
@@ -1273,6 +2059,35 @@
       }
     ],
     "match": "に(?:違い|ちがい|相違)(?:ない|な[くかし]|ありません)"
+  },
+  {
+    "id": "n3-no-de-wa-nai-ka",
+    "level": 3,
+    "pattern": "〜のではないだろうか / 〜んじゃないか",
+    "meaning": "isn't it (the case) that ...; I suspect that ...",
+    "formation": [
+      "普通形 + のではないだろうか / のではないか",
+      "ナA / N + な + のではないか",
+      "普通形 + んじゃない(か)"
+    ],
+    "explanation": "のではないだろうか puts forward the speaker's opinion or suspicion indirectly, in the shape of a question: 彼はもう帰ったのではないか 'I think he may have gone home already'. It sounds modest and is common in essays and discussions to offer a view without asserting it; のではないかと思う is a frequent combination. In speech it becomes んじゃない？ or んじゃないかな.",
+    "register": "のではないだろうか written/formal; んじゃないか casual",
+    "mistakes": [
+      "Reading it as a denial (it suggests the thing is true)",
+      "Dropping の (行くではないか is a different, rhetorical pattern)"
+    ],
+    "similar": [
+      "n5-deshou",
+      "n4-kamoshirenai",
+      "n3-ni-chigainai"
+    ],
+    "contrasts": [
+      {
+        "with": "n4-kamoshirenai",
+        "difference": "かもしれない just says something is possible; のではないか leans toward believing it and offers it as the speaker's view."
+      }
+    ],
+    "match": "(?:の|(?<![さく])ん)(?:では|じゃ)(?:ない|なかろう|ありません|ねえ)(?:だろう|でしょう|か|かな|かしら)"
   },
   {
     "id": "n3-ni-suginai",
@@ -1393,6 +2208,33 @@
     "match": "(?:て|(?<!ところ)で)(?:仕方|しかた|しょう)が?(?:ない|なかっ|ありません)"
   },
   {
+    "id": "n3-te-irarenai",
+    "level": 3,
+    "pattern": "〜てはいられない / 〜ていられない",
+    "meaning": "can't keep (doing); can't afford to (go on doing)",
+    "formation": [
+      "Vて形 + (は)いられない",
+      "Vて形 + られない (casual: 待ってられない)"
+    ],
+    "explanation": "ていられない says the situation makes it impossible to go on doing something or to stay in a state: もう待っていられない 'I can't wait any longer', のんびり寝てはいられない 'I can't just lie around'. With は it stresses that the speaker must stop and act. In casual speech い drops (やってられない 'I can't put up with this'). It expresses urgency or exasperation rather than lack of ability.",
+    "register": "neutral; てられない casual",
+    "mistakes": [
+      "Confusing it with ずにはいられない 'can't help doing' (N2)",
+      "Using it for lack of ability (→ potential form)"
+    ],
+    "similar": [
+      "n2-zu-ni-wa-irarenai",
+      "n2-dokoro-dewa-nai"
+    ],
+    "contrasts": [
+      {
+        "with": "n2-zu-ni-wa-irarenai",
+        "difference": "ていられない = can't keep doing it; ずにはいられない = can't stop oneself from doing it."
+      }
+    ],
+    "match": "(?<!ない|なし)[てで]は?(?:いられ|居られ|いれ)(?:ない|なかっ|ません|ず|ねえ)|(?<=[っん])[てで]られ(?:ない|なかっ|ません|ねえ)"
+  },
+  {
     "id": "n3-zu-ni",
     "level": 3,
     "pattern": "〜ずに",
@@ -1447,7 +2289,7 @@
         "difference": "てからでないと = must do X first; ないことには = unless X happens at all."
       }
     ],
-    "match": "[てで]から(?:でないと|でなければ|じゃないと)"
+    "match": "[てで]から(?:でないと|でなければ|でなきゃ|じゃないと|じゃなければ|じゃなきゃ|でないかぎり)"
   },
   {
     "id": "n3-dake-de-naku",
@@ -1461,7 +2303,7 @@
     "formation": [
       "N / 普通形 + だけでなく (〜も)"
     ],
-    "explanation": "だけでなく adds something beyond the first item: 英語だけでなく〜も. The second item is usually marked with も.",
+    "explanation": "だけでなく adds something beyond the first item: 'not only X but also Y'. The second item is usually marked with も: 英語だけでなく、フランス語も話せる 'can speak not only English but French too'. It follows nouns and the plain form of verbs and adjectives (な-adjectives keep な). だけじゃなく is the casual form and だけではなく slightly more formal; ばかりでなく is a more written equivalent. It adds information neutrally, without the surprise of ばかりか.",
     "register": "neutral",
     "mistakes": [
       "Forgetting も on the second item"
@@ -1479,6 +2321,34 @@
     "match": "だけ(?:で|じゃ)(?:なく|はなく)"
   },
   {
+    "id": "n3-dake-as-much",
+    "level": 3,
+    "pattern": "〜だけ (as much as: できるだけ)",
+    "meaning": "as much as (possible / one likes)",
+    "formation": [
+      "V可能形 + だけ",
+      "できるだけ",
+      "好きなだけ / 欲しいだけ",
+      "〜だけの + N"
+    ],
+    "explanation": "だけ after a potential verb or a word of wanting means 'to the full extent': できるだけ早く 'as soon as possible', 好きなだけ食べて 'eat as much as you like', やれるだけやった 'I did all I could'. The verb is often repeated after it (持てるだけ持つ 'carry as much as you can'). だけの + N means 'as much N as' (できるだけのこと 'everything possible'). This is different from the limiting だけ 'only'.",
+    "register": "neutral",
+    "mistakes": [
+      "Reading できるだけ as 'only what is possible' (it means 'as much as possible')"
+    ],
+    "similar": [
+      "n5-dake",
+      "n2-kagiri"
+    ],
+    "contrasts": [
+      {
+        "with": "n5-dake",
+        "difference": "Plain だけ limits ('only'); after potential verbs or 好きな it means 'as much as possible / as much as one likes'."
+      }
+    ],
+    "match": "(?:できる|出来る|好きな|欲しい|ほしい|必要な|やれる|られる|行ける|いける)だけ(?!で|じゃ|では|しか|なら|ど|の?話|だ|です|。)"
+  },
+  {
     "id": "n3-shika-nai",
     "level": 3,
     "pattern": "〜しかない",
@@ -1489,7 +2359,7 @@
     "formation": [
       "V辞書形 + しかない"
     ],
-    "explanation": "Dictionary form + しかない means there is no option except this one: 歩いて帰るしかない. It expresses resignation or determination.",
+    "explanation": "Dictionary form + しかない means there is no option except this one: 終電がないから歩いて帰るしかない 'there's no last train, so I have no choice but to walk home'. It expresses resignation, or determination to do what must be done (やるしかない 'I just have to do it'). It is different from the N5 use with nouns (100円しかない 'I only have 100 yen'). しかありません is polite, and ほかない / よりほかない are more formal equivalents.",
     "register": "neutral",
     "mistakes": [
       "Confusing it with Nしかない ('only have N')"
@@ -1532,6 +2402,32 @@
     "match": "など|なんか|なんて"
   },
   {
+    "id": "n3-toka",
+    "level": 3,
+    "pattern": "〜とか〜とか",
+    "meaning": "things like ... and ...; ... or something",
+    "formation": [
+      "N / 普通形 + とか + N / 普通形 + とか"
+    ],
+    "explanation": "とか lists a couple of examples from a larger set, like や but more casual and usable after verbs and whole clauses: 週末は掃除するとか買い物するとかで忙しい 'at the weekend I'm busy with cleaning, shopping and so on'. A single とか gives a vague example (お茶とか飲む？ 'want some tea or something?') and softens what is said. After reported speech it means 'or so I heard' (明日来るとか). It belongs to conversation.",
+    "register": "casual / conversational",
+    "mistakes": [
+      "Using it in formal writing (→ や / など)",
+      "Treating the list as complete (it only gives examples)"
+    ],
+    "similar": [
+      "n5-ya",
+      "n3-nado-nanka"
+    ],
+    "contrasts": [
+      {
+        "with": "n5-ya",
+        "difference": "や joins nouns only and is neutral; とか can join verbs and clauses and is casual."
+      }
+    ],
+    "match": "(?<![なんどとに何こ、ひっ])とか(?![かくげしすさせらつんえっけちぶ。]|なり|いう|言う|って)"
+  },
+  {
     "id": "n3-tara-dou",
     "level": 3,
     "pattern": "〜たらどう",
@@ -1560,6 +2456,32 @@
       }
     ],
     "match": "[ただ]ら(?:どう|いかが)(?!な|し|やっ|すれ)"
+  },
+  {
+    "id": "n3-te-goran",
+    "level": 3,
+    "pattern": "〜てごらん",
+    "meaning": "try (doing); have a look (to a child or junior)",
+    "formation": [
+      "Vて形 + ごらん(なさい)"
+    ],
+    "explanation": "てごらん is a gentle way to tell someone to try something, used by parents, teachers and older people toward children or juniors: 食べてごらん 'go on, try it', 見てごらん 'look at this'. It comes from ご覧なさい, the polite command form of 'look', but in this pattern it sounds warm rather than formal. It is not used toward superiors, where てみてください is the neutral request.",
+    "register": "casual; adult to child or junior",
+    "mistakes": [
+      "Using it to a superior or customer (→ てみてください / ご覧ください)",
+      "Confusing it with ご覧になる, the honorific 'see'"
+    ],
+    "similar": [
+      "n4-te-miru",
+      "n4-nasai"
+    ],
+    "contrasts": [
+      {
+        "with": "n4-te-miru",
+        "difference": "てみる is the general 'try doing'; てごらん is a kindly request form of it, said to someone younger."
+      }
+    ],
+    "match": "[てで](?:ごらん|ご覧)(?![にな])"
   },
   {
     "id": "n3-you-to-suru",
@@ -1614,6 +2536,121 @@
       }
     ],
     "match": "(?:[一-龯]|[いきしちにひみりぎびえけせてねめれべげじ])がち(?:だ|な|に|で|です|。)"
+  },
+  {
+    "id": "n3-au",
+    "level": 3,
+    "pattern": "〜合う (each other)",
+    "meaning": "(do) to each other; together",
+    "formation": [
+      "Vます形 + 合う"
+    ],
+    "explanation": "合う on a verb stem makes the action mutual: 助け合う 'help each other', 話し合う 'talk it over', 愛し合う 'love each other'. The subject is plural or joined with と, and お互いに often appears. It conjugates like a normal 五段 verb, and the stem gives nouns (話し合い 'discussion', 助け合い 'mutual help'). Some compounds are idiomatic rather than mutual, such as 付き合う 'go out with' and 似合う 'suit'.",
+    "register": "neutral",
+    "mistakes": [
+      "Using it with one person acting alone",
+      "Using the verb where a noun is needed (話し合うをする ✗ → 話し合いをする)"
+    ],
+    "similar": [
+      "n3-komu",
+      "n3-naosu"
+    ],
+    "contrasts": [],
+    "match": "(?<=[一-龯](?:し|き|け|め|え|せ|い|ち|び|み|り|れ))(?<!(?:知|付|問|組|釣|割|混|込|申|詰|似|取|請|試|折|寄|落|出|間|埋|引|見|待|居|話)[りきいみしめけちに])合(?:う|い|っ|わ(?!せ|さ)|え|お)|話し合(?:う|い|っ|わ(?!せ|さ)|え|お)"
+  },
+  {
+    "id": "n3-naosu",
+    "level": 3,
+    "pattern": "〜直す (redo)",
+    "meaning": "redo; do (something) again, properly",
+    "formation": [
+      "Vます形 + 直す"
+    ],
+    "explanation": "直す on a verb stem means doing an action over again, usually to correct or improve the result: 書き直す 'rewrite', やり直す 'start over', 考え直す 'reconsider', 見直す 'review / see in a new light'. It conjugates like a 五段 verb and the stem gives nouns such as やり直し. It implies the first attempt was wrong or not good enough; for simple repetition without correcting anything, もう一度 + verb is used.",
+    "register": "neutral",
+    "mistakes": [
+      "Using it for plain repetition with no idea of correcting (→ もう一度読む)",
+      "Attaching it to the dictionary form (書く直す ✗ → 書き直す)"
+    ],
+    "similar": [
+      "n3-au",
+      "n3-komu"
+    ],
+    "contrasts": [],
+    "match": "(?<=[いきしちひみりぎびえけせてねめれべげじ見出])(?:直|なお)(?:す|し|さ|せ|そ)"
+  },
+  {
+    "id": "n3-komu",
+    "level": 3,
+    "pattern": "〜込む (into; thoroughly)",
+    "meaning": "(go / put) into; (do) deeply or thoroughly",
+    "formation": [
+      "Vます形 + 込む"
+    ],
+    "explanation": "込む on a verb stem adds the idea of moving or putting something inside: 飛び込む 'jump in', 書き込む 'write in', 流れ込む 'flow into'. It can also mean doing something deeply or completely (考え込む 'sink into thought', 黙り込む 'fall silent', 信じ込む 'firmly believe'), or settling into a state (座り込む 'sit down and stay put'). Many compounds are fixed vocabulary, such as 申し込む 'apply' and 落ち込む 'feel down'.",
+    "register": "neutral",
+    "mistakes": [
+      "Confusing compound 込む with 混む 'be crowded' (電車が混む)",
+      "Attaching it to a noun (家込む ✗); it follows verb stems"
+    ],
+    "similar": [
+      "n3-au",
+      "n3-naosu",
+      "n2-kiru"
+    ],
+    "contrasts": [],
+    "match": "(?<=[いきしちひみりぎびえけせてねめれべげじ])(?:込(?:む|み|ま|ん|め|も)|こ(?:む|ん[だで]|みま|まな|まれ|まさ))"
+  },
+  {
+    "id": "n3-zurai",
+    "level": 3,
+    "pattern": "〜づらい",
+    "meaning": "hard to (do); awkward to",
+    "formation": [
+      "Vます形 + づらい"
+    ],
+    "explanation": "づらい (from 辛い 'painful') attaches to verb stems and means an action is hard to do because it causes physical or emotional discomfort: 言いづらい 'awkward to say', この靴は歩きづらい 'these shoes are hard to walk in'. It conjugates as an い-adjective. Compared with にくい, it focuses on how the person doing it feels. For things that simply tend not to happen (壊れにくい 'hard to break'), にくい is the standard choice.",
+    "register": "neutral; conversational",
+    "mistakes": [
+      "Using it for properties of objects (壊れづらい → 壊れにくい is more standard)",
+      "Writing ずらい (→ づらい)"
+    ],
+    "similar": [
+      "n4-yasui-nikui",
+      "n2-gatai"
+    ],
+    "contrasts": [
+      {
+        "with": "n4-yasui-nikui",
+        "difference": "にくい is the neutral 'hard to'; づらい stresses the doer's discomfort or reluctance."
+      }
+    ],
+    "match": "(?:(?<=[いきしちにひみりぎびえけせてねめれべげじ見寝来着出])づら|(?<=[一-龯][いきしちひみりぎびえけせてめれべげじ]|[見寝来着出])辛)(?:い|く|かっ|さ)"
+  },
+  {
+    "id": "n3-tate",
+    "level": 3,
+    "pattern": "〜たて",
+    "meaning": "freshly (done); just (made)",
+    "formation": [
+      "Vます形 + たて(の + N / だ)"
+    ],
+    "explanation": "たて on a verb stem means the action has only just been done and the result is still fresh: 焼きたてのパン 'bread fresh from the oven', ペンキ塗りたて 'wet paint', 社会人になりたて 'brand new to working life'. It works with a limited set of verbs, mostly about making, cooking, painting or starting something. Before a noun it takes の, and at the end of a sentence だ / です. たばかり is the general 'just did' that works with almost any verb.",
+    "register": "neutral",
+    "mistakes": [
+      "Using it with any verb (食べたての ✗ → 食べたばかりの)",
+      "Using the た form (焼いたて ✗ → 焼きたて)"
+    ],
+    "similar": [
+      "n4-ta-bakari"
+    ],
+    "contrasts": [
+      {
+        "with": "n4-ta-bakari",
+        "difference": "たばかり is a general 'just did'; たて is a suffix stressing freshness and works with fewer verbs."
+      }
+    ],
+    "match": "(?:(?<=[一-龯][いきしちにひみりえけせめれ]|でき)たて|(?<=塗り|焼き|でき|出来|炊き|揚げ)立て)(?:の|だ|で|です|ほやほや)"
   },
   {
     "id": "n3-koso",
@@ -1734,6 +2771,34 @@
     "match": "(?:[るたい]|な)(?:上|うえ)に"
   },
   {
+    "id": "n3-ni-kuwaete",
+    "level": 3,
+    "pattern": "〜に加えて",
+    "meaning": "in addition to; on top of",
+    "formation": [
+      "N + に加えて / に加え",
+      "普通形 + こと + に加えて"
+    ],
+    "explanation": "に加えて adds a further item to one already mentioned: 雨に加えて風も強くなった 'on top of the rain, the wind got stronger'. The second item is often marked with も. It is neutral to formal and common in news and writing; に加え without て is more written. It states the addition factually, unlike うえに, which often piles up good or bad points about the same thing.",
+    "register": "neutral to formal",
+    "mistakes": [
+      "Using を instead of に (雨を加えて means 'adding rain')",
+      "Forgetting こと after a verb (話せるに加えて ✗ → 話せることに加えて)"
+    ],
+    "similar": [
+      "n3-ue-ni",
+      "n3-dake-de-naku",
+      "n2-wa-mochiron"
+    ],
+    "contrasts": [
+      {
+        "with": "n3-ue-ni",
+        "difference": "うえに follows clauses and often stacks similar good or bad points; に加えて mainly follows nouns and is a neutral 'in addition'."
+      }
+    ],
+    "match": "に加え(?:て|、)"
+  },
+  {
     "id": "n3-darake",
     "level": 3,
     "pattern": "〜だらけ",
@@ -1839,6 +2904,34 @@
     "match": "にしても(?!ら)"
   },
   {
+    "id": "n3-tatte",
+    "level": 3,
+    "pattern": "〜たって / 〜だって (even if)",
+    "meaning": "even if; no matter how (casual)",
+    "formation": [
+      "Vた形 + って (行ったって)",
+      "イA(−い) + くたって",
+      "ナA / N + だって"
+    ],
+    "explanation": "たって is the casual spoken form of ても: 今から走ったって間に合わない 'even if you run now you won't make it', 高くたって買う 'I'll buy it even if it's expensive'. It looks like the past tense plus the quotation って, but means 'even if'. With question words or いくら it means 'no matter how' (いくら言ったって無駄だ 'it's no use however much you say'). It is not used in writing or with superiors.",
+    "register": "casual",
+    "mistakes": [
+      "Reading it as a quotation ('said that he went')",
+      "Using it in polite or written language (→ ても)"
+    ],
+    "similar": [
+      "n4-te-mo",
+      "n3-ni-shite-mo"
+    ],
+    "contrasts": [
+      {
+        "with": "n4-te-mo",
+        "difference": "Same meaning; たって is casual speech, ても is neutral."
+      }
+    ],
+    "match": "(?:くたって|(?<!あまり|ばらく)(?<=[っいしきちびみりえけせてねべめれ])たって|(?<=[^な]ん)だって)(?![。」！？!?ねよなさば言いき聞話書感んこわのか]|$)"
+  },
+  {
     "id": "n3-koto-wa-nai",
     "level": 3,
     "pattern": "〜ことはない",
@@ -1861,6 +2954,34 @@
       }
     ],
     "match": "(?<!とい|とゆ)[るうくすつぬむぶぐ](?:こと|事)は(?:ない|ありません|なかっ)"
+  },
+  {
+    "id": "n3-koto-wa-ga",
+    "level": 3,
+    "pattern": "〜ことは〜が",
+    "meaning": "it's true that ..., but; (did X) all right, but",
+    "formation": [
+      "V辞書形 / Vた形 + ことは + 同じV + が / けど",
+      "イA + ことは + イA + が",
+      "ナA + な + ことは + ナA + だ + が"
+    ],
+    "explanation": "This pattern repeats the same word on both sides of ことは and then adds が or けど: 読んだことは読んだが、よく覚えていない 'I did read it, but I don't remember much'. It admits a fact while signalling that it doesn't count for much or that there is a catch. The second word carries the real tense: 行くことは行くけど 'I'll go, but...'. 高いことは高いが、品質はいい 'it is expensive, but the quality is good'.",
+    "register": "conversational",
+    "mistakes": [
+      "Using two different words (行くことは来るが ✗)",
+      "Leaving out the following が / けど clause"
+    ],
+    "similar": [
+      "n2-mono-no",
+      "n2-nai-koto-wa-nai"
+    ],
+    "contrasts": [
+      {
+        "with": "n2-mono-no",
+        "difference": "ものの concedes a fact in a written style; ことは〜が repeats the word and is conversational."
+      }
+    ],
+    "match": "([^、。はがをにの]{2,5})ことは\\1(?:が|けど|けれど|んです|んだ|のだ|ですが|ますが)"
   },
   {
     "id": "n3-no-ni-purpose",
@@ -1887,6 +3008,32 @@
       }
     ],
     "match": "[るうくすつぬむぶぐ]のに(?:は)?(?:必要|使|便利|役|十分|不可欠|時間|お金|かか|苦労|要|適|最適|ちょうど|いい|良い|充分|手間|費|欠か|有効|向|好都合|骨|ふさわし|足り)"
+  },
+  {
+    "id": "n3-ni-wa-purpose",
+    "level": 3,
+    "pattern": "〜には (in order to)",
+    "meaning": "in order to; for (doing)",
+    "formation": [
+      "V辞書形 + には"
+    ],
+    "explanation": "Dictionary form + には sets a goal and is followed by what it requires or how hard it is: 駅に行くには、このバスが便利です 'to get to the station, this bus is convenient', 日本語が上手になるには毎日の練習が必要だ. The main clause is an evaluation (必要だ, いい, 大変だ, 時間がかかる), not an action the speaker decides to take. For a deliberate action done for a goal, ために is used.",
+    "register": "neutral",
+    "mistakes": [
+      "Following it with a volitional action (行くには、バスに乗ります → 行くために…)",
+      "Confusing it with contrastive には (日本には 'in Japan, at least')"
+    ],
+    "similar": [
+      "n4-tame-ni",
+      "n3-no-ni-purpose"
+    ],
+    "contrasts": [
+      {
+        "with": "n4-tame-ni",
+        "difference": "ために is followed by the action taken for the goal; には is followed by an evaluation of what the goal needs."
+      }
+    ],
+    "match": "(?<=[うくすつぬむぶぐる])(?<!言う|いう|一つ|ひとつ|よう)には(?=、|[^。、]{0,15}?(?:必要|が?いい|一番|どう|かか|十分|足り|べき|なければ|ないと|しかない|方法))"
   },
   {
     "id": "n3-kuse-ni",

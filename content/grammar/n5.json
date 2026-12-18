@@ -195,6 +195,34 @@
     "match": null
   },
   {
+    "id": "n5-mo-mo",
+    "level": 5,
+    "pattern": "〜も〜も",
+    "meaning": "both A and B; (with a negative) neither A nor B",
+    "formation": [
+      "N1 + も + N2 + も + V",
+      "N1 + particle + も + N2 + particle + も (東京にも大阪にも)"
+    ],
+    "explanation": "Putting も after each of two (or more) nouns says the same thing holds for all of them. With a positive predicate it means 'both': 犬も猫も好きです. With a negative it means 'neither … nor': 肉も魚も食べません. も replaces は, が and を, but follows other particles: 東京にも大阪にも行った. The items are parallel, so they play the same role in the sentence.",
+    "register": "neutral",
+    "mistakes": [
+      "犬もと猫も ✗ (→ 犬も猫も)",
+      "肉も魚も食べます meaning 'neither' (the verb must be negative: 食べません)"
+    ],
+    "similar": [
+      "n5-mo",
+      "n5-ya",
+      "n5-to"
+    ],
+    "contrasts": [
+      {
+        "with": "n5-to",
+        "difference": "AとB joins two nouns into one group; AもBも stresses that each one is included (or, with a negative, each one is excluded)."
+      }
+    ],
+    "match": "(?<![一-龯々ァ-ヺー])([一-龯々ァ-ヺー]+)(?:に|で|と|から)?も、?(?!\\1|何)[一-龯々ァ-ヺー]+(?:に|で|と|から)?も(?![のうれ])"
+  },
+  {
     "id": "n5-no",
     "level": 5,
     "pattern": "〜の",
@@ -266,6 +294,35 @@
       }
     ],
     "match": null
+  },
+  {
+    "id": "n5-ka-or",
+    "level": 5,
+    "pattern": "〜か〜 (A or B)",
+    "meaning": "A or B",
+    "formation": [
+      "N1 + か + N2 (+ か) + particle",
+      "N1 か N2 か、どちら … (choice question)"
+    ],
+    "explanation": "か between two nouns means 'or': ペンか鉛筆で書いてください, 月曜日か火曜日に行きます. A second か can follow the last item, especially when asking someone to choose: 犬か猫か、どちらがいいですか. The particle the sentence needs comes after the whole pair (〜か〜を, 〜か〜に), not after each item. Only one of the options is meant, unlike や or と.",
+    "register": "neutral",
+    "mistakes": [
+      "Using や or と for 'or' (ペンや鉛筆 means 'pens, pencils and so on')",
+      "Putting the particle on each item (ペンをか鉛筆を ✗ → ペンか鉛筆を)"
+    ],
+    "similar": [
+      "n5-to",
+      "n5-ya",
+      "n5-ka",
+      "n5-dochira"
+    ],
+    "contrasts": [
+      {
+        "with": "n5-ya",
+        "difference": "AやB means 'A and B (among others)'; AかB means 'A or B', only one of them."
+      }
+    ],
+    "match": "(?<![一-龯々ァ-ヺー])((?:(?!何)[一-龯々ァ-ヺー])+)(?<![静確僅豊暖愚細誰柔浅遥密微]|いつの日|一)か(?![月所国ヶ条])(?!\\1)[一-龯々ァ-ヺー]+(?=か(?:[をがはにでのも、。？]|$)|[をがはにでのもへ])"
   },
   {
     "id": "n5-kara-made",
@@ -360,6 +417,356 @@
     "match": "です|でした"
   },
   {
+    "id": "n5-kore-sore",
+    "level": 5,
+    "pattern": "これ / それ / あれ / どれ",
+    "meaning": "this one / that one (near you) / that one over there / which one",
+    "formation": [
+      "これ / それ / あれ + は / が / を …",
+      "どれ + が / を … か",
+      "これら / それら (plural, formal)"
+    ],
+    "explanation": "These are pronouns that stand on their own in place of a noun. これ is something near the speaker, それ something near the listener or just mentioned, あれ something away from both, and どれ asks 'which one' out of three or more. They cannot be followed directly by a noun (that job belongs to この/その/あの/どの): これは本です, それを見せてください, どれがいいですか. Because どれ is a question word, it takes が, not は.",
+    "register": "neutral",
+    "mistakes": [
+      "これ本は ✗ (→ この本は)",
+      "どれは ✗ (→ どれが)",
+      "Using あれ for something the listener is holding (→ それ)"
+    ],
+    "similar": [
+      "n5-kono-sono",
+      "n5-koko-soko",
+      "n5-dochira"
+    ],
+    "contrasts": [
+      {
+        "with": "n5-kono-sono",
+        "difference": "これ/それ/あれ/どれ replace a noun; この/その/あの/どの must be followed by a noun."
+      }
+    ],
+    "match": "(?<![おで])(?:これ|それ|あれ|どれ)(?=[はがをもの]|です|だ|くらい|ぐらい|ら[はがをのも])"
+  },
+  {
+    "id": "n5-kono-sono",
+    "level": 5,
+    "pattern": "この / その / あの / どの",
+    "meaning": "this … / that … / that … over there / which …",
+    "formation": [
+      "この / その / あの / どの + N"
+    ],
+    "explanation": "この, その, あの and どの always come directly before a noun and point it out: この本 'this book', その傘 'that umbrella (by you)', あの人 'that person over there', どの車 'which car'. The distance rules are the same as for これ/それ/あれ. その also refers back to something just mentioned, and あの to something both speakers remember (あの店、おいしかったね). どの picks one out of three or more; for a choice between two, use どちらの.",
+    "register": "neutral",
+    "mistakes": [
+      "このは / このが ✗ (この needs a noun → これは)",
+      "Using あの for something only you know about (→ その)"
+    ],
+    "similar": [
+      "n5-kore-sore",
+      "n5-koko-soko",
+      "n5-dochira"
+    ],
+    "contrasts": [
+      {
+        "with": "n5-kore-sore",
+        "difference": "この/その/あの/どの modify a following noun; これ/それ/あれ/どれ stand alone as the noun."
+      }
+    ],
+    "match": "(?<![こそどほなうおき])(?:この|その|あの|どの)(?=[一-龯々ァ-ヺー]|[ぁ-ゖ]{2})(?!ー|う|よう)"
+  },
+  {
+    "id": "n5-koko-soko",
+    "level": 5,
+    "pattern": "ここ / そこ / あそこ / どこ",
+    "meaning": "here / there (near you) / over there / where",
+    "formation": [
+      "ここ / そこ / あそこ + は / に / で / を …",
+      "N + は + どこですか"
+    ],
+    "explanation": "These words refer to places. ここ is where the speaker is, そこ near the listener, あそこ away from both, and どこ asks 'where'. They behave like nouns, so they take particles: ここに座ってください, あそこで待ちます, トイレはどこですか. Note the irregular あそこ (not あこ). The polite set こちら/そちら/あちら/どちら is preferred in shops and formal speech: お手洗いはどちらですか.",
+    "register": "neutral; こちら set for polite",
+    "mistakes": [
+      "あこ ✗ (→ あそこ)",
+      "どこはトイレですか ✗ (→ トイレはどこですか)",
+      "Using ここ for a place near the listener (→ そこ)"
+    ],
+    "similar": [
+      "n5-kore-sore",
+      "n5-kono-sono",
+      "n5-dochira",
+      "n5-question-words"
+    ],
+    "contrasts": [
+      {
+        "with": "n5-dochira",
+        "difference": "ここ/そこ/どこ is the everyday set for places; こちら/そちら/どちら is the polite version and also means 'this way' or 'which of two'."
+      }
+    ],
+    "match": "(?:あそこ|(?<![こあ])そこ|ここ|どこ)(?=[はがにへをもの]|で(?![、])|です|だ|まで|から|、|。|？|か[。？]|$)(?!のつ)"
+  },
+  {
+    "id": "n5-dochira",
+    "level": 5,
+    "pattern": "どちら / どっち",
+    "meaning": "which (of two); where / who (polite)",
+    "formation": [
+      "AとB(と)、どちらが …か",
+      "どちら / どっち + が / を / に …",
+      "N + は + どちらですか (polite 'where')"
+    ],
+    "explanation": "どちら asks 'which one' when there are just two choices: コーヒーと紅茶、どちらがいいですか. どっち is the casual form of the same word. どちら is also the polite way to say どこ or 誰: お国はどちらですか 'Where are you from?', どちら様ですか 'Who is calling, please?'. It belongs to the こちら/そちら/あちら set, which means 'this way / that way' and, politely, 'this person'. どちらも with a positive verb means 'both', and with a negative 'neither'.",
+    "register": "どちら polite/neutral; どっち casual",
+    "mistakes": [
+      "Using どれ for a choice between two (→ どちら / どっち)",
+      "どちらは好きですか ✗ (→ どちらが好きですか)"
+    ],
+    "similar": [
+      "n5-to-dochira",
+      "n5-kore-sore",
+      "n5-koko-soko"
+    ],
+    "contrasts": [
+      {
+        "with": "n5-kore-sore",
+        "difference": "どちら/どっち chooses between two; どれ chooses among three or more."
+      }
+    ],
+    "match": "どちら|どっち(?!みち)"
+  },
+  {
+    "id": "n5-question-words",
+    "level": 5,
+    "pattern": "何 / 誰 / いつ / どこ (question words)",
+    "meaning": "what / who / when / where",
+    "formation": [
+      "何 (なに / なん) + を / が / で … か",
+      "誰 + が / に / と … か",
+      "いつ + V … か",
+      "N + は + 何 / 誰 / いつ / どこ + ですか"
+    ],
+    "explanation": "Question words sit in the same place as the answer would, so the word order does not change: 何を食べますか → パンを食べます. 何 is read なん before d/t/n sounds and counters (なんですか, 何時, 何人) and なに elsewhere (何を, 何が). 誰 asks 'who' (politely どなた), いつ 'when' and どこ 'where'. Because the question word is the new information, it takes が rather than は: 誰が来ましたか. いつ normally takes no particle: いつ行きますか.",
+    "register": "neutral; どなた is the polite 誰",
+    "mistakes": [
+      "誰は / 何は ✗ (→ 誰が / 何が)",
+      "いつに行きますか ✗ (→ いつ行きますか)",
+      "Reading 何ですか as なにですか (→ なんですか)"
+    ],
+    "similar": [
+      "n5-ka",
+      "n5-dou-ikaga",
+      "n5-doushite",
+      "n5-nanika"
+    ],
+    "contrasts": [
+      {
+        "with": "n5-nanika",
+        "difference": "A bare question word asks (何を買った？ 'what did you buy?'); with か added it means 'some-' (何か買った？ 'did you buy anything?')."
+      }
+    ],
+    "match": "(?:何|(?<!ん)なに|誰|だれ|(?<![あこそどおく])いつ|どこ|どなた)(?!か(?!ら)|も|でも|とか|となく|度も|より|かしら|事も|故)(?=[^。！]*(?:[？?]|か[。」]?$))"
+  },
+  {
+    "id": "n5-dou-ikaga",
+    "level": 5,
+    "pattern": "どう / いかが (how)",
+    "meaning": "how; how about; how was",
+    "formation": [
+      "N + は + どうですか",
+      "どう + V (どう思いますか)",
+      "N + は + いかがですか (polite)"
+    ],
+    "explanation": "どう asks about the state or manner of something: 日本の生活はどうですか 'How is life in Japan?', テストはどうだった？ 'How was the test?'. It is also used to offer or suggest: コーヒーはどうですか 'How about some coffee?'. いかが is the polite form of どう and is the standard choice when offering something to a guest or customer: お茶はいかがですか. どう + a verb asks how something is felt or done (どう思いますか), どうやって asks for the method, and どういう + N means 'what kind of'.",
+    "register": "どう neutral; いかが polite",
+    "mistakes": [
+      "何ですか for 'how is it?' (→ どうですか)",
+      "Using どう when offering to a customer or superior (→ いかがですか)"
+    ],
+    "similar": [
+      "n5-question-words",
+      "n5-doushite",
+      "n3-tara-dou"
+    ],
+    "contrasts": [
+      {
+        "with": "n5-doushite",
+        "difference": "どう = how / how about; どうして = why."
+      }
+    ],
+    "match": "(?<=^|[、はもとがでを「」！？]|[一-龯々ァ-ヺー])どう(?!して(?![いる])|も|ぞ|か|せ|やら|に[かも]|ろ|ぐ|き|わ|ぶつ|じ|さ|でも)|いかが(?!わし)|如何"
+  },
+  {
+    "id": "n5-tachi",
+    "level": 5,
+    "pattern": "〜たち",
+    "meaning": "plural for people (and animals): we, you all, the children",
+    "formation": [
+      "N(人) + たち / 達 (私たち, 子供たち)",
+      "name + たち (X and the others)"
+    ],
+    "explanation": "Japanese nouns normally have no plural form, but たち can be added to words for people, and sometimes animals, to mark a group: 私たち 'we', あなたたち 'you (plural)', 子供たち 'children', 学生たち 'students'. After a name it means that person and the people with them: 田中さんたち. It is not used for things (本たち sounds playful), and it is dropped when a number is given: 学生が三人. 〜方 (先生方) is more polite and 〜ら (彼ら) more casual.",
+    "register": "neutral; 〜方 polite, 〜ら casual",
+    "mistakes": [
+      "本たち / 車たち for plural objects ✗ (just 本, 車)",
+      "三人の学生たち (redundant → 三人の学生)",
+      "Taking 友達 as a plural: it already means 'friend'"
+    ],
+    "similar": [
+      "n5-counters"
+    ],
+    "contrasts": [],
+    "match": "(?:私|僕|俺|君|あなた|彼|彼女|子供|子ども|生徒|学生|女|男|子|犬|鳥|我|お前|先生|兵士|自分|少年|少女|動物|仲間|あいつ|こいつ|わたし|ぼく|おれ|きみ|あの人|農民|若者|労働者|学者|大人|人)(?:たち|達)(?![成人])"
+  },
+  {
+    "id": "n5-o-go",
+    "level": 5,
+    "pattern": "お〜 / ご〜",
+    "meaning": "polite prefixes on nouns (and some adjectives)",
+    "formation": [
+      "お + 和語 (お茶, お金, お名前)",
+      "ご + 漢語 (ご家族, ご両親, ご結婚)"
+    ],
+    "explanation": "お and ご are added to nouns to make speech polite or refined. As a rule of thumb, お goes on native Japanese words (お茶, お金, お水, お名前) and ご on words of Chinese origin (ご家族, ご両親, ご案内), though some common exceptions exist, such as お電話 and お弁当. Some words almost always carry the prefix (ご飯, お茶, お腹). For someone else's family or belongings the prefix shows respect (お名前は？, ご家族は？), but you do not use it for your own (私の名前).",
+    "register": "polite",
+    "mistakes": [
+      "私のお名前は ✗ (→ 私の名前は)",
+      "ご茶 / お家族 ✗ (→ お茶, ご家族)",
+      "Adding お to katakana loanwords (おコーヒー sounds odd)"
+    ],
+    "similar": [
+      "n4-sonkeigo",
+      "n4-kenjougo"
+    ],
+    "contrasts": [],
+    "match": "お(?:茶|金|酒|水|名前|父さん|母さん|兄さん|姉さん|弁当|風呂|手洗い|皿|箸|店|客|宅|元気|願い|話|電話|土産|祭り|腹|菓子|仕事|昼|医者|国|年寄り|子さん|誕生日|湯|米|礼|休み|天気|料理|手紙|母様|父様|好き|忙し)|ご(?:飯|主人|家族|両親|兄弟|結婚|心配|注文|案内|連絡|説明|質問|住所|意見|迷惑|馳走|ちそう|親切|存知|覧|自由|遠慮|無沙汰|返事|招待|機嫌|近所|協力|相談|予約)"
+  },
+  {
+    "id": "n5-i-adjectives",
+    "level": 5,
+    "pattern": "い形容詞 (〜い / 〜くない / 〜かった / 〜くなかった)",
+    "meaning": "い-adjectives and their four basic forms: present, negative, past, past negative",
+    "formation": [
+      "イA (高い)",
+      "イA(−い) + くない (高くない)",
+      "イA(−い) + かった (高かった)",
+      "イA(−い) + くなかった (高くなかった)",
+      "いい → よくない / よかった / よくなかった"
+    ],
+    "explanation": "い-adjectives end in い and conjugate by themselves, much like verbs. Drop the final い and add くない for the negative (高い → 高くない), かった for the past (高かった) and くなかった for the past negative (高くなかった). They can end a sentence on their own (この本は高い); adding です only makes them polite: 高いです, 高くないです, 高かったです. いい 'good' is irregular: only the dictionary form is いい, and every other form is built on よい: よくない, よかった, よくなかった.",
+    "register": "neutral; + です for polite",
+    "mistakes": [
+      "高いでした ✗ (→ 高かったです)",
+      "いくない / いかった ✗ (→ よくない / よかった)",
+      "高いじゃない as the plain negative ✗ (→ 高くない)"
+    ],
+    "similar": [
+      "n5-na-adjectives",
+      "n5-adj-before-noun",
+      "n5-nakatta",
+      "n5-adverb-form"
+    ],
+    "contrasts": [
+      {
+        "with": "n5-na-adjectives",
+        "difference": "い-adjectives change their own ending (高くない, 高かった); な-adjectives never change and the だ/です after them carries tense and negation (静かじゃない, 静かだった)."
+      }
+    ],
+    "match": "(?:大き|小さ|高|安|新し|古|寒|暑|暖か|温か|涼し|熱|冷た|長|短|広|狭|重|軽|早|速|遅|近|遠|多|少な|強|弱|若|良|悪|難し|易し|優し|やさし|面白|おもしろ|楽し|たのし|忙し|いそがし|美味し|おいし|甘|辛|白|黒|赤|青|明る|暗|痛|嬉し|うれし|悲し|かなし|寂し|さびし|美し|うつくし|可愛|かわい|怖|こわ|汚|危な|低|太|細|丸|厚|薄|うるさ|眠|ねむ|ちいさ|おおき|あたらし|むずかし)(?:い(?![たまらりるれろ])|くな(?:い|かった)|くありません|かった)|(?<![ぁ-ゖ])(?:よくな(?:い|かった)|よかった)"
+  },
+  {
+    "id": "n5-na-adjectives",
+    "level": 5,
+    "pattern": "な形容詞 (〜な N / 〜だ / 〜じゃない)",
+    "meaning": "な-adjectives: な before a noun, and conjugation through だ/です",
+    "formation": [
+      "ナA + な + N (静かな町)",
+      "ナA + だ / です",
+      "ナA + じゃない / ではない",
+      "ナA + だった / でした",
+      "ナA + じゃなかった / ではなかった"
+    ],
+    "explanation": "At the end of a sentence な-adjectives behave like nouns: the adjective itself never changes, and tense and negation are carried by the copula after it: 静かだ, 静かじゃない (ではない is more formal), 静かだった, 静かじゃなかった, or politely 静かです, 静かじゃありません, 静かでした. Before a noun they take な: 静かな部屋, 有名な人. A few common ones end in い and look like い-adjectives but are not: きれい, きらい, ゆうめい (有名). So it is きれいな花 and きれいじゃない, never きれくない.",
+    "register": "neutral; です forms for polite",
+    "mistakes": [
+      "きれくない / きれいかった ✗ (→ きれいじゃない / きれいだった)",
+      "静か部屋 ✗ (→ 静かな部屋)",
+      "Dropping だ before から in a reason clause (静かから ✗ → 静かだから)"
+    ],
+    "similar": [
+      "n5-i-adjectives",
+      "n5-adj-before-noun",
+      "n5-da-desu",
+      "n5-nakatta"
+    ],
+    "contrasts": [
+      {
+        "with": "n5-da-desu",
+        "difference": "な-adjectives use exactly the same だ/です forms as nouns; the difference shows only before a noun, where a な-adjective takes な (静かな町) but a noun takes の (日本の町)."
+      }
+    ],
+    "match": "(?<![音快気娯道極安])(?:静か|しずか|綺麗|きれい|有名|ゆうめい|親切|しんせつ|便利|べんり|不便|大切|たいせつ|大丈夫|だいじょうぶ|簡単|かんたん|元気|げんき|暇|ひま|大変|たいへん|丈夫|立派|りっぱ|残念|特別|必要|安全|危険|自由|幸せ|しあわせ|素敵|すてき|大事|好き|(?<!隙)すき(?!ま)|嫌い|きらい|上手|じょうず|下手|へた|賑やか|にぎやか|色々|いろいろ|変|楽|真面目|まじめ|大好き|だいすき|重要|複雑|新鮮|丁寧|健康|退屈|心配|十分|得意|苦手|正直)(?:な(?=[一-龯々ァ-ヺー]|もの|こと|ところ|人|ひと)|だった|だ(?![けしかろらっ])|でした|です|じゃな(?:い|かった)|ではな(?:い|かった)|じゃありません|ではありません)"
+  },
+  {
+    "id": "n5-adj-before-noun",
+    "level": 5,
+    "pattern": "い形容詞 vs な形容詞 + N",
+    "meaning": "describing a noun by putting an adjective in front of it",
+    "formation": [
+      "イA + N (高い本)",
+      "ナA + な + N (静かな部屋)",
+      "イA(−い)くない + N / ナA + じゃない + N"
+    ],
+    "explanation": "An adjective that describes a noun comes directly in front of it. い-adjectives attach as they are: 高い本, 新しい車, and so do their other plain forms (高くない店, 楽しかった旅行). な-adjectives need な between the adjective and the noun: 静かな部屋, 便利な道具, 好きな食べ物. The classic trap is that きれい, きらい and ゆうめい end in い but are な-adjectives: きれいな部屋 (not きれい部屋), 有名な歌手. 大きな and 小さな are special forms used only before nouns, with the same meaning as 大きい and 小さい.",
+    "register": "neutral",
+    "mistakes": [
+      "きれい部屋 ✗ (→ きれいな部屋)",
+      "高いな本 ✗ (→ 高い本)",
+      "有名の人 ✗ (→ 有名な人)"
+    ],
+    "similar": [
+      "n5-i-adjectives",
+      "n5-na-adjectives",
+      "n5-noun-modifier",
+      "n5-no"
+    ],
+    "contrasts": [
+      {
+        "with": "n5-no",
+        "difference": "A noun describing another noun is joined with の (日本の車); a な-adjective uses な (便利な車); an い-adjective needs nothing (新しい車)."
+      }
+    ],
+    "match": "(?:大き|小さ|高|安|新し|古|寒|暑|暖か|温か|涼し|熱|冷た|長|短|広|狭|重|軽|早|速|遅|近|遠|多|少な|強|弱|若|良|悪|難し|易し|優し|やさし|面白|おもしろ|楽し|たのし|忙し|いそがし|美味し|おいし|甘|辛|白|黒|赤|青|明る|暗|痛|嬉し|うれし|悲し|かなし|寂し|さびし|美し|うつくし|可愛|かわい|怖|こわ|汚|危な|低|太|細|丸|厚|薄|うるさ|眠|ねむ|ちいさ|おおき|あたらし|むずかし)い(?=[一-龯々ァ-ヺー])|(?<![音快気娯道極安])(?:静か|しずか|綺麗|きれい|有名|ゆうめい|親切|しんせつ|便利|べんり|不便|大切|たいせつ|大丈夫|だいじょうぶ|簡単|かんたん|元気|げんき|暇|ひま|大変|たいへん|丈夫|立派|りっぱ|残念|特別|必要|安全|危険|自由|幸せ|しあわせ|素敵|すてき|大事|好き|(?<!隙)すき(?!ま)|嫌い|きらい|上手|じょうず|下手|へた|賑やか|にぎやか|色々|いろいろ|変|楽|真面目|まじめ|大好き|だいすき|重要|複雑|新鮮|丁寧|健康|退屈|心配|十分|得意|苦手|正直)な(?=[一-龯々ァ-ヺー])"
+  },
+  {
+    "id": "n5-no-pronoun",
+    "level": 5,
+    "pattern": "〜の (the one: 赤いの)",
+    "meaning": "one / the one; mine, whose (replacing a noun that is understood)",
+    "formation": [
+      "イA + の (赤いの)",
+      "ナA + な + の (きれいなの)",
+      "N + の (私の = mine)",
+      "V + の (昨日買ったの)"
+    ],
+    "explanation": "When the noun is clear from context, の can stand in for it, like English 'one': 赤いのをください 'Give me the red one', もっと安いのはありますか 'Do you have a cheaper one?'. After a noun or pronoun it shows ownership without repeating the noun: この傘は私のです 'This umbrella is mine', 誰のですか 'Whose is it?'. With な-adjectives keep the な: 静かなのがいい. Never double it: 私ののです is wrong.",
+    "register": "neutral",
+    "mistakes": [
+      "私ののです ✗ (→ 私のです)",
+      "赤のをください for 'the red one' (→ 赤いのをください)",
+      "きれいのがいい ✗ (→ きれいなのがいい)"
+    ],
+    "similar": [
+      "n5-no",
+      "n4-no-nominalizer",
+      "n5-adj-before-noun"
+    ],
+    "contrasts": [
+      {
+        "with": "n4-no-nominalizer",
+        "difference": "Here の replaces a concrete thing ('the one'); the nominalizer の turns a whole action into a noun (見るのが好き = 'I like watching')."
+      }
+    ],
+    "match": "(?:(?:赤|青|白|黒|黄色|茶色|大き|小さ|新し|古|安|高|長|短|重|軽|甘|辛|冷た|熱|おいし|美味し|かわい|可愛)いの(?=を(?!し)|がいい|が好き|が欲し|がほし|が私|が僕|はありま|にしま|にしよう|をくださ|を下さ)|(?:私|僕|俺|君|あなた|彼|彼女|誰|父|母|兄|姉|弟|妹|友達|トム|メアリー)の(?=です|でした|だ[。よ]|。|を|じゃ|では|？))"
+  },
+  {
     "id": "n5-masu",
     "level": 5,
     "pattern": "〜ます",
@@ -380,6 +787,355 @@
     ],
     "contrasts": [],
     "match": "ま(?:す|した|せん)(?!ます)"
+  },
+  {
+    "id": "n5-nai-form",
+    "level": 5,
+    "pattern": "〜ない (plain negative)",
+    "meaning": "plain negative of verbs: don't / won't / isn't",
+    "formation": [
+      "五段: V(−u → −a) + ない (書く→書かない, 買う→買わない)",
+      "一段: V(−る) + ない (食べる→食べない, 見る→見ない)",
+      "する→しない, 来る→こない",
+      "ある→ない"
+    ],
+    "explanation": "The ない-form is the casual counterpart of 〜ません. For godan verbs, change the final u-sound to its a-sound and add ない: 書く→書かない, 読む→読まない, 話す→話さない; verbs ending in う use わ, not あ: 買う→買わない. Ichidan verbs simply drop る: 食べない, 見ない. The two irregular verbs are する→しない and 来る→こない. ある has no regular negative: it is just ない (お金がない). The ない-form itself conjugates like an い-adjective, so its past is なかった and it takes です to become polite.",
+    "register": "casual; plain form used inside clauses at any register",
+    "mistakes": [
+      "買あない ✗ (→ 買わない)",
+      "あらない ✗ (→ ない)",
+      "くない for 来る ✗ (→ こない)"
+    ],
+    "similar": [
+      "n5-nakatta",
+      "n5-masu",
+      "n5-naide-kudasai",
+      "n5-nakereba-naranai"
+    ],
+    "contrasts": [
+      {
+        "with": "n5-masu",
+        "difference": "ない is the plain negative used with friends and inside clauses; ません is the polite negative at the end of a sentence."
+      }
+    ],
+    "match": "[一-龯々]?(?:(?<![しはほ])か|[泳急脱騒稼防注]が|さ|(?<!き|はし)た|死な|ば|ま|(?<!つま|くだ|たま)ら|わ|[きぎじび]|(?<=[てで])[みい]|[足借降飽懲]り|(?<!ぎこ)ち|(?<!だら|少|すこ)し|[えせてねべめれ]|(?<!情|っ|あど)け|(?<!なに|さり|おとな|大人)げ|[見寝来出居着似煮得経]|(?<![っそ])こ)ない|(?<=が|(?<!で)は|(?<!で)も)ない(?=[。、よねのんかし]|です|$)"
+  },
+  {
+    "id": "n5-nakatta",
+    "level": 5,
+    "pattern": "〜なかった (plain past negative)",
+    "meaning": "didn't / wasn't (plain past negative of verbs, adjectives and nouns)",
+    "formation": [
+      "Vない → Vなかった (行かなかった, 食べなかった, しなかった, こなかった)",
+      "イA(−い) + くなかった (高くなかった)",
+      "ナA/N + じゃなかった / ではなかった"
+    ],
+    "explanation": "なかった is the past of every negative. Take the ない-form and change ない to なかった, exactly as an い-adjective makes its past: 行かない→行かなかった, 食べなかった, しなかった, こなかった, and for ある simply なかった. い-adjectives do the same with their negative: 高くない→高くなかった (いい→よくなかった). Nouns and な-adjectives use じゃなかった or the more formal ではなかった: 静かじゃなかった, 学生ではなかった. Adding です gives a polite form (行かなかったです), though for verbs 行きませんでした is the more standard polite choice.",
+    "register": "casual; + です for polite",
+    "mistakes": [
+      "行かないだった ✗ (→ 行かなかった)",
+      "高いじゃなかった ✗ (→ 高くなかった)",
+      "静かくなかった ✗ (→ 静かじゃなかった)"
+    ],
+    "similar": [
+      "n5-nai-form",
+      "n5-ta-form",
+      "n5-i-adjectives",
+      "n5-na-adjectives"
+    ],
+    "contrasts": [
+      {
+        "with": "n5-masu",
+        "difference": "なかった is the plain past negative; the usual polite equivalent for verbs is ませんでした (行きませんでした)."
+      }
+    ],
+    "match": "[一-龯々]?(?:(?<![しはほ])か|[泳急脱騒稼防注]が|さ|(?<!き|はし)た|死な|ば|ま|(?<!つま|くだ|たま)ら|わ|[きぎじび]|(?<=[てで])[みい]|[足借降飽懲]り|(?<!ぎこ)ち|(?<!だら|少|すこ)し|[えせてねべめれ]|(?<!情|っ|あど)け|(?<!なに|さり|おとな|大人)げ|[見寝来出居着似煮得経]|(?<![っそ])こ)なかった|(?:大き|小さ|高|安|新し|古|寒|暑|暖か|温か|涼し|熱|冷た|長|短|広|狭|重|軽|早|速|遅|近|遠|多|少な|強|弱|若|良|悪|難し|易し|優し|やさし|面白|おもしろ|楽し|たのし|忙し|いそがし|美味し|おいし|甘|辛|白|黒|赤|青|明る|暗|痛|嬉し|うれし|悲し|かなし|寂し|さびし|美し|うつくし|可愛|かわい|怖|こわ|汚|危な|低|太|細|丸|厚|薄|うるさ|眠|ねむ|ちいさ|おおき|あたらし|むずかし)くなかった|(?<![ぁ-ゖ])よくなかった|(?:じゃ|では)なかった"
+  },
+  {
+    "id": "n5-ta-form",
+    "level": 5,
+    "pattern": "〜た (plain past)",
+    "meaning": "plain past of verbs: did",
+    "formation": [
+      "一段: V(−る) + た (食べた, 見た)",
+      "五段 う・つ・る → った (買った, 待った, 帰った)",
+      "五段 む・ぶ・ぬ → んだ (読んだ, 遊んだ, 死んだ)",
+      "五段 く → いた, ぐ → いだ, す → した (書いた, 泳いだ, 話した)",
+      "行く→行った, する→した, 来る→きた"
+    ],
+    "explanation": "The た-form is the casual counterpart of 〜ました, and it is built exactly like the て-form with た/だ in place of て/で. Ichidan verbs replace る: 食べた, 見た. Godan verbs change according to their last kana: う・つ・る → った (買った, 待った, 帰った), む・ぶ・ぬ → んだ (読んだ, 飛んだ, 死んだ), く → いた (書いた), ぐ → いだ (泳いだ), す → した (話した). 行く is the one exception among く-verbs: 行った. The irregular verbs give した and 来た (きた). Once you know the て-form, the た-form comes for free.",
+    "register": "casual; plain form used inside clauses at any register",
+    "mistakes": [
+      "行いた ✗ (→ 行った)",
+      "読みた / 読った ✗ (→ 読んだ)",
+      "Treating 帰る as ichidan (帰た ✗ → 帰った)"
+    ],
+    "similar": [
+      "n5-masu",
+      "n5-te-sequence",
+      "n5-nakatta",
+      "n5-ta-ato-de",
+      "n5-tari"
+    ],
+    "contrasts": [
+      {
+        "with": "n5-masu",
+        "difference": "た is the plain past used in casual speech and inside clauses (昨日買った本); ました is the polite past at the end of a sentence."
+      }
+    ],
+    "match": "(?:(?<![まであ])し|[一-龯々]?(?:(?<![だたか])っ|(?:分か|わか|向か|見つか|助か|掛か|かか|ぶつか|儲か)っ|[一-龯々]い|(?<=[てで])い|[きぎちじび]|(?<=[てで])み|[足借降飽懲]り|[えけげせぜてねべめれ]|(?<!ま)で|[見来寝出着居似煮]))た(?![いくらりちびなしずめた]|だ[きくけいこ]|が[らりるれっ]|かっ|かろ|かい|けれ|目)|[一-龯々]?(?:[泳急脱騒嗅稼注]い|(?<!盛)[一-龯々]ん|(?:楽し|苦し|悲し|あそ|やす|たの|よろこ|えら|なら|よ|の|すす)ん)だ(?![ろけっ])"
+  },
+  {
+    "id": "n5-noun-modifier",
+    "level": 5,
+    "pattern": "Plain form + N (noun-modifying clause)",
+    "meaning": "a clause placed before a noun to describe it (the book I bought, a person who reads)",
+    "formation": [
+      "V辞書形 / た形 / ない形 + N (読む本, 読んだ本, 読まない本)",
+      "Vている + N (眼鏡をかけている人)",
+      "clause subject: が or の (私が/私の買った本)"
+    ],
+    "explanation": "Japanese has no relative pronoun like 'who' or 'which'. Instead, a plain-form clause goes directly in front of the noun it describes: 昨日買った本 'the book I bought yesterday', 日本語を話す人 'a person who speaks Japanese', 眼鏡をかけている人 'the person wearing glasses'. The verb in the clause stays in plain form even in polite speech, and the subject inside the clause is marked with が (or の), never は: 母が作った料理. An adjective in front of a noun (高い本) is the simplest case of the same structure.",
+    "register": "neutral; all registers",
+    "mistakes": [
+      "私が買いました本 ✗ (→ 私が買った本)",
+      "私は買った本 ✗ (→ 私が/私の買った本)",
+      "Putting the clause after the noun as in English (本、私が買った ✗ → 私が買った本)"
+    ],
+    "similar": [
+      "n5-adj-before-noun",
+      "n5-ta-form",
+      "n5-te-iru",
+      "n5-ga"
+    ],
+    "contrasts": [
+      {
+        "with": "n5-adj-before-noun",
+        "difference": "An adjective before a noun is the one-word version; a noun-modifying clause can be a whole sentence with its own subject and object."
+      }
+    ],
+    "match": "[一-龯々]?(?:[一-龯々](?:[うすむるぐぶ]|(?<![悪良早遅近遠多高長強広深細軽重暑寒暖速固薄厚安若古新白黒赤青])く|(?<![一二三四五六七八九十幾])つ)|[いきしちみりえけせてねべめれ]る|(?:(?<!あ|たい)し|[っいきちみりえけせてねべめれ])た|[一-龯々]んだ|[かさたまらわえけせてねべめれ]ない)(?:人|本(?!当)|店|映画|手紙|写真|料理|服|友達|部屋|家|車|歌(?!い)|絵|言葉|仕事|場所|町|国|女の子|男の子|女性|男性|子供|子ども|学生|ホテル|レストラン|ケーキ|お菓子|ひと)(?![間形々気口工])"
+  },
+  {
+    "id": "n5-nanika",
+    "level": 5,
+    "pattern": "何か / 誰か / どこか (some-)",
+    "meaning": "something / someone / somewhere / some time",
+    "formation": [
+      "疑問詞 + か (何か, 誰か, どこか, いつか)",
+      "何か + V / 何か + N"
+    ],
+    "explanation": "Adding か to a question word turns it into an indefinite word: 何か 'something', 誰か 'someone', どこか 'somewhere', いつか 'some day'. が and を are usually dropped after them: 何か食べましたか 'Did you eat anything?', 誰か来ました 'Someone came'. Other particles stay: どこかへ行きたい. In questions they correspond to English 'anything / anyone'. Keep them apart from the plain question words: 何が is 'what (subject)?', 何か is 'something'.",
+    "register": "neutral",
+    "mistakes": [
+      "何が食べた for 'ate something' ✗ (→ 何か食べた)",
+      "Using 何か with a negative to mean 'nothing' (→ 何も〜ない)"
+    ],
+    "similar": [
+      "n5-nanimo",
+      "n5-question-words",
+      "n4-question-demo"
+    ],
+    "contrasts": [
+      {
+        "with": "n5-nanimo",
+        "difference": "何か = something / anything (statements and questions); 何も + negative = nothing."
+      }
+    ],
+    "match": "(?:何|(?<![んわ])なに|誰|だれ|どこ|(?<![あこそど])いつ)か(?![らな月ヶ所。？]|しら)"
+  },
+  {
+    "id": "n5-nanimo",
+    "level": 5,
+    "pattern": "何も / 誰も / どこにも + ない",
+    "meaning": "nothing / no one / nowhere (with a negative predicate)",
+    "formation": [
+      "何も / 誰も + V否定",
+      "どこ + に / へ / で + も + V否定"
+    ],
+    "explanation": "A question word plus も, followed by a negative predicate, makes a total negation: 何も食べなかった 'I ate nothing', 誰も来ない 'No one comes', どこにも行きません 'I'm not going anywhere'. が and を disappear, but other particles stay in front of も: どこにも, どこへも, 誰とも話さない. With a positive verb the meaning changes: 誰もが知っている is 'everyone knows', and いつも simply means 'always'.",
+    "register": "neutral",
+    "mistakes": [
+      "何もを ✗ (→ 何も)",
+      "何も食べた ✗ for 'ate nothing' (→ 何も食べなかった)",
+      "どこも行かない for 'go nowhere' (→ どこにも / どこへも行かない)"
+    ],
+    "similar": [
+      "n5-nanika",
+      "n5-mo",
+      "n5-nai-form"
+    ],
+    "contrasts": [
+      {
+        "with": "n5-nanika",
+        "difference": "何も needs a negative and means 'nothing'; 何か means 'something / anything'."
+      }
+    ],
+    "match": "(?:何|(?<!ん)なに|誰|だれ|どこ(?:に|へ|で)?|どれ)も(?!かも|が)(?=[^。]{0,20}(?:ない|ません|なかっ|ず|なく))"
+  },
+  {
+    "id": "n5-counters",
+    "level": 5,
+    "pattern": "Number + counter (三つ, 二人, 本を二冊)",
+    "meaning": "counting things with counter words",
+    "formation": [
+      "number + counter (二人, 三枚, 五本)",
+      "N + を / が + number + counter + V (本を二冊買った)",
+      "number + counter + の + N (二冊の本)"
+    ],
+    "explanation": "Numbers do not attach directly to nouns; a counter that fits the kind of thing is added: 人 for people (一人 ひとり, 二人 ふたり, 三人 さんにん), 枚 for flat things, 本 for long thin things, 冊 for books, 匹 for small animals, 台 for machines, and the native つ series (ひとつ, ふたつ … とお) for general objects. The most natural position is after the noun and its particle, with no particle of its own: 本を二冊買いました. Many counters change sound with certain numbers (一本 いっぽん, 三本 さんぼん).",
+    "register": "neutral",
+    "mistakes": [
+      "三人学生 ✗ (→ 学生が三人 / 三人の学生)",
+      "一人 read いちにん ✗ (→ ひとり)",
+      "Using つ for people (二つの人 ✗ → 二人)"
+    ],
+    "similar": [
+      "n5-ikura-ikutsu",
+      "n5-ni-kai",
+      "n5-gurai-about",
+      "n4-zutsu"
+    ],
+    "contrasts": [
+      {
+        "with": "n5-ikura-ikutsu",
+        "difference": "いくつ asks about the つ counter; other counters are asked with 何 + counter (何人, 何枚)."
+      }
+    ],
+    "match": "(?<![一-龯々])(?:[0-9０-９]+|[一二三四五六七八九十百千万何]+)(?:つ|人|本|枚|冊|匹|台|個|杯|歳|才|階|頭|羽|軒|着|足|回|円)(?![間口物形生体当先前子折]|機嫌|覚え)|(?:ひと|ふた|みっ|よっ|むっ|なな|やっ|ここの)つ|(?<![ぁ-ゖ])(?:ひとり|ふたり)"
+  },
+  {
+    "id": "n5-ikura-ikutsu",
+    "level": 5,
+    "pattern": "いくら / いくつ (how much / how many)",
+    "meaning": "how much (price, amount) / how many (things); how old",
+    "formation": [
+      "N + は + いくらですか",
+      "N + が + いくつありますか",
+      "(お)いくつですか (age)"
+    ],
+    "explanation": "いくら asks about price or an amount of money: このかばんはいくらですか. いくつ asks how many items there are when they are counted with the つ series (ひとつ, ふたつ …): りんごはいくつありますか. おいくつですか is also a polite way to ask someone's age. With other counters, use 何 + counter instead: 何人, 何本, 何枚. いくら also appears in いくら〜ても 'no matter how much', which is a separate pattern.",
+    "register": "neutral; おいくつ polite",
+    "mistakes": [
+      "いくらありますか for the number of apples (→ いくつ)",
+      "いくつ人 ✗ (→ 何人)"
+    ],
+    "similar": [
+      "n5-counters",
+      "n5-question-words",
+      "n4-question-te-mo"
+    ],
+    "contrasts": [
+      {
+        "with": "n5-counters",
+        "difference": "いくつ goes with the general つ counter; for people, flat things, long things and so on use 何 + the counter (何人, 何枚, 何本)."
+      }
+    ],
+    "match": "(?<![てで])(?:いくら|幾ら|いくつ|幾つ)(?!か|も)(?![^。]{0,20}(?:[てで]も|たって|からって))"
+  },
+  {
+    "id": "n5-goro",
+    "level": 5,
+    "pattern": "〜ごろ",
+    "meaning": "around, about (a point in time)",
+    "formation": [
+      "time + ごろ (三時ごろ, 五月ごろ)",
+      "いつごろ / 何時ごろ"
+    ],
+    "explanation": "ごろ (頃) after a point in time makes it approximate: 七時ごろ起きます 'I get up around seven', 一九九〇年ごろ 'around 1990'. The particle に is optional after it: 三時ごろ(に)来てください. いつごろ and 何時ごろ ask for an approximate time. ごろ is only for points in time; for amounts or lengths of time use ぐらい: 三時間ぐらい.",
+    "register": "neutral",
+    "mistakes": [
+      "三時間ごろ ✗ for a duration (→ 三時間ぐらい)",
+      "ごろ before the number (ごろ三時 ✗ → 三時ごろ)"
+    ],
+    "similar": [
+      "n5-gurai-about",
+      "n5-ni"
+    ],
+    "contrasts": [
+      {
+        "with": "n5-gurai-about",
+        "difference": "ごろ = around a point in time (三時ごろ); ぐらい = about an amount or a length of time (三時間ぐらい)."
+      }
+    ],
+    "match": "(?:(?:[0-9０-９]+|[一二三四五六七八九十百千万何]+)(?:時|日|月|年|分)(?:半)?|いつ|曜日)(?:ごろ|頃)"
+  },
+  {
+    "id": "n5-gurai-about",
+    "level": 5,
+    "pattern": "〜ぐらい / 〜くらい (about)",
+    "meaning": "about, approximately (a quantity, length or amount)",
+    "formation": [
+      "number + counter + ぐらい / くらい",
+      "どのぐらい / どれくらい (how long / how much)"
+    ],
+    "explanation": "ぐらい, also written くらい (both are correct), after a quantity makes it approximate: 一時間ぐらい待った, 百人ぐらい来た, 千円くらいです. どのぐらい or どれくらい asks 'how long / how much / how far': 駅までどのぐらいかかりますか. At N5 it is mainly used after numbers; at higher levels the same word also expresses extent ('so much that …').",
+    "register": "neutral",
+    "mistakes": [
+      "三時間ごろ ✗ (→ 三時間ぐらい)",
+      "ぐらい before the number (ぐらい三人 ✗ → 三人ぐらい)"
+    ],
+    "similar": [
+      "n5-goro",
+      "n3-kurai",
+      "n5-counters"
+    ],
+    "contrasts": [
+      {
+        "with": "n3-kurai",
+        "difference": "N5 ぐらい gives an approximate amount after a number; the N3 use describes an extent after a clause (泣きたいくらい 'so much I could cry')."
+      }
+    ],
+    "match": "(?<=(?:[0-9０-９]|[一二三四五六七八九十百千万])(?:[一-龯々]{1,2}|つ|か月|ヶ月)?|どの|どれ|いくら|何[一-龯々]{0,2})(?:ぐらい|くらい)"
+  },
+  {
+    "id": "n5-juu-chuu",
+    "level": 5,
+    "pattern": "〜中 (じゅう / ちゅう)",
+    "meaning": "all through (a time or place); in the middle of (an activity)",
+    "formation": [
+      "time / place + 中(じゅう): 一日中, 世界中",
+      "activity N + 中(ちゅう): 会議中, 勉強中"
+    ],
+    "explanation": "As a suffix, 中 has two readings with different meanings. Read じゅう after a period of time or a place, it means 'throughout': 一日中 'all day', 一晩中 'all night', 世界中 'all over the world'. Read ちゅう after an activity noun, it means 'in the middle of / currently': 会議中 'in a meeting', 勉強中, 電話中. A few time words take ちゅう in the sense of 'within': 午前中 'during the morning', 今週中 'by the end of this week'.",
+    "register": "neutral",
+    "mistakes": [
+      "Reading 一日中 as いちにちちゅう ✗ (→ いちにちじゅう)",
+      "Reading 会議中 as かいぎじゅう ✗ (→ かいぎちゅう)"
+    ],
+    "similar": [
+      "n3-saichuu",
+      "n4-aida"
+    ],
+    "contrasts": [
+      {
+        "with": "n3-saichuu",
+        "difference": "〜中(ちゅう) simply says something is in progress; 〜最中に stresses that something happened right in the middle of it, often as an interruption."
+      }
+    ],
+    "match": "(?:一日|一年|一晩|一週間|世界|日本|町|家|学校|午前|午後|今日|今週|今月|今年|来週|来月|今晩)(?:中|じゅう)(?![国学心止身毒華央古])|(?:会議|授業|仕事|食事|電話|勉強|工事|旅行|運転|営業|使用|外出|留守|準備|試合|調査|作業|散歩|話し|休暇|入院|出張|検討)中(?![国学心止身毒華央古])"
+  },
+  {
+    "id": "n5-ni-kai",
+    "level": 5,
+    "pattern": "〜に〜回",
+    "meaning": "X times per (day / week / month / year)",
+    "formation": [
+      "period + に + number + 回 / 度",
+      "一日に三回, 週に二回, 年に一度"
+    ],
+    "explanation": "To say how often something happens, give the period, then に, then a number with 回 (or 度): 一日に三回薬を飲みます, 週に二回ジムに行きます, 年に一度国に帰ります. The whole phrase works like an adverb, so it goes before the verb with no other particle. To ask, use 何回: 一週間に何回テニスをしますか. Note that 一日 here is read いちにち, not ついたち.",
+    "register": "neutral",
+    "mistakes": [
+      "一日で三回 ✗ for frequency (→ 一日に三回)",
+      "三回に一日 ✗ (period first → 一日に三回)"
+    ],
+    "similar": [
+      "n5-counters",
+      "n5-ni"
+    ],
+    "contrasts": [],
+    "match": "(?:[0-9０-９]+|[一二三四五六七八九十]+)?(?:日|週|月|年|週間|か月|ヶ月|時間|晩|朝)に(?:[0-9０-９]+|[一二三四五六七八九十何数]+)(?:回|度)"
   },
   {
     "id": "n5-masen-ka",
@@ -487,6 +1243,62 @@
     "match": "(?<![てで])(?:ほし|欲し)(?:い|く|かっ)"
   },
   {
+    "id": "n5-wo-kudasai",
+    "level": 5,
+    "pattern": "〜をください",
+    "meaning": "please give me …; I'll have … (asking for things)",
+    "formation": [
+      "N + を + ください",
+      "N + を + number + counter + ください (水を二つください)"
+    ],
+    "explanation": "Nをください is the basic way to ask for an object, for example when shopping or ordering: コーヒーをください, この本をください. A number and counter go after を, with no particle of their own: りんごを三つください. In casual speech を is often left out (これください). It asks for a thing; to ask someone to do something, use the て-form + ください instead. 〜をお願いします is a slightly softer alternative.",
+    "register": "polite",
+    "mistakes": [
+      "三つのりんごをください (unnatural → りんごを三つください)",
+      "Using Nをください for an action (→ Vてください)"
+    ],
+    "similar": [
+      "n5-te-kudasai",
+      "n5-hoshii",
+      "n5-counters"
+    ],
+    "contrasts": [
+      {
+        "with": "n5-te-kudasai",
+        "difference": "Nをください asks for a thing; Vてください asks someone to do something."
+      }
+    ],
+    "match": "(?:を|(?:これ|それ|あれ))(?:ください|下さい)"
+  },
+  {
+    "id": "n5-ni-suru",
+    "level": 5,
+    "pattern": "〜にする",
+    "meaning": "decide on, choose, go with (X)",
+    "formation": [
+      "N + にする / にします",
+      "何にしますか / どれにする？"
+    ],
+    "explanation": "Nにする expresses choosing among options, typically when ordering or settling plans: 私はコーヒーにします 'I'll have coffee', どれにしますか 'Which will you take?', 旅行は金曜日にしよう 'Let's make the trip Friday'. The past にした reports a choice already made: 赤いのにした. The same shape after an adjective means 'make something …' (部屋をきれいにする), which is a separate point.",
+    "register": "neutral",
+    "mistakes": [
+      "コーヒーをします ✗ for ordering (→ コーヒーにします)",
+      "Confusing it with 〜になる (become): にする is somebody's choice"
+    ],
+    "similar": [
+      "n4-koto-ni-suru",
+      "n4-ku-suru",
+      "n5-ku-naru"
+    ],
+    "contrasts": [
+      {
+        "with": "n4-ku-suru",
+        "difference": "N + にする = choose N; adjective + に/くする = give something that quality (静かにする, 短くする)."
+      }
+    ],
+    "match": "(?:これ|それ|あれ|どれ|何|なに|どちら|どっち|コーヒー|紅茶|ビール|ジュース|ワイン|ケーキ|ラーメン|カレー|ステーキ|パスタ|ランチ|シングル|ダブル|ネクタイ|ソファ|ご飯|定食|料理|弁当|曜日|茶|酒|肉|魚)に(?:する|します|しま[しせ]|しよう|した|して(?!も)|しな|しょう)"
+  },
+  {
     "id": "n5-te-kudasai",
     "level": 5,
     "pattern": "〜てください",
@@ -536,6 +1348,112 @@
       }
     ],
     "match": "[てで](?:いる|います|いた|いない|いません|いました|いて)|(?:[っいし]て|んで)る(?=[。、よねのんか]|$)"
+  },
+  {
+    "id": "n5-mou",
+    "level": 5,
+    "pattern": "もう〜た",
+    "meaning": "already (have done)",
+    "formation": [
+      "もう + Vた / Vました"
+    ],
+    "explanation": "もう with a past verb says the action has already happened: もう昼ご飯を食べました 'I've already had lunch', トムはもう帰った. In a question it means 'yet?': もう宿題をした？. A negative answer uses まだ: いいえ、まだです or まだしていません. もう has other uses too: with a negative it means 'no longer' (もう食べない), and before a number or amount it means 'more' (もう一度, もう少し).",
+    "register": "neutral",
+    "mistakes": [
+      "Answering もう〜ましたか with いいえ、しませんでした (→ いいえ、まだです)",
+      "Reading もう一度 as 'already once' (it means 'once more')"
+    ],
+    "similar": [
+      "n5-mada",
+      "n5-ta-form"
+    ],
+    "contrasts": [
+      {
+        "with": "n5-mada",
+        "difference": "もう〜た = already done; まだ〜ていない = not done yet."
+      }
+    ],
+    "match": "(?<=^|[はがをにでと、」。！？]|(?<!て)も)もう(?!し(?:わけ|訳|ます|あげ|まし|込)|け|ろう|すぐ|[一1１]|ひと|片|少し|すこし|ちょっと|二度|結構|いい|やめ|もう|まく)(?![^。、]{0,15}なくなっ)(?=[^。、]{0,15}(?:(?<!だ)っ|[^だなかっく])た(?:[。よねかわ！？]|$)|[^。、]{0,15}[一-龯々][んい]だ(?:[。よねかわ！？]|$))"
+  },
+  {
+    "id": "n5-mada",
+    "level": 5,
+    "pattern": "まだ〜ていない",
+    "meaning": "not yet (has not happened so far)",
+    "formation": [
+      "まだ + Vていない / Vていません",
+      "まだです (short answer)"
+    ],
+    "explanation": "To say something has not happened yet (but is expected to), Japanese uses まだ with the negative of ている, not the past negative: まだ食べていません 'I haven't eaten yet', 電車はまだ来ていない. The short answer to a もう question is いいえ、まだです. With a positive verb まだ means 'still': まだ寝ている 'is still asleep'. まだ食べませんでした would wrongly suggest a finished occasion on which you did not eat.",
+    "register": "neutral",
+    "mistakes": [
+      "まだ食べませんでした ✗ for 'haven't eaten yet' (→ まだ食べていません)",
+      "いいえ、まだしませんでした ✗ (→ いいえ、まだです)"
+    ],
+    "similar": [
+      "n5-mou",
+      "n5-te-iru"
+    ],
+    "contrasts": [
+      {
+        "with": "n5-mou",
+        "difference": "まだ〜ていない = not yet; もう〜た = already."
+      }
+    ],
+    "match": "(?<![いや]|まだ)まだ(?!まだ)(?=[^。、]{0,15}(?:[てで]い?な[いく]|[てで]いませ|[てで]ません)|です(?:[。よね]|か|$)|だ(?:よ|。|$))"
+  },
+  {
+    "id": "n5-amari",
+    "level": 5,
+    "pattern": "あまり〜ない",
+    "meaning": "not very; not much / not often",
+    "formation": [
+      "あまり + A否定 (あまり高くない)",
+      "あまり + V否定 (あまり食べません)"
+    ],
+    "explanation": "あまり turns a negative into 'not very' or 'not much': このケーキはあまり甘くない 'This cake isn't very sweet', 肉はあまり食べません 'I don't eat much meat'. At N5 it always goes with a negative predicate, and in speech it often becomes あんまり. It is a softer denial than 全然〜ない 'not at all'.",
+    "register": "neutral; あんまり casual",
+    "mistakes": [
+      "あまり高い ✗ for 'not very expensive' (→ あまり高くない)",
+      "Using あまり〜ない when you mean 'not at all' (→ 全然〜ない)"
+    ],
+    "similar": [
+      "n5-zenzen",
+      "n5-nai-form"
+    ],
+    "contrasts": [
+      {
+        "with": "n5-zenzen",
+        "difference": "あまり〜ない = not very / not much; 全然〜ない = not at all."
+      }
+    ],
+    "match": "(?<!の)(?:あまり|余り|あんまり)(?!に)(?=[^。]{0,20}(?:な[いくかけ]|ません|ず))"
+  },
+  {
+    "id": "n5-zenzen",
+    "level": 5,
+    "pattern": "全然〜ない",
+    "meaning": "not at all; never",
+    "formation": [
+      "全然 + V否定 / A否定 (全然わからない)"
+    ],
+    "explanation": "全然 (ぜんぜん) with a negative gives a complete denial: 全然わかりません 'I don't understand at all', この映画は全然面白くなかった. It is stronger than あまり〜ない. In casual modern speech 全然 is also heard with positive words in the sense of 'totally' (全然大丈夫), but textbooks and the JLPT treat it as going with a negative.",
+    "register": "neutral to casual",
+    "mistakes": [
+      "全然わかる ✗ in standard Japanese (→ 全然わからない)",
+      "Using 全然 for a partial negative (→ あまり〜ない)"
+    ],
+    "similar": [
+      "n5-amari",
+      "n5-nai-form"
+    ],
+    "contrasts": [
+      {
+        "with": "n5-amari",
+        "difference": "全然〜ない denies completely; あまり〜ない only partly."
+      }
+    ],
+    "match": "(?:全然|ぜんぜん)(?=[^。]{0,20}(?:な[いくかけ]|ません|ず))"
   },
   {
     "id": "n5-te-mo-ii",
@@ -783,6 +1701,37 @@
     "match": "く(?:なる|なっ|なり|なら|なれ)|に(?:なる|なっ|なり|なら|なれ)"
   },
   {
+    "id": "n5-adverb-form",
+    "level": 5,
+    "pattern": "〜く / 〜に (adverbs from adjectives)",
+    "meaning": "adverbs from adjectives: quickly, quietly, well",
+    "formation": [
+      "イA(−い) + く + V (早く起きる)",
+      "ナA + に + V (静かに話す)",
+      "いい → よく"
+    ],
+    "explanation": "Adjectives become adverbs that describe how an action is done. い-adjectives change い to く: 早く起きる 'get up early', 大きく書く 'write big'; いい becomes よく (よく寝た, also used for 'often'). な-adjectives add に: 静かに歩く, きれいに書く, 上手に話す. The same く/に forms appear before なる and する (寒くなる, 静かにする), which are covered as separate points.",
+    "register": "neutral",
+    "mistakes": [
+      "早い起きる ✗ (→ 早く起きる)",
+      "静かく ✗ (→ 静かに)",
+      "いく for the adverb of いい ✗ (→ よく)"
+    ],
+    "similar": [
+      "n5-ku-naru",
+      "n4-ku-suru",
+      "n5-i-adjectives",
+      "n5-na-adjectives"
+    ],
+    "contrasts": [
+      {
+        "with": "n5-ku-naru",
+        "difference": "く/に + an ordinary verb describes the manner of the action; く/に + なる describes a change of state."
+      }
+    ],
+    "match": "(?:早|速|遅|高|安|大き|小さ|強|弱|長|短|新し|楽し|美し|うれし|嬉し|優し|易し|難し|詳し|正し|面白|明る|暗|ひど|酷|うま|上手|よ|良|温か|暖か|厳し|激し|軽|重|深|細か|熱|冷た|固|堅|美味し|可愛|かわい)く(?=[一-龯々]|[ぁ-ゖ]{2})(?<!柔よく)(?!って|な[るっりれらいくか]|て|あり|は|も|の|に|し[たてなまよ]|する|さ|ない)|(?:静か|きれい|綺麗|上手|下手|簡単|元気|丁寧|大切|親切|真剣|熱心|自由|正直|大事|急|特|本当|十分|非常|確か|楽|安全|無事|立派|幸せ|上品|慎重|正確|明らか|自然|偶然)に(?=[一-龯々]|[ぁ-ゖ]{2})(?!な[るっりれら]|し[たてなまよ]|する|は|も|と|よ)"
+  },
+  {
     "id": "n5-aru-iru",
     "level": 5,
     "pattern": "〜がある / 〜がいる",
@@ -832,6 +1781,34 @@
     "match": "(?:だ|です|ます|た|い|ない|る|く|す|む|ぶ|ぐ)から(?![来出始見だ])"
   },
   {
+    "id": "n5-doushite",
+    "level": 5,
+    "pattern": "どうして / なぜ / なんで (why)",
+    "meaning": "why",
+    "formation": [
+      "どうして / なぜ / なんで + clause + (の / ん)ですか",
+      "answer: 〜から(です)"
+    ],
+    "explanation": "All three ask for a reason. どうして is the everyday neutral choice, なぜ sounds more formal or written, and なんで is casual. Why-questions very often end in のですか/んですか, or casual の？, because the speaker is asking for an explanation: どうして遅れたんですか. The answer usually ends in から or ので: 電車が遅れたからです.",
+    "register": "どうして neutral; なぜ formal/written; なんで casual",
+    "mistakes": [
+      "Answering a why-question without a reason ending (→ 〜からです)",
+      "Using なんで in formal writing (→ なぜ)"
+    ],
+    "similar": [
+      "n5-kara-reason",
+      "n5-n-desu",
+      "n5-question-words"
+    ],
+    "contrasts": [
+      {
+        "with": "n5-dou-ikaga",
+        "difference": "どうして asks 'why'; どう on its own asks 'how' or 'how about'."
+      }
+    ],
+    "match": "どうして(?!も|い[るま]|た|る|ま|よい|いい)|(?:なぜ|何故)(?!か|なら)|(?<![ぁ-ゖ])なんで(?!も|す|しょ|は|あれ)"
+  },
+  {
     "id": "n5-kedo",
     "level": 5,
     "pattern": "〜けど / 〜が (but)",
@@ -859,6 +1836,37 @@
       }
     ],
     "match": "けど|けれど|(?:です|ます|でした|ました|ません|だ|た)が、"
+  },
+  {
+    "id": "n5-conjunctions",
+    "level": 5,
+    "pattern": "そして / それから / でも / だから",
+    "meaning": "sentence connectors: and / and then / but / so",
+    "formation": [
+      "S1。そして、S2。",
+      "S1。それから、S2。",
+      "S1。でも、S2。",
+      "S1。だから、S2。"
+    ],
+    "explanation": "These words begin a new sentence and link it to the one before. そして means 'and (also)' for adding a point or the next step, それから 'and then / after that' for order in time, でも 'but' for contrast (しかし is the formal written version), and だから 'so / that's why' for a result (polite ですから). They usually stand at the start of the sentence, often followed by a comma: 雨が降っていました。でも、出かけました. Within a single sentence, use the て-form, けど or から instead.",
+    "register": "neutral; ですから polite, しかし formal",
+    "mistakes": [
+      "Starting a sentence with けど or から in place of でも / だから",
+      "Doubling the contrast (でも、雨だけど ✗ → でも、雨だ / 雨だけど)"
+    ],
+    "similar": [
+      "n5-kedo",
+      "n5-kara-reason",
+      "n5-te-sequence",
+      "n4-sorede-soreni"
+    ],
+    "contrasts": [
+      {
+        "with": "n5-kedo",
+        "difference": "けど joins two clauses inside one sentence; でも starts a new sentence."
+      }
+    ],
+    "match": "(?<=^|[。、「」])(?:そして|それから|でも|だから|ですから)(?![ねさよ。？])"
   },
   {
     "id": "n5-deshou",
@@ -910,6 +1918,35 @@
     ],
     "contrasts": [],
     "match": "より(?!も?先)|(?<![あこそど])の(?:ほう|方)が"
+  },
+  {
+    "id": "n5-to-dochira",
+    "level": 5,
+    "pattern": "〜と〜とどちらが",
+    "meaning": "which is more …, A or B?",
+    "formation": [
+      "N1 + と + N2 + と + どちらが + A + ですか",
+      "N1 + と + N2 + では / の + どちらが …",
+      "answer: N + のほうが + A"
+    ],
+    "explanation": "This is the standard question for comparing two things: 東京と大阪とどちらが大きいですか. The second と can be replaced by では, or the pair can be joined to どちら with の: コーヒーと紅茶のどちらが好きですか. Casual speech uses どっち: 犬と猫、どっちが好き？. The usual answer uses のほうが (東京のほうが大きいです), or どちらも for 'both'.",
+    "register": "neutral; どっち casual",
+    "mistakes": [
+      "Using どれ when comparing two things (→ どちら)",
+      "Answering with only より and no ほうが (→ 東京のほうが大きいです)"
+    ],
+    "similar": [
+      "n5-yori-hou-ga",
+      "n5-dochira",
+      "n5-ichiban"
+    ],
+    "contrasts": [
+      {
+        "with": "n5-ichiban",
+        "difference": "〜と〜とどちら compares two items; 〜の中で何/どれが一番 picks the top one out of three or more."
+      }
+    ],
+    "match": "(?:と、?|(?<=と[^。？、]{1,15})(?:では|の))(?:どちら|どっち)(?:の(?:方|ほう))?(?=が|を|に|か|です)"
   },
   {
     "id": "n5-ichiban",
