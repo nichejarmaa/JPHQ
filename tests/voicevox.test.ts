@@ -44,7 +44,7 @@ describe("VOICEVOX proxy", () => {
       { name: "四国めたん", uuid: SPEAKERS[1].speaker_uuid, styles: [{ id: 2, name: "ノーマル" }, { id: 6, name: "ツンツン" }] },
     ]);
     up = false;
-    expect(await (await app().request("/status")).json()).toEqual({ running: false, saved: { clips: 0, bytes: 0 } });
+    expect(await (await app().request("/status")).json()).toEqual({ running: false, saved: { clips: 0, bytes: 0 }, engine: { state: "off" } });
   });
 
   it("makes a clip once at the asked speed, then plays the kept copy, even with VOICEVOX closed", async () => {

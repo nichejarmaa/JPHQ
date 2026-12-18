@@ -8,6 +8,7 @@
 //    whenever a VOICEVOX clip can't be had.
 // No external service is called.
 import { useSyncExternalStore } from "react";
+import type { EngineStart } from "../../server/voicevoxEngine.ts";
 
 export const SYNTHETIC_LABEL = "Synthetic voice (your device's text-to-speech), not a native recording";
 const DESKTOP = import.meta.env.VITE_TARGET !== "mobile";
@@ -43,7 +44,8 @@ const subscribe = (l: () => void) => { listeners.add(l); return () => { listener
 // ---- VOICEVOX ----
 
 export interface VoicevoxSpeaker { name: string; uuid: string; styles: { id: number; name: string }[] }
-export interface VoicevoxStatus { running: boolean; version?: string; speakers: VoicevoxSpeaker[]; saved?: { clips: number; bytes: number } }
+// engine: whether the desktop app started VOICEVOX's engine itself (server/voicevoxEngine.ts).
+export interface VoicevoxStatus { running: boolean; version?: string; speakers: VoicevoxSpeaker[]; saved?: { clips: number; bytes: number }; engine?: EngineStart }
 
 // Calm, clear voices first (the site's own descriptions); the very character-styled ones after.
 // The first one VOICEVOX has is the default (its ノーマル style, looked up by name in /speakers).
@@ -74,7 +76,7 @@ export function refreshVoicevox(force = false): Promise<VoicevoxStatus> {
   vvPending = fetch("/api/voicevox/status", { credentials: "same-origin" })
     .then((r) => (r.ok ? r.json() : { running: false }), () => ({ running: false }))
     .then((s: Partial<VoicevoxStatus>) => {
-      vv = { running: !!s.running, version: s.version, speakers: s.speakers ?? [], saved: s.saved };
+      vv = { running: !!s.running, version: s.version, speakers: s.speakers ?? [], saved: s.saved, engine: s.engine };
       vvAt = Date.now();
       vvPending = null;
       vvWorking = vv.running;
@@ -83,9 +85,32 @@ export function refreshVoicevox(force = false): Promise<VoicevoxStatus> {
         if (d) setVoicePrefs({ speaker: d.id, speakerName: d.speaker });
       }
       changed();
+      if (!vv.running && prefs.source === "voicevox") void startEngine(vv.engine);
       return vv;
     });
   return vvPending;
+}
+
+// The desktop app starts VOICEVOX's engine itself, hidden, when the VOICEVOX voice is chosen and it
+// isn't running (once per app run; the server decides). The Windows voice speaks meanwhile; this
+// checks every 2 s until the engine answers, for up to 2 minutes.
+let watching = false;
+async function startEngine(e: EngineStart | undefined) {
+  if (watching || !e || (e.state !== "idle" && e.state !== "starting")) return;
+  watching = true;
+  try {
+    if (e.state === "idle") {
+      const r = await fetch("/api/voicevox/start", { method: "POST", credentials: "same-origin", headers: { "x-jhq": "1" } }).then((x) => x.json()).catch(() => null) as { engine?: EngineStart } | null;
+      if (vv && r?.engine) { vv = { ...vv, engine: r.engine }; changed(); }
+      if (r?.engine?.state !== "starting") return;
+    }
+    for (let i = 0; i < 60; i++) {
+      await new Promise((ok) => setTimeout(ok, 2000));
+      vvPending = null;
+      const s = await refreshVoicevox(true);
+      if (s.running || s.engine?.state !== "starting") return;
+    }
+  } finally { watching = false; }
 }
 if (DESKTOP && typeof window !== "undefined") void refreshVoicevox();
 

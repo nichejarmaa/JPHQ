@@ -23,10 +23,17 @@ let nativeHearer: Hearer | null = null;
 export function setNativeHearer(h: Hearer) { nativeHearer = h; }
 
 let whisper: Promise<Hearer | null> | null = null;
+let loadError: string | null = null;
+/** Why the PC's speech input couldn't load, when it couldn't. */
+export const hearerLoadError = () => loadError;
 export function getHearer(): Promise<Hearer | null> {
   if (import.meta.env.VITE_TARGET === "mobile" || nativeHearer) return Promise.resolve(nativeHearer);
   // Loaded on first use: the Whisper engine is large and most pages never need it.
-  return (whisper ??= import("./whisper.ts").then((m) => m.whisperHearer()).catch(() => null));
+  return (whisper ??= import("./whisper.ts").then((m) => m.whisperHearer()).catch((e) => {
+    loadError = (e as Error).message || String(e);
+    whisper = null; // try again next time
+    return null;
+  }));
 }
 
 export type HearState = "idle" | "listening" | "working";

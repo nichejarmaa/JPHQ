@@ -15,6 +15,7 @@ import { audioStoreRoutes } from "./audioStore.ts";
 import { audioClipRoutes } from "./audioClip.ts";
 import { wordAudioUrl } from "./audio.ts";
 import { voicevoxRoutes } from "./voicevox.ts";
+import { engineStarter } from "./voicevoxEngine.ts";
 
 export interface ServerOptions {
   /** Folder holding jhq.db (and reference.db next to it). Default: JHQ_DATA_DIR / JHQ_DB, else data/.
@@ -28,6 +29,8 @@ export interface ServerOptions {
   distDir?: string;
   /** kuromoji's dict folder, when it isn't next to the kuromoji package (packaged desktop app). */
   dictDir?: string;
+  /** Start VOICEVOX's engine (hidden) when the voice needs it and it isn't running: the desktop app on Windows. */
+  voicevoxAutostart?: boolean;
 }
 
 export interface RunningServer {
@@ -60,7 +63,8 @@ export function startServer(o: ServerOptions = {}): Promise<RunningServer> {
     a.route("/audio/saved", audioStoreRoutes(audioDir, fetch, (key) => wordAudioUrl(db, key)));
     a.route("/audio/clip", audioClipRoutes(audioDir));
     // VOICEVOX voice when the learner runs it; its clips are kept in <data folder>/voicevox.
-    a.route("/voicevox", voicevoxRoutes(join(o.dataDir ?? DATA_DIR, "voicevox")));
+    a.route("/voicevox", voicevoxRoutes(join(o.dataDir ?? DATA_DIR, "voicevox"), undefined, undefined,
+      engineStarter({ enabled: !!o.voicevoxAutostart })));
   }));
   // Yomitan/Kotobapop talk to this like AnkiConnect; it checks its own key (= JHQ_TOKEN) instead of the cookie.
   app.route("/ankiconnect", ankiConnectRoutes(db, token));
@@ -69,6 +73,9 @@ export function startServer(o: ServerOptions = {}): Promise<RunningServer> {
   const hasDist = existsSync(dist);
   if (hasDist) {
     app.use("/*", serveStatic({ root: dist }));
+    // A missing built file is a 404, not the app page: an old page asking for files an update
+    // removed gets a clear failure (and reloads, src/main.tsx) instead of HTML as JavaScript.
+    app.get("/assets/*", (c) => c.text("Not found", 404));
     // Client-side routes. Read per request so a rebuild never serves stale asset names.
     app.get("*", (c) => c.html(readFileSync(join(dist, "index.html"), "utf8")));
   }

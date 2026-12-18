@@ -1,6 +1,7 @@
 // Settings → Speech input: set up (PC: download Whisper) and try speaking into the app.
 import { useEffect, useState } from "react";
-import { useHear } from "../lib/hear.ts";
+import { hearerLoadError, useHear } from "../lib/hear.ts";
+import { micProblem } from "../lib/mic.ts";
 import { Button, Section } from "./ui.tsx";
 import { HearingNote, HeardResult, MicButton } from "./Voice.tsx";
 import { MicPicker } from "./MicPicker.tsx";
@@ -14,6 +15,8 @@ export function SpeechInputPanel() {
   const [progress, setProgress] = useState<{ loaded: number } | null>(null);
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState<string | null>(null);
+  const [problem, setProblem] = useState<string | null>(null);
+  useEffect(() => { if (import.meta.env.VITE_TARGET !== "mobile") void micProblem().then(setProblem); }, []);
 
   useEffect(() => {
     if (import.meta.env.VITE_TARGET === "mobile") return;
@@ -70,7 +73,16 @@ export function SpeechInputPanel() {
               )}
             </>
           )}
-          {hear.status === "unavailable" && <p className="text-ink-soft">Speech input isn't available here: this device or browser has no microphone access.</p>}
+          {hear.status === "unavailable" && (
+            <p className="text-ink-soft">
+              Speech input isn't available here.{" "}
+              {hearerLoadError()
+                ? <>Its files didn't load ({hearerLoadError()}). Reload the page, or close and reopen the app.{" "}
+                    <button className="underline" onClick={() => location.reload()}>Reload</button></>
+                : problem ?? "This device or browser has no microphone access."}
+            </p>
+          )}
+          {hear.status !== "unavailable" && problem && <p className="text-sm text-accent">{problem}</p>}
           {err && <p className="text-sm text-accent">{err}</p>}
 
           {/* The microphone for every recording on the PC (Whisper, speaking drills, conversation cards). */}

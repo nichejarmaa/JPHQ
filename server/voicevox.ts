@@ -16,6 +16,7 @@ import { Hono } from "hono";
 import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readdirSync, readFileSync, renameSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
+import { engineStarter } from "./voicevoxEngine.ts";
 
 export const VOICEVOX_URL = "http://127.0.0.1:50021";
 const MAX_TEXT = 300;
@@ -24,6 +25,7 @@ const SINGING = new Set(["sing", "singing_teacher", "frame_decode"]);
 
 export interface VoicevoxSpeaker { name: string; uuid: string; styles: { id: number; name: string }[] }
 export type VoicevoxStatus = { running: true; version: string; speakers: VoicevoxSpeaker[] } | { running: false };
+export type EngineStarter = ReturnType<typeof engineStarter>;
 
 // The file a clip is kept in: same text, voice, speed (and accent kana) → same file.
 export const clipName = (text: string, speaker: number, speed: string, kana = "") =>
@@ -31,7 +33,9 @@ export const clipName = (text: string, speaker: number, speed: string, kana = ""
 // VOICEVOX's kana notation as the app sends it: katakana with ' marking the accent.
 const KANA = /^[ァ-ヶ']{1,60}$/;
 
-export function voicevoxRoutes(dir: string, engine = process.env.JHQ_VOICEVOX_URL ?? VOICEVOX_URL, get: typeof fetch = fetch) {
+// starter: the desktop app starts the engine itself when it isn't running (server/voicevoxEngine.ts).
+export function voicevoxRoutes(dir: string, engine = process.env.JHQ_VOICEVOX_URL ?? VOICEVOX_URL, get: typeof fetch = fetch,
+  starter: EngineStarter = engineStarter({ enabled: false })) {
   const r = new Hono();
   const call = async (path: string, init: RequestInit = {}, timeoutMs = 2500) => {
     const res = await get(`${engine}${path}`, { ...init, signal: AbortSignal.timeout(timeoutMs) });
@@ -53,10 +57,22 @@ export function voicevoxRoutes(dir: string, engine = process.env.JHQ_VOICEVOX_UR
         name: s.name, uuid: s.speaker_uuid,
         styles: s.styles.filter((st) => !SINGING.has(st.type ?? "")).map((st) => ({ id: st.id, name: st.name })),
       })).filter((s) => s.styles.length);
-      return c.json({ running: true, version, speakers, saved: saved() });
+      starter.running();
+      return c.json({ running: true, version, speakers, saved: saved(), engine: starter.status() });
     } catch {
-      return c.json({ running: false, saved: saved() });
+      return c.json({ running: false, saved: saved(), engine: starter.status() });
     }
+  });
+
+  // Start the engine (desktop app, once per run) when nothing answers. Never stops one. The custom
+  // header can't come from another website's page (browsers would ask first, and this server says no),
+  // so only the app itself can start a program on this PC.
+  r.post("/start", async (c) => {
+    if (c.req.header("x-jhq") !== "1") return c.json({ error: "Missing x-jhq header" }, 403);
+    if (starter.status().state === "off") return c.json({ engine: starter.status() });
+    const up = await call("/version", {}, 1500).then(() => true, () => false);
+    if (up) { starter.running(); return c.json({ running: true, engine: starter.status() }); }
+    return c.json({ running: false, engine: starter.start() });
   });
 
   // A character's terms of use, as the engine ships them (Markdown).

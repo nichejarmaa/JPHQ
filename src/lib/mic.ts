@@ -59,6 +59,22 @@ export function releaseMic() {
   for (const h of holders.splice(0)) if (h.stream.active) h.release();
 }
 
+// What stops recording on this PC or browser, in words, or null when nothing obvious does.
+export async function micProblem(): Promise<string | null> {
+  const md = typeof navigator !== "undefined" ? navigator.mediaDevices : undefined;
+  if (!md?.getUserMedia) {
+    return typeof isSecureContext !== "undefined" && !isSecureContext
+      ? "Microphones only work on this computer's own address (localhost) or over https, and this page is neither."
+      : "This browser gives pages no microphone access.";
+  }
+  if (typeof MediaRecorder === "undefined") return "This browser can't record audio.";
+  const perm = await navigator.permissions?.query({ name: "microphone" as PermissionName }).then((p) => p.state, () => null);
+  if (perm === "denied") return "Microphone access is blocked for Japanese HQ. Allow it in Windows Settings → Privacy & security → Microphone (in a browser, also in the site's settings).";
+  const devices = await md.enumerateDevices().catch(() => [] as MediaDeviceInfo[]);
+  if (!devices.some((d) => d.kind === "audioinput")) return "No microphone found. Plug one in, or check Windows Settings → System → Sound → Input.";
+  return null;
+}
+
 export const MIC_REFUSED = "Microphone access was refused. Allow it for Japanese HQ (system or app settings) and try again.";
 
 // Opens the chosen microphone (or the default). label: the mic actually used, for messages.

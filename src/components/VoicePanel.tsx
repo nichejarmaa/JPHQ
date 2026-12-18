@@ -68,17 +68,28 @@ export function VoicePanel() {
           <div className="rounded-md border border-line p-3 space-y-3">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <span className={cx("text-sm font-medium", vv?.running ? "text-m-mature" : "text-ink-soft")}>
-                {vv === null ? "Looking for VOICEVOX…" : vv.running ? `● VOICEVOX is running${vv.version ? ` (engine ${vv.version})` : ""}` : "○ VOICEVOX isn't running"}
+                {vv === null ? "Looking for VOICEVOX…"
+                  : vv.running ? `● VOICEVOX is running${vv.version ? ` (engine ${vv.version})` : ""}`
+                  : vv.engine?.state === "starting" ? "◌ Starting VOICEVOX…" : "○ VOICEVOX isn't running"}
               </span>
               <Button className="h-7 text-xs" disabled={checking} onClick={() => void check()}>{checking ? "Checking…" : "Check again"}</Button>
             </div>
-            {vv && !vv.running && (
+            {vv?.engine?.state === "started" && vv.running && (
+              <p className="text-xs text-ink-faint">Japanese HQ started VOICEVOX's voice engine itself, hidden (no window), because it wasn't running. It keeps running after you close the app; VOICEVOX's own editor can use it too.</p>
+            )}
+            {vv?.engine?.state === "starting" && !vv.running && (
+              <p className="text-xs text-ink-soft">Japanese HQ is starting VOICEVOX's voice engine, hidden (no window). It takes a few seconds; the Windows voice speaks until it's ready.</p>
+            )}
+            {vv?.engine?.state === "failed" && !vv.running && (
+              <p className="text-xs text-accent">Japanese HQ tried to start VOICEVOX's engine but it {vv.engine.error}. Open VOICEVOX yourself, then press Check again.</p>
+            )}
+            {vv && !vv.running && vv.engine?.state !== "starting" && (
               <div className="text-xs text-ink-soft space-y-1.5">
                 <p>Until it is, the Windows voice speaks (and clips VOICEVOX already made still play).</p>
                 <ol className="list-decimal pl-5 space-y-1">
                   <li>Download VOICEVOX (free) from <a href={VOICEVOX_SITE} target="_blank" rel="noreferrer" className="text-accent hover:underline">voicevox.hiroshiba.jp</a> and install it.</li>
-                  <li>Open it. The app talks to the voice engine VOICEVOX starts (on this PC only, port 50021), then press <i>Check again</i>.</li>
-                  <li>Tip: to have it ready whenever you study, let it start with Windows: press Win+R, type <code>shell:startup</code>, and put a shortcut to VOICEVOX in that folder.</li>
+                  <li>Open it once, then press <i>Check again</i>. The app talks to VOICEVOX's voice engine (on this PC only, port 50021).</li>
+                  {vv.engine && vv.engine.state !== "off" && <li>After that you don't need to open VOICEVOX: when its engine isn't running, the desktop app starts it itself, hidden.{vv.engine.state === "not-found" ? " (It looked but found no VOICEVOX engine on this PC yet.)" : ""}</li>}
                 </ol>
               </div>
             )}

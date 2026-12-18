@@ -97,6 +97,8 @@ async function listen(): Promise<Running> {
     distDir: join(app.getAppPath(), "dist"),
     // Packaged: kuromoji's dictionary ships as a plain folder in resources/.
     dictDir: app.isPackaged ? join(process.resourcesPath, "kuromoji-dict") : join(app.getAppPath(), "node_modules", "kuromoji", "dict"),
+    // VOICEVOX's engine, started hidden when the VOICEVOX voice is chosen and it isn't running.
+    voicevoxAutostart: process.platform === "win32",
   };
   const preferred = readState().port ?? DEFAULT_PORT;
   try {
