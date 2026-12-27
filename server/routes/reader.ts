@@ -7,6 +7,7 @@ import {
   analyze, listTexts, getText, addText, updateText, saveProgress, mineSentence, listMined, studyMinedWord,
   listeningSentences, readingOf,
 } from "../reader.ts";
+import { gradedText, listGraded, setRead } from "../graded.ts";
 
 const id = (s: string) => z.coerce.number().int().positive().parse(s);
 const MAX_BODY = 100_000;
@@ -27,6 +28,14 @@ export function readerRoutes(db: DB) {
   app.post("/reading", async (c) => {
     const b = z.object({ text: z.string().max(2000) }).parse(await c.req.json());
     return c.json({ reading: await readingOf(b.text) });
+  });
+
+  // ----- Built-in graded texts (server/graded.ts) -----
+  app.get("/graded", (c) => c.json(listGraded(db, Number(c.req.query("level") ?? 5))));
+  app.get("/graded/:id", async (c) => c.json(await gradedText(db, c.req.param("id"))));
+  app.put("/graded/:id/read", async (c) => {
+    const b = z.object({ read: z.boolean() }).parse(await c.req.json());
+    return c.json(setRead(db, c.req.param("id"), b.read));
   });
 
   // ----- Texts library -----

@@ -9,6 +9,7 @@ import { isKanji } from "./import/components.ts";
 import { align, candidateReadings } from "./import/align.ts";
 import type { JmdictWord, KanjiData } from "../shared/model.ts";
 import { MOCK, MOCK_DISCLAIMER, type Scoring } from "./jlptMock.ts";
+import { bySeen, countSeen, newSeenId, recordSeen, seenKey, seenQuestions, type Seen } from "./jlptSeen.ts";
 import { OFFICIAL_INDEX, OFFICIAL_SETS, officialFiles, officialPapers, type OfficialSet } from "./jlptOfficial.ts";
 import { CONTENT_LABEL, TYPES, VOICE_LABEL, contentItems, typeInfo, type Item, type Line, type Part as ContentPart } from "./jlptContent.ts";
 
@@ -289,7 +290,8 @@ export function validReadings(db: DB, spelling: string) {
 
 // ---------- Generators ----------
 
-export interface GenContext { db: DB; level: number; r: Rand; used: Set<number> }
+export // seen: questions met before. freshFirst (mocks): generated questions avoid them too, not only written items.
+interface GenContext { db: DB; level: number; r: Rand; used: Set<number>; seen?: Map<string, Seen>; freshFirst?: boolean }
 type Gen = Omit<Question, "id" | "instruction">;
 
 function pick4(r: Rand, correct: string, distractors: { text: string; note: string | null }[]) {
@@ -613,7 +615,7 @@ export function buildQuestions(db: DB, o: BuildOptions): { questions: Question[]
   const r = rng(seed);
   const sections = SECTIONS.filter((s) => o.sections.includes(s));
   const per = new Map(sections.map((s, i) => [s, Math.floor(o.count / sections.length) + (i < o.count % sections.length ? 1 : 0)]));
-  const ctx: GenContext = { db, level: o.level, r, used: new Set() };
+  const ctx: GenContext = { db, level: o.level, r, used: new Set(), seen: seenQuestions(db) };
   const targets = orderedTargets(db, o.level, r, o.weakFirst ?? true);
   const notes: string[] = [];
   const out: Gen[] = [];
@@ -633,26 +635,30 @@ export function sectionQuestions(ctx: GenContext, targets: number[], s: Section,
   const o = { level: ctx.level };
   const got: Gen[] = [];
   if (s === "reading" || s === "listening" || s === "language") {
-    got.push(...contentQuestions(db, o.level, s, want, r, type));
+    got.push(...contentQuestions(db, o.level, s, want, r, type, ctx.seen));
     if (got.length < want) notes.push(got.length
       ? `${SECTION_INFO[s].label}: only ${got.length} of ${want} questions are available for N${o.level} so far.`
       : `${SECTION_INFO[s].label}: no N${o.level} items yet, so this section was skipped.`);
   } else if (s === "grammar") {
     const points = grammarPoints(db, o.level);
     const usable = points.filter((p) => p.examples.length);
+    const before: Gen[] = []; // the same sentence again: only if nothing new is left
     for (const g of shuffle(r, usable)) {
       if (got.length >= want) break;
       const q = genGrammar(ctx, g, points);
-      if (q) got.push(q);
+      if (q) (ctx.freshFirst && ctx.seen?.has(seenKey(q)!) ? before : got).push(q);
     }
+    got.push(...before.sort(bySeen(ctx.seen ?? new Map(), (q) => seenKey(q)!)).slice(0, want - got.length));
     if (got.length < want) notes.push(usable.length
       ? `Grammar: only ${got.length} of ${want} questions could be built from the N${o.level} grammar points that have matched example sentences.`
       : `Grammar: no N${o.level} grammar points with example sentences are available yet, so this section was skipped.`);
   } else {
     const gen = s === "kanji_reading" ? genKanjiReading : s === "orthography" ? genOrthography : genContext;
-    for (let i = 0; i < targets.length && got.length < want; i += 50) {
-      const batch = loadWords(db, targets.slice(i, i + 50).filter((id) => !ctx.used.has(id)));
-      for (const id of targets.slice(i, i + 50)) {
+    // Sorting keeps the shuffled order among words not asked this way before.
+    const order = ctx.freshFirst && ctx.seen ? [...targets].sort(bySeen(ctx.seen, (id) => `${s}:${id}`)) : targets;
+    for (let i = 0; i < order.length && got.length < want; i += 50) {
+      const batch = loadWords(db, order.slice(i, i + 50).filter((id) => !ctx.used.has(id)));
+      for (const id of order.slice(i, i + 50)) {
         const x = batch.get(id);
         if (!x || ctx.used.has(id) || got.length >= want) continue;
         const q = gen(ctx, x);
@@ -666,35 +672,36 @@ export function sectionQuestions(ctx: GenContext, targets: number[], s: Section,
 
 // ---------- Reading and listening (original items, server/jlptContent.ts) ----------
 
-// How often each item has appeared in your earlier tests, so new ones come first.
-function contentUse(db: DB): Map<string, number> {
-  const out = new Map<string, number>();
-  for (const t of db.prepare(`SELECT questions FROM practice_tests WHERE questions LIKE '%"content"%'`).all() as { questions: string }[]) {
-    const seen = new Set(json<Stored>(t.questions).items.flatMap((q) => (q.ref.kind === "content" ? [q.ref.id] : [])));
-    for (const id of seen) out.set(id, (out.get(id) ?? 0) + 1);
-  }
-  return out;
-}
-
 // "__word__" in an item's question marks the underlined word.
 export function markup(q: string): Part[] {
   return q.split(/__(.+?)__/).map((text, i) => (i % 2 ? { text, mark: "underline" as const } : { text })).filter((p) => p.text);
 }
 
-// Whole items (a passage or a talk with all its questions) until `want` questions, least-used
-// first, then in the official order of question types. `type`: only that question type.
-export function contentQuestions(db: DB, level: number, part: ContentPart, want: number, r: Rand, type?: string): Gen[] {
-  const items = contentItems(level, part).filter((it) => !type || it.type === type);
-  const use = contentUse(db);
-  const order = Object.keys(TYPES[part]);
+/** Whole items in the given order until `want` questions, or one item per wanted size. */
+function pickItems(items: Item[], want: number, sizes?: number[]): Item[] {
   const picked: Item[] = [];
+  if (sizes) {
+    for (const size of sizes) { const it = items.find((x) => x.questions.length === size && !picked.includes(x)); if (it) picked.push(it); }
+    return picked;
+  }
   let n = 0;
-  for (const it of shuffle(r, items).sort((a, b) => (use.get(a.id) ?? 0) - (use.get(b.id) ?? 0))) {
+  for (const it of items) {
     if (n >= want) break;
     if (n && n + it.questions.length > want) continue;
     picked.push(it);
     n += it.questions.length;
   }
+  return picked;
+}
+
+// Whole items (a passage or a talk with all its questions) until `want` questions: unseen ones
+// first, then the ones seen longest ago, put in the official order of question types. `type`: only
+// that question type.
+export function contentQuestions(db: DB, level: number, part: ContentPart, want: number, r: Rand, type?: string, seen = seenQuestions(db)): Gen[] {
+  const items = contentItems(level, part).filter((it) => !type || it.type === type);
+  const order = Object.keys(TYPES[part]);
+  const mondai = MOCK[level].sections.flatMap((s) => s.mondai).find((m) => m.part === part && m.type === type);
+  const picked = pickItems(shuffle(r, items).sort(bySeen(seen, (x) => x.id)), want, mondai?.count === want ? mondai.sizes : undefined);
   picked.sort((a, b) => order.indexOf(a.type) - order.indexOf(b.type));
   return picked.flatMap((it) => it.questions.map((q, i) => {
     const info = typeInfo(part, it.type);
@@ -721,7 +728,8 @@ interface TestRow {
   questions: string; answers: string; score: number | null; origin: string;
 }
 interface MockSectionState { key: string; jp: string; label: string; minutes: number; ids: string[]; startedAt: number | null; endedAt: number | null }
-interface Stored { seed: number; notes: string[]; items: Question[]; mock?: { sections: MockSectionState[] }; official?: { set: OfficialSet } }
+// seenId: this test's row in the synced record of seen questions; repeats: how many it had when made.
+interface Stored { seenId?: string; repeats?: number; seed: number; notes: string[]; items: Question[]; mock?: { sections: MockSectionState[] }; official?: { set: OfficialSet } }
 
 function row(db: DB, id: number) {
   const t = db.prepare(`SELECT * FROM practice_tests WHERE id = ?`).get(id) as unknown as TestRow | undefined;
@@ -736,10 +744,11 @@ export function createTest(db: DB, o: BuildOptions & { timeLimit?: number | null
   if (!built.questions.length) throw new HttpError(422, `No questions could be built for N${o.level} with these sections. ${built.notes.join(" ")}`);
   const now = o.now ?? Date.now();
   const sections = [...new Set(built.questions.map((q) => q.section))];
-  const stored: Stored = { seed: built.seed, notes: built.notes, items: built.questions };
+  const stored: Stored = { seenId: newSeenId(), repeats: countSeen(seenQuestions(db), built.questions), seed: built.seed, notes: built.notes, items: built.questions };
   const r = db.prepare(
     `INSERT INTO practice_tests (level, section, started_at, time_limit_s, questions, answers, origin) VALUES (?,?,?,?,?,'{}',?)`,
   ).run(o.level, sections.join(","), now, o.timeLimit ?? null, JSON.stringify(stored), o.origin ?? "app");
+  recordSeen(db, stored.seenId!, stored.items, now);
   return getTest(db, Number(r.lastInsertRowid));
 }
 
@@ -769,6 +778,7 @@ export function getTest(db: DB, id: number, now = Date.now()) {
     id: t.id, level: t.level, sections: t.section.split(","), startedAt: t.started_at, finishedAt: t.finished_at,
     timeLimit: t.time_limit_s,
     deadline: mock ? running?.deadline ?? null : t.time_limit_s ? t.started_at + t.time_limit_s * 1000 : null,
+    ...(stored.repeats !== undefined ? { repeats: { seen: stored.repeats, total: stored.items.length } } : {}),
     notes: stored.notes, disclaimer: stored.official ? OFFICIAL_NOTE : mock ? MOCK_DISCLAIMER : DISCLAIMER, mock,
     ...(stored.official ? { official: officialView(stored.official.set, t.level) } : {}),
   };
@@ -793,7 +803,8 @@ export function createMock(db: DB, level: number, o: { now?: number; seed?: numb
   if (!def) throw new HttpError(400, "level must be 1-5");
   const seed = o.seed ?? Math.floor(Math.random() * 2 ** 31);
   const r = rng(seed);
-  const ctx: GenContext = { db, level, r, used: new Set() };
+  const seen = seenQuestions(db);
+  const ctx: GenContext = { db, level, r, used: new Set(), seen, freshFirst: true };
   const targets = orderedTargets(db, level, r, false); // a mock samples the level, not your weak words
   const notes: string[] = [];
   const items: Question[] = [];
@@ -812,11 +823,25 @@ export function createMock(db: DB, level: number, o: { now?: number; seed?: numb
   if (!items.length) throw new HttpError(422, `No questions could be built for an N${level} mock exam. ${notes.join(" ")}`);
   const now = o.now ?? Date.now();
   const minutes = def.sections.reduce((s, x) => s + x.minutes, 0);
-  const stored: Stored = { seed, notes, items, mock: { sections } };
+  const stored: Stored = { seenId: newSeenId(), repeats: countSeen(seen, items), seed, notes, items, mock: { sections } };
   const res = db.prepare(
     `INSERT INTO practice_tests (level, section, started_at, time_limit_s, questions, answers, origin) VALUES (?,?,?,?,?,'{}',?)`,
   ).run(level, "mock", now, minutes * 60, JSON.stringify(stored), o.origin ?? "app");
   return getTest(db, Number(res.lastInsertRowid), now);
+}
+
+// What the next mock would hold: written questions this level has, and how many would be repeats.
+export function mockForecast(db: DB, level: number) {
+  const seen = seenQuestions(db);
+  let total = 0, repeats = 0, unseen = 0;
+  for (const m of MOCK[level].sections.flatMap((s) => s.mondai)) {
+    if (!m.part) continue;
+    const items = contentItems(level, m.part).filter((it) => it.type === m.type).sort(bySeen(seen, (x) => x.id));
+    const count = (list: Item[]) => list.reduce((n, it) => n + it.questions.length, 0);
+    total += m.count; unseen += count(items.filter((it) => !seen.has(it.id)));
+    repeats += count(pickItems(items, m.count, m.sizes).filter((it) => seen.has(it.id)));
+  }
+  return { total, repeats, unseen };
 }
 
 // ---------- Official practice workbooks (server/jlptOfficial.ts) ----------
@@ -865,7 +890,11 @@ export function mockStep(db: DB, id: number, action: "start" | "end", now = Date
     const i = view.sections.findIndex((s) => s.state !== "done");
     if (i < 0) return finishTest(db, id, now);
     const s = stored.mock.sections[i];
-    if (action === "start" && !s.startedAt) s.startedAt = now;
+    if (action === "start" && !s.startedAt) {
+      s.startedAt = now;
+      const opened = new Set(stored.mock.sections.filter((x) => x.startedAt).flatMap((x) => x.ids));
+      if (stored.seenId) recordSeen(db, stored.seenId, stored.items.filter((q) => opened.has(q.id)), now);
+    }
     if (action === "end" && s.startedAt) s.endedAt = Math.min(now, s.startedAt + s.minutes * 60_000);
     db.prepare(`UPDATE practice_tests SET questions = ? WHERE id = ?`).run(JSON.stringify(stored), id);
     if (mockView(stored.mock, now).sections.every((x) => x.state === "done")) return finishTest(db, id, now);

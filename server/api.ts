@@ -31,6 +31,8 @@ import { progressRoutes } from "./routes/progress.ts";
 import { kansaiRoutes } from "./routes/kansai.ts";
 import { syncRoutes } from "./routes/sync.ts";
 import { grammarCardContent, grammarDetail, listGrammar, setGrammarCheck } from "./grammar.ts";
+import { detailReadings, readingsIn } from "./grammarReadings.ts";
+import { exampleFurigana } from "./exampleFurigana.ts";
 import { studyKanji, studyWord, nextWords, addNextWords, coverage } from "./learn.ts";
 import { getSettings, updateSettings } from "./settings.ts";
 import { exportLearnerData, reviewLogCsv, backup } from "./export.ts";
@@ -316,6 +318,16 @@ export function api(db: DB, token?: string, extend?: (app: Hono) => void) {
 
   // ----- Grammar -----
   app.get("/grammar", (c) => c.json(listGrammar(db, Number(c.req.query("level")) || undefined)));
+  // Automatic furigana for the Tatoeba examples on grammar pages and cards.
+  app.post("/grammar/example-furigana", async (c) => {
+    const { texts } = z.object({ texts: z.array(z.string().max(500)).max(40) }).parse(await c.req.json());
+    return c.json(await Promise.all(texts.map((t) => exampleFurigana(db, t))));
+  });
+  // Furigana for the list's titles (checked readings; N5 only so far).
+  app.get("/grammar/readings", (c) => {
+    const level = Number(c.req.query("level"));
+    return c.json(level === 5 ? readingsIn(db, 5, listGrammar(db, 5).flatMap((g) => [g.pattern, g.meaning])) : {});
+  });
   app.post("/grammar/:id/check", async (c) => {
     const b = z.object({ status: z.enum(["reviewed", "flagged", "unreviewed"]), note: z.string().max(2000).optional() }).parse(await c.req.json());
     const check = setGrammarCheck(db, c.req.param("id"), b.status, b.note);
@@ -323,7 +335,7 @@ export function api(db: DB, token?: string, extend?: (app: Hono) => void) {
   });
   app.get("/grammar/:id", (c) => {
     const g = grammarDetail(db, c.req.param("id"));
-    return g ? c.json(g) : c.json({ error: "Unknown grammar point" }, 404);
+    return g ? c.json({ ...g, readings: detailReadings(db, g) }) : c.json({ error: "Unknown grammar point" }, 404);
   });
 
   // ----- Feature modules (one file each under server/routes) -----

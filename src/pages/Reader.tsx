@@ -1,12 +1,13 @@
-// Reader: your own library of Japanese texts, read word by word with lookups, progress and
-// reading history, plus the sentences you mined (from here, the inbox and Yomitan).
+// Reader: built-in graded texts (N5 to N2), your own library with progress and reading history, and
+// the sentences you mined (from here, the inbox and Yomitan). Every text is read word by word with lookups.
 import { useEffect, useMemo, useRef, useState } from "react";
-import { Link, NavLink, Route, Routes, useNavigate, useParams } from "react-router-dom";
+import { Link, NavLink, Route, Routes, useNavigate, useParams, useSearchParams } from "react-router-dom";
 import { api, useApi } from "../lib/api.ts";
 import { interval } from "../lib/format.ts";
 import type { listMined, listTexts, TextRow, Sentence, TextStats } from "../../server/reader.ts";
 import { Button, ErrorNote, Loading, MasteryBars, Page, Section, cx } from "../components/ui.tsx";
-import { LookupText, type FuriganaMode } from "../components/LookupText.tsx";
+import type { gradedText, listGraded } from "../../server/graded.ts";
+import { LookupText, Ruby, useReaderSettings, type FuriganaMode, type LookupSource } from "../components/LookupText.tsx";
 import { PlayButton } from "../components/Pitch.tsx";
 
 type TextListItem = ReturnType<typeof listTexts>[number];
@@ -16,7 +17,9 @@ type Mined = ReturnType<typeof listMined>[number];
 export function Reader() {
   return (
     <Routes>
-      <Route index element={<Library />} />
+      <Route index element={<Library tab="graded" />} />
+      <Route path="graded/:id" element={<GradedView />} />
+      <Route path="texts" element={<Library tab="mine" />} />
       <Route path="mined" element={<Library tab="mined" />} />
       <Route path=":id" element={<ReadingView />} />
     </Routes>
@@ -29,18 +32,18 @@ function Tabs() {
   const tab = (to: string, label: string) => (
     <NavLink to={to} end className={({ isActive }) => cx("px-3 h-8 inline-flex items-center rounded-md text-sm", isActive ? "bg-panel border border-line font-medium" : "text-ink-soft hover:bg-panel")}>{label}</NavLink>
   );
-  return <div className="flex gap-1">{tab("/reader", "Library")}{tab("/reader/mined", "Mined sentences")}</div>;
+  return <div className="flex flex-wrap gap-1">{tab("/reader", "Graded texts")}{tab("/reader/texts", "My texts")}{tab("/reader/mined", "Mined sentences")}</div>;
 }
 
-function Library({ tab = "library" }: { tab?: "library" | "mined" }) {
+function Library({ tab }: { tab: "graded" | "mine" | "mined" }) {
   const [adding, setAdding] = useState(false);
   const nav = useNavigate();
   return (
-    <Page title="Reader" actions={<><Tabs />{tab === "library" && !adding && <>
+    <Page title="Reader" actions={<><Tabs />{tab === "mine" && !adding && <>
       <Button onClick={() => nav("/scan")}>Scan text</Button>
       <Button variant="primary" onClick={() => setAdding(true)}>Add text</Button>
     </>}</>}>
-      {tab === "mined" ? <MinedList /> : (
+      {tab === "mined" ? <MinedList /> : tab === "graded" ? <GradedList /> : (
         <div className="space-y-4">
           {adding && <TextForm onCancel={() => setAdding(false)} />}
           <TextList />
@@ -50,12 +53,91 @@ function Library({ tab = "library" }: { tab?: "library" | "mined" }) {
   );
 }
 
+// ----- Graded texts -----
+
+function Title({ ruby }: { ruby: { text: string; rt?: string }[] }) {
+  const never = useReaderSettings()?.furigana === "never";
+  return <>{ruby.map((p, i) => (p.rt && !never ? <Ruby key={i} text={p.text} rt={p.rt} small /> : <span key={i}>{p.text}</span>))}</>;
+}
+
+const LEVEL_KEY = "jhq.reader.level";
+function GradedList() {
+  const [params, setParams] = useSearchParams();
+  const level = [5, 4, 3, 2].includes(Number(params.get("level"))) ? Number(params.get("level")) : Number(read(LEVEL_KEY, "5"));
+  const { data, error } = useApi<ReturnType<typeof listGraded>>(`/reader/graded?level=${level}`);
+  if (error) return <ErrorNote error={error} />;
+  if (!data) return <Loading />;
+  const here = data.levels.find((l) => l.level === data.level)!;
+  const next = data.texts.find((t) => !t.readAt);
+  return (
+    <div className="max-w-3xl">
+      <div className="flex flex-wrap items-center gap-2 mb-3" role="group" aria-label="Level">
+        {data.levels.map((l) => (
+          <button key={l.level} type="button" aria-pressed={l.level === data.level} onClick={() => { write(LEVEL_KEY, String(l.level)); setParams({ level: String(l.level) }, { replace: true }); }}
+            className={cx("px-3 h-8 rounded-full text-sm border", l.level === data.level ? "border-ink bg-ink text-paper" : "border-line text-ink-soft hover:bg-panel")}>N{l.level}</button>
+        ))}
+        <span className="ml-auto text-sm text-ink-soft tabular-nums">{here.read} of {here.total} read</span>
+      </div>
+      <ol className="rounded-lg border border-line bg-panel divide-y divide-line">
+        {data.texts.map((t) => (
+          <li key={t.id}>
+            <Link to={`/reader/graded/${t.id}`} className="flex items-center gap-3 px-4 py-3 hover:bg-paper group">
+              <span className="w-5 shrink-0 text-right text-sm text-ink-faint tabular-nums">{t.n}</span>
+              <span className="min-w-0 flex-1">
+                <span lang="ja" className="jp block text-[17px] leading-relaxed group-hover:text-accent"><Title ruby={t.titleRuby} /></span>
+                <span className="block text-sm text-ink-soft">{t.en}{t.id === next?.id && <span className="ml-2 text-xs text-accent">next up</span>}</span>
+                <span className="block text-xs text-ink-faint">{t.kind} · {t.length} characters</span>
+              </span>
+              {t.readAt && <span className="shrink-0 text-xs text-m-mature">Read ✓</span>}
+            </Link>
+          </li>
+        ))}
+      </ol>
+      <p className="mt-3 text-xs text-ink-faint">From easiest to hardest. Written and edited with AI for Japanese HQ, not by a native speaker. Each reading was written with its text and checked.</p>
+    </div>
+  );
+}
+
+function GradedView() {
+  const { id = "" } = useParams();
+  const { data: t, error, setData } = useApi<Awaited<ReturnType<typeof gradedText>>>(`/reader/graded/${id}`);
+  const source = useMemo(() => (t ? { title: `${t.title} — Japanese HQ graded text (AI-written)` } : undefined), [t]);
+  const top = useRef<HTMLDivElement>(null);
+  useEffect(() => { top.current?.closest("main")?.scrollTo({ top: 0 }); }, [id]);
+  if (error) return <ErrorNote error={error} />;
+  if (!t || t.id !== id) return <Loading />;
+  const mark = async (done: boolean) => {
+    const r = await api<{ readAt: number | null }>(`/reader/graded/${t.id}/read`, { method: "PUT", body: { read: done } });
+    setData({ ...t, readAt: r.readAt });
+  };
+  return (
+    <div ref={top} className="mx-auto w-full max-w-4xl px-4 md:px-6 py-4 md:py-6">
+      <div className="flex flex-wrap items-center gap-2 mb-3">
+        <Link to={`/reader?level=${t.level}`} className="text-sm text-ink-soft hover:text-ink">← Graded texts</Link>
+        <span className="ml-auto text-xs text-ink-faint tabular-nums">N{t.level} · {t.n} of {t.total}{t.readAt ? " · Read ✓" : ""}</span>
+      </div>
+      <h1 lang="ja" className="text-2xl font-semibold jp leading-relaxed"><Title ruby={t.titleRuby} /></h1>
+      <p className="text-ink-soft">{t.en}</p>
+      <p className="text-xs text-ink-faint mt-0.5">{t.about} {t.kind} · {t.length} characters · Written with AI</p>
+      <ReadingPane key={t.id} sentences={t.sentences} stats={t.stats} source={source} tr={t.tr} />
+      <div className="flex flex-wrap items-center gap-3 border-t border-line pt-4 pb-8">
+        {t.readAt
+          ? <><span className="text-sm text-m-mature">Read ✓</span><Button variant="ghost" onClick={() => void mark(false)}>Mark unread</Button></>
+          : <Button variant="primary" onClick={() => void mark(true)}>Mark as read</Button>}
+        {t.next && <Link to={`/reader/graded/${t.next.id}`} className="ml-auto text-sm text-ink-soft hover:text-ink text-right">Next: <span lang="ja" className="jp"><Title ruby={t.next.titleRuby} /></span> →</Link>}
+      </div>
+    </div>
+  );
+}
+
+// ----- Your own texts -----
+
 function TextList() {
   const { data, error, reload } = useApi<TextListItem[]>("/reader/texts");
   if (error) return <ErrorNote error={error} />;
   if (!data) return <Loading />;
   if (!data.length) {
-    return <p className="text-sm text-ink-soft">No texts yet. Paste something you want to read — a news article, a story, song notes, a chat — and every word becomes clickable.</p>;
+    return <p className="text-sm text-ink-soft">No texts of your own yet. Paste something you want to read — a news article, a story, song notes, a chat — and every word becomes clickable. For something ready to read, see <Link to="/reader" className="underline">Graded texts</Link>.</p>;
   }
   const remove = async (t: TextListItem) => {
     if (!confirm(`Delete "${t.title}" from your library? Words you studied from it stay in your reviews.`)) return;
@@ -139,16 +221,10 @@ const write = (k: string, v: string) => { try { localStorage.setItem(k, v); } ca
 function ReadingView() {
   const { id = "" } = useParams();
   const { data: t, error, reload } = useApi<TextView>(`/reader/texts/${id}`);
-  const [size, setSize] = useState(() => Number(read(SIZE_KEY, "20")));
-  const [furigana, setFurigana] = useState<FuriganaMode | "">("");
-  const [hideEnglish, setHideEnglish] = useState(() => read(HIDE_EN_KEY, "0") === "1");
   const [editing, setEditing] = useState(false);
-  const [studied, setStudied] = useState<Set<number>>(new Set());
   const [progress, setProgress] = useState<{ position: number; finished: boolean } | null>(null);
   const textRef = useRef<HTMLDivElement>(null);
 
-  useEffect(() => write(SIZE_KEY, String(size)), [size]);
-  useEffect(() => write(HIDE_EN_KEY, hideEnglish ? "1" : "0"), [hideEnglish]);
   useEffect(() => { if (t) setProgress({ position: t.position, finished: !!t.finished_at }); }, [t]);
 
   // Restore the reading position once, then save it (debounced) as you scroll.
@@ -194,15 +270,11 @@ function ReadingView() {
     setProgress({ position, finished });
   };
   const pct = progress?.finished ? 100 : Math.round(((progress?.position ?? 0) / Math.max(1, t.body.length)) * 100);
-  const studyWord = async (wid: number) => {
-    await api("/items", { body: { kind: "vocab", ref: String(wid) } });
-    setStudied((s) => new Set(s).add(wid));
-  };
 
   return (
     <div className="mx-auto w-full max-w-4xl px-4 md:px-6 py-4 md:py-6">
       <div className="flex flex-wrap items-center gap-2 mb-3">
-        <Link to="/reader" className="text-sm text-ink-soft hover:text-ink">← Library</Link>
+        <Link to="/reader/texts" className="text-sm text-ink-soft hover:text-ink">← My texts</Link>
         <span className="ml-auto text-xs text-ink-faint tabular-nums">{progress?.finished ? "Finished" : `${pct}% read`}</span>
       </div>
       <h1 className="text-xl font-semibold jp">{t.title}</h1>
@@ -212,7 +284,32 @@ function ReadingView() {
       </p>
       {editing && <div className="mt-3"><TextForm initial={t} onCancel={() => setEditing(false)} onSaved={() => { setEditing(false); restored.current = null; void reload(); }} /></div>}
 
-      <StatsPanel stats={t.stats} studied={studied} onStudy={studyWord} />
+      <ReadingPane sentences={t.sentences} stats={t.stats} source={source} textRef={textRef} />
+      <div className="flex flex-wrap items-center gap-3 border-t border-line pt-4 pb-8">
+        {progress?.finished
+          ? <><span className="text-sm text-m-mature">Finished ✓</span><Button variant="ghost" onClick={() => finish(false)}>Mark unread</Button></>
+          : <Button variant="primary" onClick={() => finish(true)}>Mark finished</Button>}
+        <Link to="/reader/texts" className="text-sm text-ink-soft hover:text-ink">Back to my texts</Link>
+      </div>
+    </div>
+  );
+}
+
+// The text itself with what you know of it, and the controls that stay reachable while reading.
+function ReadingPane({ sentences, stats, source, textRef, tr }: { sentences: Sentence[]; stats: TextStats; source?: LookupSource; textRef?: React.Ref<HTMLDivElement>; tr?: string[] | null }) {
+  const [size, setSize] = useState(() => Number(read(SIZE_KEY, "20")));
+  const [furigana, setFurigana] = useState<FuriganaMode | "">("");
+  const [hideEnglish, setHideEnglish] = useState(() => read(HIDE_EN_KEY, "0") === "1");
+  const [studied, setStudied] = useState<Set<number>>(new Set());
+  useEffect(() => write(SIZE_KEY, String(size)), [size]);
+  useEffect(() => write(HIDE_EN_KEY, hideEnglish ? "1" : "0"), [hideEnglish]);
+  const studyWord = async (wid: number) => {
+    await api("/items", { body: { kind: "vocab", ref: String(wid) } });
+    setStudied((s) => new Set(s).add(wid));
+  };
+  return (
+    <>
+      <StatsPanel stats={stats} studied={studied} onStudy={studyWord} />
 
       {/* Controls stay reachable while reading. */}
       <div className="sticky top-0 z-10 -mx-4 md:mx-0 mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 border-y md:border border-line bg-panel/95 backdrop-blur px-4 py-2 md:rounded-lg text-sm">
@@ -239,20 +336,26 @@ function ReadingView() {
 
       <div ref={textRef} className="mt-6 mb-10" style={{ fontSize: size }}>
         <LookupText
-          sentences={t.sentences}
+          sentences={sentences}
           source={source}
           furigana={furigana || undefined}
           hideEnglish={hideEnglish}
           onStudied={(wid) => setStudied((s) => new Set(s).add(wid))}
+          afterParagraph={tr ? (i) => (tr[i] ? <Translation text={tr[i]} /> : null) : undefined}
           className="max-w-[38em] leading-[2.15] tracking-wide"
         />
       </div>
-      <div className="flex flex-wrap items-center gap-3 border-t border-line pt-4 pb-8">
-        {progress?.finished
-          ? <><span className="text-sm text-m-mature">Finished ✓</span><Button variant="ghost" onClick={() => finish(false)}>Mark unread</Button></>
-          : <Button variant="primary" onClick={() => finish(true)}>Mark finished</Button>}
-        <Link to="/reader" className="text-sm text-ink-soft hover:text-ink">Back to library</Link>
-      </div>
+    </>
+  );
+}
+
+// The English for one paragraph, hidden until you ask: read first, then check.
+function Translation({ text }: { text: string }) {
+  const [shown, setShown] = useState(false);
+  return (
+    <div lang="en" className="font-sans text-sm leading-relaxed tracking-normal mb-4">
+      <button type="button" aria-expanded={shown} onClick={() => setShown(!shown)} className="h-7 text-xs text-ink-faint hover:text-ink underline decoration-dotted underline-offset-4">{shown ? "Hide translation" : "Show translation"}</button>
+      {shown && <p className="text-ink-soft border-l-2 border-line pl-3">{text} <span className="text-[11px] text-ink-faint whitespace-nowrap">AI translation</span></p>}
     </div>
   );
 }

@@ -37,8 +37,9 @@ export function WordPage() {
             </div>
             <div className="mt-2 flex flex-wrap gap-1.5 text-[11px]">
               {w.jlpt && <span className="rounded-full bg-reading-soft text-reading px-2 py-0.5" title="Jonathan Waller's JLPT list. No official JLPT word lists exist since 2010.">JLPT N{w.jlpt} · Waller list, unofficial</span>}
+              {w.commonOnNoList && <span className="rounded-full bg-line/60 text-ink-soft px-2 py-0.5" title={`Not on the JLPT lists. On your word path it comes with the N${w.commonOnNoList.pathLevel} words, which are about as common.`}>Common, on no list · with the N{w.commonOnNoList.pathLevel} words on your path</span>}
               {w.freqRank && <span className="rounded-full bg-line/60 text-ink-soft px-2 py-0.5" title="Rank by frequency in Japanese Wikipedia (Kanjium)">frequency #{w.freqRank.toLocaleString()}</span>}
-              {w.common && <span className="rounded-full bg-m-mature/15 text-m-mature px-2 py-0.5" title="Has a JMdict priority marker">common</span>}
+              {w.common && !w.commonOnNoList && <span className="rounded-full bg-m-mature/15 text-m-mature px-2 py-0.5" title="Has a JMdict priority marker">common</span>}
             </div>
             {w.pitch.length > 0 && (
               <div className="mt-3 flex flex-wrap gap-x-5 gap-y-2 items-end">

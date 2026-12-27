@@ -17,6 +17,7 @@ import { answerLoan, loanQuestion } from "../basics/loanwords.ts";
 import { answerVerbPair, verbPairQuestion } from "../basics/verbpairs.ts";
 import { LOOKALIKE_MODES, answerLookalike, lookalikeQuestion } from "../basics/lookalike.ts";
 import { answerUnscramble, unscrambleQuestion } from "../basics/unscramble.ts";
+import { USAGE_LEVELS, answerUsage, usageQuestion } from "../basics/usage.ts";
 import { WRITING_SOURCES, answerWriting, writingQuestion } from "../basics/writing.ts";
 
 const particle = z.enum(PARTICLES);
@@ -143,6 +144,17 @@ export function basicsRoutes(db: DB) {
   app.post("/unscramble/answer", async (c) => {
     const b = z.object({ sentenceId: z.number().int().positive(), order: z.array(z.string().max(60)).min(1).max(12), ms }).parse(await c.req.json());
     return c.json(await answerUnscramble(db, b));
+  });
+
+  // ----- Word choice (collocations, near-synonyms) and sound words -----
+  const usageDrill = z.enum(["wordchoice", "soundword"]);
+  app.get("/usage/:drill/question", async (c) => {
+    const q = z.object({ seed, levels: list(z.enum(USAGE_LEVELS.map(String))), kinds: list(z.enum(["collocation", "synonym", "sound"])), k: list(z.string().max(40)) }).parse(c.req.query());
+    return c.json(await usageQuestion(db, usageDrill.parse(c.req.param("drill")), { seed: q.seed, levels: q.levels?.map(Number), kinds: q.kinds, keys: q.k }));
+  });
+  app.post("/usage/:drill/answer", async (c) => {
+    const b = z.object({ id: z.string().max(20), index: z.number().int().min(0).max(20), choice: z.string().max(40), ms }).parse(await c.req.json());
+    return c.json(await answerUsage(db, usageDrill.parse(c.req.param("drill")), b));
   });
 
   // ----- Writing -----

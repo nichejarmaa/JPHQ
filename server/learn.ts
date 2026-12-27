@@ -1,5 +1,6 @@
 // What to study next, and what gets created when you start studying something.
-// Word-first: the path is JLPT-listed words (N5 → N1) ordered by real-world frequency. Adding a word
+// Word-first: the path is JLPT-listed words (N5 → N1) ordered by real-world frequency, with common
+// words the lists miss mixed in (server/pathWords.ts). Adding a word
 // also adds the meaning card of each of its kanji you aren't studying yet, created just before the
 // word so the kanji is introduced first and you meet it again immediately inside the word.
 import { json, tx, type DB } from "./core/db.ts";
@@ -8,6 +9,7 @@ import { getSettings } from "./settings.ts";
 import { wordSummaries, headword } from "./dict.ts";
 import { isKanji } from "./import/components.ts";
 import { knownRadicals, radicalFit } from "./radicals.ts";
+import { COMMON_WORDS } from "./pathWords.ts";
 import type { Dimension, JmdictWord, KanjiData } from "../shared/model.ts";
 
 export function studyKanji(db: DB, literal: string, o: { origin?: string; now?: number; dimensions?: Dimension[] } = {}) {
@@ -51,7 +53,8 @@ export function studyWord(db: DB, id: number, o: { origin?: string; now?: number
 // words you'd meet within the next few sessions anyway, never words from much further down.
 export const RADICAL_WINDOW = 30;
 
-// The path: JLPT level (N5 first), then how common the word is. Within the next RADICAL_WINDOW
+// The path: JLPT level (N5 first), then how common the word is. `level` is where a word comes on the
+// path; `jlpt` is null for a common word on no list. Within the next RADICAL_WINDOW
 // words of the same level, words whose new kanji are all built on radicals you know come first
 // (server/radicals.ts); when none fit, it's plain frequency order.
 export function nextWords(db: DB, o: { level?: number; limit?: number; offset?: number } = {}) {
@@ -59,24 +62,37 @@ export function nextWords(db: DB, o: { level?: number; limit?: number; offset?: 
   const offset = o.offset ?? 0;
   const known = knownKanji(db);
   const knownRad = knownRadicals(db);
-  const rows = db.prepare(
+  const need = Math.max(RADICAL_WINDOW, offset + limit);
+  const listed = db.prepare(
     `SELECT e.id, e.jlpt, e.freq_rank, e.data FROM dict_entries e
      WHERE e.jlpt IS NOT NULL ${o.level ? "AND e.jlpt = ?" : ""}
        AND NOT EXISTS (SELECT 1 FROM items i WHERE i.kind = 'vocab' AND i.ref = CAST(e.id AS TEXT))
-     ORDER BY e.jlpt DESC, e.freq_rank IS NULL, e.freq_rank, e.id LIMIT ? OFFSET ?`,
-  ).all(...(o.level ? [o.level] : []), Math.max(RADICAL_WINDOW, offset + limit), 0) as { id: number; jlpt: number; freq_rank: number | null; data: string }[];
+     ORDER BY e.jlpt DESC, e.freq_rank IS NULL, e.freq_rank, e.id LIMIT ?`,
+  ).all(...(o.level ? [o.level] : []), need) as { id: number; jlpt: number | null; freq_rank: number | null; data: string }[];
+  // Common words on no list, among the listed words of their level by the same frequency order.
+  const extra = COMMON_WORDS.filter((w) => !o.level || w.level === o.level);
+  const place = new Map(extra.map((w) => [w.id, w]));
+  const unlisted = extra.length ? db.prepare(
+    `SELECT e.id, e.jlpt, e.freq_rank, e.data FROM dict_entries e
+     WHERE e.jlpt IS NULL AND e.id IN (${extra.map((w) => w.id).join(",")})
+       AND NOT EXISTS (SELECT 1 FROM items i WHERE i.kind = 'vocab' AND i.ref = CAST(e.id AS TEXT))`,
+  ).all() as typeof listed : [];
+  const rows = [
+    ...listed.map((r) => ({ ...r, level: r.jlpt!, rank: r.freq_rank })),
+    ...unlisted.map((r) => ({ ...r, level: place.get(r.id)!.level, rank: place.get(r.id)!.rank })),
+  ].sort((a, b) => b.level - a.level || (a.rank ?? Infinity) - (b.rank ?? Infinity) || a.id - b.id).slice(0, need);
   const words = rows.map((r) => {
     const chars = [...new Set([...headword(json<JmdictWord>(r.data))].filter(isKanji))];
     const newKanji = chars.filter((c) => !known.has(c));
     const { fits, radicals } = radicalFit(db, newKanji, knownRad);
-    return { id: r.id, jlpt: r.jlpt, freqRank: r.freq_rank, newKanji, radicals: fits ? radicals : [] };
+    return { id: r.id, jlpt: r.jlpt, level: r.level, freqRank: r.freq_rank, newKanji, radicals: fits ? radicals : [] };
   });
   // Stable: fitting words first, each group keeping its frequency order.
-  const head = words.slice(0, RADICAL_WINDOW).filter((w) => w.jlpt === words[0]?.jlpt);
+  const head = words.slice(0, RADICAL_WINDOW).filter((w) => w.level === words[0]?.level);
   const ordered = [...head.filter((w) => w.radicals.length), ...head.filter((w) => !w.radicals.length), ...words.slice(head.length)];
   const page = ordered.slice(offset, offset + limit);
   const summaries = new Map(wordSummaries(db, page.map((w) => w.id)).map((s) => [s.id, s]));
-  return page.map((w) => ({ ...summaries.get(w.id)!, jlpt: w.jlpt, freqRank: w.freqRank, newKanji: w.newKanji, radicals: w.radicals }));
+  return page.map((w) => ({ ...summaries.get(w.id)!, jlpt: w.jlpt, level: w.level, onNoList: w.jlpt === null, freqRank: w.freqRank, newKanji: w.newKanji, radicals: w.radicals }));
 }
 
 // Kanji whose meaning card exists (any state) or was marked known: these are "on your list".

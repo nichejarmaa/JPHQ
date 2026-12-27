@@ -4,6 +4,7 @@
 import { json, type DB } from "./core/db.ts";
 import { itemCards, mastery, masteryMap } from "./srs.ts";
 import { audioFor } from "./audio.ts";
+import { grammarTexts, readingsIn } from "./grammarReadings.ts";
 
 export interface GrammarData {
   id: string;
@@ -18,6 +19,8 @@ export interface GrammarData {
   similar?: string[];
   contrasts?: { with: string; difference: string }[];
   match?: string | null;
+  ask?: "title";           // review cards ask about the title, not a word in a sentence (lessons about a whole system)
+  drill?: string;          // the conjugation drill's filter for this form (its URL parameters)
 }
 
 interface Row { id: string; level: number; data: string; source_kind: string; validation: string }
@@ -111,7 +114,7 @@ export function grammarCardContent(db: DB, id: string) {
   const d = grammarDetail(db, id);
   if (!d) return null;
   const pool = d.examples;
-  const example = pool.length ? pool[Math.floor(Math.random() * Math.min(pool.length, 8))] : null;
-  return { id, pattern: d.pattern, variants: d.variants ?? [], meaning: d.meaning, formation: d.formation, explanation: d.explanation,
-    match: d.match ?? null, example, sourceKind: d.sourceKind, validation: d.validation, check: d.check, notes: d.notes };
+  const example = d.ask === "title" ? null : pool.length ? pool[Math.floor(Math.random() * Math.min(pool.length, 8))] : null;
+  return { id, ask: d.ask ?? null, pattern: d.pattern, variants: d.variants ?? [], meaning: d.meaning, formation: d.formation, explanation: d.explanation,
+    readings: readingsIn(db, d.level, grammarTexts(d)), match: d.match ?? null, example, sourceKind: d.sourceKind, validation: d.validation, check: d.check, notes: d.notes };
 }

@@ -64,7 +64,7 @@ export function LoanwordsDrill() {
         <div className="space-y-4">
           <div className="rounded-lg border border-line bg-panel px-4 py-8 text-center">
             <p className="jp text-4xl md:text-5xl" lang="ja">{q.text}</p>
-            <p className="mt-3 text-sm text-ink-soft">What English word is this?{q.jlpt ? <span className="text-ink-faint"> · N{q.jlpt}</span> : null}</p>
+            <p className="mt-3 text-sm text-ink-soft">What English word is this?{q.jlpt || q.note ? <span className="text-ink-faint"> · {q.jlpt ? `N${q.jlpt}` : q.note}</span> : null}</p>
           </div>
           {mode === "choose" ? (
             <ChoiceGrid choices={q.choices.map((c) => c.gloss)} picked={picked} correct={result ? q.choices.find((c) => c.id === q.id)!.gloss : null}

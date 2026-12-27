@@ -7,8 +7,8 @@ import { interval } from "../lib/format.ts";
 import type { NoteCard, Queue, ReviewCard } from "../lib/types.ts";
 import { Button, ErrorNote, Loading, cx } from "../components/ui.tsx";
 import { DIMENSIONS, RATINGS } from "../../shared/model.ts";
+import { ExampleText, Furigana, markOf, useExampleFurigana } from "../components/Furigana.tsx";
 import { NativeAudio, WordVoice, playNative, speakWord, type NativeAudioInfo } from "../components/NativeAudio.tsx";
-import { highlightSpan } from "./Grammar.tsx";
 import { speak, voicesReady } from "../lib/speech.ts";
 import { VoiceNote } from "../components/VoiceNote.tsx";
 import { Pitch, accentKana, formatKanjiReading, readingInWord } from "../components/Pitch.tsx";
@@ -537,25 +537,29 @@ function Prompt({ card, cloze, voice }: { card: ReviewCard; cloze: ClozeExample;
     case "vocab_recall":
       return <RecallPrompt card={card} />;
     case "grammar_meaning":
-      return (
-        <div className="text-center space-y-3">
-          {g!.example ? (
-            <>
-              <p lang="ja" className="jp text-2xl md:text-3xl leading-relaxed">
-                {highlightSpan(g!.example.jp, g!.example.spanStart, g!.example.spanLength) ?? <Mark text={g!.example.jp} find={grammarRegex(g!.match)} />}
-              </p>
-              {g!.example.audio && <NativeAudio audio={g!.example.audio} />}
-              <p className="text-sm text-ink-faint">What does the highlighted part express?</p>
-            </>
-          ) : (
-            <>
-              <p lang="ja" className="jp text-4xl">{g!.pattern}</p>
-              <p className="text-sm text-ink-faint">What does this pattern express?</p>
-            </>
-          )}
-        </div>
-      );
+      return <GrammarPrompt g={g!} />;
   }
+}
+
+function GrammarPrompt({ g }: { g: NonNullable<ReviewCard["grammar"]> }) {
+  const e = g.example;
+  useExampleFurigana(e ? [e.jp] : []);
+  return (
+    <div className="text-center space-y-3">
+      {e ? (
+        <>
+          <p lang="ja" className="jp text-2xl md:text-3xl leading-loose"><ExampleText text={e.jp} mark={markOf(e.jp, e.spanStart, e.spanLength, grammarRegex(g.match))} /></p>
+          {e.audio && <NativeAudio audio={e.audio} />}
+          <p className="text-sm text-ink-faint">What does the highlighted part express?</p>
+        </>
+      ) : (
+        <>
+          <p lang="ja" className={cx("jp leading-normal", g.ask === "title" ? "text-3xl" : "text-4xl")}><Furigana text={g.pattern} readings={g.readings} /></p>
+          <p className="text-sm text-ink-faint">{g.ask === "title" ? "What is it, and how does it work?" : "What does this pattern express?"}</p>
+        </>
+      )}
+    </div>
+  );
 }
 
 // The most common word for each of the kanji's readings (readings come ordered by JLPT level and
@@ -705,13 +709,13 @@ function Answer({ card, cloze }: { card: ReviewCard; cloze: ClozeExample }) {
       {g && (
         <>
           <div className="text-center space-y-1">
-            <p lang="ja" className="jp text-3xl">{g.pattern}</p>
+            <p lang="ja" className="jp text-3xl"><Furigana text={g.pattern} readings={g.readings} /></p>
             {g.variants.length > 0 && <p className="jp text-sm text-ink-faint">also {g.variants.join("、")}</p>}
-            <p className="text-xl font-semibold">{g.meaning}</p>
+            <p className="text-xl font-semibold"><Furigana text={g.meaning} readings={g.readings} /></p>
           </div>
           {g.example?.en && <p className="text-center text-ink-soft">{g.example.en}</p>}
-          <ul className="jp text-sm text-reading text-center">{g.formation.map((f) => <li key={f}>{f}</li>)}</ul>
-          <p className="text-[15px] leading-relaxed">{g.explanation}</p>
+          <ul className="jp text-[15px] leading-loose text-center">{g.formation.map((f) => <li key={f}><Furigana text={f} readings={g.readings} /></li>)}</ul>
+          <p className={cx("text-[15px]", Object.keys(g.readings).length ? "leading-loose" : "leading-relaxed")}><Furigana text={g.explanation} readings={g.readings} /></p>
           <p className="text-[11px] text-ink-faint text-center">
             {g.sourceKind === "ai" && <span className="text-m-learning">Explanation AI-drafted · {g.check?.status === "reviewed" ? "checked by you" : g.check?.status === "flagged" ? `flagged by you: ${g.check.note || "no note"}` : "not checked yet"}. </span>}
             {g.example && <a className="hover:text-ink" href={`https://tatoeba.org/en/sentences/show/${g.example.id}`} target="_blank" rel="noreferrer">Example: Tatoeba #{g.example.id}</a>}

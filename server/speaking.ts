@@ -9,6 +9,7 @@ import { compareSpoken, type SpokenCheck } from "./speech.ts";
 import { logPractice } from "./basics/log.ts";
 import { HttpError } from "./srs.ts";
 import type { JmdictWord } from "../shared/model.ts";
+import { atLevel } from "./pathWords.ts";
 
 export interface SpeakWord {
   id: number;
@@ -75,7 +76,7 @@ export function pitchWords(db: DB, o: { limit?: number; withoutPitch?: boolean; 
   if (out.length < limit) {
     const have = new Set(out.map((w) => w.id));
     const ids = (db.prepare(
-      `SELECT e.id FROM dict_entries e WHERE e.jlpt = 5 AND e.freq_rank IS NOT NULL ORDER BY e.freq_rank LIMIT 400`,
+      `SELECT e.id FROM dict_entries e WHERE ${atLevel(5)} AND e.freq_rank IS NOT NULL ORDER BY e.freq_rank LIMIT 400`,
     ).all() as { id: number }[]).map((r) => r.id).filter((id) => !have.has(id));
     for (let i = ids.length - 1; i > 0; i--) { const j = Math.floor(rand() * (i + 1)); [ids[i], ids[j]] = [ids[j], ids[i]]; }
     out.push(...toWords(db, ids.slice(0, 120), false).filter((w) => w.patterns.length).slice(0, limit - out.length));

@@ -8,6 +8,7 @@ import { kataToHira } from "../reader.ts";
 import type { JmdictWord } from "../../shared/model.ts";
 import { classOf, conjugate, explain, formLabel, formsFor, groupOf, GROUP_LABEL, type ConjClass, type Form, type Group } from "./conjugate.ts";
 import { logPractice, rng, shuffle } from "./log.ts";
+import { fromLevel } from "../pathWords.ts";
 
 export interface ConjWord {
   id: number; text: string; reading: string; gloss: string; cls: ConjClass; group: Group;
@@ -60,7 +61,7 @@ function loadWords(db: DB, sql: string, ...args: (string | number)[]) {
 const pathCache = new WeakMap<DB, ConjWord[]>();
 function pathWords(db: DB) {
   let p = pathCache.get(db);
-  if (!p) pathCache.set(db, (p = loadWords(db, `SELECT id, data FROM dict_entries WHERE jlpt >= 4`)));
+  if (!p) pathCache.set(db, (p = loadWords(db, `SELECT e.id, e.data FROM dict_entries e WHERE ${fromLevel(4)}`)));
   return p;
 }
 function studiedWords(db: DB) {

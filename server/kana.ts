@@ -6,6 +6,7 @@ import { headword, summarize, recordedSentences } from "./dict.ts";
 import { wordAudioFor } from "./audio.ts";
 import { KANA, kanaInfo, type KanaGroup, type KanaScript } from "../shared/kana.ts";
 import type { Dimension, JmdictWord, Mastery } from "../shared/model.ts";
+import { ON_NO_LIST, atLevel, commonWord, fromLevel, levelSql } from "./pathWords.ts";
 
 // ー only lengthens the vowel before it: it has no reading or sound of its own, so it is taught by the
 // chart note and the word drills rather than as a card.
@@ -32,7 +33,7 @@ const HIRA_ONLY = `NOT GLOB '*[^ぁ-ゖー]*'`;
 // The entry is written in kana: no kanji spelling, or JMdict says it is usually written in kana.
 const WRITTEN_IN_KANA = `(NOT EXISTS (SELECT 1 FROM dict_forms k WHERE k.entry_id = e.id AND k.kind = 'kanji')
   OR json_extract(e.data, '$.sense[0].misc') LIKE '%"uk"%')`;
-const PATH_ORDER = `e.jlpt IS NULL, e.jlpt DESC, e.freq_rank IS NULL, e.freq_rank, e.id`;
+const PATH_ORDER = `${levelSql()} DESC NULLS LAST, e.freq_rank IS NULL, e.freq_rank, e.id`;
 
 const exampleCache = new Map<string, ReturnType<typeof summarize>[]>();
 
@@ -76,16 +77,16 @@ export function kanaWords(db: DB, o: { script: KanaScript; level?: number; limit
      FROM dict_forms f JOIN dict_entries e ON e.id = f.entry_id
      WHERE f.kind = 'kana' AND f.position = 0 AND e.common = 1
        AND f.text ${o.script === "katakana" ? KATA_ONLY : HIRA_ONLY} AND ${WRITTEN_IN_KANA}
-       ${level ? "AND e.jlpt = ?" : o.script === "hiragana" ? "AND e.jlpt >= 4" : ""}
+       ${level ? `AND ${atLevel(level)}` : o.script === "hiragana" ? `AND ${fromLevel(4)}` : ""}
      ORDER BY min(solved, 2), ${PATH_ORDER} LIMIT ?`,
-  ).all(now - 30 * 86_400_000, ...(level ? [level] : []), limit) as
+  ).all(now - 30 * 86_400_000, limit) as
     { id: number; common: number; jlpt: number | null; freq_rank: number | null; data: string }[];
   return rows.map((r) => {
     const w = JSON.parse(r.data) as JmdictWord;
     const s = summarize(r.id, w, r.common);
     // The headword is the kana spelling (checked above); fall back to the first kana form.
     const text = headword(w) || s.reading;
-    return { id: r.id, text, gloss: s.gloss, jlpt: r.jlpt, freqRank: r.freq_rank, sentence: recordedSentences(db, r.id, 1)[0] ?? null, audio: wordAudioFor(db, r.id, text) };
+    return { id: r.id, text, gloss: s.gloss, jlpt: r.jlpt, note: r.jlpt === null && commonWord(r.id) ? ON_NO_LIST : null, freqRank: r.freq_rank, sentence: recordedSentences(db, r.id, 1)[0] ?? null, audio: wordAudioFor(db, r.id, text) };
   });
 }
 

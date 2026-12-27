@@ -1,80 +1,538 @@
-{ "level": 4, "part": "reading", "items": [
-  { "id": "n4-r-short-01", "type": "short",
-    "texts": [{ "body": "（会社で）\n田中さんが　会社に　もどると、つくえの　上に　この　メモが　ありました。\n\n田中さん\n　Ａ社の　木村さんから　電話が　ありました。あしたの　かいぎの　時間が、２時から　３時半に　かわったそうです。場所は　同じです。かいぎで　使う　新しい　店の　地図は、木村さんが　あとで　メールで　送って　くれるそうです。メールが　来たら、地図を　５まい　コピーして　おいて　ください。わたしは　今から　出かけますが、４時には　もどります。\n　　　　　　　　　　　　　　　　山下" }],
-    "questions": [{ "q": "この　メモを　読んで、田中さんは　何を　しなければ　なりませんか。",
-      "choices": ["木村さんに　電話して、かいぎの　時間を　聞く。", "木村さんに　かいぎで　使う　地図を　メールで　送る。", "４時までに　地図を　山下さんに　わたす。", "メールで　来た　地図を　コピーして　おく。"],
-      "answer": 3, "why": "The memo asks Tanaka to make five copies of the map once Kimura's email arrives. The time change has already been passed on, Kimura is the one sending the map, and 4 o'clock is only when Yamashita will be back." }] },
-  { "id": "n4-r-short-02", "type": "short",
-    "texts": [{ "body": "大学に、この　お知らせが　はって　あります。\n\nりゅうがくせいの　みなさんへ\n\n　来月　１５日（土）に、大学の　近くの　小学校で　「せかいの　国を　知ろう」という　じゅぎょうが　あります。子どもたちに　自分の　国の　ことばや　あそびを　教えて　くれる　りゅうがくせいを　さがして　います。時間は　午前１０時から　１２時までです。おひるごはんは　小学校で　用意します。\n　行きたい　人は、今月　２５日までに　じむしょに　来て、名前を　書いて　ください。電話や　メールでは　うけつけません。\n\n　　　　　　　　　　　　　　大学　じむしょ" }],
-    "questions": [{ "q": "この　じゅぎょうに　行きたい　りゅうがくせいは、どう　しなければ　なりませんか。",
-      "choices": ["今月２５日までに、じむしょに　電話を　する。", "今月２５日までに、じむしょへ　行って　名前を　書く。", "来月１５日に、小学校へ　行って　名前を　書く。", "来月１５日までに、じむしょに　メールを　送る。"],
-      "answer": 1, "why": "Students must go to the office by the 25th of this month and write their name; phone and email are not accepted. The 15th of next month is the day of the class itself." }] },
-  { "id": "n4-r-short-03", "type": "short",
-    "texts": [{ "body": "これは、リンさんが　クラスの　みんなに　送った　メールです。\n\nみなさん\n　来週の　金曜日は、山田先生の　さいごの　じゅぎょうですね。先生に　何か　プレゼントを　しませんか。わたしは、花と、みんなで　メッセージを　書いた　大きな　紙を　あげたら　いいと　思います。花は　わたしが　金曜日の　朝に　買って　きます。紙は　あしたから　教室の　うしろの　つくえに　おいて　おくので、水曜日までに　メッセージを　書いて　ください。それから、花の　お金を　一人　３００円ずつ、水曜日までに　わたしに　わたして　ください。\nリン" }],
-    "questions": [{ "q": "クラスの　みんなは、何を　しなければ　なりませんか。",
-      "choices": ["水曜日までに、花を　買って　リンさんに　わたす。", "金曜日の　朝、教室で　紙に　メッセージを　書く。", "水曜日までに、紙に　メッセージを　書いて、リンさんに　３００円　わたす。", "金曜日の　じゅぎょうの　あとで、先生に　花を　わたす。"],
-      "answer": 2, "why": "By Wednesday everyone must write a message on the paper and give Lin 300 yen. Lin buys the flowers herself on Friday morning, and the email does not say who gives them to the teacher." }] },
-  { "id": "n4-r-short-04", "type": "short",
-    "texts": [{ "body": "　わたしは、毎朝　駅まで　自転車で　行って　いました。でも、先月から　歩いて　行く　ことに　しました。歩くと　駅まで　２０分　かかるので、前より　１５分　早く　家を　出なければ　なりません。はじめは　たいへんでしたが、歩いて　いると、きせつの　花や　小さな　店が　よく　見えて、楽しいです。それに、夜も　よく　ねむれるように　なりました。" }],
-    "questions": [{ "q": "「わたし」について、正しいのは　どれですか。",
-      "choices": ["先月から、自転車で　駅まで　行って　いる。", "駅まで　歩くと　１５分　かかる。", "歩いて　行くのは　たいへんなので、やめたいと　思って　いる。", "歩いて　行くように　なってから、前より　早く　家を　出て　いる。"],
-      "answer": 3, "why": "Walking takes 20 minutes, so the writer now leaves 15 minutes earlier than before. The bicycle was before last month, 15 minutes is the extra time, not the walk, and walking was only hard at first; now it is enjoyable." }] },
-  { "id": "n4-r-short-05", "type": "short",
-    "texts": [{ "body": "スポーツクラブの　入り口に、この　お知らせが　はって　あります。\n\nプールを　使う　みなさんへ\n\n　６月１日（月）から　６月１０日（水）まで、プールの　そうじを　します。この　あいだは、プールを　使う　ことが　できません。トレーニングルームは　いつもと　同じように　使えます。\n　また、６月１１日（木）から、プールが　あく　時間が　かわります。今は　朝９時からですが、これからは　朝７時から　使えます。しまる　時間は　今と　同じです。\n\n　　　　　　　　　　　みどりスポーツクラブ" }],
-    "questions": [{ "q": "この　お知らせから　わかる　ことは　何ですか。",
-      "choices": ["６月５日に、トレーニングルームを　使う　ことが　できる。", "６月５日に、プールを　使う　ことが　できる。", "６月１１日から、プールは　朝９時に　あく。", "６月１１日から、プールは　前より　おそく　しまる。"],
-      "answer": 0, "why": "During the pool cleaning (June 1 to 10) the training room can be used as usual. The pool is closed on June 5, from June 11 it opens at 7, not 9, and the closing time does not change." }] },
-  { "id": "n4-r-short-06", "type": "short",
-    "texts": [{ "body": "マイクさんが　学校から　帰ると、テーブルの　上に　ホストファミリーの　お母さんが　書いた　この　メモが　ありました。\n\nマイクさん\n　おかえりなさい。きょうは　夜、友だちと　食事を　する　ことに　なったので、帰りが　おそく　なります。ばんごはんは、れいぞうこに　カレーが　あるので、それを　食べて　ください。それから、５時ごろ　ゆうびんきょくの　人が　にもつを　持って　来ます。わたしの　かわりに　もらって　おいて　ください。おふろは　先に　入って　いいですよ。\n　　　　　　　　　　　　　　　　母" }],
-    "questions": [{ "q": "この　メモから　わかる　ことは　何ですか。",
-      "choices": ["マイクさんは、カレーを　作らなければ　ならない。", "ゆうびんきょくの　人は、お母さんが　帰ってから　来る。", "お母さんは、きょう　家で　ばんごはんを　食べない。", "マイクさんは、お母さんが　帰るまで　おふろに　入れない。"],
-      "answer": 2, "why": "The mother is eating out with a friend tonight and leaves curry for Mike, so she will not have dinner at home. The curry is already in the fridge, the parcel comes at about 5 while she is out, and Mike may take a bath first." }] },
-
-  { "id": "n4-r-mid-01", "type": "mid",
-    "texts": [{ "body": "　わたしは　去年の　春から、アパートに　一人で　住んで　います。となりの　へやには、八十さいぐらいの　おばあさんが　住んで　います。\n　はじめは、朝　会った　ときに　あいさつを　する　だけでした。でも、ある日、おばあさんが　「にわで　作った　やさいですよ」と　言って、「ごぼう」という　ほそくて　長い　やさいを　くれました。わたしは　うれしかったですが、はじめて　見る　やさいだったので、どう　料理すれば　いいのか　わかりませんでした。つぎの　日、おばあさんに　__①そう　言うと__、「じゃあ、いっしょに　作りましょう」と　言って、へやに　よんで　くれました。\n　その日、わたしは　ごぼうの　サラダの　作り方を　教えて　もらいました。かんたんで、とても　おいしかったです。それから、わたしたちは　月に　一回、いっしょに　料理を　するように　なりました。おばあさんは　日本の　料理を、わたしは　国の　料理を　教えます。\n　先週、友だちを　へやに　よんで、おばあさんに　ならった　料理を　作りました。友だちは　「おいしい。作り方を　教えて」と　言って　くれました。わたしは　__②とても　うれしく　なりました__。\n　日本に　来る　前は、近所の　人と　話す　ことは　あまり　ないだろうと　思って　いました。でも、今は、近くに　住んで　いる　人と　友だちに　なるのは　とても　大切な　ことだと　思って　います。" }],
-    "questions": [
-      { "q": "「__①そう　言うと__」と　ありますが、何を　言いましたか。",
-        "choices": ["やさいを　もらって　うれしかった　こと", "ごぼうを　どう　料理すれば　いいのか　わからない　こと", "ごぼうを　使った　料理を　食べて　みたい　こと", "自分も　にわで　やさいを　作りたい　こと"],
-        "answer": 1, "why": "そう points back to the sentence before: she did not know how to cook a vegetable she had never seen. That is why the old lady answers 「いっしょに 作りましょう」. Being happy is mentioned, but it is not what she told her." },
-      { "q": "「__②とても　うれしく　なりました__」と　ありますが、どうしてですか。",
-        "choices": ["友だちが　へやに　来て　くれたから", "おばあさんが　友だちに　料理を　教えて　くれたから", "自分が　作った　料理を、友だちが　おいしいと　言って　くれたから", "友だちが　国の　料理を　作って　くれたから"],
-        "answer": 2, "why": "She became happy right after her friends said the dish she made was delicious and asked for the recipe. The old lady did not teach the friends, and the friends did not cook." },
-      { "q": "この　ぶんしょうを　書いた　人が　いちばん　言いたい　ことは　何ですか。",
-        "choices": ["近所の　人と　友だちに　なる　ことは　大切だ。", "日本の　料理は　かんたんで　おいしい。", "一人で　住むのは　さびしいので、友だちを　よく　へやに　よぶ　ほうが　いい。", "外国の　料理を　日本人に　教えるのは　むずかしい。"],
-        "answer": 0, "why": "The last paragraph gives the writer's view: she used to think she would rarely talk to neighbours, but now thinks becoming friends with people nearby is important. The other choices are details or are not said." }
-    ] },
-  { "id": "n4-r-mid-02", "type": "mid",
-    "texts": [{ "body": "　わたしは　会社で　はたらいて　います。毎日　いそがしくて、夜　家に　帰ると、つかれて　何も　したく　ありません。英語の　勉強を　しようと　思って　本を　買いましたが、ほとんど　読んで　いませんでした。\n　そんな　とき、会社の　先ぱいが　「毎朝　５時に　起きて、１時間　本を　読んで　いるよ」と　話して　いました。わたしは　__①びっくりしました__。先ぱいは　いつも　夜　おそくまで　しごとを　して　いるからです。どうして　朝　早く　起きられるのか　聞くと、先ぱいは　「夜は　１１時までに　ねるように　して　いるんだ。朝は　電話も　メールも　来ないし、頭も　よく　はたらくよ」と　言いました。\n　わたしも　やって　みる　ことに　しました。はじめの　一週間は　とても　ねむくて、本を　開いても、すぐに　ねて　しまいました。でも、毎日　つづけて　いると、だんだん　なれて　きました。今は　６時に　起きて、３０分　英語の　勉強を　して　います。\n　朝　勉強するように　なってから、__②もう　一つ　いい　こと__が　ありました。夜、テレビや　スマートフォンを　見る　時間が　少なく　なって、早く　ねられるように　なったのです。少しの　時間でも、毎日　つづける　ことが　大切だと　思います。" }],
-    "questions": [
-      { "q": "「__①びっくりしました__」と　ありますが、どうしてですか。",
-        "choices": ["先ぱいが　英語の　本を　たくさん　持って　いたから", "先ぱいが　夜　１１時まで　しごとを　して　いたから", "いつも　夜　おそくまで　はたらいて　いる　先ぱいが、毎朝　早く　起きて　いたから", "先ぱいが　朝　早く　会社に　来て　いたから"],
-        "answer": 2, "why": "The next sentence gives the reason (〜からです): the senpai always works late, yet gets up at 5 every morning to read. 11 o'clock is when the senpai goes to bed, not stops working." },
-      { "q": "「__②もう　一つ　いい　こと__」と　ありますが、どんな　ことですか。",
-        "choices": ["夜　早く　ねられるように　なった　こと", "朝　５時に　起きられるように　なった　こと", "しごとが　早く　終わるように　なった　こと", "先ぱいと　よく　話すように　なった　こと"],
-        "answer": 0, "why": "The following sentence explains it: she spends less time on TV and her phone at night and can now go to bed early. She gets up at 6, not 5, and nothing is said about work or the senpai." },
-      { "q": "この　ぶんしょうで　「わたし」が　いちばん　言いたい　ことは　何ですか。",
-        "choices": ["朝は　電話も　メールも　来ないので、しごとを　するのに　いい。", "少しの　時間でも、毎日　つづける　ことが　大切だ。", "英語の　勉強は、毎朝　１時間ぐらい　した　ほうが　いい。", "夜は　テレビを　見ないで、１１時までに　ねた　ほうが　いい。"],
-        "answer": 1, "why": "The writer's conclusion is the last sentence: even a little time, kept up every day, is what matters. Choice 1 and the 11 o'clock bedtime are what the senpai said, and the writer studies 30 minutes, not an hour." }
-    ] },
-
-  { "id": "n4-r-info-01", "type": "info",
-    "texts": [{ "title": "さくら町　料理教室　１月の　クラス", "body": "　クラス　　　　　　　日　　　　　　時間　　　　　　　　お金\n\nＡ　すしを　作ろう　　１１日（土）　１０：００〜１２：００　１，８００円\nＢ　かんたん　パン　　１５日（水）　１８：３０〜２０：３０　１，２００円\nＣ　日本の　かてい料理　１８日（土）　１０：００〜１２：００　１，５００円\nＤ　子どもと　いっしょに　クッキー\n　　　　　　　　　　　１９日（日）　１３：００〜１５：００　一人　８００円\nＥ　てんぷら　　　　　２２日（水）　１８：３０〜２０：３０　１，５００円\nＦ　ホットケーキ　　　２６日（日）　１４：００〜１６：００　１，０００円\n\n・よやくは、クラスの　日の　３日前までに、料理教室の　うけつけに　来るか、電話で　して　ください。メールでは　よやく　できません。\n・電話の　うけつけは、月曜日から　金曜日の　９時から　１７時までです。\n・お金は、クラスの　日に　教室で　はらって　ください。\n\nさくら町　料理教室　電話　０１２−３４５−６７８９" }],
-    "questions": [
-      { "q": "ジョンさんは　日本の　料理を　ならいたいです。月曜日から　金曜日までは　しごとが　あるので、行けません。お金は　１，５００円までに　したいです。ジョンさんは　どの　クラスに　行きますか。",
-        "choices": ["Ａ", "Ｃ", "Ｅ", "Ｆ"], "answer": 1,
-        "why": "C (Japanese home cooking) is on a Saturday and costs exactly 1,500 yen. A is Japanese but costs 1,800 yen, E is on a Wednesday, and F (hot cakes) is not Japanese food." },
-      { "q": "マリアさんは　Ｂの　クラスに　行きたいです。マリアさんは　どう　しなければ　なりませんか。",
-        "choices": ["１月１２日までに、メールで　よやくする。", "１月１４日までに、うけつけに　来るか　電話を　して、よやくする。", "１月１２日までに、うけつけに　来るか　電話を　して、よやくする。", "１月１５日に、教室で　お金を　はらって、よやくする。"],
-        "answer": 2, "why": "Class B is on the 15th, and bookings close three days before, on the 12th, in person or by phone. Email is not accepted, and paying on the day is not a booking." }
-    ] },
-  { "id": "n4-r-info-02", "type": "info",
-    "texts": [{ "title": "みどり駅　レンタサイクル", "body": "あいて　いる　時間：　９：００〜１８：００（火曜日は　休み）\n場所：　みどり駅の　東口を　出て　すぐ\n\nねだん（１台）\n　　　　　　　　　　４時間まで　　１日（９：００〜１８：００）\nふつうの　自転車　　　５００円　　　　８００円\n電気自転車　　　　　　８００円　　　１，２００円\n子ども用の　自転車　　３００円　　　　５００円\n\n・かりる　ときに、名前と　住所が　わかる　ものを　見せて　ください。\n・１８時までに　かえして　ください。おくれた　ときは、１時間　２００円を　はらって　ください。\n・自転車は、かりた　所に　かえして　ください。ほかの　駅では　かえせません。\n・雨の　日は、自転車を　かす　ことが　できません。\n・ヘルメットは、お金を　はらわなくても　かりる　ことが　できます。\n・うけつけで、町の　地図を　もらう　ことが　できます。" }],
-    "questions": [
-      { "q": "山田さんは、おくさんと　８さいの　むすこさんと　３人で、午前１０時から　午後１時まで　自転車に　のりたいです。山田さんと　おくさんは　ふつうの　自転車を、むすこさんは　子ども用の　自転車を　かります。ぜんぶで　いくら　はらいますか。",
-        "choices": ["１，５００円", "１，３００円", "２，１００円", "１，８００円"], "answer": 1,
-        "why": "10:00 to 13:00 is three hours, so the up-to-4-hours prices apply: 500 + 500 + 300 = 1,300 yen. 2,100 yen would be the one-day prices." },
-      { "q": "リンさんは　電気自転車を　朝　９時に　かりて、夜　７時に　かえしました。リンさんは　いくら　はらいましたか。",
-        "choices": ["１，０００円", "１，２００円", "１，４００円", "１，６００円"], "answer": 2,
-        "why": "From 9:00 she needs the one-day price for an electric bicycle (1,200 yen), and returning it at 19:00 is one hour after 18:00, so 200 yen more: 1,400 yen." }
-    ] }
-] }
+{
+  "level": 4,
+  "part": "reading",
+  "items": [
+    {
+      "id": "n4-r-short-01",
+      "type": "short",
+      "texts": [
+        {
+          "body": "（会社で）\n田中さんが　会社に　もどると、つくえの　上に　この　メモが　ありました。\n\n田中さん\n　Ａ社の　木村さんから　電話が　ありました。あしたの　かいぎの　時間が、２時から　３時半に　かわったそうです。場所は　同じです。かいぎで　使う　新しい　店の　地図は、木村さんが　あとで　メールで　送って　くれるそうです。メールが　来たら、地図を　５まい　コピーして　おいて　ください。わたしは　今から　出かけますが、４時には　もどります。\n　　　　　　　　　　　　　　　　山下"
+        }
+      ],
+      "questions": [
+        {
+          "q": "この　メモを　読んで、田中さんは　何を　しなければ　なりませんか。",
+          "choices": [
+            "木村さんに　電話して、かいぎの　時間を　聞く。",
+            "木村さんに　かいぎで　使う　地図を　メールで　送る。",
+            "４時までに　地図を　山下さんに　わたす。",
+            "メールで　来た　地図を　コピーして　おく。"
+          ],
+          "answer": 3,
+          "why": "The memo asks Tanaka to make five copies of the map once Kimura's email arrives. The time change has already been passed on, Kimura is the one sending the map, and 4 o'clock is only when Yamashita will be back."
+        }
+      ]
+    },
+    {
+      "id": "n4-r-short-02",
+      "type": "short",
+      "texts": [
+        {
+          "body": "大学に、この　お知らせが　はって　あります。\n\nりゅうがくせいの　みなさんへ\n\n　来月　１５日（土）に、大学の　近くの　小学校で　「せかいの　国を　知ろう」という　じゅぎょうが　あります。子どもたちに　自分の　国の　ことばや　あそびを　教えて　くれる　りゅうがくせいを　さがして　います。時間は　午前１０時から　１２時までです。おひるごはんは　小学校で　用意します。\n　行きたい　人は、今月　２５日までに　じむしょに　来て、名前を　書いて　ください。電話や　メールでは　うけつけません。\n\n　　　　　　　　　　　　　　大学　じむしょ"
+        }
+      ],
+      "questions": [
+        {
+          "q": "この　じゅぎょうに　行きたい　りゅうがくせいは、どう　しなければ　なりませんか。",
+          "choices": [
+            "今月２５日までに、じむしょに　電話を　する。",
+            "今月２５日までに、じむしょで　名前を　書く。",
+            "来月１５日に、小学校へ　行って　名前を　書く。",
+            "来月１５日までに、じむしょに　メールを　送る。"
+          ],
+          "answer": 1,
+          "why": "Students must go to the office by the 25th of this month and write their name; phone and email are not accepted. The 15th of next month is the day of the class itself."
+        }
+      ]
+    },
+    {
+      "id": "n4-r-short-03",
+      "type": "short",
+      "texts": [
+        {
+          "body": "これは、リンさんが　クラスの　みんなに　送った　メールです。\n\nみなさん\n　来週の　金曜日は、山田先生の　さいごの　じゅぎょうですね。先生に　何か　プレゼントを　しませんか。わたしは、花と、みんなで　メッセージを　書いた　大きな　紙を　あげたら　いいと　思います。花は　わたしが　金曜日の　朝に　買って　きます。紙は　あしたから　教室の　うしろの　つくえに　おいて　おくので、水曜日までに　メッセージを　書いて　ください。それから、花の　お金を　一人　３００円ずつ、水曜日までに　わたしに　わたして　ください。\nリン"
+        }
+      ],
+      "questions": [
+        {
+          "q": "クラスの　みんなは、何を　しなければ　なりませんか。",
+          "choices": [
+            "水曜日までに、花を　買って　リンさんに　わたす。",
+            "金曜日の　朝、花を　買って　きて、教室で　紙に　メッセージを　書いて、先生に　わたす。",
+            "水曜日までに、紙に　メッセージを　書いて、リンさんに　３００円　わたす。",
+            "金曜日の　じゅぎょうの　あとで、先生に　花を　わたす。"
+          ],
+          "answer": 2,
+          "why": "By Wednesday everyone must write a message on the paper and give Lin 300 yen. Lin buys the flowers herself on Friday morning, and the email does not say who gives them to the teacher."
+        }
+      ]
+    },
+    {
+      "id": "n4-r-short-04",
+      "type": "short",
+      "texts": [
+        {
+          "body": "　わたしは、毎朝　駅まで　自転車で　行って　いました。でも、先月から　歩いて　行く　ことに　しました。歩くと　駅まで　２０分　かかるので、前より　１５分　早く　家を　出なければ　なりません。はじめは　たいへんでしたが、歩いて　いると、きせつの　花や　小さな　店が　よく　見えて、楽しいです。それに、夜も　よく　ねむれるように　なりました。"
+        }
+      ],
+      "questions": [
+        {
+          "q": "「わたし」について、正しいのは　どれですか。",
+          "choices": [
+            "先月から、自転車で　駅まで　行って　いる。",
+            "駅まで　歩くと　１５分　かかる。",
+            "歩いて　行くのは　たいへんなので、やめたいと　思って　いる。",
+            "歩いて　行くように　なってから、前より　早く　家を　出て　いる。"
+          ],
+          "answer": 3,
+          "why": "Walking takes 20 minutes, so the writer now leaves 15 minutes earlier than before. The bicycle was before last month, 15 minutes is the extra time, not the walk, and walking was only hard at first; now it is enjoyable."
+        }
+      ]
+    },
+    {
+      "id": "n4-r-short-05",
+      "type": "short",
+      "texts": [
+        {
+          "body": "スポーツクラブの　入り口に、この　お知らせが　はって　あります。\n\nプールを　使う　みなさんへ\n\n　６月１日（月）から　６月１０日（水）まで、プールの　そうじを　します。この　あいだは、プールを　使う　ことが　できません。トレーニングルームは　いつもと　同じように　使えます。\n　また、６月１１日（木）から、プールが　あく　時間が　かわります。今は　朝９時からですが、これからは　朝７時から　使えます。しまる　時間は　今と　同じです。\n\n　　　　　　　　　　　みどりスポーツクラブ"
+        }
+      ],
+      "questions": [
+        {
+          "q": "この　お知らせから　わかる　ことは　何ですか。",
+          "choices": [
+            "６月５日に、トレーニングルームを　使う　ことが　できる。",
+            "６月５日に、プールを　使う　ことが　できる。",
+            "６月１１日から、プールは　朝９時に　あく。",
+            "６月１１日から、プールは　前より　おそく　しまる。"
+          ],
+          "answer": 0,
+          "why": "During the pool cleaning (June 1 to 10) the training room can be used as usual. The pool is closed on June 5, from June 11 it opens at 7, not 9, and the closing time does not change."
+        }
+      ]
+    },
+    {
+      "id": "n4-r-short-06",
+      "type": "short",
+      "texts": [
+        {
+          "body": "マイクさんが　学校から　帰ると、テーブルの　上に　ホストファミリーの　お母さんが　書いた　この　メモが　ありました。\n\nマイクさん\n　おかえりなさい。きょうは　夜、友だちと　食事を　する　ことに　なったので、帰りが　おそく　なります。ばんごはんは、れいぞうこに　カレーが　あるので、それを　食べて　ください。それから、５時ごろ　ゆうびんきょくの　人が　にもつを　持って　来ます。わたしの　かわりに　もらって　おいて　ください。おふろは　先に　入って　いいですよ。\n　　　　　　　　　　　　　　　　母"
+        }
+      ],
+      "questions": [
+        {
+          "q": "この　メモから　わかる　ことは　何ですか。",
+          "choices": [
+            "マイクさんは、カレーを　作らなければ　ならない。",
+            "ゆうびんきょくの　人は、お母さんが　帰ってから　来る。",
+            "お母さんは、きょう　家で　ばんごはんを　食べない。",
+            "マイクさんは、お母さんが　帰るまで　おふろに　入れない。"
+          ],
+          "answer": 2,
+          "why": "The mother is eating out with a friend tonight and leaves curry for Mike, so she will not have dinner at home. The curry is already in the fridge, the parcel comes at about 5 while she is out, and Mike may take a bath first."
+        }
+      ]
+    },
+    {
+      "id": "n4-r-short-07",
+      "type": "short",
+      "texts": [
+        {
+          "body": "アパートの　入り口に、この　お知らせが　はって　あります。\n\nみなさんへ\n\n　１０月８日（火）に、アパートの　前の　道で　水道の　工事を　します。午前１０時から　午後２時まで、水が　出ません。トイレも　使えませんので、ごちゅうい　ください。エレベーターは、いつもの　ように　使えます。\n　雨が　ふった　ばあいは、８日には　工事を　しないで、１０日（木）の　同じ　時間に　します。\n\n　　　　　　　　　　　　　　みなみアパート"
+        }
+      ],
+      "questions": [
+        {
+          "q": "この　お知らせから　わかる　ことは　何ですか。",
+          "choices": [
+            "雨が　ふったら、８日は　一日中　水が　使える。",
+            "８日と　１０日は、午前中　ずっと　水が　出ない。",
+            "工事の　間、エレベーターに　のる　ことが　できない。",
+            "１０日の　工事は、８日より　おそい　時間に　はじまる。"
+          ],
+          "answer": 0,
+          "why": "If it rains there is no work on the 8th, so the water is not cut off that day. The work is on one of the two days, not both, and only from 10; the lift works as usual, and on the 10th the hours are the same."
+        }
+      ]
+    },
+    {
+      "id": "n4-r-short-08",
+      "type": "short",
+      "texts": [
+        {
+          "body": "　わたしの　へやの　とけいは、少し　すすんで　います。前に　よく　電車に　おくれたので、自分で　５分　早く　しました。はじめは　よかったのですが、だんだん　「ほんとうは　まだ　５分　ある」と　考えるように　なって、また　おくれるように　なりました。\n　それで、先週、弟に　たのんで、とけいの　時間を　もう　一度　かえて　もらいました。何分　早く　したか、弟は　教えて　くれません。わたしが　「言わないで」と　たのんだからです。今は、とけいを　見たら、すぐに　家を　出て　います。"
+        }
+      ],
+      "questions": [
+        {
+          "q": "「わたし」は、どうして　弟に　とけいの　時間を　かえて　もらいましたか。",
+          "choices": [
+            "とけいが　こわれて、時間が　わからなく　なったから",
+            "とけいが　何分　早いか、わからないように　したかったから",
+            "ただしい　時間に　もどしたいと　思ったから",
+            "弟が　いつも　電車に　おくれて、こまって　いたから"
+          ],
+          "answer": 1,
+          "why": "Knowing that the clock was five minutes fast, the writer relaxed and was late again, so the brother changed it without saying by how much. The clock was not broken, it was not put back to the right time, and it was the writer who was late."
+        }
+      ]
+    },
+    {
+      "id": "n4-r-short-09",
+      "type": "short",
+      "texts": [
+        {
+          "body": "これは、カメラの　店から　ミラーさんに　来た　メールです。\n\nミラーさま\n\n　先週　おあずかりした　カメラが　なおりました。今月　３０日までに、店へ　とりに　来て　ください。お金は　もう　いただいて　いますので、いりません。\n　カメラを　おわたしする　ときに、先週　おわたしした　青い　紙を　見せて　ください。青い　紙が　ない　ばあいは、名前と　住所が　わかる　ものを　見せて　ください。\n　水曜日は　店が　休みです。\n\n　　　　　　　　　　　　　　山川カメラ"
+        }
+      ],
+      "questions": [
+        {
+          "q": "ミラーさんは、青い　紙を　なくして　しまいました。ミラーさんは　どう　すれば　いいですか。",
+          "choices": [
+            "店に　電話して、青い　紙を　送って　もらう。",
+            "店で、名前と　住所が　わかる　ものを　見せる。",
+            "店の　人に、名前と　住所を　メールで　知らせる。",
+            "カメラを　なおした　お金を　持って、店へ　行く。"
+          ],
+          "answer": 1,
+          "why": "Without the blue paper he has to show something with his name and address when he picks up the camera. The email does not offer a new paper, does not ask him to send his address, and says the repair is already paid for."
+        }
+      ]
+    },
+    {
+      "id": "n4-r-short-10",
+      "type": "short",
+      "texts": [
+        {
+          "body": "中山さんは　あしたから　りょこうに　行きます。これは、中山さんが　となりの　家の　山本さんに　わたした　メモです。\n\n山本さん\n　犬の　シロの　せわを　して　くれて、ありがとうございます。朝は、水を　新しく　して、さんぽに　つれて　行って　ください。雨の　日は、さんぽは　しなくても　いいです。ごはんは、夜　１回だけです。朝も　食べたそうな　顔を　しますが、あげないで　ください。何か　こまった　ことが　あったら、電話を　ください。\n　　　　　　　　　　　　　　　　中山"
+        }
+      ],
+      "questions": [
+        {
+          "q": "あしたの　朝、雨が　ふって　いたら、山本さんは　何を　しますか。",
+          "choices": [
+            "シロに　ごはんを　あげる。",
+            "シロを　さんぽに　つれて　行く。",
+            "中山さんに　電話を　かける。",
+            "シロの　水を　新しく　する。"
+          ],
+          "answer": 3,
+          "why": "In the morning the jobs are fresh water and a walk, and there is no need to walk on rainy days, so only the water is left. Food is given only at night, and a phone call is only for when there is a problem."
+        }
+      ]
+    },
+    {
+      "id": "n4-r-mid-01",
+      "type": "mid",
+      "texts": [
+        {
+          "body": "　わたしは　去年の　春から、アパートに　一人で　住んで　います。となりの　へやには、八十さいぐらいの　おばあさんが　住んで　います。\n　はじめは、朝　会った　ときに　あいさつを　する　だけでした。でも、ある日、おばあさんが　「にわで　作った　やさいですよ」と　言って、「ごぼう」という　ほそくて　長い　やさいを　くれました。わたしは　うれしかったですが、はじめて　見る　やさいだったので、どう　料理すれば　いいのか　わかりませんでした。つぎの　日、おばあさんに　__①そう　言うと__、「じゃあ、いっしょに　作りましょう」と　言って、へやに　よんで　くれました。\n　その日、わたしは　ごぼうの　サラダの　作り方を　教えて　もらいました。かんたんで、とても　おいしかったです。それから、わたしたちは　月に　一回、いっしょに　料理を　するように　なりました。おばあさんは　日本の　料理を、わたしは　国の　料理を　教えます。\n　先週、友だちを　へやに　よんで、おばあさんに　ならった　料理を　作りました。友だちは　「おいしい。作り方を　教えて」と　言って　くれました。わたしは　__②とても　うれしく　なりました__。\n　日本に　来る　前は、近所の　人と　話す　ことは　あまり　ないだろうと　思って　いました。でも、今は、近くに　住んで　いる　人と　友だちに　なるのは　とても　大切な　ことだと　思って　います。"
+        }
+      ],
+      "questions": [
+        {
+          "q": "「__①そう　言うと__」と　ありますが、何を　言いましたか。",
+          "choices": [
+            "やさいを　もらって　うれしかった　こと",
+            "自分も　アパートの　にわで、ごぼうや　ほかの　やさいを　作って　みたい　こと",
+            "ごぼうを　使った　料理を　食べて　みたい　こと",
+            "ごぼうを　どう　料理すれば　いいのか　わからない　こと"
+          ],
+          "answer": 3,
+          "why": "そう points back to the sentence before: she did not know how to cook a vegetable she had never seen. That is why the old lady answers 「いっしょに 作りましょう」. Being happy is mentioned, but it is not what she told her."
+        },
+        {
+          "q": "「__②とても　うれしく　なりました__」と　ありますが、どうしてですか。",
+          "choices": [
+            "友だちが　へやに　来て　くれたから",
+            "おばあさんが　友だちにも　日本の　料理の　作り方を　ていねいに　教えて　くれたから",
+            "自分が　作った　料理を、友だちが　おいしいと　言って　くれたから",
+            "友だちが　国の　料理を　作って　くれたから"
+          ],
+          "answer": 2,
+          "why": "She became happy right after her friends said the dish she made was delicious and asked for the recipe. The old lady did not teach the friends, and the friends did not cook."
+        },
+        {
+          "q": "この　ぶんしょうを　書いた　人が　いちばん　言いたい　ことは　何ですか。",
+          "choices": [
+            "近所の　人と　友だちに　なる　ことは　大切だ。",
+            "日本の　料理は　かんたんで　おいしい。",
+            "一人で　住むのは　さびしいので、友だちを　よく　へやに　よぶ　ほうが　いい。",
+            "外国の　料理を　日本人に　教えるのは　むずかしい。"
+          ],
+          "answer": 0,
+          "why": "The last paragraph gives the writer's view: she used to think she would rarely talk to neighbours, but now thinks becoming friends with people nearby is important. The other choices are details or are not said."
+        }
+      ]
+    },
+    {
+      "id": "n4-r-mid-02",
+      "type": "mid",
+      "texts": [
+        {
+          "body": "　わたしは　会社で　はたらいて　います。毎日　いそがしくて、夜　家に　帰ると、つかれて　何も　したく　ありません。英語の　勉強を　しようと　思って　本を　買いましたが、ほとんど　読んで　いませんでした。\n　そんな　とき、会社の　先ぱいが　「毎朝　５時に　起きて、１時間　本を　読んで　いるよ」と　話して　いました。わたしは　__①びっくりしました__。先ぱいは　いつも　夜　おそくまで　しごとを　して　いるからです。どうして　朝　早く　起きられるのか　聞くと、先ぱいは　「夜は　１１時までに　ねるように　して　いるんだ。朝は　電話も　メールも　来ないし、頭も　よく　はたらくよ」と　言いました。\n　わたしも　やって　みる　ことに　しました。はじめの　一週間は　とても　ねむくて、本を　開いても、すぐに　ねて　しまいました。でも、毎日　つづけて　いると、だんだん　なれて　きました。今は　６時に　起きて、３０分　英語の　勉強を　して　います。\n　朝　勉強するように　なってから、__②もう　一つ　いい　こと__が　ありました。夜、テレビや　スマートフォンを　見る　時間が　少なく　なって、早く　ねられるように　なったのです。少しの　時間でも、毎日　つづける　ことが　大切だと　思います。"
+        }
+      ],
+      "questions": [
+        {
+          "q": "「__①びっくりしました__」と　ありますが、どうしてですか。",
+          "choices": [
+            "先ぱいが　英語の　本を　とても　たくさん　持って　いて、わたしに　二さつ　かして　くれたから",
+            "先ぱいが　夜　１１時まで　しごとを　して　いたから",
+            "いつも　夜　おそくまで　はたらいて　いる　先ぱいが、毎朝　早く　起きて　いたから",
+            "先ぱいが　朝　早く　会社に　来て　いたから"
+          ],
+          "answer": 2,
+          "why": "The next sentence gives the reason (〜からです): the senpai always works late, yet gets up at 5 every morning to read. 11 o'clock is when the senpai goes to bed, not stops working."
+        },
+        {
+          "q": "「__②もう　一つ　いい　こと__」と　ありますが、どんな　ことですか。",
+          "choices": [
+            "夜　早く　ねられるように　なった　こと",
+            "朝　５時に　起きられるように　なった　こと",
+            "しごとが　早く　終わるように　なった　こと",
+            "先ぱいと　よく　話すように　なった　こと"
+          ],
+          "answer": 0,
+          "why": "The following sentence explains it: she spends less time on TV and her phone at night and can now go to bed early. She gets up at 6, not 5, and nothing is said about work or the senpai."
+        },
+        {
+          "q": "この　ぶんしょうで　「わたし」が　いちばん　言いたい　ことは　何ですか。",
+          "choices": [
+            "朝は　電話も　メールも　来ないので、しごとを　するのに　いい。",
+            "少しの　時間でも、毎日　つづける　ことが　大切だ。",
+            "英語の　勉強は、毎朝　１時間ぐらい　した　ほうが　いい。",
+            "夜は　テレビを　見ないで、１１時までに　ねた　ほうが　いい。"
+          ],
+          "answer": 1,
+          "why": "The writer's conclusion is the last sentence: even a little time, kept up every day, is what matters. Choice 1 and the 11 o'clock bedtime are what the senpai said, and the writer studies 30 minutes, not an hour."
+        }
+      ]
+    },
+    {
+      "id": "n4-r-mid-03",
+      "type": "mid",
+      "texts": [
+        {
+          "body": "　わたしは　出かける　とき、いつも　スマートフォンの　地図を　見て　いました。地図が　あれば、知らない　町でも　すぐに　行きたい　所へ　行けるからです。\n　去年の　秋、一人で　海の　近くの　小さな　町へ　りょこうに　行きました。でも、駅に　着いて　すぐ、__①スマートフォンが　使えなく　なりました__。駅の　かいだんで　おとして、こわして　しまったのです。ホテルが　どこに　あるのか、ぜんぜん　わかりませんでした。\n　こまって　いると、駅前の　花屋の　おじさんが、ホテルへ　行く　道を　教えて　くれました。そして、「近い　道も　あるけど、海の　ほうから　行くと　いいよ。今の　時間は　とても　きれいだから」と　言いました。わたしは　__②そう　しました__。夕方の　海は　赤く　ひかって　いて、わたしは　しばらく　そこに　立って　いました。スマートフォンの　地図を　見て　いたら、いちばん　近い　道を　歩いて、この　海を　見る　ことは　なかったでしょう。\n　今でも、休みの　日に　ときどき、地図を　見ないで　歩きます。道を　まちがえる　ことも　ありますが、おもしろい　店を　見つける　ことも　あります。早く　着く　ことだけが　いいのでは　ないと　思います。"
+        }
+      ],
+      "questions": [
+        {
+          "q": "「__①スマートフォンが　使えなく　なりました__」と　ありますが、どうしてですか。",
+          "choices": [
+            "海の　近くで、水に　ぬれて　しまったから",
+            "りょこうの　前から、こわれて　いたから",
+            "のって　きた　電車の　中に、わすれて　しまったから",
+            "かいだんで　おとして、こわれて　しまったから"
+          ],
+          "answer": 3,
+          "why": "The next sentence explains it: the writer dropped it on the station stairs and it broke. It worked before the trip, and nothing says it got wet or was left on the train."
+        },
+        {
+          "q": "「__②そう　しました__」と　ありますが、どう　しましたか。",
+          "choices": [
+            "花屋の　おじさんと　いっしょに、海へ　行った。",
+            "海の　ほうの　道を　通って、ホテルへ　行った。",
+            "いちばん　近い　道を　通って、ホテルへ　行った。",
+            "花屋で　地図を　もらって、ホテルを　さがした。"
+          ],
+          "answer": 1,
+          "why": "The man recommended going by the sea, and the writer did so and saw the evening sea. The shortest way is what the writer would have taken with the phone's map, the man only gave directions, and no map was given."
+        },
+        {
+          "q": "この　ぶんしょうを　書いた　人が　いちばん　言いたい　ことは　何ですか。",
+          "choices": [
+            "りょこうに　行く　前に、ホテルの　場所を　しらべて　おく　ほうが　いい。",
+            "知らない　町では、店の　人に　道を　聞くのが　いちばん　早い。",
+            "スマートフォンの　地図は、まちがって　いる　ことが　多い。",
+            "早く　着けなくても、いい　ものを　見つけられる　ことが　ある。"
+          ],
+          "answer": 3,
+          "why": "The writer ends by saying that arriving quickly is not the only good thing, after finding the sea and interesting shops without a map. Checking the hotel, asking the way and wrong maps are not the writer's point."
+        }
+      ]
+    },
+    {
+      "id": "n4-r-mid-04",
+      "type": "mid",
+      "texts": [
+        {
+          "body": "　わたしは、５年前に　買った　茶色の　くつを　今も　はいて　います。\n　この　くつは、会社に　入って、はじめて　もらった　お金で　買いました。気に　入って、毎日　はいて　いたので、２年で　うらに　あなが　あいて　しまいました。わたしは　__①この　くつを　すてようと　思いました__。\n　でも、家に　来て　いた　父が　くつを　見て、「これは　いい　くつだ。なおせば、まだ　はけるよ」と　言って、父が　よく　行く　くつ屋に　つれて　行って　くれました。１週間　たって　店へ　行くと、くつは　とても　きれいに　なって　いました。店の　人は　「毎日　はかないで、１日　はいたら、つぎの　日は　休ませて　ください。くつも　つかれますからね」と　言いました。わたしは　わらって　しまいましたが、それからは　__②店の　人が　言った　とおりに　して　います__。\n　くつを　なおすのに、新しい　くつが　買えるぐらいの　お金が　かかりました。でも、この　くつを　はくと、はじめて　会社から　お金を　もらった　日の　気持ちを　思い出します。新しい　くつを　買っても、この　気持ちは　買えません。だから、これからも　大切に　はこうと　思って　います。"
+        }
+      ],
+      "questions": [
+        {
+          "q": "「__①この　くつを　すてようと　思いました__」と　ありますが、どうしてですか。",
+          "choices": [
+            "買った　ときから、足に　合わなかったから",
+            "くつの　うらに、あなが　あいて　しまったから",
+            "父に、もう　はけないと　言われたから",
+            "新しい　くつが、ほしく　なったから"
+          ],
+          "answer": 1,
+          "why": "The sentence before says a hole had opened in the sole after two years. The writer liked the shoes, the father said they could still be worn, and wanting a new pair is not mentioned."
+        },
+        {
+          "q": "「__②店の　人が　言った　とおりに　して　います__」と　ありますが、どう　して　いますか。",
+          "choices": [
+            "１週間に　１回、くつを　くつ屋に　持って　行って　いる。",
+            "会社が　休みの　日だけ、その　くつを　はいて　いる。",
+            "１日　はいたら、つぎの　日は　その　くつを　はかない。",
+            "会社へ　行く　日は、毎日　その　くつを　はいて　いる。"
+          ],
+          "answer": 2,
+          "why": "The shop worker said to wear the shoes for a day and let them rest the next day. One week is how long the repair took, the rest is for the shoes and not the writer's days off, and wearing them daily is what the writer did before."
+        },
+        {
+          "q": "この　ぶんしょうを　書いた　人は、この　くつを　どう　思って　いますか。",
+          "choices": [
+            "はじめて　お金を　もらった　日を　思い出せる、大切な　くつだ。",
+            "なおすのに　お金が　たくさん　かかるので、買わなければ　よかった。",
+            "父が　はじめて　えらんで　くれたので、ずっと　はきたい。",
+            "もう　古いので、つぎは　もっと　高い　くつを　買いたい。"
+          ],
+          "answer": 0,
+          "why": "The last paragraph says the shoes bring back the feeling of the first payday, so the writer will go on taking good care of them. The repair was expensive but there is no regret, and the father found the repair shop; he did not choose the shoes."
+        }
+      ]
+    },
+    {
+      "id": "n4-r-info-01",
+      "type": "info",
+      "texts": [
+        {
+          "title": "さくら町　料理教室　１月の　クラス",
+          "body": "　クラス　　　　　　　日　　　　　　時間　　　　　　　　お金\n\nＡ　すしを　作ろう　　１１日（土）　１０：００〜１２：００　１，８００円\nＢ　かんたん　パン　　１５日（水）　１８：３０〜２０：３０　１，２００円\nＣ　日本の　かてい料理　１８日（土）　１０：００〜１２：００　１，５００円\nＤ　子どもと　いっしょに　クッキー\n　　　　　　　　　　　１９日（日）　１３：００〜１５：００　一人　８００円\nＥ　てんぷら　　　　　２２日（水）　１８：３０〜２０：３０　１，５００円\nＦ　ホットケーキ　　　２６日（日）　１４：００〜１６：００　１，０００円\n\n・よやくは、クラスの　日の　３日前までに、料理教室の　うけつけに　来るか、電話で　して　ください。メールでは　よやく　できません。\n・電話の　うけつけは、毎日　９時から　１７時までです。\n・お金は、クラスの　日に　教室で　はらって　ください。\n\nさくら町　料理教室　電話　０１２−３４５−６７８９"
+        }
+      ],
+      "questions": [
+        {
+          "q": "ジョンさんは　日本の　料理を　ならいたいです。月曜日から　金曜日までは　しごとが　あるので、行けません。お金は　１，５００円までに　したいです。ジョンさんは　どの　クラスに　行きますか。",
+          "choices": [
+            "Ｃ",
+            "Ａ",
+            "Ｅ",
+            "Ｆ"
+          ],
+          "answer": 0,
+          "why": "C (Japanese home cooking) is on a Saturday and costs exactly 1,500 yen. A is Japanese but costs 1,800 yen, E is on a Wednesday, and F (hot cakes) is not Japanese food."
+        },
+        {
+          "q": "マリアさんは　Ｂの　クラスに　行きたいです。マリアさんは　どう　しなければ　なりませんか。",
+          "choices": [
+            "１月１２日までに、メールで　よやくする。",
+            "１月１４日までに、うけつけに　来るか　電話を　して、よやくする。",
+            "１月１２日までに、うけつけに　来るか　電話を　して、よやくする。",
+            "１月１５日に、教室で　お金を　はらって、よやくする。"
+          ],
+          "answer": 2,
+          "why": "Class B is on the 15th, and bookings close three days before, on the 12th, in person or by phone. Email is not accepted, and paying on the day is not a booking."
+        }
+      ]
+    },
+    {
+      "id": "n4-r-info-02",
+      "type": "info",
+      "texts": [
+        {
+          "title": "みどり駅　レンタサイクル",
+          "body": "あいて　いる　時間：　９：００〜１８：００（火曜日は　休み）\n場所：　みどり駅の　東口を　出て　すぐ\n\nねだん（１台）\n　　　　　　　　　　４時間まで　　１日（９：００〜１８：００）\nふつうの　自転車　　　５００円　　　　８００円\n電気自転車　　　　　　８００円　　　１，２００円\n子ども用の　自転車　　３００円　　　　５００円\n\n・かりる　ときに、名前と　住所が　わかる　ものを　見せて　ください。\n・１８時までに　かえして　ください。おくれた　ときは、１時間　２００円を　はらって　ください。\n・自転車は、かりた　所に　かえして　ください。ほかの　駅では　かえせません。\n・雨の　日は、自転車を　かす　ことが　できません。\n・ヘルメットは、お金を　はらわなくても　かりる　ことが　できます。\n・うけつけで、町の　地図を　もらう　ことが　できます。"
+        }
+      ],
+      "questions": [
+        {
+          "q": "山田さんは、おくさんと　８さいの　むすこさんと　３人で、午前１０時から　午後１時まで　自転車に　のりたいです。山田さんと　おくさんは　ふつうの　自転車を、むすこさんは　子ども用の　自転車を　かります。ぜんぶで　いくら　はらいますか。",
+          "choices": [
+            "１，５００円",
+            "１，３００円",
+            "２，１００円",
+            "１，８００円"
+          ],
+          "answer": 1,
+          "why": "10:00 to 13:00 is three hours, so the up-to-4-hours prices apply: 500 + 500 + 300 = 1,300 yen. 2,100 yen would be the one-day prices."
+        },
+        {
+          "q": "リンさんは　電気自転車を　朝　９時に　かりて、夜　７時に　かえしました。リンさんは　いくら　はらいましたか。",
+          "choices": [
+            "１，０００円",
+            "１，２００円",
+            "１，４００円",
+            "１，６００円"
+          ],
+          "answer": 2,
+          "why": "From 9:00 she needs the one-day price for an electric bicycle (1,200 yen), and returning it at 19:00 is one hour after 18:00, so 200 yen more: 1,400 yen."
+        }
+      ]
+    },
+    {
+      "id": "n4-r-info-03",
+      "type": "info",
+      "texts": [
+        {
+          "title": "みなみどうぶつえんの　あんない",
+          "body": "あいて　いる　時間：　９：３０〜１７：００（月曜日は　休み）\n\n入る　ときの　お金（一人）\nおとな　　　　　　　６００円\n中学生・高校生　　　３００円\n小学生まで　　　　　　　０円\n６５さい以上の　人　３００円\n\nイベント\n　　　　　　　　　　　時間　　　　　　　日　　　　　お金\nペンギンの　さんぽ　　１１：００　　　　毎日　　　　　　０円\nぞうの　ごはん　　　　１３：３０　　　　毎日　　　　　　０円\nうさぎと　あそぼう　　１４：３０　　　　土・日だけ　　　０円\nうまに　のろう　　　　１５：００　　　　土・日だけ　２００円\n\n・「うまに　のろう」に　出る　ことが　できるのは、小学生だけです。\n・雨の　日は、「うさぎと　あそぼう」と　「うまに　のろう」は　ありません。\n・「うさぎと　あそぼう」に　出たい　人は、１０分前に　うさぎの　家の　前に　来て　ください。\n・動物に　食べものを　あげないで　ください。\n・食べものや　飲みものを　持って　入っても　いいです。レストランも　あります。\n・駅から　どうぶつえんまで、バスで　１５分です。車を　とめる　所は　ありません。"
+        }
+      ],
+      "questions": [
+        {
+          "q": "リンさんは　水曜日に　どうぶつえんへ　行きます。どうぶつえんに　着くのは　１２時半です。リンさんは　どの　イベントに　行く　ことが　できますか。",
+          "choices": [
+            "うさぎと　あそぼう",
+            "ペンギンの　さんぽ",
+            "うまに　のろう",
+            "ぞうの　ごはん"
+          ],
+          "answer": 3,
+          "why": "The elephant feeding is every day at 13:30, after Lin arrives. The penguin walk at 11:00 is already over, and the rabbit and horse events are only on Saturdays and Sundays."
+        },
+        {
+          "q": "木村さん（４０さい）は、天気が　いい　日曜日に、お母さん（６８さい）、高校生の　むすめさん、小学生の　むすこさんと　４人で　どうぶつえんへ　行きます。むすこさんは　「うまに　のろう」に　出ます。４人で　いくら　はらいますか。",
+          "choices": [
+            "１，２００円",
+            "１，４００円",
+            "１，７００円",
+            "２，０００円"
+          ],
+          "answer": 1,
+          "why": "600 (Kimura) + 300 (mother, over 65) + 300 (high school student) + 0 (primary school child) = 1,200 yen, plus 200 yen for the horse: 1,400 yen. 1,200 yen leaves out the horse, and 1,700 yen counts the mother as an ordinary adult."
+        }
+      ]
+    },
+    {
+      "id": "n4-r-info-04",
+      "type": "info",
+      "texts": [
+        {
+          "title": "べんとうの　店　「みどり」　ちゅうもんの　あんない",
+          "body": "Ａ　魚べんとう　　　　６００円\nＢ　肉べんとう　　　　７００円\nＣ　やさいべんとう　　５５０円（肉も　魚も　入って　いません）\nＤ　とくべつべんとう　１，２００円（肉と　魚が　入って　います）\nＥ　サンドイッチ　　　４５０円（肉と　やさいの　サンドイッチです）\nお茶　　　　　　　　　１００円\n\n・べんとうは、会社や　家まで　とどけます。５つから　ちゅうもんして　ください。\n・とどける　ときに、３００円　いただきます。でも、ぜんぶで　３，０００円以上　ちゅうもんした　ばあいは、とどける　お金は　いりません。\n・ちゅうもんは、前の　日の　午後５時までに　電話で　して　ください。「とくべつべんとう」は、３日前までに　ちゅうもんして　ください。\n・お金は、べんとうを　とどけた　ときに　はらって　ください。\n・はしは、べんとうと　いっしょに　とどけます。\n・日曜日は　休みです。\n\nみどり　電話　０１２−３４５−６７８０"
+        }
+      ],
+      "questions": [
+        {
+          "q": "今日は　木曜日で、今　午後２時です。田中さんは、あしたの　かいぎで　食べる　べんとうを、同じ　ものを　６つ　ちゅうもんします。かいぎに　出る　人の　中に、肉を　食べない　人が　一人　います。田中さんは　どれを　ちゅうもんしますか。",
+          "choices": [
+            "Ａ",
+            "Ｂ",
+            "Ｄ",
+            "Ｅ"
+          ],
+          "answer": 0,
+          "why": "A has fish and no meat, and it can be ordered until 5 p.m. the day before. B, D and E all contain meat, and D also has to be ordered three days ahead."
+        },
+        {
+          "q": "山下さんは、Ｃを　３つ、Ｅを　２つ、お茶を　５つ　ちゅうもんして、会社まで　とどけて　もらいます。ぜんぶで　いくら　はらいますか。",
+          "choices": [
+            "２，５５０円",
+            "２，８５０円",
+            "３，０５０円",
+            "３，３５０円"
+          ],
+          "answer": 2,
+          "why": "550 × 3 + 450 × 2 + 100 × 5 = 3,050 yen, and from 3,000 yen delivery is free. 2,550 yen and 2,850 yen leave out the tea, and 3,350 yen adds a delivery charge that is not needed."
+        }
+      ]
+    }
+  ]
+}

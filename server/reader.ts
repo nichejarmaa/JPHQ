@@ -7,6 +7,8 @@ import { wordSummaries } from "./dict.ts";
 import { studyWord } from "./learn.ts";
 import type { Mastery, WordSummary } from "../shared/model.ts";
 import { audioFor } from "./audio.ts";
+import type { Run } from "../shared/markedText.ts";
+import { fromLevel } from "./pathWords.ts";
 
 type KToken = kuromoji.IpadicFeatures;
 type Tokenizer = kuromoji.Tokenizer<KToken>;
@@ -19,6 +21,7 @@ export interface Token {
   entryId: number | null;
   mastery: Mastery;          // the word's meaning card
   readingMastery: Mastery;   // the word's reading card (drives "furigana on unknown words")
+  ruby?: [string, string | null][]; // furigana written with the text (graded texts); otherwise worked out from the reading
   isContent: boolean;        // a word worth highlighting (not a particle, auxiliary, symbol or number)
 }
 export interface Sentence { start: number; text: string; tokens: Token[]; breaks: number }
@@ -151,18 +154,44 @@ export function splitSentences(text: string) {
   return out;
 }
 
-export async function tokenize(db: DB, text: string): Promise<Sentence[]> {
+// Readings written with the text (shared/markedText.ts) win over the tokenizer's. A word it split in
+// the middle of a written reading (二|人 for ふたり) becomes one word again.
+interface RawToken { t: KToken; ruby?: [string, string | null][] }
+function applyReadings(tokens: KToken[], start: number, runs: Run[]): RawToken[] {
+  const out: RawToken[] = [];
+  let at = start;
+  for (let i = 0; i < tokens.length;) {
+    const from = at, group = [tokens[i++]];
+    at += group[0].surface_form.length;
+    while (i < tokens.length && runs.some((r) => r.start < at && r.end > at)) { at += tokens[i].surface_form.length; group.push(tokens[i++]); }
+    const mine = runs.filter((r) => r.start >= from && r.end <= at);
+    if (!mine.length) { out.push(...group.map((t) => ({ t }))); continue; }
+    const surface = group.map((t) => t.surface_form).join("");
+    const ruby: [string, string | null][] = [];
+    let p = from;
+    const plain = (to: number) => { if (to > p) ruby.push([surface.slice(p - from, to - from), null]); };
+    for (const r of mine) { plain(r.start); ruby.push([surface.slice(r.start - from, r.end - from), r.rt]); p = r.end; }
+    plain(at);
+    const reading = ruby.map(([text, rt]) => rt ?? kataToHira(text)).join("");
+    const main = group.find(isContentToken) ?? group[0];
+    out.push({ ruby, t: group.length === 1 ? { ...main, reading } : { ...main, surface_form: surface, basic_form: surface, reading } });
+  }
+  return out;
+}
+
+export async function tokenize(db: DB, text: string, runs?: Run[]): Promise<Sentence[]> {
   const tk = await tokenizer();
   const match = entryMatcher(db);
   const sentences = splitSentences(text).map((s) => ({
     ...s,
-    raw: tk.tokenize(s.text).map((t) => ({ t, entryId: isContentToken(t) || t.pos === "接頭詞" ? match(t) : null })),
+    raw: (runs ? applyReadings(tk.tokenize(s.text), s.start, runs) : tk.tokenize(s.text).map((t): RawToken => ({ t })))
+      .map(({ t, ruby }) => ({ t, ruby, entryId: isContentToken(t) || t.pos === "接頭詞" ? match(t) : null })),
   }));
   const ids = [...new Set(sentences.flatMap((s) => s.raw.flatMap((r) => (r.entryId ? [String(r.entryId)] : []))))];
   const m = masteryMap(db, "vocab", ids);
   return sentences.map(({ raw, ...s }) => ({
     ...s,
-    tokens: raw.map(({ t, entryId }) => {
+    tokens: raw.map(({ t, ruby, entryId }) => {
       const mm = entryId ? m.get(String(entryId)) : undefined;
       return {
         surface: t.surface_form,
@@ -173,6 +202,7 @@ export async function tokenize(db: DB, text: string): Promise<Sentence[]> {
         mastery: mm?.vocab_meaning ?? (mm && Object.keys(mm).length ? "new" : "none"),
         readingMastery: mm?.vocab_reading ?? mm?.vocab_meaning ?? "none",
         isContent: isContentToken(t),
+        ...(ruby ? { ruby } : {}),
       } satisfies Token;
     }),
   }));
@@ -208,8 +238,8 @@ export function textStats(db: DB, sentences: Sentence[]): TextStats {
   };
 }
 
-export async function analyze(db: DB, text: string) {
-  const sentences = await tokenize(db, text);
+export async function analyze(db: DB, text: string, runs?: Run[]) {
+  const sentences = await tokenize(db, text, runs);
   return { sentences, stats: textStats(db, sentences) };
 }
 
@@ -322,7 +352,7 @@ export async function listeningSentences(db: DB, o: { limit?: number; entryId?: 
        GROUP BY sw.sentence_id),
      hard AS (
        SELECT x.sentence_id id, count(*) n FROM sentence_words x JOIN dict_entries e ON e.id = x.entry_id
-       WHERE x.sentence_id IN (SELECT id FROM cand) AND coalesce(e.jlpt, 0) < 4 AND x.entry_id NOT IN (SELECT id FROM known)
+       WHERE x.sentence_id IN (SELECT id FROM cand) AND NOT coalesce(${fromLevel(4)}, 0) AND x.entry_id NOT IN (SELECT id FROM known)
        GROUP BY x.sentence_id)
      SELECT s.id, s.jp, s.en, c.ids FROM cand c JOIN sentences s ON s.id = c.id LEFT JOIN hard h ON h.id = c.id
      ORDER BY coalesce(h.n, 0), EXISTS (SELECT 1 FROM sentence_audio a WHERE a.sentence_id = s.id) DESC,

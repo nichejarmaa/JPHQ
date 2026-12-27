@@ -1,249 +1,1526 @@
-{ "level": 1, "part": "reading", "items": [
-  { "id": "n1-r-short-01", "type": "short",
-    "texts": [{ "body": "　近年、「わかりやすい説明」が何よりも重んじられる傾向にある。確かに、難解な言葉を並べて相手を煙に巻くような説明は論外だ。しかし、わかりやすさを追求するあまり、本来複雑であるはずの事柄まで単純化してしまうのは危うい。物事を単純な図式に当てはめて理解した気になれば、人はそれ以上考えることをやめてしまうからだ。わかりにくいものをわかりにくいまま受け止め、粘り強く考え続ける力こそ、今の私たちに求められているのではないだろうか。" }],
-    "questions": [{ "q": "筆者の考えに合うものはどれか。",
-      "choices": [
-        "説明は、誰にでも理解できるように、できるだけ単純にするべきだ。",
-        "複雑な事柄を単純化しすぎると、考えることをやめてしまうおそれがある。",
-        "難しい言葉を使った説明の方が、相手に深く考えさせることができる。",
-        "わかりにくい事柄は、図を用いて説明することが望ましい。"],
-      "answer": 1,
-      "why": "The writer warns that oversimplifying complex matters makes people feel they understand and stop thinking. Choice 1 is the trend being criticised, choice 3 contradicts 煙に巻くような説明は論外, and 図式 in the text is a simplistic scheme, not a recommendation to use diagrams." }] },
-  { "id": "n1-r-short-02", "type": "short",
-    "texts": [{ "body": "件名：経費精算システムの変更について\n\n社員各位\n\n　来月1日より、経費の精算は新システムで行うこととなりました。これに伴い、現行システムでの申請の受け付けは、今月25日をもって終了いたします。\n　今月分の経費につきましては、25日までに現行システムで申請を済ませてください。25日を過ぎますと新システムでの申請となりますが、新システムの利用開始は来月1日となるため、精算が翌月以降にずれ込みますのでご注意ください。\n　なお、新システムの操作説明会の日程につきましては、追ってご連絡いたします。\n\n総務部" }],
-    "questions": [{ "q": "このメールで最も伝えたいことは何か。",
-      "choices": [
-        "今月分の経費は、25日までに現行システムで申請してほしい。",
-        "新システムの操作説明会の日程を、各自で確認しておいてほしい。",
-        "来月1日から新システムが使えるよう、準備をしておいてほしい。",
-        "現行システムで申請した経費は、新システムで申請し直してほしい。"],
-      "answer": 0,
-      "why": "The one action the mail asks for is to file this month's expenses in the current system by the 25th, otherwise payment is delayed. The briefing dates will be sent later (追って), no preparation is requested, and nothing says claims must be refiled." }] },
-  { "id": "n1-r-short-03", "type": "short",
-    "texts": [{ "body": "　長年使い込まれた道具には、持ち主の癖が刻まれている。料理人だった祖父の包丁は、他人が使うとかえって扱いにくいのだそうだ。刃の研ぎ減り方や柄のすり減り方が、祖父の手の動きに合わせて少しずつ変わってきたからだという。道具が人に合わせて形を変え、人もまた道具に合わせて動きを覚えていく。熟練とは、技術を一方的に身につけることではなく、人と道具とが長い時間をかけて互いを作り上げていく営みなのかもしれない。" }],
-    "questions": [{ "q": "筆者は、熟練とはどのようなことだと考えているか。",
-      "choices": [
-        "他人の道具でも、使いこなせるようになること",
-        "自分の手に合う道具を、時間をかけて探し出すこと",
-        "人と道具が、長い時間をかけて互いに合わせていくこと",
-        "道具の癖に合わせて、自分の動きを変えていくこと"],
-      "answer": 2,
-      "why": "The last sentence defines skill as tool and person shaping each other over a long time. Choice 4 is only one half of it (the person adapting to the tool), while the writer stresses that both shape each other; choices 1 and 2 are not said." }] },
-  { "id": "n1-r-short-04", "type": "short",
-    "texts": [{ "body": "友の会会員の皆様へ\n\n会員証の更新についてのお知らせ\n\n　当館では、来年度より、会員証をこれまでのカード型からスマートフォンで表示するデジタル会員証に切り替えることといたしました。\n　現在お持ちの会員証は、有効期限まで引き続きご利用いただけます。有効期限を迎え、更新される際は、当館ウェブサイトにて登録のお手続きをお願いいたします。\n　なお、スマートフォンをお持ちでない方には、従来どおりカード型の会員証を発行いたします。ご希望の方は、更新の際に受付窓口にてお申し出ください。\n\nみなと市立美術館" }],
-    "questions": [{ "q": "スマートフォンを持っていない会員は、会員証を更新するとき、どうすればよいか。",
-      "choices": [
-        "有効期限が切れる前に、ウェブサイトでデジタル会員証の登録をする。",
-        "有効期限が切れた後も、今の会員証を引き続き使う。",
-        "ウェブサイトから、カード型の会員証の発行を申し込む。",
-        "更新するときに、受付窓口でカード型の会員証を希望すると伝える。"],
-      "answer": 3,
-      "why": "Members without a smartphone can still get a card, by asking at the reception desk when they renew. The website registration is for the digital card, and the current card is valid only until it expires." }] },
-
-  { "id": "n1-r-mid-01", "type": "mid",
-    "texts": [{ "body": "　ある航空会社では、操縦士が飛行中に犯したミスを自ら報告した場合、原則として処分の対象としない制度を設けているという。一見すると、ミスをした者を甘やかす制度のように思えるかもしれない。だが、__この制度の狙い__は別のところにある。\n　人は、責められると分かっていれば、自分の失敗を隠そうとするものだ。小さなミスが隠されれば、組織はそこから何も学ぶことができず、同じミスが別の場所で繰り返される。そして、それがいつか取り返しのつかない大事故につながる。逆に、報告しても責められないと分かっていれば、人は失敗を率直に語るようになる。集まった報告を分析してみると、個人の不注意に見えたミスの背後に、紛らわしい計器の表示や無理な勤務体制といった、組織の側の問題が浮かび上がってくることも少なくない。\n　失敗を個人の責任として追及するのはたやすい。しかし、それで解決したつもりになっていては、__本当の原因はいつまでも放置されたままである__。失敗を責めるのではなく、失敗から学ぶ。そのための仕組みを整えることこそ、組織に求められているのではないだろうか。" }],
-    "questions": [
-      { "q": "「この制度の狙い」とは何か。",
-        "choices": [
-          "ミスをした操縦士の精神的な負担を軽くすること",
-          "操縦士にミスを隠さず報告させ、組織がそこから学べるようにすること",
-          "操縦士が処分を恐れずに、思い切った判断を下せるようにすること",
-          "ミスの多い操縦士を、早い段階で見つけ出すこと"],
-        "answer": 1,
-        "why": "The second paragraph explains the aim: if reporting is not punished, people report mistakes openly and the organisation can learn from them. Easing the pilot's burden or encouraging bold decisions is never mentioned, and finding error-prone pilots is the opposite of the no-blame idea." },
-      { "q": "「本当の原因はいつまでも放置されたままである」とあるが、なぜか。",
-        "choices": [
-          "失敗した個人を責めるだけで、組織の側の問題に目が向けられないから",
-          "失敗の報告が多すぎて、すべてを分析することができないから",
-          "紛らわしい表示や無理な勤務体制は、簡単には改められないから",
-          "個人の不注意によるミスは、いくら注意しても防ぐことが難しいから"],
-        "answer": 0,
-        "why": "Blaming the individual makes people feel the matter is solved, while the real causes, problems on the organisation's side, go unexamined. The text never says there are too many reports or that the problems are hard to fix." },
-      { "q": "この文章で筆者が最も言いたいことは何か。",
-        "choices": [
-          "失敗した個人の責任を問わないことは、組織にとって危険である。",
-          "失敗の原因は、個人ではなく、常に組織の側にある。",
-          "組織は、失敗から学ぶための仕組みを整えるべきである。",
-          "失敗を報告した者には、処分ではなく報酬を与えるべきである。"],
-        "answer": 2,
-        "why": "The closing sentence states the claim: organisations should build systems for learning from failure. Choice 1 is the reverse, choice 2 overstates 少なくない as 常に, and rewards are not mentioned." }
-    ] },
-  { "id": "n1-r-mid-02", "type": "mid",
-    "texts": [{ "body": "　子どもは褒めて育てるのがよい、という考え方はすっかり定着した感がある。しかし、褒め方によっては、かえって子どもの意欲をそぐことがあるらしい。\n　例えば、テストでよい点を取った子どもに「頭がいいね」と言ったとする。言われた子どもは嬉しいに違いない。だが、こうした言葉を繰り返しかけられた子どもは、次第に難しい問題を避けるようになる傾向があるという。失敗すれば、「頭がいい」という評価が崩れてしまうからだ。つまり、__能力を褒められることが、挑戦をためらわせる原因になりかねない__のである。\n　では、どう褒めればよいのか。一つの手がかりは、結果や能力ではなく、そこに至るまでの過程に目を向けることだろう。「最後まで粘り強く考えたね」「前より字が丁寧になったね」といった言葉は、子どもが自分で変えられる行動に光を当てている。こうした言葉をかけられた子どもは、失敗を、自分の価値を損なうものとしてではなく、次に工夫すべき点を教えてくれるものとして受け止めやすい。\n　褒めるとは、相手を評価することではない。相手のしていることをよく見て、それを言葉にして返すことである。__そう考えれば__、褒め言葉はもっと豊かになるはずだ。" }],
-    "questions": [
-      { "q": "「能力を褒められることが、挑戦をためらわせる原因になりかねない」とあるが、なぜか。",
-        "choices": [
-          "褒められることに慣れて、努力をしなくなるから",
-          "自分の能力を過大に評価し、準備を怠るようになるから",
-          "褒められないと、何もしようとしなくなるから",
-          "失敗すると、褒められたときの評価を失ってしまうから"],
-        "answer": 3,
-        "why": "The sentence just before gives the reason: failing would break the 'you're clever' label, so the child avoids hard problems. Laziness, overconfidence and dependence on praise are not mentioned." },
-      { "q": "筆者によると、子どもを褒めるときに大切なのはどのようなことか。",
-        "choices": [
-          "子どもが自分で変えることのできる行動を取り上げること",
-          "よい結果が出たときに、すぐにはっきりと褒めること",
-          "能力と結果の両方を、バランスよく評価すること",
-          "失敗したときにも、能力を認める言葉をかけること"],
-        "answer": 0,
-        "why": "The third paragraph recommends looking at the process and praising behaviour the child can change. Choices 2–4 still focus on results or ability, which the writer says to move away from." },
-      { "q": "「そう考えれば」とあるが、どのように考えることか。",
-        "choices": [
-          "褒めることは、子どもの能力を正しく評価することだと考える",
-          "褒めることは、相手の行いをよく見て言葉にすることだと考える",
-          "褒め言葉は、子どもの意欲をそぐこともあるものだと考える",
-          "褒め言葉は、相手を喜ばせるためのものだと考える"],
-        "answer": 1,
-        "why": "そう points to the previous sentence: praising is not evaluating but watching what the other person does and putting it into words. Choice 1 is exactly what that sentence denies." }
-    ] },
-  { "id": "n1-r-mid-03", "type": "mid",
-    "texts": [{ "body": "　在宅勤務が広がり、会議はオンラインで済ませるのが当たり前になった。移動の手間が省け、議題に沿って効率よく話が進む。ところが、ある調査によれば、在宅勤務が長く続いた職場では、新しい企画の提案が減る傾向が見られたという。\n　その一因として指摘されているのが、雑談の減少である。オンライン会議は、あらかじめ決められた目的のために開かれる。予定された議題が終われば、画面はすぐに閉じられる。一方、職場で顔を合わせていたころは、廊下ですれ違ったときや昼食の席で、仕事とは直接関係のない話がよく交わされていた。__そうした会話__の中で、ある部署の悩みが別の部署の知恵で解決したり、思いがけない組み合わせから新しいアイデアが生まれたりしていたのである。\n　雑談は、目的を持たないからこそ、予想もしなかった情報を運んでくる。効率を重視するあまり、目的のない会話を無駄として削ってしまえば、組織は__自らの発想の源を細らせる__ことになりかねない。オンラインであっても、あえて議題を設けない時間を作るなど、雑談が生まれる余地を意識的に残しておく工夫が必要だろう。" }],
-    "questions": [
-      { "q": "「そうした会話」とは、どのような会話か。",
-        "choices": [
-          "オンライン会議で、議題に沿って交わされる会話",
-          "異なる部署の社員が、悩みを相談するために交わす会話",
-          "職場で居合わせたときに交わされる、仕事と直接関係のない会話",
-          "昼食の席で、新しい企画について話し合う会話"],
-        "answer": 2,
-        "why": "そうした refers to the casual talk in corridors and over lunch that had nothing directly to do with work. Online meetings are the contrast, and the talks were not held for the purpose of consulting or planning; solutions and ideas were by-products." },
-      { "q": "「自らの発想の源を細らせる」とは、どういうことか。",
-        "choices": [
-          "社員が効率ばかりを考え、仕事への意欲を失ってしまうこと",
-          "会議の回数が減り、社員が意見を述べる機会がなくなること",
-          "部署ごとの悩みが共有されず、仕事の負担が増えてしまうこと",
-          "予想外の情報に触れる機会が減り、新しいアイデアが生まれにくくなること"],
-        "answer": 3,
-        "why": "Chatting brings unexpected information, the source of new ideas; cutting it as waste dries that source up. Motivation, the number of meetings and workload are not what 発想の源 refers to." },
-      { "q": "筆者の考えに合うものはどれか。",
-        "choices": [
-          "在宅勤務をやめて、職場で顔を合わせる機会を増やすべきだ。",
-          "オンラインでも雑談が生まれるよう、意識的に工夫する必要がある。",
-          "オンライン会議は、効率よりも雑談を重視して進めるべきだ。",
-          "新しい企画を生むためには、目的をはっきりさせた会議を開くべきだ。"],
-        "answer": 1,
-        "why": "The last sentence says that even online, room for chat should be deliberately kept, e.g. time without an agenda. The writer does not call for ending remote work or for running meetings around chat, and choice 4 is the opposite of the argument." }
-    ] },
-
-  { "id": "n1-r-long-01", "type": "long",
-    "texts": [{ "body": "　旅先で美しい景色に出会うと、私たちはまずスマートフォンを取り出す。料理が運ばれてくれば、箸をつける前に写真を撮る。記録することが、いつの間にか体験そのものより先に立つようになった。\n　ある心理学の実験で、美術館を訪れた人々を二つのグループに分け、一方には展示品を写真に撮らせ、もう一方にはただ眺めさせたところ、後日、展示品について詳しく覚えていたのは、写真を撮らなかったグループの方だったという。写真に撮ったという安心感が、かえって対象をしっかり見ることを妨げたのではないか、と考えられている。__記録に任せた分だけ、人は覚えることをやめてしまうのかもしれない__。\n　もっとも、これを単純に嘆くのは早計だろう。人間はこれまでも、自分の記憶の一部を外に預けながら生きてきた。文字が生まれたとき、それによって人は物事を覚えなくなると心配した人々がいたという話がある。しかし、文字に記録を任せたことで、人は限りある頭の働きを、覚えることから考えることへと振り向けられるようになった。外部に記録を残すことそれ自体は、人間の知恵の一つなのである。\n　問題は、記録が増えるにつれて、それを見返すことがほとんどなくなっていることではないか。私のスマートフォンにも数千枚の写真が保存されているが、そのうち撮った後に一度でも見返したものがどれほどあるだろうか。撮った瞬間に役目を終え、その後は誰の目にも触れることのない写真。__それ__は、記録というより、記録したという事実の記録にすぎない。\n　フィルムで写真を撮っていた時代には、一枚一枚にお金がかかった。だから、人はシャッターを押す前に、何を撮るべきかを考えた。現像された写真はアルバムに貼られ、家族で何度も眺められた。色あせた一枚を前にすると、そのときの会話や空気までがよみがえってきたものだ。写真は、撮ることよりも、見返すことによって意味を持っていたのである。\n　記録の手段がこれほど手軽になった今、私たちに求められているのは、記録を減らすことではなく、記録とのつき合い方を見直すことだろう。撮った写真の中から一枚を選んで、そのときのことを誰かに話してみる。それだけでも、記録は再び記憶とつながり、体験は自分のものとして残っていくはずである。" }],
-    "questions": [
-      { "q": "「記録に任せた分だけ、人は覚えることをやめてしまうのかもしれない」とあるが、筆者がそう考えるのはなぜか。",
-        "choices": [
-          "写真を撮った人の方が、展示品についてよく覚えていなかったから",
-          "写真を撮ることに夢中になり、展示品を見る時間が短くなったから",
-          "写真を撮るほうが、見て覚えるよりも正確に記録できるから",
-          "文字が生まれたとき、人は物事を覚えなくなったと言われているから"],
-        "answer": 0,
-        "why": "The sentence draws on the museum experiment, in which the group that took photos remembered the exhibits less well. Viewing time and the accuracy of photos are not discussed, and the worry about writing comes later and is presented as mistaken." },
-      { "q": "記憶の一部を外部に預けることについて、筆者はどのように考えているか。",
-        "choices": [
-          "人間の記憶力を衰えさせるので、できるだけ避けるべきだ。",
-          "人が考えることに頭を使えるようにする、人間の知恵の一つだ。",
-          "文字の時代には役に立ったが、写真の時代にはかえって害になる。",
-          "記録の手段が手軽になった今では、もはや必要のないことだ。"],
-        "answer": 1,
-        "why": "The third paragraph says entrusting records to writing let people turn their limited mental capacity from remembering to thinking, and calls it a kind of human wisdom. The writer says lamenting this would be hasty, so choices 1, 3 and 4 go against the text." },
-      { "q": "「それ」とは何を指しているか。",
-        "choices": [
-          "スマートフォンに保存された数千枚の写真全体",
-          "撮った瞬間の体験を思い出させてくれる写真",
-          "誰かに見せるために撮った写真",
-          "撮った後、一度も見返されることのない写真"],
-        "answer": 3,
-        "why": "それ refers back to the photo that finishes its job the moment it is taken and is never seen by anyone afterwards. It is not the whole collection, and photos that bring back the experience are what the writer hopes for." },
-      { "q": "この文章で筆者が最も言いたいことは何か。",
-        "choices": [
-          "体験を大切にするためには、写真を撮る回数を減らすべきだ。",
-          "フィルムの時代のように、一枚一枚よく考えてから写真を撮るべきだ。",
-          "記録を見返して記憶と結びつけることで、体験を自分のものにすべきだ。",
-          "記録に頼らず、自分の目でしっかり見て覚えるようにすべきだ。"],
-        "answer": 2,
-        "why": "The conclusion says the task is not to record less but to rethink how we use records, e.g. picking a photo and talking about it so the record reconnects with memory. Choice 1 is explicitly rejected (記録を減らすことではなく), the film era is an illustration, and the writer defends external records." }
-    ] },
-
-  { "id": "n1-r-integrated-01", "type": "integrated",
-    "texts": [
-      { "label": "A", "body": "　夏休みの宿題として読書感想文を課すことには、疑問を感じる。子どもたちの多くは、感想文を書くことを目的に本を選び、読んでいる間も「何を書けばいいか」ばかりを気にしている。これでは、本の世界に没頭する楽しさを味わうことは難しい。しかも、出来上がった感想文は、「主人公の勇気に感動した」「自分も見習いたい」といった、大人が喜びそうな型にはまったものになりがちだ。読書の楽しさを知る前に、読書は面倒な作業だという印象を植え付けてしまっては元も子もない。本好きの子どもを育てたいのであれば、まずは自由に読ませることから始めるべきではないか。" },
-      { "label": "B", "body": "　読書感想文は子どもを本嫌いにする、という批判をよく耳にする。確かに、書き方を教えずに、ただ「感想を書きなさい」と求めるだけでは、子どもが途方に暮れるのも無理はない。しかし、本を読んで感じたことを言葉にしようとする過程で、子どもは自分が何に心を動かされたのかに初めて気づくものだ。漠然とした「面白かった」を、なぜ面白かったのかまで掘り下げることは、読書を一段深い体験にしてくれる。問題は感想文という課題そのものではなく、その指導の仕方にある。あらすじのまとめ方や心に残った場面の選び方などを丁寧に教えれば、感想文は子どもにとって、読書を味わい直す貴重な機会となるはずだ。" }
-    ],
-    "questions": [
-      { "q": "AとBのどちらの文章でも触れられていることは何か。",
-        "choices": [
-          "読書感想文が、子どもの文章を書く力を伸ばすこと",
-          "読書感想文が、子どもにとって負担や苦手意識につながりうること",
-          "読書感想文の書き方を、学校で丁寧に教えるべきであること",
-          "読書感想文が、大人の好む型にはまったものになりがちなこと"],
-        "answer": 1,
-        "why": "A says the task makes reading feel like a chore; B grants that children are at a loss when told only to write and mentions the criticism that it makes them dislike books. Teaching the method is only in B, the stereotyped essays only in A, and neither discusses writing skill." },
-      { "q": "読書感想文を宿題にすることについて、AとBはどのような立場をとっているか。",
-        "choices": [
-          "AもBも、宿題にすることに反対している。",
-          "AもBも、条件付きで宿題にすることに賛成している。",
-          "Aは指導の仕方を改めれば意義があると考え、Bは宿題にすることに否定的である。",
-          "Aは宿題にすることに否定的で、Bは指導の仕方を改めれば意義があると考えている。"],
-        "answer": 3,
-        "why": "A questions the assignment and wants children to read freely; B says the problem is how it is taught, not the task itself. Choice 3 swaps the two writers." },
-      { "q": "子どもと本との関わりについて、AとBはどのように述べているか。",
-        "choices": [
-          "Aは本の世界に没頭する経験を重視し、Bは感じたことを言葉にすることで読書が深まると述べている。",
-          "Aは多くの本を読むことを重視し、Bは一冊の本を丁寧に読み返すことを重視している。",
-          "Aは子どもが自分で本を選ぶべきだと述べ、Bは大人が本を選ぶべきだと述べている。",
-          "Aは読書の楽しさは教えられないと述べ、Bは書き方を教えれば本好きになると述べている。"],
-        "answer": 0,
-        "why": "A values losing oneself in a book; B says putting feelings into words deepens the reading experience. Neither compares the number of books or who should choose them, and B does not promise that teaching makes children love books." }
-    ] },
-
-  { "id": "n1-r-thematic-01", "type": "thematic",
-    "texts": [{ "body": "　大学の研究に対して、「それは何の役に立つのか」と問われる場面が増えている。限られた公的資金を使う以上、成果を社会に説明する責任があるのは当然だ。しかし、この問いが研究の価値を測る唯一の物差しになりつつあることに、私は強い危惧を覚える。\n　そもそも、「役に立つ」とは、誰にとって、いつの時点での話なのか。今日、私たちの生活を支えている技術の多くは、それが生まれた当初、何の役に立つのか誰にも分からなかった研究に由来している。電気の性質を調べていた科学者たちは、のちに世界中の家庭に明かりがともる日を思い描いていたわけではない。彼らを突き動かしていたのは、目の前の現象を理解したいという純粋な関心であった。研究の価値が明らかになるのは、多くの場合、何十年も後になってからなのである。\n　にもかかわらず、研究費の配分において、数年以内に実用化が見込めるかどうかが重視されるようになると、研究者は成果の予測しやすいテーマを選ぶようになる。それは一見、合理的な判断に見える。だが、予測できる成果しか目指さない研究から、予測を超える発見は生まれようがない。__目先の有用性を追い求めることが、かえって将来の有用性の芽を摘むことになる__のである。\n　誤解のないように言っておけば、私は応用研究を軽んじているのではない。社会の課題に直接応える研究は、今後も欠かせない。問題は、すべての研究を同じ物差しで測ろうとすることにある。すぐに役立つ研究と、役立つかどうか分からない研究とは、異なる時間の尺度の上にある。前者を評価する基準で後者を裁けば、後者が切り捨てられるのは目に見えている。\n　では、すぐには役立たない研究をどう支えればよいのか。必要なのは、研究者が説明責任を放棄することではなく、社会の側が「役に立つ」の意味を広く捉え直すことだろう。人間がどこから来たのかを知ること、宇宙の果てに思いを巡らすこと、遠い昔の人々が残した言葉を読み解くこと。こうした営みは、直接には何も生み出さないかもしれない。しかし、__それら__は私たちの世界の見方を豊かにし、ひいては思いもよらない形で社会を変えていく力を秘めている。\n　「何の役に立つのか」という問いに、すぐには答えられない研究がある。その答えの出なさを許容できるかどうかに、社会の成熟の度合いが表れるのではないだろうか。" }],
-    "questions": [
-      { "q": "電気の性質を調べていた科学者たちの例は、どのようなことを示すために挙げられているか。",
-        "choices": [
-          "研究者は、社会の役に立つことを目指して研究すべきだということ",
-          "研究の価値は、多くの場合、長い時間がたってから明らかになるということ",
-          "純粋な関心から始めた研究は、必ず社会の役に立つということ",
-          "研究者には、研究の成果を社会に説明する責任があるということ"],
-        "answer": 1,
-        "why": "The example leads straight to the paragraph's conclusion: a study's value usually becomes clear only decades later. The scientists were driven by curiosity, not usefulness, and the writer never says curiosity-driven research always pays off." },
-      { "q": "「目先の有用性を追い求めることが、かえって将来の有用性の芽を摘むことになる」とあるが、なぜか。",
-        "choices": [
-          "実用化を急ぐあまり、研究の質が下がってしまうから",
-          "応用研究に研究費が集中し、研究者の数が減ってしまうから",
-          "研究成果を社会に説明することに追われ、研究が進まなくなるから",
-          "研究者が成果を予測しやすいテーマばかりを選び、予想を超える発見が生まれなくなるから"],
-        "answer": 3,
-        "why": "The paragraph explains that funding for near-term results makes researchers pick predictable topics, and predictable research cannot produce unpredictable discoveries. Quality, the number of researchers and time spent explaining are not discussed." },
-      { "q": "「それら」とは何を指しているか。",
-        "choices": [
-          "社会の課題に直接応える研究",
-          "数年以内に実用化が見込める研究",
-          "人間の起源や宇宙、古い言葉などを探る営み",
-          "研究者が社会に対して果たす説明責任"],
-        "answer": 2,
-        "why": "それら points back to こうした営み: knowing where humans came from, thinking about the edge of the universe and deciphering ancient words. The other choices are mentioned elsewhere in the text, but they are not the activities that 'may produce nothing directly' yet enrich our view of the world." },
-      { "q": "この文章で筆者が最も言いたいことは何か。",
-        "choices": [
-          "すぐには役立たない研究の価値も認められるよう、社会が「役に立つ」の捉え方を広げるべきだ。",
-          "研究者は、すぐに役立つかどうかを考えずに、自由に研究を進めるべきだ。",
-          "研究費は、応用研究よりも基礎的な研究に優先して配分すべきだ。",
-          "研究者は、自分の研究の有用性を、社会にもっと分かりやすく説明すべきだ。"],
-        "answer": 0,
-        "why": "The writer's claim is that society should broaden what it means by 'useful' so that research without quick returns is valued, a sign of a mature society. The writer explicitly does not want researchers to drop accountability, does not belittle applied research, and does not ask for funding priority." }
-    ] },
-
-  { "id": "n1-r-info-01", "type": "info",
-    "texts": [{ "title": "みどり市　住宅省エネルギー改修補助金のご案内", "body": "　みどり市では、地球温暖化対策の一環として、住宅の省エネルギー改修工事にかかる費用の一部を補助します。\n\n■対象となる方（次のすべてに当てはまる方）\n・市内に住宅を所有し、その住宅に自ら住んでいる方\n　（賃貸用の住宅は対象外です）\n・市税を滞納していない方\n・過去にこの補助金の交付を受けたことがない方\n\n■対象となる工事と補助額\n　工事の種類　　　　　　　　補助額　　　　　　　上限\n　Ａ　窓の断熱改修　　　　　工事費の3分の1　　15万円\n　Ｂ　外壁・屋根の断熱改修　工事費の3分の1　　30万円\n　Ｃ　高効率給湯器の設置　　定額　　　　　　　 5万円\n　Ｄ　太陽光発電設備の設置　定額　　　　　　　10万円\n　※Ｄは、ＡまたはＢと同時に行う場合に限り対象となります。\n　※複数の工事を行う場合、補助額は合計40万円が上限です。\n　※市内に事業所のある施工業者が行う工事に限ります。\n\n■申請期間\n　4月1日～翌年1月31日\n　（予算の上限に達した時点で受け付けを終了します）\n\n■申請の流れ\n　①工事の契約前に、交付申請書に見積書と工事予定箇所の写真を添えて、環境政策課に提出してください。\n　②市から交付決定通知書が届いてから、工事の契約・着工をしてください。交付決定前に契約・着工した工事は対象になりません。\n　③工事が完了したら、30日以内に、完了報告書に領収書の写しと工事後の写真を添えて提出してください（2月28日必着）。\n　④報告内容の確認後、補助金を指定の口座に振り込みます。\n\n■お問い合わせ\n　みどり市役所　環境政策課（本庁舎3階）\n　受付時間　平日8時30分～17時15分" }],
-    "questions": [
-      { "q": "みどり市内に自宅を所有して住んでいる森さんは、市税の滞納はなく、これまでこの補助金を受けたこともない。森さんは、市内の業者に依頼して、窓の断熱改修（工事費60万円）と太陽光発電設備の設置を同時に行いたいと考えている。森さんが受けられる補助金は、最大でいくらか。",
-        "choices": ["15万円", "20万円", "25万円", "30万円"], "answer": 2,
-        "why": "Windows: a third of 600,000 yen is 200,000, but the cap is 150,000. Solar panels qualify because they are done together with A, adding a flat 100,000. 150,000 + 100,000 = 250,000 yen, under the 400,000 total cap; 300,000 forgets the window cap." },
-      { "q": "補助金を受けようとする人が、工事の契約をする前にしなければならないことはどれか。",
-        "choices": [
-          "施工業者と仮契約をして、その契約書を環境政策課に提出する。",
-          "交付申請書を提出し、市から交付決定の通知を受け取る。",
-          "工事予定箇所の写真を撮り、完了報告書と一緒に提出する。",
-          "補助金を振り込む口座を、環境政策課に届け出る。"],
-        "answer": 1,
-        "why": "Steps ① and ② require applying before signing the contract and waiting for the approval notice; work contracted before approval is not covered. The photos of the planned site go with the application, not the completion report, and no contract or bank details are needed beforehand." }
-    ] }
-] }
+{
+  "level": 1,
+  "part": "reading",
+  "items": [
+    {
+      "id": "n1-r-short-01",
+      "type": "short",
+      "texts": [
+        {
+          "body": "　近年、「わかりやすい説明」が何よりも重んじられる傾向にある。確かに、難解な言葉を並べて相手を煙に巻くような説明は論外だ。しかし、わかりやすさを追求するあまり、本来複雑であるはずの事柄まで単純化してしまうのは危うい。物事を単純な図式に当てはめて理解した気になれば、人はそれ以上考えることをやめてしまうからだ。わかりにくいものをわかりにくいまま受け止め、粘り強く考え続ける力こそ、今の私たちに求められているのではないだろうか。"
+        }
+      ],
+      "questions": [
+        {
+          "q": "筆者の考えに合うものはどれか。",
+          "choices": [
+            "説明は、誰にでも理解できるように、できるだけ単純にするべきだ。",
+            "複雑な事柄を単純化しすぎると、考えることをやめてしまうおそれがある。",
+            "難しい言葉を使った説明の方が、分かりやすい説明よりも相手に深く考えさせることができる。",
+            "わかりにくい事柄は、図を用いて説明することが望ましい。"
+          ],
+          "answer": 1,
+          "why": "The writer warns that oversimplifying complex matters makes people feel they understand and stop thinking. Choice 1 is the trend being criticised, choice 3 contradicts 煙に巻くような説明は論外, and 図式 in the text is a simplistic scheme, not a recommendation to use diagrams."
+        }
+      ]
+    },
+    {
+      "id": "n1-r-short-02",
+      "type": "short",
+      "texts": [
+        {
+          "body": "件名：経費精算システムの変更について\n\n社員各位\n\n　来月1日より、経費の精算は新システムで行うこととなりました。これに伴い、現行システムでの申請の受け付けは、今月25日をもって終了いたします。\n　今月分の経費につきましては、25日までに現行システムで申請を済ませてください。25日を過ぎますと新システムでの申請となりますが、新システムの利用開始は来月1日となるため、精算が翌月以降にずれ込みますのでご注意ください。\n　なお、新システムの操作説明会の日程につきましては、追ってご連絡いたします。\n\n総務部"
+        }
+      ],
+      "questions": [
+        {
+          "q": "このメールで最も伝えたいことは何か。",
+          "choices": [
+            "今月分の経費は、25日までに現行システムで申請してほしい。",
+            "新システムの操作説明会の日程を、各自で確認しておいてほしい。",
+            "来月1日から新システムが使えるよう、準備をしておいてほしい。",
+            "現行システムで申請した経費は、新システムで申請し直してほしい。"
+          ],
+          "answer": 0,
+          "why": "The one action the mail asks for is to file this month's expenses in the current system by the 25th, otherwise payment is delayed. The briefing dates will be sent later (追って), no preparation is requested, and nothing says claims must be refiled."
+        }
+      ]
+    },
+    {
+      "id": "n1-r-short-03",
+      "type": "short",
+      "texts": [
+        {
+          "body": "　長年使い込まれた道具には、持ち主の癖が刻まれている。料理人だった祖父の包丁は、他人が使うとかえって扱いにくいのだそうだ。刃の研ぎ減り方や柄のすり減り方が、祖父の手の動きに合わせて少しずつ変わってきたからだという。道具が人に合わせて形を変え、人もまた道具に合わせて動きを覚えていく。熟練とは、技術を一方的に身につけることではなく、人と道具とが長い時間をかけて互いを作り上げていく営みなのかもしれない。"
+        }
+      ],
+      "questions": [
+        {
+          "q": "筆者は、熟練とはどのようなことだと考えているか。",
+          "choices": [
+            "他人の道具でも、使いこなせるようになること",
+            "自分の手に合う道具を、時間をかけて探し出すこと",
+            "人と道具が、長い時間をかけて互いに合わせていくこと",
+            "道具の癖に合わせて、自分の動きを変えていくこと"
+          ],
+          "answer": 2,
+          "why": "The last sentence defines skill as tool and person shaping each other over a long time. Choice 4 is only one half of it (the person adapting to the tool), while the writer stresses that both shape each other; choices 1 and 2 are not said."
+        }
+      ]
+    },
+    {
+      "id": "n1-r-short-04",
+      "type": "short",
+      "texts": [
+        {
+          "body": "友の会会員の皆様へ\n\n会員証の更新についてのお知らせ\n\n　当館では、来年度より、会員証をこれまでのカード型からスマートフォンで表示するデジタル会員証に切り替えることといたしました。\n　現在お持ちの会員証は、有効期限まで引き続きご利用いただけます。有効期限を迎え、更新される際は、当館ウェブサイトにて登録のお手続きをお願いいたします。\n　なお、スマートフォンをお持ちでない方には、従来どおりカード型の会員証を発行いたします。ご希望の方は、更新の際に受付窓口にてお申し出ください。\n\nみなと市立美術館"
+        }
+      ],
+      "questions": [
+        {
+          "q": "スマートフォンを持っていない会員は、会員証を更新するとき、どうすればよいか。",
+          "choices": [
+            "有効期限が切れる前に、ウェブサイトでデジタル会員証の登録をする。",
+            "有効期限が切れた後も、今の会員証を引き続き使う。",
+            "ウェブサイトから、カード型の会員証の発行を申し込む。",
+            "更新するときに、受付窓口でカード型の会員証を希望すると伝える。"
+          ],
+          "answer": 3,
+          "why": "Members without a smartphone can still get a card, by asking at the reception desk when they renew. The website registration is for the digital card, and the current card is valid only until it expires."
+        }
+      ]
+    },
+    {
+      "id": "n1-r-short-05",
+      "type": "short",
+      "texts": [
+        {
+          "body": "　会話が途切れると、私たちはつい慌てて言葉を継ごうとする。沈黙は気まずいもの、埋めるべき空白だと思い込んでいるからだろう。だが、相手が黙り込んだのは、言うことがなくなったからとは限らない。まだ形にならない思いを前に、ふさわしい言葉を探している最中なのかもしれないのだ。そこへ気を利かせたつもりで別の話題を差し出せば、生まれかけた言葉は行き場を失う。聞き上手とは、巧みに言葉を引き出す人のことではない。相手の沈黙に、落ち着いて付き合える人のことである。"
+        }
+      ],
+      "questions": [
+        {
+          "q": "筆者によると、「聞き上手」とはどのような人か。",
+          "choices": [
+            "会話が途切れそうになると、気を利かせて新しい話題を提供できる人",
+            "相手がまだ言葉にできずにいる思いを、代わりに言い表せる人",
+            "相手が言葉を探している間、話題を変えたりせずに落ち着いて待つことができる人",
+            "うまい質問を重ねて、相手から本音を引き出すことができる人"
+          ],
+          "answer": 2,
+          "why": "The last two sentences define a good listener as someone who can calmly stay with the other person's silence. Offering a new topic (気を利かせて新しい話題を提供できる人) is what the writer warns against, drawing words out skilfully is explicitly denied, and speaking for the other person is not mentioned."
+        }
+      ]
+    },
+    {
+      "id": "n1-r-short-06",
+      "type": "short",
+      "texts": [
+        {
+          "body": "件名：製品価格改定のお願い\n\nお取引先各位\n\n拝啓　時下ますますご清栄のこととお慶び申し上げます。平素は格別のご高配を賜り、厚く御礼申し上げます。\n　さて、弊社では原材料費の高騰を受け、経費の削減により価格の維持に努めてまいりましたが、自助努力のみでは吸収しきれない状況となりました。つきましては、誠に不本意ながら、10月1日出荷分より、別紙のとおり価格を改定させていただきたく存じます。\n　なお、9月20日までにご発注いただいた分につきましては、出荷が10月以降となる場合も、現行価格にて承ります。\n　何とぞ事情をご賢察のうえ、ご了承くださいますようお願い申し上げます。\n敬具"
+        }
+      ],
+      "questions": [
+        {
+          "q": "この文書の内容と合っているものはどれか。",
+          "choices": [
+            "9月20日までに注文すれば、10月の出荷でも今の価格で買える。",
+            "9月中に出荷される商品でも、9月21日以降に注文した場合は新しい価格になる。",
+            "10月1日以降に出荷される商品は、例外なくすべて新しい価格になる。",
+            "経費の削減を進めた結果、今回は価格を据え置くことができた。"
+          ],
+          "answer": 0,
+          "why": "The なお paragraph promises the current price for orders placed by 20 September even if they ship in October, so it is not true that everything shipped from 1 October costs more. The new price applies only to goods shipped from 1 October, so September shipments keep the old price, and cost-cutting was not enough to avoid the rise."
+        }
+      ]
+    },
+    {
+      "id": "n1-r-short-07",
+      "type": "short",
+      "texts": [
+        {
+          "body": "　専門家に意見を求めて「それは私には分かりません」と言われたら、頼りないと感じる人もいるだろう。しかし、どの分野であれ、深く学んだ人ほど、確かに言えることと言えないこととの境目をよく知っているものだ。何を聞かれても即座に断言してみせる人は、知識が豊富なのではなく、その境目が見えていないだけかもしれない。「分からない」という一言は、無知の告白であるどころか、__その人の知識の確かさを裏付けるもの__とも言えるのである。"
+        }
+      ],
+      "questions": [
+        {
+          "q": "「その人の知識の確かさを裏付けるもの」とあるが、なぜそう言えるのか。",
+          "choices": [
+            "素直に認めることによって、周囲の人から信頼されるようになるから",
+            "断言することを避けておけば、後で誤りを指摘されるおそれがないから",
+            "自分には分からないことがあると自覚している人ほど、熱心に学び続けようとするものだから",
+            "自分に言えることの範囲を、正確に把握していることの表れだから"
+          ],
+          "answer": 3,
+          "why": "People who have studied deeply know the border between what they can and cannot say, so 'I don't know' shows that they see that border. Winning trust, avoiding being corrected and studying harder may sound reasonable but are not in the text."
+        }
+      ]
+    },
+    {
+      "id": "n1-r-short-08",
+      "type": "short",
+      "texts": [
+        {
+          "body": "入居者各位\n\n給水設備の点検に伴う断水のお知らせ\n\n　下記のとおり給水設備の点検を行うため、作業中は全戸で水が使用できなくなります。\n\n　日時：11月12日（水）午前10時～午後3時\n　※天候により作業が困難な場合は、翌週19日（水）の同時刻に延期します。その際は、当日午前8時までに1階の掲示板でお知らせします。\n\n　トイレ用の水などは、各自で事前にご用意ください。飲料水が必要な方には、当日、1階の管理人室で、お一人様2リットルまでお配りします。\n　断水の終了直後は、濁った水が出ることがあります。水が透明になるまでしばらく流してからご使用ください。給湯器は、水が透明になったことを確認するまで使用しないでください。\n\n管理事務所"
+        }
+      ],
+      "questions": [
+        {
+          "q": "入居者がしなければならないことはどれか。",
+          "choices": [
+            "点検が延期になるかどうかを、当日の午前8時までに管理人室に問い合わせる。",
+            "トイレなどに使う水を、断水の前に自分で用意しておく。",
+            "飲料水をもらいたい場合は、前日までに管理人室に申し込む。",
+            "断水が終わったら、給湯器の湯を流して濁りがないか確かめる。"
+          ],
+          "answer": 1,
+          "why": "Residents are asked to prepare water for toilets and so on beforehand. A postponement is announced on the notice board, so nobody has to ask; drinking water is simply handed out on the day; and the water heater must not be used until the water runs clear."
+        }
+      ]
+    },
+    {
+      "id": "n1-r-short-09",
+      "type": "short",
+      "texts": [
+        {
+          "body": "　若者の間で生まれた言葉は、年長者の眉をひそめさせながらもあっという間に広まり、そして大半は数年のうちに消えていく。消えた言葉を、底の浅いものだったと笑うのはたやすい。しかし、その言葉が使われていた間、それは確かに、既存の言葉ではすくい取れなかった気分を言い当てていたのだ。その気分が世の中から消えれば、言葉も役目を終える。短命に終わったのは、言葉が未熟だったからではなく、時代にあまりにもぴったりと寄り添っていたからなのである。"
+        }
+      ],
+      "questions": [
+        {
+          "q": "筆者は、若者の間で生まれた言葉が短い期間で消えるのはなぜだと考えているか。",
+          "choices": [
+            "年長者には受け入れられず、若者の間でしか使われないから",
+            "言葉が未熟だからではなく、その時代ならではの気分と強く結びついているから",
+            "言葉としての深みがなく、使ううちに飽きられてしまうから",
+            "同じ気分を言い表すのによりふさわしい言葉が、次々に生まれてくるから"
+          ],
+          "answer": 1,
+          "why": "The writer says the words fitted their time too closely, so they end when that mood ends. Being shallow is the view the writer rejects (底の浅いものだったと笑うのはたやすい), the words do spread despite older people's frowns, and newer, better words are not mentioned."
+        }
+      ]
+    },
+    {
+      "id": "n1-r-short-10",
+      "type": "short",
+      "texts": [
+        {
+          "body": "件名：ご講演の件\n\n中央市民センター　企画係　石田様\n\n　お世話になっております。このたびは、11月の公開講座の講師としてお声がけいただき、誠にありがとうございます。地域の歴史に関心を持つ方々にお話しできる貴重な機会であり、ぜひお引き受けしたいと存じます。\n　ただ、ご提示の11月8日は、あいにく学会と重なっております。翌週15日以降の土曜日でしたら、いずれも都合がつきますので、日程をご再考いただけないでしょうか。万が一、8日から動かせないようでしたら、誠に残念ですが今回は見送らせていただき、代わりに同じ分野の研究者をご紹介することもできます。\n　ご検討のほど、よろしくお願いいたします。\n\n木村"
+        }
+      ],
+      "questions": [
+        {
+          "q": "このメールで木村さんが最も伝えたいことは何か。",
+          "choices": [
+            "11月8日は都合が悪いので、同じ分野の別の研究者に講師を頼んでほしい。",
+            "学会の日程が決まるまで、返事を待ってほしい。",
+            "講師の依頼はありがたいが、今回は断りたい。",
+            "講師を引き受けたいので、日程を変えてほしい。"
+          ],
+          "answer": 3,
+          "why": "Kimura wants to accept (ぜひお引き受けしたい) and asks for the date to be reconsidered. Declining and introducing another researcher is only the fallback if the 8th cannot be moved, and the conference date is already fixed."
+        }
+      ]
+    },
+    {
+      "id": "n1-r-short-11",
+      "type": "short",
+      "texts": [
+        {
+          "body": "　散歩の途中で見かける草の名を、少しずつ覚えるようになった。それまで「雑草」とひとまとめにしていたものに名前がつくと、不思議なことに、昨日まで見えていなかった違いが目に入ってくる。葉の縁の形、花の開く時刻、好んで生える場所。名前とは、知識を整理するためのラベルだと思っていた。だが実際には、対象へと近づいていくための入り口だったのだ。世界が豊かになったのではない。こちらの目が、ようやく世界の豊かさに追いつき始めたのである。"
+        }
+      ],
+      "questions": [
+        {
+          "q": "草の名を覚えたことで、何が変わったと筆者は述べているか。",
+          "choices": [
+            "今まで見過ごしていた草の違いに、気づくようになった。",
+            "葉や花の特徴をもとに草を分類し、知識をきちんと整理できるようになった。",
+            "いつもの散歩道に、前よりも多くの種類の草が生えるようになった。",
+            "雑草と呼ばれる草にも、役に立つものがあると知った。"
+          ],
+          "answer": 0,
+          "why": "Once the plants had names, differences that had been invisible came into view. Sorting knowledge is the old idea of names that the writer gives up, the world itself did not become richer (世界が豊かになったのではない), and usefulness is not mentioned."
+        }
+      ]
+    },
+    {
+      "id": "n1-r-short-12",
+      "type": "short",
+      "texts": [
+        {
+          "body": "大学院生の皆さんへ\n\n論文複写サービスの変更について\n\n　これまで窓口で受け付けていた、他大学が所蔵する論文の複写の取り寄せは、4月1日からウェブ申請に一本化します。窓口での申請の受け付けは3月末で終了します。\n　料金は、これまでと同じく実費をご負担いただきます。ただし、支払い方法は、受け取り時の現金払いから、学生証による電子決済に変わります。事前に学生証への入金を済ませておいてください。\n　申請から到着までは、通常一週間ほどかかります。到着をお知らせするメールの送信後、二週間以内に受け取りがない場合、複写物は処分し、料金のみ請求しますのでご注意ください。\n\n附属図書館"
+        }
+      ],
+      "questions": [
+        {
+          "q": "4月以降の論文複写サービスについて、合っているものはどれか。",
+          "choices": [
+            "申請した日から二週間以内に受け取りに行かなければ、複写物は処分されてしまう。",
+            "ウェブで申請すれば、窓口で申請していたときよりも安く利用できる。",
+            "到着の知らせを受けて取りに行かなかった場合でも、料金は請求される。",
+            "料金は、受け取りの際に現金か学生証のどちらかで支払う。"
+          ],
+          "answer": 2,
+          "why": "If a copy is not collected, it is thrown away but the fee is still charged. The two weeks run from the arrival e-mail, not from the application; the price stays at actual cost as before; and cash is no longer accepted."
+        }
+      ]
+    },
+    {
+      "id": "n1-r-short-13",
+      "type": "short",
+      "texts": [
+        {
+          "body": "　「不快な思いをさせたのであれば、おわびします」。公の場での謝罪で、しばしば耳にする言い回しである。一見丁寧だが、どこか釈然としない。「あれば」という条件をつけることで、問題は自分の行為ではなく、相手の受け止め方の側にあったかのように、そっとすり替えられているからだ。謝罪とは本来、自分のしたことを自分のこととして引き受ける行為である。主語を相手に譲り渡した言葉は、いくら丁寧に飾られていても、謝罪の形をした弁明でしかない。"
+        }
+      ],
+      "questions": [
+        {
+          "q": "筆者は、「不快な思いをさせたのであれば」という言い方の何が問題だと考えているか。",
+          "choices": [
+            "丁寧すぎる表現を重ねることで、かえって謝罪の気持ちを伝わりにくくしていること",
+            "相手が実際に不快に感じたかどうかを、確かめていないこと",
+            "そのような行為をした理由を、具体的に説明していないこと",
+            "自分の行為の問題を、相手の受け止め方の問題へとすり替えていること"
+          ],
+          "answer": 3,
+          "why": "The writer objects that the conditional あれば quietly shifts the problem from one's own act to how the other person took it. The politeness only decorates the phrase and is not itself the fault, and neither checking the other person's feelings nor explaining one's reasons is asked for."
+        }
+      ]
+    },
+    {
+      "id": "n1-r-short-14",
+      "type": "short",
+      "texts": [
+        {
+          "body": "　「平均的な利用者」を想定して設計された椅子が、実は誰の体にもぴったりとは合わない、ということがある。身長が平均に近い人でも、腕の長さや腰の高さまで平均どおりとは限らないからだ。項目を一つ増やすごとに、すべてが平均である人は減っていき、ついにはいなくなる。平均とは、大勢の人を一つの数字で眺めるための便利な道具ではあっても、どこかに実在する人の姿ではない。多くの人に合うものを作ろうとするなら、まず「平均的な人」という想定を手放すところから始めるべきだろう。"
+        }
+      ],
+      "questions": [
+        {
+          "q": "筆者の考えに合うものはどれか。",
+          "choices": [
+            "できるだけ多くの項目を測って平均を出せば、誰の体にも合う物が作れる。",
+            "平均に合わせて作られた物が、実際の利用者に合うとは限らない。",
+            "一つの数字にすぎない平均は、人を理解するうえで何の役にも立たない。",
+            "体の大きさは人によって違うので、多くの人に合う物を作るのは不可能だ。"
+          ],
+          "answer": 1,
+          "why": "A chair built for the 'average user' may fit nobody, because the average is not a real person. Adding more items makes an all-average person rarer, not the fit better; the writer still calls the average a 便利な道具; and the last sentence gives advice on making things that fit many people, so it is not called impossible."
+        }
+      ]
+    },
+    {
+      "id": "n1-r-mid-01",
+      "type": "mid",
+      "texts": [
+        {
+          "body": "　ある航空会社では、操縦士が飛行中に犯したミスを自ら報告した場合、原則として処分の対象としない制度を設けているという。一見すると、ミスをした者を甘やかす制度のように思えるかもしれない。だが、__この制度の狙い__は別のところにある。\n　人は、責められると分かっていれば、自分の失敗を隠そうとするものだ。小さなミスが隠されれば、組織はそこから何も学ぶことができず、同じミスが別の場所で繰り返される。そして、それがいつか取り返しのつかない大事故につながる。逆に、報告しても責められないと分かっていれば、人は失敗を率直に語るようになる。集まった報告を分析してみると、個人の不注意に見えたミスの背後に、紛らわしい計器の表示や無理な勤務体制といった、組織の側の問題が浮かび上がってくることも少なくない。\n　失敗を個人の責任として追及するのはたやすい。しかし、それで解決したつもりになっていては、__本当の原因はいつまでも放置されたままである__。失敗を責めるのではなく、失敗から学ぶ。そのための仕組みを整えることこそ、組織に求められているのではないだろうか。"
+        }
+      ],
+      "questions": [
+        {
+          "q": "「この制度の狙い」とは何か。",
+          "choices": [
+            "操縦士にミスを報告させ、組織がそこから学べるようにすること",
+            "ミスをした操縦士の精神的な負担を軽くすること",
+            "操縦士が処分を恐れずに、思い切った判断を下せるようにすること",
+            "ミスの多い操縦士を、早い段階で見つけ出すこと"
+          ],
+          "answer": 0,
+          "why": "The second paragraph explains the aim: if reporting is not punished, people report mistakes openly and the organisation can learn from them. Easing the pilot's burden or encouraging bold decisions is never mentioned, and finding error-prone pilots is the opposite of the no-blame idea."
+        },
+        {
+          "q": "「本当の原因はいつまでも放置されたままである」とあるが、なぜか。",
+          "choices": [
+            "個人の不注意によるミスは、本人がいくら注意しても完全に防ぐことが難しいから",
+            "失敗の報告が多すぎて、すべてを分析することができないから",
+            "紛らわしい表示や無理な勤務体制は、簡単には改められないから",
+            "失敗した個人を責めるだけで、組織の側の問題に目が向けられないから"
+          ],
+          "answer": 3,
+          "why": "Blaming the individual makes people feel the matter is solved, while the real causes, problems on the organisation's side, go unexamined. The text never says there are too many reports or that the problems are hard to fix."
+        },
+        {
+          "q": "この文章で筆者が最も言いたいことは何か。",
+          "choices": [
+            "失敗した個人の責任を問わないことは、組織にとって危険である。",
+            "失敗の原因は、個人ではなく、常に組織の側にある。",
+            "組織は、失敗から学ぶための仕組みを整えるべきである。",
+            "失敗を報告した者には、処分ではなく報酬を与えるべきである。"
+          ],
+          "answer": 2,
+          "why": "The closing sentence states the claim: organisations should build systems for learning from failure. Choice 1 is the reverse, choice 2 overstates 少なくない as 常に, and rewards are not mentioned."
+        }
+      ]
+    },
+    {
+      "id": "n1-r-mid-02",
+      "type": "mid",
+      "texts": [
+        {
+          "body": "　子どもは褒めて育てるのがよい、という考え方はすっかり定着した感がある。しかし、褒め方によっては、かえって子どもの意欲をそぐことがあるらしい。\n　例えば、テストでよい点を取った子どもに「頭がいいね」と言ったとする。言われた子どもは嬉しいに違いない。だが、こうした言葉を繰り返しかけられた子どもは、次第に難しい問題を避けるようになる傾向があるという。失敗すれば、「頭がいい」という評価が崩れてしまうからだ。つまり、__能力を褒められることが、挑戦をためらわせる原因になりかねない__のである。\n　では、どう褒めればよいのか。一つの手がかりは、結果や能力ではなく、そこに至るまでの過程に目を向けることだろう。「最後まで粘り強く考えたね」「前より字が丁寧になったね」といった言葉は、子どもが自分で変えられる行動に光を当てている。こうした言葉をかけられた子どもは、失敗を、自分の価値を損なうものとしてではなく、次に工夫すべき点を教えてくれるものとして受け止めやすい。\n　褒めるとは、相手を評価することではない。相手のしていることをよく見て、それを言葉にして返すことである。__そう考えれば__、褒め言葉はもっと豊かになるはずだ。"
+        }
+      ],
+      "questions": [
+        {
+          "q": "「能力を褒められることが、挑戦をためらわせる原因になりかねない」とあるが、なぜか。",
+          "choices": [
+            "褒められることに慣れて、努力をしなくなるから",
+            "自分の能力を過大に評価し、準備を怠るようになるから",
+            "褒められないと、何もしようとしなくなるから",
+            "失敗すると、褒められたときの評価を失ってしまうから"
+          ],
+          "answer": 3,
+          "why": "The sentence just before gives the reason: failing would break the 'you're clever' label, so the child avoids hard problems. Laziness, overconfidence and dependence on praise are not mentioned."
+        },
+        {
+          "q": "筆者によると、子どもを褒めるときに大切なのはどのようなことか。",
+          "choices": [
+            "子どもが自分で変えることのできる行動を取り上げること",
+            "よい結果が出たときに、すぐにはっきりと褒めること",
+            "能力と結果の両方を、バランスよく評価すること",
+            "失敗したときにも、能力そのものを認める言葉をかけて励ますこと"
+          ],
+          "answer": 0,
+          "why": "The third paragraph recommends looking at the process and praising behaviour the child can change. Choices 2–4 still focus on results or ability, which the writer says to move away from."
+        },
+        {
+          "q": "「そう考えれば」とあるが、どのように考えることか。",
+          "choices": [
+            "褒めることは、子どもの能力を正しく評価することだと考える",
+            "褒めることは、相手の行いをよく見て言葉にすることだと考える",
+            "褒め言葉は、子どもの意欲をそぐこともあるものだと考える",
+            "褒め言葉は、相手を喜ばせるためのものだと考える"
+          ],
+          "answer": 1,
+          "why": "そう points to the previous sentence: praising is not evaluating but watching what the other person does and putting it into words. Choice 1 is exactly what that sentence denies."
+        }
+      ]
+    },
+    {
+      "id": "n1-r-mid-03",
+      "type": "mid",
+      "texts": [
+        {
+          "body": "　在宅勤務が広がり、会議はオンラインで済ませるのが当たり前になった。移動の手間が省け、議題に沿って効率よく話が進む。ところが、ある調査によれば、在宅勤務が長く続いた職場では、新しい企画の提案が減る傾向が見られたという。\n　その一因として指摘されているのが、雑談の減少である。オンライン会議は、あらかじめ決められた目的のために開かれる。予定された議題が終われば、画面はすぐに閉じられる。一方、職場で顔を合わせていたころは、廊下ですれ違ったときや昼食の席で、仕事とは直接関係のない話がよく交わされていた。__そうした会話__の中で、ある部署の悩みが別の部署の知恵で解決したり、思いがけない組み合わせから新しいアイデアが生まれたりしていたのである。\n　雑談は、目的を持たないからこそ、予想もしなかった情報を運んでくる。効率を重視するあまり、目的のない会話を無駄として削ってしまえば、組織は__自らの発想の源を細らせる__ことになりかねない。オンラインであっても、あえて議題を設けない時間を作るなど、雑談が生まれる余地を意識的に残しておく工夫が必要だろう。"
+        }
+      ],
+      "questions": [
+        {
+          "q": "「そうした会話」とは、どのような会話か。",
+          "choices": [
+            "オンライン会議で、議題に沿って交わされる会話",
+            "異なる部署の社員が、悩みを相談するために交わす会話",
+            "職場で居合わせたときの、仕事と直接関係のない会話",
+            "昼食の席で、新しい企画について話し合う会話"
+          ],
+          "answer": 2,
+          "why": "そうした refers to the casual talk in corridors and over lunch that had nothing directly to do with work. Online meetings are the contrast, and the talks were not held for the purpose of consulting or planning; solutions and ideas were by-products."
+        },
+        {
+          "q": "「自らの発想の源を細らせる」とは、どういうことか。",
+          "choices": [
+            "社員が効率ばかりを考え、仕事への意欲を失ってしまうこと",
+            "会議の回数が減り、社員が自分の意見を自由に述べる機会がなくなること",
+            "部署ごとの悩みが共有されず、仕事の負担が増えてしまうこと",
+            "予想外の情報に触れる機会が減り、発想が生まれにくくなること"
+          ],
+          "answer": 3,
+          "why": "Chatting brings unexpected information, the source of new ideas; cutting it as waste dries that source up. Motivation, the number of meetings and workload are not what 発想の源 refers to."
+        },
+        {
+          "q": "筆者の考えに合うものはどれか。",
+          "choices": [
+            "在宅勤務をやめて、職場で顔を合わせる機会を増やすべきだ。",
+            "オンラインでも雑談が生まれるよう、意識的に工夫する必要がある。",
+            "オンライン会議は、効率よりも雑談を重視して進めるべきだ。",
+            "新しい企画を生むためには、目的をはっきりさせた会議を開くべきだ。"
+          ],
+          "answer": 1,
+          "why": "The last sentence says that even online, room for chat should be deliberately kept, e.g. time without an agenda. The writer does not call for ending remote work or for running meetings around chat, and choice 4 is the opposite of the argument."
+        }
+      ]
+    },
+    {
+      "id": "n1-r-mid-04",
+      "type": "mid",
+      "texts": [
+        {
+          "body": "　外国の小説を日本語に訳す仕事を始めて、三十年近くになる。よく、「正確に訳すのと、読みやすく訳すのと、どちらが大切ですか」と尋ねられる。そのたびに返答に詰まるのは、__問いの立て方に違和感を覚える__からだ。この問いは、原文の「意味」がまずあって、それを別の言葉に移し替えるのが翻訳だ、という前提に立っている。\n　しかし、実際に訳していると、意味はそれほど行儀よく原文の中に収まってはいない。登場人物が「そう」と一言つぶやく。納得なのか、あきらめなのか、皮肉なのか。原文の読者なら曖昧なまま読み進められるところを、訳者は立ち止まり、どの日本語を当てるかを決めなければならない。決めるためには、その人物がそれまでに何を語り、何を語らなかったかを、幾度も読み返すことになる。\n　そう考えると、翻訳とは、書く仕事である前に、__誰よりもしつこく読む仕事__なのだと思う。訳文に残るのは選ばれた一語だけだが、その背後には、選ばれなかった無数の読み方が沈んでいる。訳者の力量が問われるのは、言い換えの巧みさよりもむしろ、その見えない部分の厚みではないだろうか。"
+        }
+      ],
+      "questions": [
+        {
+          "q": "「問いの立て方に違和感を覚える」とあるが、なぜか。",
+          "choices": [
+            "正確さと読みやすさを両立させることは、経験を積んだ訳者にも不可能だから",
+            "読みやすさよりも正確さが大切なのは、言うまでもないことだから",
+            "意味が初めから原文の中に定まっていることを、前提にしているから",
+            "翻訳をしたことのない人には、答えを説明しても分かってもらえないから"
+          ],
+          "answer": 2,
+          "why": "The next sentences say the question assumes the 'meaning' is already there in the original and only needs to be moved, while in practice meaning is not so neatly contained. The writer never says that both cannot be achieved, that accuracy matters more or that outsiders cannot understand."
+        },
+        {
+          "q": "「誰よりもしつこく読む仕事」とは、どういうことか。",
+          "choices": [
+            "一つの訳語を決めるために、作品を何度も読んで解釈を突き詰めること",
+            "訳し終えた文章を、誤りや不自然な表現がなくなるまで何度も読み直すこと",
+            "原文の読者が作品をどう受け止めたかを、多くの資料を読んで調べること",
+            "原文の曖昧な部分がなくなるように、説明を補いながら読みやすくしていくこと"
+          ],
+          "answer": 0,
+          "why": "To choose one word for 「そう」 the translator reads again and again what the character has said and left unsaid. Proofreading the finished translation, researching readers' reactions and adding explanations are not described."
+        },
+        {
+          "q": "筆者の考えに合うものはどれか。",
+          "choices": [
+            "訳者は、原文の曖昧さをそのまま訳文に残すべきだ。",
+            "訳者の力は、訳語の裏にある読みの深さに表れる。",
+            "訳者は、選ばなかった解釈も読者に示すべきだ。",
+            "訳者には、原文にとらわれず自由に言い換える能力が何よりも求められる。"
+          ],
+          "answer": 1,
+          "why": "The last sentence says ability shows in the unseen thickness of readings behind the chosen word rather than in clever rewording, which rules out 自由に言い換える能力. The translator has to decide on one word, so keeping the ambiguity or showing the rejected readings is not what the writer asks."
+        }
+      ]
+    },
+    {
+      "id": "n1-r-mid-05",
+      "type": "mid",
+      "texts": [
+        {
+          "body": "　古い町並みが残ることで知られるある地区で、住民の一人に話を聞いた。外壁の色から看板の大きさまで細かな決まりがあり、窓枠一つ替えるにも届け出がいるという。「きれいに残っているでしょう。でもね、__残せば残すほど、人が住まなくなるんです__」。その言葉が耳に残った。\n　町並みの保存というと、建物の姿を変えないことだと考えられがちだ。だが、今日「伝統的」と呼ばれている家々も、もともとは、そこに暮らす人々がその時々の必要に応じて手を加え続けてきたものである。商売が変われば間口を広げ、家族が増えれば部屋を継ぎ足した。変わらない町だったのではない。__変わりながらも、その町らしさを失わなかった町__だったのだ。\n　ある時点の姿を標本のように固定してしまえば、建物は残っても、建物を生かしてきた営みは途絶える。守るべきなのは、形そのものよりも、住民が折り合いをつけながら町を更新していく力の方ではないか。もちろん、何をしてもよいというわけではない。どこまでの変化なら町らしさが保たれるのか、その線引きを外からの規則に委ねるのではなく、住む人々が話し合って決めていく。その過程こそが、保存と呼ばれるにふさわしいように思う。"
+        }
+      ],
+      "questions": [
+        {
+          "q": "「残せば残すほど、人が住まなくなるんです」とあるが、どういうことか。",
+          "choices": [
+            "観光客が増えたために、静かな暮らしを望む住民が町を離れているということ",
+            "保存のための決まりが厳しく、暮らしにくくなっているということ",
+            "建物が古くなり、住み続けるのが危険になっているということ",
+            "古い町並みに魅力を感じる若者が、少なくなっているということ"
+          ],
+          "answer": 1,
+          "why": "The resident has just described detailed rules on wall colours and signs and the need to report even a new window frame, so preservation makes daily life difficult. Tourists, danger from old buildings and young people's tastes are not mentioned."
+        },
+        {
+          "q": "「変わりながらも、その町らしさを失わなかった町」とあるが、どのような町か。",
+          "choices": [
+            "生活の必要に応じて家を直しながら、町の個性を保ってきた町",
+            "家の外観には手をつけず、内部だけを現代風に改めてきた町",
+            "時代ごとの規則に従って、家を少しずつ元の姿に戻してきた町",
+            "商売や家族の形が変わっても、家にはできるだけ手を加えずに住み継いできた町"
+          ],
+          "answer": 0,
+          "why": "The examples are widening the shop front and adding rooms as business and family changed, so people altered the houses yet kept the town's character. That contradicts 手を加えずに住み継いできた and 外観には手をつけず, and nothing was restored to an earlier state."
+        },
+        {
+          "q": "筆者が最も言いたいことは何か。",
+          "choices": [
+            "町の営みを守るために、建物に関する決まりはすべてなくすべきだ。",
+            "伝統的な建物は、専門家の定めた基準に従って、元の姿のまま次の世代に引き継ぐべきだ。",
+            "人が住まなくなった建物は、標本のように保存して公開すべきだ。",
+            "町をどこまで変えてよいかを、外からの規則に任せず、住民自身が話し合って決めることが大切だ。"
+          ],
+          "answer": 3,
+          "why": "The conclusion calls the residents' own discussion of how much change is acceptable the true form of preservation. The writer adds that not everything is allowed (何をしてもよいというわけではない), and rejects both outside rules and freezing buildings like specimens."
+        }
+      ]
+    },
+    {
+      "id": "n1-r-mid-06",
+      "type": "mid",
+      "texts": [
+        {
+          "body": "　無料の地図、無料の動画、無料のゲーム。私たちの手元には、代金を払わずに使えるものがあふれている。もちろん、作り手が慈善事業をしているわけではない。広告を見ること、あるいは利用の記録を渡すことで、私たちは別の形で支払いをしている。こうした指摘はもはや珍しくなく、多くの人が承知の上で使っている。\n　私が気になるのは、むしろその先にある。代金を払って買ったものが期待外れなら、人は腹を立て、文句を言い、次からは別の店を選ぶ。ところが、無料のものに不満があっても、「ただなのだから仕方がない」と口をつぐんでしまう。__払っていないという意識が、客としての声を奪ってしまう__のである。実際には支払っているにもかかわらず、だ。\n　声を上げない利用者に囲まれたサービスは、誰に向けて改良されるだろうか。当然、注文をつけてくる相手、すなわち広告を出す企業に向けてである。使い勝手が少しずつ損なわれていっても、利用者はそれを受け入れるほかない。\n　無料をやめよと言いたいのではない。ただ、自分が何を差し出しているのかを自覚し、それに見合うものを求めてよいのだと、思い出してほしいのである。それだけで、利用者と作り手の関係はずいぶん変わるはずである。"
+        }
+      ],
+      "questions": [
+        {
+          "q": "「払っていないという意識が、客としての声を奪ってしまう」とは、どういうことか。",
+          "choices": [
+            "無料のものには期待しないので、不満を感じることがなくなること",
+            "無料で提供している以上、作り手が利用者の意見に耳を傾けようとしないこと",
+            "無料だと思うせいで、不満があっても「仕方がない」と黙ってしまうこと",
+            "無料のものばかり使ううちに、品質の違いが分からなくなること"
+          ],
+          "answer": 2,
+          "why": "People who are dissatisfied with a free product keep quiet because 'it's free, so it can't be helped'. They do feel dissatisfied, so 不満を感じることがなくなる is wrong, and the sentence is about users falling silent, not about makers ignoring them or users losing their judgement."
+        },
+        {
+          "q": "筆者によると、利用者が声を上げないと、サービスはどうなるか。",
+          "choices": [
+            "利用者の不満に気づかないまま費用だけがかさみ、やがて有料になる。",
+            "利用の記録が、利用者の知らないうちに企業に渡される。",
+            "広告を出す企業の都合に合わせて変えられていく。",
+            "どこも改良されなくなり、利用者が離れていく。"
+          ],
+          "answer": 2,
+          "why": "The third paragraph says the service will be improved for those who do make demands, the advertisers. It does not say the service becomes paid or loses its users, and handing over usage records is something many users already know about."
+        },
+        {
+          "q": "筆者が利用者に求めていることは何か。",
+          "choices": [
+            "無料のサービスに頼らず、代金を払って質の良いものを選ぶこと",
+            "利用の記録がどう使われるかを調べ、納得できないサービスの利用をやめること",
+            "作り手にも事情があることを理解し、多少の不便は受け入れること",
+            "自分も別の形で対価を払っていると自覚し、それに見合うものを遠慮せずに求めること"
+          ],
+          "answer": 3,
+          "why": "The last paragraph asks users to be aware of what they are giving and to remember they may ask for something worth it. The writer says 無料をやめよと言いたいのではない, does not call for investigating records or quitting, and criticises silent acceptance."
+        }
+      ]
+    },
+    {
+      "id": "n1-r-mid-07",
+      "type": "mid",
+      "texts": [
+        {
+          "body": "　知人が引っ越しをした際、手伝いに行った。帰り際に現金の入った封筒を渡されそうになり、慌てて断った。金額の問題ではない。受け取った瞬間に、その日一日が別のものに変わってしまうように思えたのだ。\n　数日後、知人は手製の菓子を持って訪ねてきた。こちらは喜んで受け取った。考えてみれば奇妙な話である。どちらもお礼には違いない。菓子の材料費と手間を計算すれば、封筒の中身と大差なかったかもしれない。それなのに、なぜ__一方は受け取れず、他方は受け取れたのか__。\n　お金は、貸し借りをその場で清算する。きっちり払ってしまえば、互いに何も負わず、関係はそこで区切りがつく。店での買い物なら、その後腐れのなさこそがありがたい。一方、菓子は、手伝いの値段として釣り合っているのかどうか、はっきりしない。はっきりしないからこそ、「今度は何かこちらから」という気持ちが残り、行き来が続いていく。\n　人と人とのつながりとは、案外、こうした割り切れない貸し借りの積み重ねでできているのではないか。借りを作るのは気が重いと言う人は多い。しかし、__誰にも借りのない暮らし__とは、誰ともつながっていない暮らしのことでもあるのだ。"
+        }
+      ],
+      "questions": [
+        {
+          "q": "「一方は受け取れず、他方は受け取れたのか」とあるが、筆者はその理由をどのように考えているか。",
+          "choices": [
+            "お金は受け取ると相手の負担になるが、手製の菓子なら費用も手間もかけさせずに済むから",
+            "お金は関係に区切りをつけてしまうが、菓子はお返しをしたい気持ちを残し、付き合いを続かせるから",
+            "お金はその場で渡されたが、菓子は後日わざわざ届けられたから",
+            "お金では感謝の気持ちを表せないが、菓子なら表せるから"
+          ],
+          "answer": 1,
+          "why": "The third paragraph explains that money settles the debt and closes the relationship, while sweets leave a wish to give something back, so contact continues. The sweets may have cost about as much in money and effort, both were thanks (どちらもお礼には違いない), and the timing is not given as a reason."
+        },
+        {
+          "q": "店での買い物について、筆者はどのように述べているか。",
+          "choices": [
+            "代金を払えばそれきりになることが、かえって都合がよい。",
+            "値段が品物に釣り合っているのかどうか、分からないことが多い。",
+            "買い物を重ねながら、店と客が長く続く信頼関係を築いていくことが望ましい。",
+            "代金を払った後も、客には借りがあるという気持ちが残る。"
+          ],
+          "answer": 0,
+          "why": "In shopping, 後腐れのなさ, the lack of anything left over once you have paid, is what we are glad of. A lasting relationship, uncertain value and a remaining sense of debt all belong to the sweets, not to shopping."
+        },
+        {
+          "q": "「誰にも借りのない暮らし」について、筆者はどのように考えているか。",
+          "choices": [
+            "気楽なようでいて、人とのつながりを欠いた暮らしである。",
+            "周りの人に迷惑をかけることのない、理想的な暮らしである。",
+            "受けた親切にその都度きちんとお返しをしていれば、誰にでも実現できる暮らしである。",
+            "お金の貸し借りをしないと決めた人だけが送れる暮らしである。"
+          ],
+          "answer": 0,
+          "why": "The last sentence says a life without owing anyone is also a life connected to no one. The writer does not present it as an ideal, and how to achieve it is not discussed; 借り here is not only about money."
+        }
+      ]
+    },
+    {
+      "id": "n1-r-mid-08",
+      "type": "mid",
+      "texts": [
+        {
+          "body": "　スポーツの試合で、機械による判定が急速に広まっている。ボールが線を越えたかどうかを、映像が数ミリ単位で示してくれる。誤審に泣く選手が減るのは喜ばしいことだ。もはや人間の審判は不要だという声も聞く。\n　しかし、長年審判を務めてきた友人に言わせれば、判定は仕事の半分にも満たないのだそうだ。選手がいら立ち始めたら、早めに一声かけて場を落ち着かせる。接触の多い試合では、序盤に厳しく笛を吹き、どこまでが許されるかを両チームに示しておく。反則を正しく見つけることよりも、反則が起きにくい試合をつくることの方がはるかに難しい、と彼は言う。\n　つまり、審判は試合の外から正誤を告げる採点者であると同時に、試合を成り立たせる__参加者の一人__でもあるのだ。機械が引き受けてくれるのは前者の役割にすぎない。\n　もっとも、機械の導入は、友人にとって悪い話ではないという。微妙な判定をめぐって責め立てられることが減り、その分、選手の様子に気を配れるようになったからだ。機械に任せられる部分を任せてみて初めて、人間にしかできない仕事の輪郭が見えてくる。これは、審判に限った話ではあるまい。"
+        }
+      ],
+      "questions": [
+        {
+          "q": "筆者の友人は、審判の仕事についてどのように考えているか。",
+          "choices": [
+            "試合の序盤に厳しく笛を吹くと、選手をいら立たせてかえって反則を増やしてしまう。",
+            "誤りのない判定を下すことが、何よりも重要で難しい。",
+            "反則を見つけることよりも、反則を防ぐことの方が難しい。",
+            "微妙な判定については、機械よりも人間の方が信頼できる。"
+          ],
+          "answer": 2,
+          "why": "The friend says creating a game where fouls are unlikely is far harder than spotting them, and that judging is less than half of the job. Whistling strictly early on is one of his ways of preventing trouble, and he never claims that people judge better than machines."
+        },
+        {
+          "q": "「参加者の一人」とは、ここではどのような存在か。",
+          "choices": [
+            "選手と同じ立場に立って、チームの勝利を目指す存在",
+            "選手に働きかけることで、試合がうまく進むように支える存在",
+            "機械の示した映像を確かめながら、最終的な判定を下す責任を負っている存在",
+            "試合の外から、反則があったかどうかを公正に告げる存在"
+          ],
+          "answer": 1,
+          "why": "It sums up the friend's examples: calming players and showing the limits early so that the match works. Announcing right and wrong from outside is the other role, the 採点者, and playing to win or checking the video is not meant."
+        },
+        {
+          "q": "筆者が最も言いたいことは何か。",
+          "choices": [
+            "機械は人間の仕事を奪うものなので、導入には慎重であるべきだ。",
+            "機械と人間が協力し合えば、試合での誤審は完全になくすことができる。",
+            "機械による判定がさらに正確になれば、いずれ人間の審判は必要とされなくなるだろう。",
+            "機械に任せることで、人間の果たすべき役割がはっきりしてくる。"
+          ],
+          "answer": 3,
+          "why": "The conclusion is that only by handing over what machines can do does the outline of truly human work appear, and not just for referees. Dispensing with human referees is an opinion the writer argues against, and the introduction of machines is described as no bad thing."
+        }
+      ]
+    },
+    {
+      "id": "n1-r-mid-09",
+      "type": "mid",
+      "texts": [
+        {
+          "body": "　通りすがりの家から漂ってきた石けんの香りに、ふいに幼いころの記憶がよみがえる。そんな経験は誰にでもあるだろう。写真を見て思い出すのとは違い、匂いが連れてくるのは、出来事というより、その場の空気そのものである。\n　ところが、いざその匂いを人に伝えようとすると、私たちは途端に言葉に詰まる。色であれば「赤い」「青い」と言えるのに、匂いには、それ専用の言葉が驚くほど少ない。「雨上がりの土のような」「古い本のような」と、その匂いを放つ物の名前を借りてくるしかないのだ。\n　この不便さを、言葉の貧しさと片付けることもできよう。だが、私は__別の見方__をしてみたい。名前のついたものは、扱いやすくなる代わりに、ありふれたものになる。「赤い」と言ってしまえば、夕日の赤も林檎の赤も、ひとまず同じ箱に収まる。匂いは、その箱を持たない。だから、いつまでもあの日の、あの家の匂いのままなのだ。\n　言葉にできないものは、存在しないものとして扱われやすい時代である。けれども、言葉にならなかったからこそ、すり減らずに残っているものもある。ふいに立ち止まらされるたび、私はそのことを思うのである。"
+        }
+      ],
+      "questions": [
+        {
+          "q": "筆者によると、匂いを人に伝えるのが難しいのはなぜか。",
+          "choices": [
+            "匂いの記憶は、時間がたつと薄れてしまうから",
+            "匂いの感じ方は、その人が幼いころにどんな経験をしたかによって異なるから",
+            "匂いを放つ物の名前が、分からないことが多いから",
+            "色の場合と違って、匂いだけを表す言葉がほとんどないから"
+          ],
+          "answer": 3,
+          "why": "Unlike colours, smells have surprisingly few words of their own, so we must borrow the names of things. We can name those things (rain-wet earth, old books), smells are said to stay vivid, and differences between people are not discussed."
+        },
+        {
+          "q": "「別の見方」とは、どのような見方か。",
+          "choices": [
+            "物の名前を借りることで、匂いの表現はかえって豊かになるという見方",
+            "名前がないおかげで、匂いは個別の記憶のまま保たれるという見方",
+            "名前のない匂いは、色や形に比べて人の記憶から消えやすいという見方",
+            "匂いにも名前をつけて分類すれば、色と同じように扱いやすくなるという見方"
+          ],
+          "answer": 1,
+          "why": "Named things go into the same 'box' and become ordinary; smells have no such box, so each stays the smell of that day and that house. The writer sees the lack of names as something good, and does not praise borrowed expressions, suggest naming smells or say that they fade."
+        },
+        {
+          "q": "筆者の考えに合うものはどれか。",
+          "choices": [
+            "言葉で表せないからこそ、失われずに残るものもある。",
+            "言葉で表せないものは、存在しないのと同じである。",
+            "大切な記憶を長く残すためには、そのとき感じたことをできるだけ細かく言葉にするべきだ。",
+            "写真よりも匂いの方が、過去の出来事を正確に思い出させてくれる。"
+          ],
+          "answer": 0,
+          "why": "The last paragraph says some things survive unworn precisely because they were never put into words. Treating the unsayable as non-existent is the tendency of the times that the writer questions, and smell is said to bring back the atmosphere rather than the event."
+        }
+      ]
+    },
+    {
+      "id": "n1-r-mid-10",
+      "type": "mid",
+      "texts": [
+        {
+          "body": "　駅前の広場が改修され、見栄えのする新しいベンチが置かれた。ところが、しばらくして気づいた。座面が細かく仕切られ、横になれないばかりか、荷物を脇に置くことも難しい。背もたれもなく、十分も座っていると腰が痛くなる。長居をさせないための設計なのだろう。\n　この種の工夫は、立て札で「寝ないでください」と命じるより洗練されているように見える。誰も叱られず、誰も嫌な思いをしない。だが、私にはそこが引っかかる。立て札であれば、それはおかしいと異を唱えることもできる。__形に埋め込まれた禁止__は、禁止であることさえ気づかれない。座りにくいと感じた人は、ただ黙って立ち去るだけだ。\n　しかも、締め出されるのは、設計者が想定した人々ばかりではない。買い物帰りの高齢者も、幼い子を連れた親も、体調を崩した会社員も、同じように休む場所を失う。__誰かを遠ざけるために作られた場所は、結局、誰にとっても居心地のよい場所にはならない__のである。\n　広場の使い方をめぐって意見がぶつかるのは当然だ。それならば、その対立を物の形でひそかに決着させるのではなく、まずは言葉にして論じ合うべきだろう。面倒でも、それが公共の場所というものではないか。"
+        }
+      ],
+      "questions": [
+        {
+          "q": "「形に埋め込まれた禁止」について、筆者は何が問題だと考えているか。",
+          "choices": [
+            "立て札を立てるよりも費用がかかるうえに、広場の見栄えを損なってしまうこと",
+            "立て札ほどはっきりしないので、守らない人が出てくること",
+            "禁止されていることに気づかれず、反対の声も上がらないこと",
+            "利用者が叱られたように感じ、嫌な思いをすること"
+          ],
+          "answer": 2,
+          "why": "A sign can be objected to, but a prohibition built into a shape is not even noticed, so people just leave in silence. The bench looks good (見栄えのする), nobody is scolded or feels bad, and costs or people breaking the rule are not mentioned."
+        },
+        {
+          "q": "「誰かを遠ざけるために作られた場所は、結局、誰にとっても居心地のよい場所にはならない」とあるが、どういうことか。",
+          "choices": [
+            "横になる人を締め出したために、利用者どうしの争いがかえって増えること",
+            "子どもを連れた親や高齢者への配慮を優先した結果、会社員が座れなくなること",
+            "長居する人を防ごうとした結果、ほかの人々も休めなくなること",
+            "見栄えを重んじたために、ベンチがすぐに使えなくなってしまうこと"
+          ],
+          "answer": 2,
+          "why": "The bench was meant to stop people staying long, but elderly shoppers, parents and sick office workers lose their resting place too. Parents and the elderly are among those shut out, not favoured, and quarrels or broken benches are not mentioned."
+        },
+        {
+          "q": "筆者の主張に合うものはどれか。",
+          "choices": [
+            "公共の場所の使い方は、物の形でひそかに決めるのではなく、人々が議論して決めていくべきだ。",
+            "公共の場所には、見栄えよりも座りやすさを考えたベンチを置くべきだ。",
+            "公共の場所で禁止することは、誰にでも分かるように立て札で一つ一つ示すべきだ。",
+            "公共の場所では、利用者の間に対立が起こらないようにすべきだ。"
+          ],
+          "answer": 0,
+          "why": "The final paragraph says conflicts over the square should be put into words and debated, even if it is troublesome. Signs are only compared as something one can object to, the bench is the starting example rather than the claim, and clashes of opinion are called natural (当然だ)."
+        }
+      ]
+    },
+    {
+      "id": "n1-r-long-01",
+      "type": "long",
+      "texts": [
+        {
+          "body": "　旅先で美しい景色に出会うと、私たちはまずスマートフォンを取り出す。料理が運ばれてくれば、箸をつける前に写真を撮る。記録することが、いつの間にか体験そのものより先に立つようになった。\n　ある心理学の実験で、美術館を訪れた人々を二つのグループに分け、一方には展示品を写真に撮らせ、もう一方にはただ眺めさせたところ、後日、展示品について詳しく覚えていたのは、写真を撮らなかったグループの方だったという。写真に撮ったという安心感が、かえって対象をしっかり見ることを妨げたのではないか、と考えられている。__記録に任せた分だけ、人は覚えることをやめてしまうのかもしれない__。\n　もっとも、これを単純に嘆くのは早計だろう。人間はこれまでも、自分の記憶の一部を外に預けながら生きてきた。文字が生まれたとき、それによって人は物事を覚えなくなると心配した人々がいたという話がある。しかし、文字に記録を任せたことで、人は限りある頭の働きを、覚えることから考えることへと振り向けられるようになった。外部に記録を残すことそれ自体は、人間の知恵の一つなのである。\n　問題は、記録が増えるにつれて、それを見返すことがほとんどなくなっていることではないか。私のスマートフォンにも数千枚の写真が保存されているが、そのうち撮った後に一度でも見返したものがどれほどあるだろうか。撮った瞬間に役目を終え、その後は誰の目にも触れることのない写真。__それ__は、記録というより、記録したという事実の記録にすぎない。\n　フィルムで写真を撮っていた時代には、一枚一枚にお金がかかった。だから、人はシャッターを押す前に、何を撮るべきかを考えた。現像された写真はアルバムに貼られ、家族で何度も眺められた。色あせた一枚を前にすると、そのときの会話や空気までがよみがえってきたものだ。写真は、撮ることよりも、見返すことによって意味を持っていたのである。\n　記録の手段がこれほど手軽になった今、私たちに求められているのは、記録を減らすことではなく、記録とのつき合い方を見直すことだろう。撮った写真の中から一枚を選んで、そのときのことを誰かに話してみる。それだけでも、記録は再び記憶とつながり、体験は自分のものとして残っていくはずである。"
+        }
+      ],
+      "questions": [
+        {
+          "q": "「記録に任せた分だけ、人は覚えることをやめてしまうのかもしれない」とあるが、筆者がそう考えるのはなぜか。",
+          "choices": [
+            "写真を撮った人の方が、展示品についてよく覚えていなかったから",
+            "写真を撮ることに夢中になり、展示品を見る時間が短くなったから",
+            "写真を撮るほうが、見て覚えるよりも正確に記録できるから",
+            "文字が生まれたとき、人は物事を覚えなくなったと言われているから"
+          ],
+          "answer": 0,
+          "why": "The sentence draws on the museum experiment, in which the group that took photos remembered the exhibits less well. Viewing time and the accuracy of photos are not discussed, and the worry about writing comes later and is presented as mistaken."
+        },
+        {
+          "q": "記憶の一部を外部に預けることについて、筆者はどのように考えているか。",
+          "choices": [
+            "人間の記憶力を衰えさせるので、できるだけ避けるべきだ。",
+            "人が考えることに頭を使えるようにする、人間の知恵の一つだ。",
+            "文字の時代には役に立ったが、写真の時代にはかえって害になる。",
+            "記録の手段が手軽になった今では、もはや必要のないことだ。"
+          ],
+          "answer": 1,
+          "why": "The third paragraph says entrusting records to writing let people turn their limited mental capacity from remembering to thinking, and calls it a kind of human wisdom. The writer says lamenting this would be hasty, so choices 1, 3 and 4 go against the text."
+        },
+        {
+          "q": "「それ」とは何を指しているか。",
+          "choices": [
+            "スマートフォンに保存された数千枚の写真全体",
+            "撮った瞬間の体験を思い出させてくれる写真",
+            "誰かに見せるために撮った写真",
+            "撮った後、一度も見返されることのない写真"
+          ],
+          "answer": 3,
+          "why": "それ refers back to the photo that finishes its job the moment it is taken and is never seen by anyone afterwards. It is not the whole collection, and photos that bring back the experience are what the writer hopes for."
+        },
+        {
+          "q": "この文章で筆者が最も言いたいことは何か。",
+          "choices": [
+            "体験を大切にするためには、写真を撮る回数を減らすべきだ。",
+            "フィルムの時代のように、一枚一枚よく考えてから写真を撮るべきだ。",
+            "記録を見返して記憶と結びつけることで、体験を自分のものにすべきだ。",
+            "記録に頼らず、自分の目でしっかり見て覚えるようにすべきだ。"
+          ],
+          "answer": 2,
+          "why": "The conclusion says the task is not to record less but to rethink how we use records, e.g. picking a photo and talking about it so the record reconnects with memory. Choice 1 is explicitly rejected (記録を減らすことではなく), the film era is an illustration, and the writer defends external records."
+        }
+      ]
+    },
+    {
+      "id": "n1-r-long-02",
+      "type": "long",
+      "texts": [
+        {
+          "body": "　仕事の連絡に、どれくらいの速さで返事をしているだろうか。一昔前なら、手紙の返事は数日後でも失礼ではなかった。それが今では、送ったメッセージが読まれたかどうかまで相手に分かり、半日も返さずにいると、何か気に障ることでもしたかと心配される。返事の速さは、いつの間にか、誠意の物差しになったようだ。\n　私自身、長らく即答を心がけてきた。届いた端から返していくと、仕事をこなしているという手応えがある。頼りになると言われれば、悪い気はしない。ところがある日、過去のやり取りを読み返していて、__ぞっとした__ことがある。自分の返事が、どれもこれも似たような言葉でできていたのだ。「承知しました」「問題ありません」「確認します」。相手がためらいがちに書いた一文にも、私は気づかないまま、同じ調子で答えていた。速く返すことに気を取られて、読むことがおろそかになっていたのである。\n　考えてみれば、即答できるのは、答えがすでに自分の中にある場合だけだ。手持ちの答えで間に合わせている限り、速さはいくらでも上げられる。しかし、相手の問いが本当に新しいものであるなら、こちらはまず戸惑い、考え、時には自分の考えを改めなければならない。それには時間がかかる。返事が遅れるのは、必ずしも怠けているからではない。__問いが届いた証拠__でもあるのだ。\n　もちろん、待たされる側の不安を無視してよいわけではない。「少し考える時間をください」と一言添えるだけで、相手の気持ちはずいぶん違うだろう。大切なのは、遅い返事を許し合うこと以上に、速い返事と良い返事とは別のものだと、互いに承知しておくことだと思う。\n　先日、ある若い同僚に、進路についての相談を受けた。すぐに返せる助言はいくつも浮かんだが、私は三日待ってもらうことにした。三日後に私が伝えたのは、結局、最初に思いついたのとさして変わらないことだった。それでも同僚は、「ずっと考えてくださっていたんですね」と言った。__その三日間は、無駄ではなかった__のだと思う。答えの中身だけでなく、答えに至るまでに費やされた時間もまた、相手に手渡されるものなのだから。"
+        }
+      ],
+      "questions": [
+        {
+          "q": "「ぞっとした」とあるが、なぜか。",
+          "choices": [
+            "返事を急がなかったせいで、相手を不安にさせていたと気づいたから",
+            "急いで書いた返事の中に、相手を傷つけるような失礼な表現がいくつも見つかったから",
+            "相手の言葉をよく読まず、決まり文句で返していたと気づいたから",
+            "自分の返事が、他人の書いたものにそっくりだったと気づいたから"
+          ],
+          "answer": 2,
+          "why": "All the replies were made of the same stock phrases, and the writer had not noticed even a hesitant line from the other person. The replies were fast, not slow; no rude wording is mentioned; and they resembled each other, not someone else's writing."
+        },
+        {
+          "q": "「問いが届いた証拠」とあるが、どういうことか。",
+          "choices": [
+            "相手の問いを受け止め、新たに考えているしるしだということ",
+            "相手の問いが難しすぎて、答えを諦めかけているしるしだということ",
+            "相手のメッセージを確かに読んだと、時間をかけて丁寧に知らせるしるしだということ",
+            "相手の問いへの答えを、すでに自分の中に持っているしるしだということ"
+          ],
+          "answer": 0,
+          "why": "If a question is really new, one has to be puzzled, think and perhaps change one's mind, which takes time; so a late reply can show the question has sunk in. Having the answer already is when one can reply at once, and it is not about giving up or about a notice that the message was read."
+        },
+        {
+          "q": "「その三日間は、無駄ではなかった」とあるが、筆者がそう考えるのはなぜか。",
+          "choices": [
+            "時間をかけたおかげで、最初の思いつきよりも優れた助言ができたから",
+            "待っている間に、同僚が自分で答えを見つけることができたから",
+            "返事が遅れても失礼にはならないと、確かめることができたから",
+            "助言の中身は変わらなくても、考えるために費やした時間が相手に伝わったから"
+          ],
+          "answer": 3,
+          "why": "The colleague said 'you were thinking about it all that time', and the writer says time spent is also handed to the other person. The advice itself was hardly different from the first idea (さして変わらない), and the colleague did not find the answer alone."
+        },
+        {
+          "q": "この文章で筆者が最も言いたいことは何か。",
+          "choices": [
+            "仕事の連絡には、誠意を示すためにもできるだけ速く返事をするべきだ。",
+            "速く返すことと良い返事をすることは別であり、返事の価値は速さだけでは決まらない。",
+            "返事が遅くなるときは、相手が不安にならないように理由を詳しく説明するべきだ。",
+            "手紙の時代のように、数日かけて返事を書く習慣を取り戻すべきだ。"
+          ],
+          "answer": 1,
+          "why": "The writer's point is that a fast reply and a good reply are different things and that time spent thinking has value too. Speed as a measure of sincerity is what is being questioned, a short line asking for time is only a side remark, and going back to the letter age is not proposed."
+        }
+      ]
+    },
+    {
+      "id": "n1-r-long-03",
+      "type": "long",
+      "texts": [
+        {
+          "body": "　都会で育った私は、長い間、自然とは人の手が入っていない場所のことだと信じていた。木を切ることは破壊であり、何もしないことが保護である、と。その思い込みが揺らいだのは、知り合いに誘われて、ある山あいの集落の雑木林の手入れに加わったときのことだ。\n　最初の作業は、木を切ることだった。正直に言えば、ためらいがあった。しかし、この道五十年という老人は、よく茂った林の奥を指して言った。「あそこは、三十年ほったらかしだ。入ってみな」。足を踏み入れると、昼間だというのに薄暗く、地面には草一本ない。鳥の声もまばらだった。一方、手入れの行き届いた区画には木漏れ日が差し込み、足元には小さな花が咲き、虫が飛び交っている。__どちらが豊かな自然か、答えは明らかだった__。\n　この林は、何百年もの間、人々が薪をとり、落ち葉を集めて肥料にするために使われてきた。木は切られると切り株から新しい芽を出し、十数年でまた元の大きさに育つ。その繰り返しの中で、明るい林を好む草花や虫が、人の営みに寄り添うようにしてすみ着いたのである。ところが、燃料が石油やガスに替わり、薪が要らなくなると、林は見捨てられた。破壊されたのではない。__必要とされなくなったことで、失われようとしている__のだ。\n　ここから、人間は自然にどんどん手を加えるべきだ、という結論を引き出すのは乱暴に過ぎるだろう。人を寄せつけない原生林には、原生林の価値がある。老人も、切る木を選ぶときには、日の当たり方や周りの木の育ち具合を見て、長いこと考え込んでいた。自分の都合だけで切れば、林は応えてくれないのだという。使うことと守ることは、彼の中では一つのことだった。\n　私たちは、自然を、利用する対象か、さもなければ遠くから眺めて守る対象か、どちらかとして捉えがちだ。だが、その間には、付き合い続けるという第三の道がある。付き合うとは、相手の様子をうかがい、手を出し、その結果を引き受けて、また様子を見ることだ。このような自然を守るために最も必要なのは、立ち入りを禁じる柵ではなく、通い続ける足なのかもしれない。"
+        }
+      ],
+      "questions": [
+        {
+          "q": "「どちらが豊かな自然か、答えは明らかだった」とあるが、筆者はどう思ったのか。",
+          "choices": [
+            "三十年間人が入らなかった区画の方が、木がよく茂った豊かな自然だと思った。",
+            "人が手入れをしてきた区画の方が、豊かな自然だと思った。",
+            "老人に教えられるまで気づかなかっただけで、どちらの区画も同じように豊かな自然だと思った。",
+            "木を切ってしまう以上、どちらの区画も豊かな自然とは言えないと思った。"
+          ],
+          "answer": 1,
+          "why": "The neglected part is dark with no grass and few birds, while the tended part has light, flowers and insects, so the tended part is richer. The thick growth of the untouched part is what the writer used to believe in, and the contrast rules out any answer that treats them alike."
+        },
+        {
+          "q": "「必要とされなくなったことで、失われようとしている」とあるが、どういうことか。",
+          "choices": [
+            "石油やガスが使われるようになり、その影響で林の木が枯れ始めている。",
+            "薪を売って暮らしていた人々が集落を去り、林が住宅地に変えられようとしている。",
+            "草花や虫がいなくなったために、林を訪れる人が減っている。",
+            "薪をとる人がいなくなり、明るい林の環境が保てなくなっている。"
+          ],
+          "answer": 3,
+          "why": "Regular cutting for firewood kept the woods bright for plants and insects; once firewood was no longer needed the woods were abandoned and became dark. The writer says they were not destroyed (破壊されたのではない), and the plants disappeared because people stopped coming, not the reverse."
+        },
+        {
+          "q": "老人の木の切り方について、筆者はどのように述べているか。",
+          "choices": [
+            "林の様子をよく見て、時間をかけて考えたうえで切る木を決めている。",
+            "長年の経験があるので、迷うことなく次々に木を切っていく。",
+            "草花や虫の数が減ってしまわないように、できるだけ木を切らずに済む方法を探している。",
+            "薪として使いやすい大きさの木を、優先的に選んで切っている。"
+          ],
+          "answer": 0,
+          "why": "He looks at the light and the growth of the trees around and thinks for a long time before choosing. That is the opposite of 迷うことなく; he does cut trees; and he says cutting only for one's own convenience does not work."
+        },
+        {
+          "q": "この文章で筆者が最も言いたいことは何か。",
+          "choices": [
+            "自然を守るには、柵を設けるなどして人の立ち入りを制限することが最も有効だ。",
+            "原生林も含めて、あらゆる自然に人間がもっと積極的に手を加えていくことが望ましい。",
+            "自然の様子を見ながら、人が関わり続けることで守られる自然がある。",
+            "失われた自然を取り戻すには、昔のように薪を使う暮らしに戻るしかない。"
+          ],
+          "answer": 2,
+          "why": "The conclusion proposes a third way, continuing to keep company with nature by watching, acting and watching again. A fence is rejected, primeval forest is said to have its own value (so 'all nature' is wrong), and a return to firewood is not proposed."
+        }
+      ]
+    },
+    {
+      "id": "n1-r-long-04",
+      "type": "long",
+      "texts": [
+        {
+          "body": "　五十を過ぎてから、チェロを習い始めた。週に一度の個人レッスンに通って三年になるが、腕前はお世辞にも上達したとは言えない。先日、久しぶりに会った友人にその話をすると、「発表会はあるの」「いつか演奏会を開くの」と、矢継ぎ早に尋ねられた。どちらもないと答えると、友人は少し困ったような顔をして、「じゃあ、何のために」と言った。\n　悪気のない問いだが、私は__返事に窮した__。目標がないことを恥じたのではない。目標がなければ続ける理由もないはずだという前提が、あまりに当然のように差し出されたことに驚いたのだ。\n　思えば、私たちは物事を、何かに到達するための手段として眺めることに慣れすぎている。英語は仕事のため、散歩は健康のため、読書は教養のため。趣味でさえ、上達の度合いを記録し、人に見せ、成果を数えるものになった。そうして「ため」を重ねていくうちに、今していることは常に、まだ来ない何かの準備になる。\n　チェロを弾いている間、私はどこにも向かっていない。弓を引くと、低い音が床を伝って足の裏に届く。昨日は出なかった音が、今日はたまたま出る。明日は、また出ないかもしれない。上手な人なら気にも留めないようなその一音に、私は子どものように喜ぶ。__下手であることは、驚きの種が尽きないということでもある__のだ。\n　誤解を招かないように付け加えれば、上達を望まないわけではない。先生の指摘には真剣に耳を傾けるし、うまくいかなければ悔しい。ただ、上達は弾くことの結果としてついてくるかもしれないおまけであって、弾くことの理由ではない。仮に明日、もうこれ以上は上達しないと告げられたとしても、私は楽器を手放さないだろう。\n　仕事では、成果を問われることから逃れられない。それは当然のことだ。だからこそ、生活の中に一つくらい、成果という物差しの届かない場所があってよい。そこで過ごす時間が仕事に戻る活力を与えてくれる、__などと言うつもりはない__。そう言ったとたんに、それもまた「ため」になってしまうのだから。"
+        }
+      ],
+      "questions": [
+        {
+          "q": "「返事に窮した」とあるが、なぜか。",
+          "choices": [
+            "目標もないまま続けている自分を、恥ずかしく思ったから",
+            "演奏会を開くという夢を、まだ誰にも知られたくなかったから",
+            "三年も習っているのに上達していないことを、友人に見抜かれてしまったと感じたから",
+            "目標がなければ続ける理由もないという考え方に、驚いたから"
+          ],
+          "answer": 3,
+          "why": "The writer was surprised that 'no goal means no reason to go on' was taken for granted. The text denies shame (目標がないことを恥じたのではない), there is no concert plan at all, and the friend did not comment on the writer's level."
+        },
+        {
+          "q": "「下手であることは、驚きの種が尽きないということでもある」とあるが、どういうことか。",
+          "choices": [
+            "未熟な人の演奏には、聞く人を驚かせる魅力があるということ",
+            "未熟だからこそ、ささいなことにも喜びを感じられるということ",
+            "未熟なうちは思いがけない失敗が多く、自分の力不足に驚かされてばかりいるということ",
+            "未熟な人ほど、上手な人の演奏を聞いて驚くことが多いということ"
+          ],
+          "answer": 1,
+          "why": "A single note that a good player would not even notice makes the writer happy like a child. The surprise is the player's own and a glad one, so listeners' reactions, dismay at mistakes and other people's playing do not fit."
+        },
+        {
+          "q": "上達することについて、筆者はどのように考えているか。",
+          "choices": [
+            "上達を目指すと楽しさが失われるので、望むべきではない。",
+            "先生に教わっている以上、上達しなければ楽器を続けていく意味がない。",
+            "望んではいるが、弾き続ける理由だとは思っていない。",
+            "始めたのが遅かったので、もう期待できないと思っている。"
+          ],
+          "answer": 2,
+          "why": "Improvement is a possible extra (おまけ), not the reason to play; the writer listens to the teacher and is frustrated when it goes badly, so improvement is wanted. Even if told there would be no more progress, the writer would not give up the instrument."
+        },
+        {
+          "q": "「などと言うつもりはない」とあるが、なぜか。",
+          "choices": [
+            "チェロを弾くことまで、何かのための手段になってしまうから",
+            "趣味に熱中しすぎると、かえって仕事に支障が出てしまうから",
+            "仕事で成果が上がらないことの、言い訳のように聞こえるから",
+            "仕事に活力を与えてくれるような趣味を持つべきだと、友人に押しつけることになるから"
+          ],
+          "answer": 0,
+          "why": "Saying it gives energy for work would turn playing into one more 'ため', a means to an end, which is what the writer wants to avoid. Harm to work, an excuse for poor results and forcing a view on the friend are not mentioned."
+        }
+      ]
+    },
+    {
+      "id": "n1-r-integrated-01",
+      "type": "integrated",
+      "texts": [
+        {
+          "label": "A",
+          "body": "　夏休みの宿題として読書感想文を課すことには、疑問を感じる。子どもたちの多くは、感想文を書くことを目的に本を選び、読んでいる間も「何を書けばいいか」ばかりを気にしている。これでは、本の世界に没頭する楽しさを味わうことは難しい。しかも、出来上がった感想文は、「主人公の勇気に感動した」「自分も見習いたい」といった、大人が喜びそうな型にはまったものになりがちだ。読書の楽しさを知る前に、読書は面倒な作業だという印象を植え付けてしまっては元も子もない。本好きの子どもを育てたいのであれば、まずは自由に読ませることから始めるべきではないか。"
+        },
+        {
+          "label": "B",
+          "body": "　読書感想文は子どもを本嫌いにする、という批判をよく耳にする。確かに、書き方を教えずに、ただ「感想を書きなさい」と求めるだけでは、子どもが途方に暮れるのも無理はない。しかし、本を読んで感じたことを言葉にしようとする過程で、子どもは自分が何に心を動かされたのかに初めて気づくものだ。漠然とした「面白かった」を、なぜ面白かったのかまで掘り下げることは、読書を一段深い体験にしてくれる。問題は感想文という課題そのものではなく、その指導の仕方にある。あらすじのまとめ方や心に残った場面の選び方などを丁寧に教えれば、感想文は子どもにとって、読書を味わい直す貴重な機会となるはずだ。"
+        }
+      ],
+      "questions": [
+        {
+          "q": "AとBのどちらの文章でも触れられていることは何か。",
+          "choices": [
+            "読書感想文が、子どもの文章を書く力を伸ばすこと",
+            "読書感想文が、子どもにとって負担や苦手意識につながりうること",
+            "読書感想文の書き方を、学校で丁寧に教えるべきであること",
+            "読書感想文が、大人の好む型にはまった、似たような内容のものになりがちなこと"
+          ],
+          "answer": 1,
+          "why": "A says the task makes reading feel like a chore; B grants that children are at a loss when told only to write and mentions the criticism that it makes them dislike books. Teaching the method is only in B, the stereotyped essays only in A, and neither discusses writing skill."
+        },
+        {
+          "q": "読書感想文を宿題にすることについて、AとBはどのような立場をとっているか。",
+          "choices": [
+            "AもBも、宿題にすることに反対している。",
+            "AもBも、条件付きで宿題にすることに賛成している。",
+            "Aは指導の仕方を改めれば意義があると考え、Bは宿題にすることに否定的である。",
+            "Aは宿題にすることに否定的で、Bは指導の仕方を改めれば意義があると考えている。"
+          ],
+          "answer": 3,
+          "why": "A questions the assignment and wants children to read freely; B says the problem is how it is taught, not the task itself. Choice 3 swaps the two writers."
+        },
+        {
+          "q": "子どもと本との関わりについて、AとBはどのように述べているか。",
+          "choices": [
+            "Aは本に没頭する経験を重視し、Bは言葉にすることで読書が深まると述べている。",
+            "Aは多くの本を読むことを重視し、Bは一冊の本を丁寧に読み返すことを重視している。",
+            "Aは子どもが自分で本を選ぶべきだと述べ、Bは大人が本を選ぶべきだと述べている。",
+            "Aは読書の楽しさは教えられないと述べ、Bは書き方を教えれば本好きになると述べている。"
+          ],
+          "answer": 0,
+          "why": "A values losing oneself in a book; B says putting feelings into words deepens the reading experience. Neither compares the number of books or who should choose them, and B does not promise that teaching makes children love books."
+        }
+      ]
+    },
+    {
+      "id": "n1-r-integrated-02",
+      "type": "integrated",
+      "texts": [
+        {
+          "label": "A",
+          "body": "　私の町の夏祭りは、担ぎ手の不足から、数年前に町外の参加者を募るようになった。当初は、地元の者だけで守ってきた祭りが見世物になるのではないかと危ぶむ声もあった。だが、ふたを開けてみると、町外から来た若者たちは、かけ声の意味から神輿の担ぎ方まで熱心に学び、翌年には友人を連れて戻ってきた。中には、祭りが縁で移り住んだ者もいる。彼らに教えるために、私たち自身も、忘れかけていた祭りの由来を調べ直すことになった。担ぎ手がいなければ、祭りはいずれ途絶える。守るべきものがあるからこそ、戸を開くべきなのだ。"
+        },
+        {
+          "label": "B",
+          "body": "　祭りの担い手を外から募る地域が増えている。人手が足りない以上、やむを得ない面はあるだろう。私も、外から人が加わることを一概に否定するつもりはない。ただ、祭りは当日の行列だけで成り立っているのではない。何か月も前から集まって道具を直し、寄り合いで段取りを決め、時には言い争いもする。その過程で結ばれた関係が、災害のときの助け合いにもつながってきた。当日だけの参加者でにぎわいを取り戻しても、そうした日ごろの結びつきまでが戻るわけではない。形だけが残り、中身が失われるのであれば、規模を縮めてでも、地元の人間の手で続けられる形を探る方がよい。"
+        }
+      ],
+      "questions": [
+        {
+          "q": "AとBのどちらの文章でも触れられていることは何か。",
+          "choices": [
+            "祭りの準備が、災害時の助け合いにつながっていること",
+            "祭りの由来が、地元の人々の間で忘れられかけていること",
+            "祭りを担う人が、地元だけでは足りなくなっていること",
+            "町外からの参加者が、祭りをきっかけにその土地へ移り住むようになったこと"
+          ],
+          "answer": 2,
+          "why": "A speaks of 担ぎ手の不足 and B says 人手が足りない以上. Mutual help in disasters appears only in B; the half-forgotten origins and the people who moved in appear only in A."
+        },
+        {
+          "q": "外から来た人が祭りに参加することについて、AとBはどのように述べているか。",
+          "choices": [
+            "Aは祭りの存続に必要だと歓迎し、Bは日ごろの結びつきまでは取り戻せないと述べている。",
+            "Aは祭りが見世物になってしまうと批判し、Bは人手不足を補う方法として高く評価している。",
+            "AもBも、祭りの作法を学んだ人に限って参加を認めるべきだと述べている。",
+            "Aは準備の段階から加わってもらうべきだと述べ、Bは当日だけの参加であってもにぎわいが戻ればよいと述べている。"
+          ],
+          "answer": 0,
+          "why": "A says a festival with something to protect should open its doors; B says participants on the day bring back liveliness but not the everyday bonds. The fear of becoming a show was an early worry that A reports as unfounded, neither sets conditions for taking part, and B is critical of day-only participation."
+        },
+        {
+          "q": "祭りを続けていくために、AとBはどうするのがよいと考えているか。",
+          "choices": [
+            "Aは由来を詳しく調べ直すこと、Bは当日の行列をより華やかにすることがよいと考えている。",
+            "Aは参加者に移住を勧めること、Bは近くの地域と協力して一つの大きな祭りにまとめることがよいと考えている。",
+            "AもBも、町外の人に頼らず、地元の人だけで続けることがよいと考えている。",
+            "Aは外に向けて開くこと、Bは地元の人で続けられる規模にすることがよいと考えている。"
+          ],
+          "answer": 3,
+          "why": "A concludes 戸を開くべきなのだ, and B would rather shrink the festival so that local people can carry it on. Studying the origins and people moving in were side effects in A, B never mentions a bigger parade or merging, and only B leans towards local people alone."
+        }
+      ]
+    },
+    {
+      "id": "n1-r-integrated-03",
+      "type": "integrated",
+      "texts": [
+        {
+          "label": "A",
+          "body": "　町内会への加入は任意である。それを知らずに、あるいは知っていても断りきれずに、会費を払い、役員を引き受けている人は多い。共働きや一人暮らしの世帯が増えた今、休日の会合や清掃への参加を求めるのは無理がある。防犯灯の管理やごみ置き場の清掃など、本当に必要な仕事があるのなら、税金を使って市が担うべきだろう。善意を前提にした仕組みは、一見美しいが、断る人を悪者にしてしまう。加入しない自由がはっきりと保障されてこそ、加入する人の善意も本物になるのではないか。"
+        },
+        {
+          "label": "B",
+          "body": "　町内会の役員を務めて三年になる。会員の減少は深刻で、仕事が多すぎる、付き合いが面倒だという声ももっともだと思う。そこで私たちの会では、長年続けてきた行事を思い切って半分にし、会合の連絡もスマートフォンで済ませるようにした。参加できる人が、できるときに手を貸せばよいと決めたのである。すると、これまで顔を見せなかった若い世帯が、ぽつぽつと手伝いに来てくれるようになった。市の職員は、隣に住むお年寄りの様子が昨日と違うことには気づけない。近くに住む者にしか担えない役割がある以上、町内会をなくすのではなく、軽くして残す道を探りたい。"
+        }
+      ],
+      "questions": [
+        {
+          "q": "AとBに共通する認識は何か。",
+          "choices": [
+            "町内会が担っている仕事の多くは、市が行うべきだということ",
+            "これまでの町内会の活動は、住民にとって負担が大きいということ",
+            "行事を減らせば、若い世帯も町内会に参加しやすくなるということ",
+            "町内会への加入が自由だということを、知らない住民が多いということ"
+          ],
+          "answer": 1,
+          "why": "A says asking for attendance at meetings and cleaning is unreasonable today, and B finds the complaints about too much work justified. Leaving the work to the city and people not knowing that joining is optional are only in A; young families coming after events were cut is only in B."
+        },
+        {
+          "q": "町内会の仕事について、AとBはどのように述べているか。",
+          "choices": [
+            "Aは住民が善意で行うべきだと述べ、Bは市の職員に任せるべきだと述べている。",
+            "Aは会費を使って業者に頼むべきだと述べ、Bは仕事を引き受けてくれた人に謝礼を払うべきだと述べている。",
+            "Aは市が引き受けるべきだと述べ、Bは近所の住民にしかできないものもあると述べている。",
+            "AもBも、共働きや一人暮らしの世帯には頼まないようにすべきだと述べている。"
+          ],
+          "answer": 2,
+          "why": "A wants necessary work paid for by taxes and done by the city; B says only neighbours notice that an old person next door is not as usual. Contractors and payment are never mentioned, A criticises relying on goodwill, and B lets people help when they can rather than excluding households."
+        },
+        {
+          "q": "町内会の今後について、AとBはどのように考えているか。",
+          "choices": [
+            "Aは今すぐ廃止することを、Bはすべての世帯が加入することを求めている。",
+            "Aは役員の仕事を平等に分担することを、Bは長年続いてきた行事を元のとおりに復活させることを求めている。",
+            "AもBも、連絡の方法を改めて会員を増やすことを求めている。",
+            "Aは入らない自由を認めることを、Bは負担を減らして続けることを求めている。"
+          ],
+          "answer": 3,
+          "why": "A wants the freedom not to join clearly guaranteed; B wants to make the association lighter and keep it (軽くして残す). A does not demand immediate abolition, B cut the events in half rather than restoring them, and the change in communication is only in B."
+        }
+      ]
+    },
+    {
+      "id": "n1-r-integrated-04",
+      "type": "integrated",
+      "texts": [
+        {
+          "label": "A",
+          "body": "　新聞の書評で、小説の結末が明かされていることがある。これから読もうとしていた者にとって、これほど腹立たしいことはない。先の見えない不安や、思いがけない展開に息をのむ瞬間は、初めて読むときにしか味わえないものだ。その機会は一冊につき一度しかなく、奪われれば二度と取り戻せない。評者は、結末に触れなければ作品を論じられないと言うかもしれない。だが、限られた材料で作品の魅力を伝えることこそ、評者の腕の見せどころであろう。どうしても必要なら、せめて冒頭でその旨を断るのが、読者に対する最低限の礼儀だ。"
+        },
+        {
+          "label": "B",
+          "body": "　結末を知ってしまったら、その小説を読む価値はなくなるのだろうか。もしそうなら、名作が繰り返し読まれるはずがない。筋を知っているからこそ、何気ない一言に込められた意味や、周到に張られた伏線に気づくことができる。書評とは、買うかどうかを決めるための案内ではなく、作品を深く読むための手がかりを差し出すものだ。結末に触れずに書こうとすれば、肝心の部分を避けて通ることになり、当たり障りのない感想に終わってしまう。もっとも、初めて読む楽しみを大切にする人がいることも理解できる。そうした読者のために、結末に触れると前もって知らせておくことに異論はない。"
+        }
+      ],
+      "questions": [
+        {
+          "q": "AとBの意見が一致しているのはどのような点か。",
+          "choices": [
+            "結末に触れるなら、事前に知らせるのがよいという点",
+            "結末に触れなければ、作品を深く論じることはできないという点",
+            "結末を知ってしまうと、小説を読む価値が失われるという点",
+            "書評は、読者がその本を買うかどうかを決めるための案内であるべきだという点"
+          ],
+          "answer": 0,
+          "why": "A calls a warning at the start the minimum courtesy, and B has no objection to telling readers beforehand. That the ending is needed for a deep discussion is only B's view, B denies that knowing the ending removes the value, and B also denies that a review is a buying guide."
+        },
+        {
+          "q": "小説を読む楽しみについて、AとBはそれぞれ何を重んじているか。",
+          "choices": [
+            "Aは結末を予想しながら読むことを、Bは結末を確かめてから安心して読み始めることを重んじている。",
+            "Aは名作を繰り返し読むことを、Bは新しい作品に出会うことを重んじている。",
+            "Aは初めて読むときの驚きを、Bは筋を知ったうえでの発見を重んじている。",
+            "Aは一人で静かに読むことを、Bは読んだ感想を人と語り合うことを重んじている。"
+          ],
+          "answer": 2,
+          "why": "A values the breathless moments that exist only in a first reading; B values noticing hidden meanings and foreshadowing once the plot is known. Rereading masterpieces is B's example, not A's, and guessing the ending, reading for reassurance and talking with others are not mentioned."
+        },
+        {
+          "q": "書評を書くことについて、AとBはどのように述べているか。",
+          "choices": [
+            "Aは作品を厳しく批判すべきではないと述べ、Bは欠点もはっきり指摘すべきだと述べている。",
+            "Aは結末を明かさずに魅力を伝えるべきだと述べ、Bは結末を避けると内容の薄いものになると述べている。",
+            "Aは筋を詳しく紹介すべきだと述べ、Bは作品が書かれた背景を説明すべきだと述べている。",
+            "Aは評者自身の感想を中心に書くべきだと述べ、Bは感想を書くべきではないと述べている。"
+          ],
+          "answer": 1,
+          "why": "A says conveying the appeal with limited material is the reviewer's skill; B says avoiding the ending leads to a harmless, empty comment (当たり障りのない感想). Criticising faults, centring on one's own impressions and explaining the background are not discussed."
+        }
+      ]
+    },
+    {
+      "id": "n1-r-thematic-01",
+      "type": "thematic",
+      "texts": [
+        {
+          "body": "　大学の研究に対して、「それは何の役に立つのか」と問われる場面が増えている。限られた公的資金を使う以上、成果を社会に説明する責任があるのは当然だ。しかし、この問いが研究の価値を測る唯一の物差しになりつつあることに、私は強い危惧を覚える。\n　そもそも、「役に立つ」とは、誰にとって、いつの時点での話なのか。今日、私たちの生活を支えている技術の多くは、それが生まれた当初、何の役に立つのか誰にも分からなかった研究に由来している。電気の性質を調べていた科学者たちは、のちに世界中の家庭に明かりがともる日を思い描いていたわけではない。彼らを突き動かしていたのは、目の前の現象を理解したいという純粋な関心であった。研究の価値が明らかになるのは、多くの場合、何十年も後になってからなのである。\n　にもかかわらず、研究費の配分において、数年以内に実用化が見込めるかどうかが重視されるようになると、研究者は成果の予測しやすいテーマを選ぶようになる。それは一見、合理的な判断に見える。だが、予測できる成果しか目指さない研究から、予測を超える発見は生まれようがない。__目先の有用性を追い求めることが、かえって将来の有用性の芽を摘むことになる__のである。\n　誤解のないように言っておけば、私は応用研究を軽んじているのではない。社会の課題に直接応える研究は、今後も欠かせない。問題は、すべての研究を同じ物差しで測ろうとすることにある。すぐに役立つ研究と、役立つかどうか分からない研究とは、異なる時間の尺度の上にある。前者を評価する基準で後者を裁けば、後者が切り捨てられるのは目に見えている。\n　では、すぐには役立たない研究をどう支えればよいのか。必要なのは、研究者が説明責任を放棄することではなく、社会の側が「役に立つ」の意味を広く捉え直すことだろう。人間がどこから来たのかを知ること、宇宙の果てに思いを巡らすこと、遠い昔の人々が残した言葉を読み解くこと。こうした営みは、直接には何も生み出さないかもしれない。しかし、__それら__は私たちの世界の見方を豊かにし、ひいては思いもよらない形で社会を変えていく力を秘めている。\n　「何の役に立つのか」という問いに、すぐには答えられない研究がある。その答えの出なさを許容できるかどうかに、社会の成熟の度合いが表れるのではないだろうか。"
+        }
+      ],
+      "questions": [
+        {
+          "q": "電気の性質を調べていた科学者たちの例は、どのようなことを示すために挙げられているか。",
+          "choices": [
+            "研究者は、社会の役に立つことを目指して研究すべきだということ",
+            "研究の価値は、多くの場合、長い時間がたってから明らかになるということ",
+            "純粋な関心から始めた研究は、必ず社会の役に立つということ",
+            "研究者には、研究の成果を社会に説明する責任があるということ"
+          ],
+          "answer": 1,
+          "why": "The example leads straight to the paragraph's conclusion: a study's value usually becomes clear only decades later. The scientists were driven by curiosity, not usefulness, and the writer never says curiosity-driven research always pays off."
+        },
+        {
+          "q": "「目先の有用性を追い求めることが、かえって将来の有用性の芽を摘むことになる」とあるが、なぜか。",
+          "choices": [
+            "実用化を急ぐあまり、研究の質が下がってしまうから",
+            "応用研究に研究費が集中し、研究者の数が減ってしまうから",
+            "研究成果を社会に分かりやすく説明することに追われ、肝心の研究が思うように進まなくなるから",
+            "研究者が成果を予測しやすいテーマを選び、予想を超える発見が生まれなくなるから"
+          ],
+          "answer": 3,
+          "why": "The paragraph explains that funding for near-term results makes researchers pick predictable topics, and predictable research cannot produce unpredictable discoveries. Quality, the number of researchers and time spent explaining are not discussed."
+        },
+        {
+          "q": "「それら」とは何を指しているか。",
+          "choices": [
+            "社会の課題に直接応える研究",
+            "数年以内に実用化が見込める研究",
+            "人間の起源や宇宙、古い言葉などを探る営み",
+            "研究者が社会に対して果たさなければならない説明責任"
+          ],
+          "answer": 2,
+          "why": "それら points back to こうした営み: knowing where humans came from, thinking about the edge of the universe and deciphering ancient words. The other choices are mentioned elsewhere in the text, but they are not the activities that 'may produce nothing directly' yet enrich our view of the world."
+        },
+        {
+          "q": "この文章で筆者が最も言いたいことは何か。",
+          "choices": [
+            "「役に立つ」の捉え方を広げ、すぐに役立たない研究の価値も認めるべきだ。",
+            "研究者は、すぐに役立つかどうかを考えずに、自由に研究を進めるべきだ。",
+            "研究費は、応用研究よりも基礎的な研究に優先して配分すべきだ。",
+            "研究者は、自分の研究がどのように役立つのかを、社会にもっと分かりやすく説明すべきだ。"
+          ],
+          "answer": 0,
+          "why": "The writer's claim is that society should broaden what it means by 'useful' so that research without quick returns is valued, a sign of a mature society. The writer explicitly does not want researchers to drop accountability, does not belittle applied research, and does not ask for funding priority."
+        }
+      ]
+    },
+    {
+      "id": "n1-r-thematic-02",
+      "type": "thematic",
+      "texts": [
+        {
+          "body": "　限られた席に、それを望む人が大勢いる。奨学金でも、公営住宅でも、話題の講座でも、私たちは同じ問題にぶつかる。こうした場面で、まず思い浮かぶのは選考という方法だ。書類を審査し、面接を行い、点数をつけ、上から順に選ぶ。努力した者、優れた者が報われるのだから、公正だというわけである。それに比べて、くじ引きはいかにも投げやりに見える。選ぶ側が責任を放棄し、すべてを運に任せてしまう方法だ、と。\n　しかし、本当にそうだろうか。ある財団で奨学生の選考に長年携わった人が、こんな話をしてくれた。百人の応募者のうち、明らかに優れた者が十人、明らかに基準に達しない者が四十人いる。ここまでは審査員の意見もほぼ一致する。難しいのは残りの五十人だ。実力に目立った差はない。それでも順位をつけなければならないとなると、書類の見栄えや面接官との相性といった、__本来なら問うべきでないもの__が結果を左右し始める。「くじの方がよほど公正だと思うことがありました」と、その人は言った。\n　選考の落とし穴は、差のないところに差を作り出してしまうことにある。しかも、それは「実力で選ばれた」という衣をまとう。選ばれた者は自分の力を過信し、選ばれなかった者は自分の力が足りなかったのだと思い込む。__わずかな偶然が、動かしがたい序列に姿を変える__のである。\n　くじは、この点で正直だ。当たった者に、自分は優れているから当たったのだと言い張る根拠を与えない。外れた者から、誇りを奪うこともない。運を運として認めるからこそ、当たった者には、自分が今ここにいるのは巡り合わせにすぎないという慎みが生まれる。\n　むろん、何もかもくじで決めよと言うのではない。外科医をくじで選ばれては困る。基準を設けて見極めるべきところは、手間を惜しまず見極めなければならない。問題は、見極めきれない領域にまで、見極めたふりを持ち込むことだ。人が人を評価する力には限界がある。その限界を超えた先で、潔くくじに委ねることは、責任の放棄ではない。むしろ、自分たちに分かることと分からないことの境界を引き受ける、一つの責任の取り方なのである。"
+        }
+      ],
+      "questions": [
+        {
+          "q": "「本来なら問うべきでないもの」とは、例えばどのようなものか。",
+          "choices": [
+            "審査員が事前に話し合って決めた基準",
+            "応募者がこれまで重ねてきた努力",
+            "応募書類の見た目のよさ",
+            "奨学金がなければ進学できないという家庭の事情"
+          ],
+          "answer": 2,
+          "why": "The text names 書類の見栄え and 面接官との相性 as things that should not matter but begin to decide the result. Agreed standards and effort are what a selection is supposed to look at, and family circumstances are not mentioned."
+        },
+        {
+          "q": "「わずかな偶然が、動かしがたい序列に姿を変える」とあるが、どういうことか。",
+          "choices": [
+            "たまたま決まった結果が、実力の差だと受け止められること",
+            "審査員の個人的な好みが、そのまま選考の正式な基準として定められてしまうこと",
+            "一度選ばれた者が、その後の選考でも有利に扱われ続けること",
+            "運に恵まれない者は、努力を重ねても報われなくなること"
+          ],
+          "answer": 0,
+          "why": "Those chosen overestimate themselves and those not chosen believe they lacked ability, although the difference was accidental. The text does not say that personal taste becomes an official rule, that earlier winners are favoured later or that effort stops paying."
+        },
+        {
+          "q": "筆者は、くじの長所はどのような点にあると考えているか。",
+          "choices": [
+            "選考にかかる時間と費用を、大きく減らせる点",
+            "応募者の誰もが、不満を持たずに結果を受け入れる点",
+            "基準に達していない応募者にも、選ばれる機会が平等に与えられる点",
+            "当たり外れが、能力の証明だと誤解されずに済む点"
+          ],
+          "answer": 3,
+          "why": "A draw is 'honest': winners cannot claim to be better and losers do not lose their pride. Saving time, everyone being satisfied and chances for those below the standard are not mentioned; the writer even says that what can be judged must be judged."
+        },
+        {
+          "q": "この文章で筆者が最も言いたいことは何か。",
+          "choices": [
+            "選考の結果は偶然に左右されるので、選考はすべてくじに改めるべきだ。",
+            "優劣を見極められない範囲では、くじに委ねるのも責任ある選び方だ。",
+            "審査員の評価する力を高め、わずかな実力の差も見極められるようにすべきだ。",
+            "くじは公正な方法だが、選ぶ側の責任が曖昧になるため、奨学生を選ぶような場面には適さない。"
+          ],
+          "answer": 1,
+          "why": "The writer accepts that human judgement has limits and calls leaving the rest to a draw one way of taking responsibility. 何もかもくじで決めよと言うのではない rules out using a draw for everything, forcing out tiny differences is the trap described, and the scholarship case is an example where a draw would have been fairer."
+        }
+      ]
+    },
+    {
+      "id": "n1-r-thematic-03",
+      "type": "thematic",
+      "texts": [
+        {
+          "body": "　「相手の気持ちになって考えなさい」。子どものころ、そう教えられなかった人はいないだろう。共感は、今や教育でも職場でも、万能の徳のように語られている。共感する力さえ高めれば、争いは減り、社会は優しくなる、と。私は、この楽観に少しばかり水を差したい。\n　共感には、届く距離がある。たき火の暖かさのようなものだ。そばにいれば体の芯まで温まるが、少し離れれば、そこに火があることさえ分からない。災害の報道で、泣き崩れる一人の子どもの姿が映ると、寄付は一気に集まる。だが、同じ災害で家を失った数万人という数字に、胸を痛める人は少ない。顔の見える一人には強く向かい、顔の見えない大勢には届かない。__それが共感という火の性質__である。\n　しかも、私たちはその火を、自分に似た者のそばでたきたがる。同じ言葉を話し、同じような暮らしをしている人の痛みは、我がことのように感じられる。反対に、身なりも習慣も異なる人の痛みは、頭では分かっても、なかなか胸に迫ってこない。それどころか、身内への強い共感が、身内を傷つけたとされる相手への憎しみに転じることさえある。共感は、人と人とをつなぐと同時に、__線を引きもする__のだ。\n　だからといって、共感など不要だと言いたいのではない。目の前で転んだ人に思わず手を差し伸べる、あの衝動がなければ、社会はずいぶん寒々しいものになるだろう。ただ、共感できるかどうかを、助けるかどうかの基準にしてはならない。気持ちが分からない相手、好きになれない相手、名前すら知らない相手もまた、正当に扱われる権利を持っている。そのことを支えるのは、胸の痛みではなく、理屈であり、制度である。\n　福祉や法律の仕組みは、しばしば冷たいと批判される。確かに、窓口の書類には涙も笑顔もない。しかし、その冷たさは、相手が感じのよい人であろうとなかろうと同じように扱う、という約束の裏返しでもある。私たちが育てるべきなのは、誰にでも共感できる心ではなかろう。そのようなものは、おそらく持ちようがない。むしろ、共感が届かないところで、なお相手を尊重できる知恵こそ、多様な人々が共に暮らす社会の土台となるはずである。"
+        }
+      ],
+      "questions": [
+        {
+          "q": "「それが共感という火の性質」とあるが、どのような性質か。",
+          "choices": [
+            "大きな災害には強く働くが、日常のささいな悩みには働きにくい",
+            "身近に感じられる個人には働くが、見えない大勢には働きにくい",
+            "最初のうちは強く働くが、時間がたつにつれて弱まっていく",
+            "一人が感じ始めると、寄付などの形で周囲の大勢の人にも次々と広がっていく"
+          ],
+          "answer": 1,
+          "why": "One crying child brings in donations, but a figure of tens of thousands moves few people. Both examples come from the same disaster, so its size is not the point, and neither fading with time nor spreading from person to person is described."
+        },
+        {
+          "q": "「線を引きもする」とあるが、どういうことか。",
+          "choices": [
+            "共感する力の高い人と低い人の間に、溝が生まれることもあるということ",
+            "相手の気持ちを分かろうとしすぎて自分が傷つき、人を避けるようになることもあるということ",
+            "親しい間柄でも、考え方の違いから対立が起こることもあるということ",
+            "仲間を思う気持ちが、仲間でない者を遠ざけることもあるということ"
+          ],
+          "answer": 3,
+          "why": "The pain of people unlike us hardly touches us, and strong feeling for our own group can turn into hatred of those said to have hurt it. The text does not compare people with more or less empathy, or mention avoiding people after being hurt or quarrels between friends."
+        },
+        {
+          "q": "福祉や法律の仕組みが「冷たい」ことについて、筆者はどのように考えているか。",
+          "choices": [
+            "相手によって扱いを変えないという、大切な約束の表れである。",
+            "利用する人の立場に立って、できるだけ早く改めるべきである。",
+            "担当者が書類に頼らず一人一人の事情を聞くようにすれば、解消することができる。",
+            "共感する力の乏しい人々が、仕組みを作ったことの結果である。"
+          ],
+          "answer": 0,
+          "why": "The coldness is described as the other side of a promise to treat everyone alike, likeable or not. The writer defends it, so correcting or removing it is not the point, and nothing is said about the people who made the system."
+        },
+        {
+          "q": "この文章で筆者が最も言いたいことは何か。",
+          "choices": [
+            "誰にでも共感できる心を育てる教育に、もっと力を入れるべきだ。",
+            "共感は争いを生む原因となるので、できるだけ抑えるべきだ。",
+            "誰にでも共感することはできない以上、共感できない相手をも尊重する知恵を育てることが大切だ。",
+            "福祉や法律の仕組みにも、利用する人の気持ちに寄り添う温かさを取り入れるべきだ。"
+          ],
+          "answer": 2,
+          "why": "The last sentence names the wisdom to respect others where empathy does not reach as the foundation of a diverse society. A heart that can empathise with everyone is said to be impossible, empathy is not called unnecessary, and the writer defends the systems' impartial 'coldness'."
+        }
+      ]
+    },
+    {
+      "id": "n1-r-thematic-04",
+      "type": "thematic",
+      "texts": [
+        {
+          "body": "　明日の天気から来月の売れ行きまで、私たちは予測に囲まれて暮らしている。計算機の力が増すにつれ、その対象は、人間そのものにも及ぶようになった。どの学生が中退しそうか、どの社員が辞めそうか、どの客が支払いを滞らせそうか。過去の膨大な記録から、その確率がはじき出される。当たる確率が高いのなら、使わない手はない。そう考えるのは自然なことだろう。\n　だが、天気の予測と人間の予測の間には、見過ごせない違いがある。雨が降ると予報されたからといって、雲が発奮して晴れることも、落胆して余計に降ることもない。ところが人間は、予測されたことを知り、それに応じて変わる。いや、本人が知らなくとも、周囲が変わる。辞めそうだとされた社員に、重要な仕事を任せる上司がいるだろうか。仕事を任されない社員は、やがてやる気を失い、会社を去る。予測は見事に的中する。しかし、それは未来を言い当てたのか、それとも__未来を作り出した__のか。\n　厄介なのは、外れた予測が目に見えないことだ。見込みがないとして採用されなかった人が、もし採用されていたらどれほど活躍したか、誰にも確かめようがない。機会を奪われた人の可能性は、記録に残らない。こうして予測は、自らの誤りに気づく手がかりを失ったまま、ますます自信を深めていく。\n　予測の精度を上げれば済む話だ、と言う人もいる。私は、問題はそこにはないと考える。仮に九割当たる予測があったとしても、目の前の一人が、外れる一割の側にいるかどうかは分からない。確率は集団について語るものであって、個人の明日を語るものではない。それを個人に当てはめるとき、私たちは、その人がこれから変わりうるという当たり前の事実を、ひそかに消し去っているのである。\n　予測を捨てる必要はない。中退しそうな学生が分かるなら、早めに声をかけ、支えることもできよう。同じ数字が、扉を閉ざす理由にも、手を差し伸べる理由にもなる。問われているのは、予測が当たるかどうかではなく、それを何のために使うかだ。そして、人間についての予測に限って言えば、最も望ましい使い道とは、その予測を外れさせることなのかもしれない。"
+        }
+      ],
+      "questions": [
+        {
+          "q": "筆者は、天気の予測と人間の予測の間にどのような違いがあると述べているか。",
+          "choices": [
+            "予測の対象について、過去の記録が十分にあるかどうか",
+            "予測の当たる確率を、計算機の力によって高められるかどうか",
+            "予測が外れたときに、困る人が出るかどうか",
+            "予測したという事実が、その対象に影響を与えて変化させるかどうか"
+          ],
+          "answer": 3,
+          "why": "Clouds do not react to a forecast, but people, or those around them, change because of a prediction. The amount of records, how far accuracy can be raised and the trouble caused by a wrong forecast are not what the two are compared on."
+        },
+        {
+          "q": "「未来を作り出した」とあるが、ここではどういうことか。",
+          "choices": [
+            "辞めると予測された社員が、発奮して以前よりも活躍すること",
+            "辞めると予測されたことが原因で、社員が辞めてしまうこと",
+            "辞めないと予測されていた社員が、周囲に何も告げないまま突然会社を去ってしまうこと",
+            "辞めると予測された社員に、会社が新しい仕事を用意すること"
+          ],
+          "answer": 1,
+          "why": "Because the employee is predicted to quit, nobody gives them important work, so they lose heart and leave: the prediction brought about the result. In the other cases the prediction fails or does not cause the leaving, but the text says 予測は見事に的中する."
+        },
+        {
+          "q": "「予測の精度を上げれば済む」という意見に対して、筆者はどのように考えているか。",
+          "choices": [
+            "精度を高めるには、今よりもはるかに多くの個人の記録を集めなければならない。",
+            "人間の行動は複雑なので、精度を九割まで高めることはできない。",
+            "精度が高くても、目の前の個人がどうなるかは分からない。",
+            "精度が高くなればなるほど、人々は予測に反発するようになる。"
+          ],
+          "answer": 2,
+          "why": "Even with a prediction that is right nine times out of ten, we cannot know whether this person is in the other tenth; probability speaks about groups. The 90 per cent is only assumed (仮に), and collecting more records and people's resistance are not mentioned."
+        },
+        {
+          "q": "この文章で筆者が最も言いたいことは何か。",
+          "choices": [
+            "人間についての予測は、その人の可能性を閉ざすためではなく、支えるために使うべきだ。",
+            "人間についての予測は、誤りを避けられないので、一切やめるべきだ。",
+            "人間についての予測は、外れた例もすべて記録に残し、より精度の高いものに改良していくべきだ。",
+            "人間についての予測は、必ず本人に知らせたうえで使うべきだ。"
+          ],
+          "answer": 0,
+          "why": "The same number can close a door or be a reason to reach out, and what matters is the purpose it is used for; the best use may be to make the prediction fail. The writer says predictions need not be thrown away, that accuracy is not the issue, and does not discuss a duty to inform the person."
+        }
+      ]
+    },
+    {
+      "id": "n1-r-info-01",
+      "type": "info",
+      "texts": [
+        {
+          "title": "みどり市　住宅省エネルギー改修補助金のご案内",
+          "body": "　みどり市では、地球温暖化対策の一環として、住宅の省エネルギー改修工事にかかる費用の一部を補助します。\n\n■対象となる方（次のすべてに当てはまる方）\n・市内に住宅を所有し、その住宅に自ら住んでいる方\n　（賃貸用の住宅は対象外です）\n・市税を滞納していない方\n・過去にこの補助金の交付を受けたことがない方\n\n■対象となる工事と補助額\n　工事の種類　　　　　　　　補助額　　　　　　　上限\n　Ａ　窓の断熱改修　　　　　工事費の3分の1　　15万円\n　Ｂ　外壁・屋根の断熱改修　工事費の3分の1　　30万円\n　Ｃ　高効率給湯器の設置　　定額　　　　　　　 5万円\n　Ｄ　太陽光発電設備の設置　定額　　　　　　　10万円\n　※Ｄは、ＡまたはＢと同時に行う場合に限り対象となります。\n　※複数の工事を行う場合、補助額は合計40万円が上限です。\n　※市内に事業所のある施工業者が行う工事に限ります。\n\n■申請期間\n　4月1日～翌年1月31日\n　（予算の上限に達した時点で受け付けを終了します）\n\n■申請の流れ\n　①工事の契約前に、交付申請書に見積書と工事予定箇所の写真を添えて、環境政策課に提出してください。\n　②市から交付決定通知書が届いてから、工事の契約・着工をしてください。交付決定前に契約・着工した工事は対象になりません。\n　③工事が完了したら、30日以内に、完了報告書に領収書の写しと工事後の写真を添えて提出してください（2月28日必着）。\n　④報告内容の確認後、補助金を指定の口座に振り込みます。\n\n■お問い合わせ\n　みどり市役所　環境政策課（本庁舎3階）\n　受付時間　平日8時30分～17時15分"
+        }
+      ],
+      "questions": [
+        {
+          "q": "みどり市内に自宅を所有して住んでいる森さんは、市税の滞納はなく、これまでこの補助金を受けたこともない。森さんは、市内の業者に依頼して、窓の断熱改修（工事費60万円）と太陽光発電設備の設置を同時に行いたいと考えている。森さんが受けられる補助金は、最大でいくらか。",
+          "choices": [
+            "15万円",
+            "20万円",
+            "25万円",
+            "30万円"
+          ],
+          "answer": 2,
+          "why": "Windows: a third of 600,000 yen is 200,000, but the cap is 150,000. Solar panels qualify because they are done together with A, adding a flat 100,000. 150,000 + 100,000 = 250,000 yen, under the 400,000 total cap; 300,000 forgets the window cap."
+        },
+        {
+          "q": "補助金を受けようとする人が、工事の契約をする前にしなければならないことはどれか。",
+          "choices": [
+            "施工業者と仮契約をして、その契約書を環境政策課に提出する。",
+            "交付申請書を提出し、市から交付決定の通知を受け取る。",
+            "工事予定箇所の写真を撮り、完了報告書と一緒に提出する。",
+            "補助金を振り込む口座を、環境政策課に届け出る。"
+          ],
+          "answer": 1,
+          "why": "Steps ① and ② require applying before signing the contract and waiting for the approval notice; work contracted before approval is not covered. The photos of the planned site go with the application, not the completion report, and no contract or bank details are needed beforehand."
+        }
+      ]
+    },
+    {
+      "id": "n1-r-info-02",
+      "type": "info",
+      "texts": [
+        {
+          "title": "さくら文化会館　ご利用案内",
+          "body": "■利用料金（1区分あたり）\n　　　　　　　午前　　　　　午後　　　　　夜間\n　　　　　　　9時～12時　　13時～17時　　18時～21時\n　大ホール　　12,000円　　 18,000円　　　20,000円\n　小ホール　　 5,000円　　  7,000円　　　 8,000円\n　練習室　　　 1,000円　　  1,500円　　　 1,800円\n\n　・土曜・日曜・祝日は、上記の料金の2割増しとなります。\n　・ホールで入場料を取る催しを行う場合、ホールの料金は2倍となります（土曜・日曜・祝日は、2倍にした額の2割増し）。\n　・続けて2区分以上を利用する場合、区分と区分の間の1時間は無料で利用できます。\n　・ピアノは、1日につき3,000円で利用できます（割増しはありません）。\n　・準備や片付けの時間も利用時間に含まれます。\n\n■申し込み\n　ホール　　利用日の6か月前の月の1日から、利用日の2週間前まで\n　　　　　　（例：10月中に利用する場合は4月1日から）\n　練習室　　利用日の2か月前の月の1日から、利用日の前日まで\n　　　　　　（例：10月中に利用する場合は8月1日から）\n　・窓口または電話で受け付けます。\n　・申し込みから7日以内に、窓口で料金をお支払いください。期限までにお支払いがない場合、申し込みは取り消しとなります。\n\n■取り消し\n　お支払い後に利用を取り消す場合は、次の額をお返しします。\n　　利用日の30日前まで　　　　　　全額\n　　利用日の29日前から8日前まで　 半額\n　　利用日の7日前以降　　　　　　　お返しできません\n\n■お問い合わせ\n　さくら文化会館　管理係（9時～17時、月曜休館）"
+        }
+      ],
+      "questions": [
+        {
+          "q": "田村さんのサークルは、日曜日に小ホールで入場無料の演奏会を開く。準備と片付けを含めて13時から20時まで会場を使い、ピアノも利用する。料金は全部でいくらか。",
+          "choices": [
+            "18,000円",
+            "21,000円",
+            "21,600円",
+            "39,000円"
+          ],
+          "answer": 1,
+          "why": "Afternoon and evening of the small hall: 7,000 + 8,000 = 15,000 yen, plus 20% on Sunday = 18,000, plus the piano at 3,000 = 21,000 yen. 18,000 leaves out the piano, 21,600 wrongly adds 20% to the piano as well, and 39,000 doubles the hall fee although entry is free. The hour between the two slots costs nothing."
+        },
+        {
+          "q": "次の4人のうち、案内に合った申し込みや支払いをしているのは誰か。",
+          "choices": [
+            "11月20日に小ホールを使うため、11月10日に窓口で申し込もうとしている石川さん",
+            "11月20日に大ホールを使うため、4月20日に電話で申し込もうとしている上田さん",
+            "申し込みをした日から10日後に、窓口で練習室の料金を支払おうとしている中川さん",
+            "11月20日に練習室を使うため、9月10日に電話で申し込んだ大野さん"
+          ],
+          "answer": 3,
+          "why": "Practice rooms for November can be booked from 1 September, by phone too, so 大野さん is right. 石川さん is too late, as halls close two weeks before (6 November); 上田さん is too early, as hall bookings for November open on 1 May; and 中川さん has missed the seven-day payment limit."
+        }
+      ]
+    },
+    {
+      "id": "n1-r-info-03",
+      "type": "info",
+      "texts": [
+        {
+          "title": "青葉市民カレッジ　秋期講座　受講者募集",
+          "body": "■講座一覧\n　　　講座名　　　　　　　　曜日・時間　　　　　　回数　受講料　　定員\n　Ａ　古文書を読む　　　　　火　10:00～11:30　　　8回　 9,600円　 20名\n　Ｂ　地域の防災を考える　　水　19:00～20:30　　　5回　 無料　　　40名\n　Ｃ　現代経済入門　　　　　木　19:00～20:30　　　6回　 7,200円　 30名\n　Ｄ　短歌を詠む　　　　　　土　10:00～11:30　　　6回　 6,000円　 15名\n　Ｅ　写真で残す町の暮らし　土　13:30～15:30　　　4回　 5,600円　 15名\n\n　※受講料のほかに、教材費としてＡは1,500円、Ｅは800円が必要です。\n\n■対象\n　18歳以上で、市内に在住・在勤・在学の方（Ｂは、市外の方も申し込めます）\n\n■割引\n　①65歳以上の方と学生は、受講料が半額になります。\n　②有料の講座を二つ同時に受講する方は、受講料の合計が1割引になります。\n　※①と②の両方に当てはまる方には、①のみを適用します。\n　※教材費は割引の対象になりません。\n\n■申し込み\n　8月31日（必着）までに、往復はがきまたは市のウェブサイトでお申し込みください。お一人二つまで申し込めます。\n　応募者が定員を超えた講座は抽選とし、市民カレッジを初めて受講する方を優先します。結果は、9月10日までに応募者全員にお知らせします。\n\n■受講料・教材費の納付\n　受講が決まった方は、9月20日までに納付してください。納付後は、講座が中止になった場合を除き、お返しできません。\n\n■修了証\n　全回数の3分の2以上出席した方に、修了証をお渡しします。\n\n■お問い合わせ\n　青葉市　生涯学習課（平日9時～17時）"
+        }
+      ],
+      "questions": [
+        {
+          "q": "青葉市内の会社に勤める40歳の林さんは、ＣとＥの二つの講座に申し込み、両方とも受講できることになった。林さんが納付する金額は、全部でいくらか。",
+          "choices": [
+            "11,520円",
+            "12,240円",
+            "12,320円",
+            "13,600円"
+          ],
+          "answer": 2,
+          "why": "Fees: 7,200 + 5,600 = 12,800 yen; 10% off for two paid courses = 11,520; plus 800 yen for E's materials = 12,320 yen. 11,520 leaves out the materials, 12,240 wrongly discounts the materials too, and 13,600 forgets the discount."
+        },
+        {
+          "q": "この案内の内容と合っているものはどれか。",
+          "choices": [
+            "Ｄの講座を2回欠席しても、修了証を受け取ることができる。",
+            "9月20日までに受講を取りやめれば、納付した受講料を返してもらえる。",
+            "抽選が行われた場合、受講できることになった人だけに結果が知らされる。",
+            "市外に住んでいる人は、市内の学校に通っている場合でも、Ｂ以外の講座には申し込めない。"
+          ],
+          "answer": 0,
+          "why": "D has six sessions, so missing two leaves four, exactly two thirds, which is enough for the certificate. Fees are returned only if a course is cancelled, results go to every applicant (応募者全員), and people who study in the city can apply for all the courses."
+        }
+      ]
+    },
+    {
+      "id": "n1-r-info-04",
+      "type": "info",
+      "texts": [
+        {
+          "title": "資格取得支援制度のご案内",
+          "body": "社員各位　　　　　　　　　　　　　　　　　　　　　　人事部\n\n　業務に役立つ資格の取得を促すため、費用の一部または全部を会社が補助します。\n\n１　対象者\n　申請の時点で勤続1年以上の正社員および契約社員（休職中の方を除く）\n\n２　補助の内容\n　区分　　　　　　　　　　　　　　受験料　　講座の受講料　　　　　合格祝い金\n　Ⅰ　業務に必須の資格　　　　　　全額　　　全額（上限10万円）　　なし\n　Ⅱ　業務に関連する資格　　　　　全額　　　半額（上限5万円）　　 1万円\n　Ⅲ　自己啓発のための資格　　　　半額　　　なし　　　　　　　　　なし\n\n　・受験料は、合格した場合に限り補助します。ただし、区分Ⅰの資格については、初めての受験に限り、不合格の場合も補助します。\n　・講座の受講料は、試験の合否にかかわらず補助します。ただし、出席率が8割に満たない場合は補助しません。\n　・各資格の区分は、社内サイトの一覧表でご確認ください。\n\n３　手続き\n　(1) 講座を受講する場合は、受講を始める2週間前までに「受講計画書」を上司に提出し、承認を得てください。承認を得ずに始めた講座は補助しません。\n　(2) 受験料と合格祝い金は合格発表の日から、受講料は講座が修了した日から、それぞれ1か月以内に、「補助申請書」に領収書を添えて人事部に提出してください。\n　(3) 毎月15日までに受け付けた分は当月25日に、16日以降に受け付けた分は翌月25日に、給与と合わせて支給します。\n\n４　注意事項\n　補助を受けてから1年以内に自己の都合で退職した場合は、補助額の半額を返していただきます。\n\n　　　　　　　　　　　　　　　　　　　　　　　担当：人事部　研修係"
+        }
+      ],
+      "questions": [
+        {
+          "q": "入社3年目の正社員の岡田さんは、上司の承認を得て区分Ⅱの資格の講座（受講料80,000円）を受講し、すべての回に出席した。その後、試験（受験料12,000円）に初めての受験で合格した。期限内に申請した場合、岡田さんが受け取る金額は全部でいくらか。",
+          "choices": [
+            "62,000円",
+            "72,000円",
+            "92,000円",
+            "102,000円"
+          ],
+          "answer": 0,
+          "why": "Exam fee in full 12,000 + half of the course fee 40,000 + pass bonus 10,000 = 62,000 yen. 72,000 uses the 50,000-yen ceiling instead of half the fee, 92,000 pays the whole course and forgets the bonus, and 102,000 pays the whole course fee as in category Ⅰ."
+        },
+        {
+          "q": "次のうち、申請すれば補助を受けられるものはどれか。",
+          "choices": [
+            "勤続5年の正社員が、上司の承認を得て全回出席した、区分Ⅲの資格の講座の受講料",
+            "勤続半年の正社員が、入社後に受けて合格した区分Ⅰの試験の受験料",
+            "勤続3年の契約社員が、2か月前に修了した区分Ⅱの資格の講座の受講料",
+            "勤続2年の契約社員が、初めて受けて先週不合格が分かった区分Ⅰの試験の受験料"
+          ],
+          "answer": 3,
+          "why": "Category Ⅰ exam fees are paid even after a failure if it was the first attempt, and contract employees with a year of service are covered. Course fees are never paid for category Ⅲ, half a year of service is too short, and a course that ended two months ago is past the one-month limit."
+        }
+      ]
+    }
+  ]
+}

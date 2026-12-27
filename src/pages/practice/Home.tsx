@@ -179,7 +179,7 @@ function History() {
 // Full mock exam in the official structure (server/jlptMock.ts).
 function MockPanel({ level }: { level: number }) {
   const nav = useNavigate();
-  const { data: m } = useApi<{ sections: { key: string; jp: string; label: string; minutes: number; mondai: { count: number }[] }[]; pass: number }>(`/jlpt/mock/${level}`);
+  const { data: m } = useApi<{ sections: { key: string; jp: string; label: string; minutes: number; mondai: { count: number }[] }[]; pass: number; forecast: { total: number; repeats: number; unseen: number } }>(`/jlpt/mock/${level}`);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const start = async () => {
@@ -208,6 +208,13 @@ function MockPanel({ level }: { level: number }) {
         Tatoeba and the grammar curriculum; reading, listening and the other question types are AI-drafted items written to the official
         format. Listening is read by your device's voice.
       </p>
+      {m && (
+        <p className="text-sm mb-3">
+          {m.forecast.repeats === 0
+            ? <>None of the next one's reading, listening and other drafted questions will be repeats ({m.forecast.unseen} unused ones left at N{level}).</>
+            : <><b className="font-medium">{m.forecast.repeats === m.forecast.total ? "All" : `About ${m.forecast.repeats}`} of the next one's {m.forecast.total} reading, listening and other drafted questions will be repeats</b>, starting with the ones you saw longest ago. Remembering them can raise your score.</>}
+        </p>
+      )}
       <ErrorNote error={error} />
       <Button variant="primary" className="h-9 px-4" disabled={busy} onClick={start}>{busy ? "Building…" : "Start mock exam"}</Button>
     </Section>

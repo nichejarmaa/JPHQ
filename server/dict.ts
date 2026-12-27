@@ -6,6 +6,7 @@ import { kanjiSummaries } from "./kanji.ts";
 import { isKanji } from "./import/components.ts";
 import { lookupUserDicts, type Definitions } from "./routes/userdict.ts";
 import { audioFor, wordAudioFor } from "./audio.ts";
+import { commonWord } from "./pathWords.ts";
 import { NON_COMPOSITIONAL_TAGS, type JmdictWord, type WordSummary } from "../shared/model.ts";
 
 // The spelling to show and teach. Words JMdict marks "usually written in kana" (uk) on their first
@@ -103,7 +104,9 @@ export function wordDetail(db: DB, id: number, w: JmdictWord, common: boolean) {
     { kanji: string; reading: string }[]);
   return {
     id, common, headword: head, word: w,
-    jlpt: meta?.jlpt ?? null, freqRank: meta?.freq_rank ?? null,
+    jlpt: meta?.jlpt ?? null,
+    commonOnNoList: meta?.jlpt == null && commonWord(id) ? { pathLevel: commonWord(id)!.level } : null, // server/pathWords.ts
+    freqRank: meta?.freq_rank ?? null,
     pitch, kanjiReadings,
     usuallyKana: kanaWord && w.kanji.length > 0, // has kanji spellings, but they're rarely used
     // Japanese definitions: the built-in ones (Wiktionary) first, then dictionaries the learner imported.

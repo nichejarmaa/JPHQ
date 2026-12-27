@@ -1,5 +1,5 @@
 // Basics: the foundations hub and its drills (particles, conjugation, numbers & time, keigo, sound
-// pairs, loanwords, verb pairs, look-alike kanji, unscramble).
+// pairs, loanwords, verb pairs, look-alike kanji, unscramble, word choice, sound words).
 import { Route, Routes } from "react-router-dom";
 import { BasicsHub } from "./basics/Hub.tsx";
 import { ParticleDrill } from "./basics/Particles.tsx";
@@ -11,6 +11,7 @@ import { LoanwordsDrill } from "./basics/Loanwords.tsx";
 import { VerbPairsDrill } from "./basics/VerbPairs.tsx";
 import { LookalikeDrill } from "./basics/Lookalike.tsx";
 import { UnscrambleDrill } from "./basics/Unscramble.tsx";
+import { UsageDrill } from "./basics/Usage.tsx";
 
 export function Basics() {
   return (
@@ -25,6 +26,8 @@ export function Basics() {
       <Route path="verbpairs" element={<VerbPairsDrill />} />
       <Route path="lookalike" element={<LookalikeDrill />} />
       <Route path="unscramble" element={<UnscrambleDrill />} />
+      <Route path="wordchoice" element={<UsageDrill key="wordchoice" drill="wordchoice" />} />
+      <Route path="soundwords" element={<UsageDrill key="soundword" drill="soundword" />} />
       <Route path="*" element={<div className="p-6">Not found.</div>} />
     </Routes>
   );

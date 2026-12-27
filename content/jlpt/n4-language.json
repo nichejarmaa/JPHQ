@@ -1,125 +1,944 @@
-{ "level": 4, "part": "language", "items": [
-  { "id": "n4-l-paraphrase-01", "type": "paraphrase",
-    "questions": [{ "q": "__きのう　先生に　ほめられました。__",
-      "choices": ["きのう　先生に　「もっと　がんばりなさい」と　言われました。", "きのう　先生に　「しずかに　しなさい」と　言われました。", "きのう　先生に　「よく　できましたね」と　言われました。", "きのう　先生に　「早く　帰りなさい」と　言われました。"],
-      "answer": 2, "why": "ほめる means to praise, and only 「よく できましたね」 (well done) is praise. The other remarks are orders or a telling-off." }] },
-  { "id": "n4-l-paraphrase-02", "type": "paraphrase",
-    "questions": [{ "q": "__兄は　いま　るすです。__",
-      "choices": ["兄は　いま　ねて　います。", "兄は　いま　家に　いません。", "兄は　いま　いそがしいです。", "兄は　いま　ひまです。"],
-      "answer": 1, "why": "るす means being out, not at home. Sleeping means he is at home, and busy or free says nothing about where he is." }] },
-  { "id": "n4-l-paraphrase-03", "type": "paraphrase",
-    "questions": [{ "q": "__けさの　電車は　すいて　いました。__",
-      "choices": ["けさの　電車には　人が　たくさん　のって　いました。", "けさの　電車は　いつもより　おそく　来ました。", "けさの　電車は　いつもより　早く　来ました。", "けさの　電車には　人が　あまり　のって　いませんでした。"],
-      "answer": 3, "why": "すいている (of a train, shop and so on) means there are few people in it. Choice 1 is the opposite (こんでいる), and 2 and 3 are about the train's timing." }] },
-  { "id": "n4-l-paraphrase-04", "type": "paraphrase",
-    "questions": [{ "q": "__妹は　いっしょうけんめい　ピアノを　れんしゅうして　います。__",
-      "choices": ["妹は　ひとりで　ピアノを　れんしゅうして　います。", "妹は　とても　がんばって　ピアノを　れんしゅうして　います。", "妹は　ときどき　ピアノを　れんしゅうして　います。", "妹は　楽しそうに　ピアノを　れんしゅうして　います。"],
-      "answer": 1, "why": "いっしょうけんめい means with all one's effort, which is とても がんばって. Alone, sometimes and happily describe other things." }] },
-  { "id": "n4-l-paraphrase-05", "type": "paraphrase",
-    "questions": [{ "q": "__しゅくだいは　ほとんど　おわりました。__",
-      "choices": ["しゅくだいは　だいたい　おわりました。", "しゅくだいは　少しだけ　おわりました。", "しゅくだいは　ぜんぶ　おわりました。", "しゅくだいは　まだ　はじめて　いません。"],
-      "answer": 0, "why": "ほとんど with an affirmative verb means almost all, which is だいたい. ぜんぶ (all) goes too far, 少しだけ is too little, and まだ はじめていない contradicts the sentence." }] },
-  { "id": "n4-l-paraphrase-06", "type": "paraphrase",
-    "questions": [{ "q": "__きのうの　夜、じゅぎょうの　ふくしゅうを　しました。__",
-      "choices": ["きのうの　夜、つぎの　じゅぎょうで　ならう　ことを　勉強しました。", "きのうの　夜、じゅぎょうで　わからなかった　ことを　先生に　ききました。", "きのうの　夜、じゅぎょうで　ならった　ことを　友だちに　教えました。", "きのうの　夜、じゅぎょうで　ならった　ことを　もう　一度　勉強しました。"],
-      "answer": 3, "why": "ふくしゅう is review: studying again what you have already learned. Choice 1 is よしゅう (preparing for the next class), and asking or teaching someone is not review." }] },
-  { "id": "n4-l-paraphrase-07", "type": "paraphrase",
-    "questions": [{ "q": "__日曜日に　友だちが　町を　あんないして　くれました。__",
-      "choices": ["日曜日に　友だちが　町の　地図を　かいて　くれました。", "日曜日に　友だちが　町に　あそびに　来て　くれました。", "日曜日に　友だちが　町の　いろいろな　所に　つれて　行って　くれました。", "日曜日に　友だちが　町の　しゃしんを　見せて　くれました。"],
-      "answer": 2, "why": "町を あんないする means to show someone around the town, taking them to different places. Drawing a map, visiting, or showing photos is not the same." }] },
-  { "id": "n4-l-paraphrase-08", "type": "paraphrase",
-    "questions": [{ "q": "__きのうは　ちっとも　ねむれませんでした。__",
-      "choices": ["きのうは　あまり　ねむれませんでした。", "きのうは　よく　ねむれました。", "きのうは　ぜんぜん　ねむれませんでした。", "きのうは　少し　ねむれました。"],
-      "answer": 2, "why": "ちっとも〜ない means not at all, the same as ぜんぜん〜ない. あまり〜ない is only not much, and the other two say the person did sleep." }] },
-
-  { "id": "n4-l-usage-01", "type": "usage",
-    "questions": [{ "q": "__おれい__",
-      "choices": ["あさ　会った　人に　「おはようございます」と　おれいを　しました。", "友だちに　本を　かして　もらったので、おれいに　おかしを　あげました。", "たんじょうびの　おれいに、友だちに　「おめでとう」と　言いました。", "わからない　ことが　あったので、先生に　おれいを　しました。"],
-      "answer": 1, "why": "おれい is thanks, often a small gift in return for a kindness, as in 2. Choice 1 needs あいさつ, 3 needs おいわい (congratulations), and 4 needs しつもん." }] },
-  { "id": "n4-l-usage-02", "type": "usage",
-    "questions": [{ "q": "__すっかり__",
-      "choices": ["この　本は　むずかしくて、すっかり　わかりませんでした。", "雨が　すっかり　ふって　きたので、かさを　さしました。", "毎日　すっかり　うんどうを　して　います。", "くすりを　のんで　ねたら、かぜが　すっかり　よく　なりました。"],
-      "answer": 3, "why": "すっかり means completely, about a change that is now finished (かぜが すっかり よくなった). Choice 1 needs ぜんぜん, 2 needs きゅうに, and 3 needs かならず." }] },
-  { "id": "n4-l-usage-03", "type": "usage",
-    "questions": [{ "q": "__そだてる__",
-      "choices": ["母は　にわで　トマトを　そだてて　います。", "駅の　前に　大きな　ビルが　そだてられました。", "子どもの　ころの　しゃしんを　だいじに　そだてて　います。", "かみが　長く　なったので、店で　そだてて　もらいました。"],
-      "answer": 0, "why": "そだてる is to raise or grow a living thing, such as plants, animals or children. A building is たてる, photos are とっておく, and hair is きる." }] },
-  { "id": "n4-l-usage-04", "type": "usage",
-    "questions": [{ "q": "__かざる__",
-      "choices": ["さむいので、コートを　かざって　出かけました。", "先生の　話を　ノートに　かざりました。", "テーブルに　花を　かざったら、へやが　明るく　なりました。", "りょうりに　しおを　少し　かざりました。"],
-      "answer": 2, "why": "かざる means to put something out to decorate a place, like flowers on a table. A coat is きる, notes are 書く, and salt is 入れる." }] },
-  { "id": "n4-l-usage-05", "type": "usage",
-    "questions": [{ "q": "__ていねい__",
-      "choices": ["けさは　ていねいに　おきたので、学校に　おくれませんでした。", "きょうは　ていねいな　天気で、とても　あたたかいです。", "この　かばんは　ていねいで、本が　たくさん　入ります。", "この　店の　人は、どんな　しつもんにも　ていねいに　こたえて　くれます。"],
-      "answer": 3, "why": "ていねい means polite or careful, about how a person speaks or does something. Choice 1 needs 早く, 2 needs いい, and 3 needs 大きくて." }] },
-  { "id": "n4-l-usage-06", "type": "usage",
-    "questions": [{ "q": "__たりる__",
-      "choices": ["この　みちを　まっすぐ　たりると、駅が　あります。", "５人で　ピザを　２まい　たのみましたが、たりませんでした。", "さいふを　家に　たりて　きて　しまいました。", "りょこうの　にもつを　かばんに　たりて　ください。"],
-      "answer": 1, "why": "たりる means to be enough: two pizzas were not enough for five people. Choice 1 needs 行く, 3 needs わすれる, and 4 needs 入れる." }] },
-  { "id": "n4-l-usage-07", "type": "usage",
-    "questions": [{ "q": "__しょうたい__",
-      "choices": ["新しい　先生を　クラスの　みんなに　しょうたいしました。", "りょこうに　行く　前に、ホテルを　しょうたいしました。", "友だちを　わたしの　たんじょうびの　パーティーに　しょうたいしました。", "わからない　ことばを　じしょで　しょうたいしました。"],
-      "answer": 2, "why": "しょうたい is inviting someone to an event such as a party. Choice 1 needs しょうかい (introduce), 2 needs よやく (book), and 4 needs しらべる (look up)." }] },
-  { "id": "n4-l-usage-08", "type": "usage",
-    "questions": [{ "q": "__そろそろ__",
-      "choices": ["もう　１０時ですね。そろそろ　帰りましょう。", "この　しごとは　あしたまでに　そろそろ　おわらせて　ください。", "ゆうべは　あつくて、そろそろ　ねむれませんでした。", "子どもの　ころ、そろそろ　この　こうえんで　あそびました。"],
-      "answer": 0, "why": "そろそろ means it is about time to do something soon, as in leaving at ten o'clock. Choice 2 needs かならず, 3 needs あまり, and 4 needs よく." }] },
-
-  { "id": "n4-l-ordering-01", "type": "ordering",
-    "questions": [{ "q": "駅の　前に　＿＿＿　＿＿＿　★　＿＿＿　行きました。",
-      "choices": ["母と", "できた", "いっしょに", "パン屋へ"],
-      "answer": 0, "why": "駅の 前に できた パン屋へ 母と いっしょに 行きました (I went with my mother to the bakery that opened in front of the station). 母と goes in ★." }] },
-  { "id": "n4-l-ordering-02", "type": "ordering",
-    "questions": [{ "q": "Ａ「その　ケーキ、おいしそうですね。」\nＢ「ええ、これは　＿＿＿　＿＿＿　★　＿＿＿　です。」",
-      "choices": ["作って", "もの", "母が", "くれた"],
-      "answer": 3, "why": "これは 母が 作って くれた もの です (This is something my mother made for me). くれた goes in ★." }] },
-  { "id": "n4-l-ordering-03", "type": "ordering",
-    "questions": [{ "q": "雨が　＿＿＿　＿＿＿　★　＿＿＿　出かけましょう。",
-      "choices": ["から", "やんで", "ふって", "いるので"],
-      "answer": 1, "why": "雨が ふって いるので やんで から 出かけましょう (It is raining, so let's go out after it stops). やんで goes in ★." }] },
-  { "id": "n4-l-ordering-04", "type": "ordering",
-    "questions": [{ "q": "わたしは　大学を　＿＿＿　★　＿＿＿　＿＿＿　思って　います。",
-      "choices": ["会社で", "はたらこうと", "日本の", "そつぎょうしたら"],
-      "answer": 2, "why": "わたしは 大学を そつぎょうしたら 日本の 会社で はたらこうと 思って います (I'm thinking of working for a Japanese company after I graduate). 日本の goes in ★." }] },
-  { "id": "n4-l-ordering-05", "type": "ordering",
-    "questions": [{ "q": "あしたは　＿＿＿　＿＿＿　★　＿＿＿　ので、今日は　早く　ねます。",
-      "choices": ["なければ", "ならない", "起き", "６時に"],
-      "answer": 0, "why": "あしたは ６時に 起き なければ ならない ので、今日は 早く ねます (I have to get up at six tomorrow, so I'll go to bed early today). なければ goes in ★." }] },
-  { "id": "n4-l-ordering-06", "type": "ordering",
-    "questions": [{ "q": "これは　去年　＿＿＿　★　＿＿＿　＿＿＿　写真です。",
-      "choices": ["ときに", "行った", "京都へ", "とった"],
-      "answer": 1, "why": "これは 去年 京都へ 行った ときに とった 写真です (This is a photo I took when I went to Kyoto last year). 行った goes in ★." }] },
-  { "id": "n4-l-ordering-07", "type": "ordering",
-    "questions": [{ "q": "Ａ「きのうは　どうして　学校を　休んだんですか。」\nＢ「＿＿＿　＿＿＿　★　＿＿＿　休みました。」",
-      "choices": ["ので", "出て", "ねつが", "しまった"],
-      "answer": 3, "why": "ねつが 出て しまった ので 休みました (I got a fever, so I stayed home). しまった goes in ★." }] },
-  { "id": "n4-l-ordering-08", "type": "ordering",
-    "questions": [{ "q": "テーブルの　上に　＿＿＿　＿＿＿　＿＿＿　★　ください。",
-      "choices": ["手紙を", "読んで", "ある", "おいて"],
-      "answer": 1, "why": "テーブルの 上に おいて ある 手紙を 読んで ください (Please read the letter that has been left on the table). 読んで goes in ★." }] },
-
-  { "id": "n4-l-textgrammar-01", "type": "textgrammar",
-    "texts": [{ "title": "わたしの　すきな　場所", "body": "　　　　　　　　　　　　　　　　マリア・ロペス\n\n　わたしは　毎週　日曜日に、家の　近くの　図書館へ　行きます。この　図書館は　古いですが、とても　しずかで、まどから　大きな　木が　見えます。（　1　）、わたしは　この　図書館が　大好きです。\n　図書館には　日本語の　本が　たくさん　あります。はじめは、むずかしくて　読めない　本ばかりでした。でも、図書館の　人が　子ども用の　やさしい　本を　（　2　）。それから、少しずつ　読める　本が　ふえました。\n　先週は、はじめて　日本語の　しょうせつを　（　3　）。じしょを　使いながら　読んだので、二週間も　かかりました。\n　これからも　たくさん　本を　読んで、もっと　日本語が　（　4　）　なりたいです。" }],
-    "questions": [
-      { "q": "（　1　）", "choices": ["それに", "だから", "しかし", "たとえば"], "answer": 1,
-        "why": "The library is quiet and has a nice view, and that is why she loves it, so the result connective だから fits. それに adds another point, しかし needs a contrast, and たとえば introduces an example." },
-      { "q": "（　2　）", "choices": ["さがして　あげました", "さがして　もらいました", "さがして　いただきました", "さがして　くれました"], "answer": 3,
-        "why": "The subject is 図書館の 人が and the favour is done for the writer, so 〜て くれました. もらう and いただく would need 図書館の 人に, and あげる is a favour to someone else." },
-      { "q": "（　3　）", "choices": ["読みはじめます", "読みおわりました", "読んで　みたいです", "読む　ことが　できません"], "answer": 1,
-        "why": "先週 and the next sentence (読んだので、二週間も かかりました) show she finished the book, so 読みおわりました. The others are not past or do not match having read it." },
-      { "q": "（　4　）", "choices": ["上手な", "上手だ", "上手の", "上手に"], "answer": 3,
-        "why": "Before なる, a な-adjective takes に: 上手に なりたい (I want to become good at it)." }
-    ] },
-  { "id": "n4-l-textgrammar-02", "type": "textgrammar",
-    "texts": [{ "title": "電車の　中で", "body": "　　　　　　　　　　　　　　　　キム・ジウ\n\n　日本に　来て、おどろいた　ことが　あります。それは、電車の　中が　とても　しずかな　ことです。\n　わたしの　国では、電車の　中で　電話を　する　人が　多いです。友だちと　大きな　声で　話す　人も　います。（　1　）、日本では　電車の　中で　電話で　話して　いる　人は　ほとんど　いません。みんな　本を　読んだり、スマートフォンを　見たり　して　います。\n　ある日、電車に　のって　いる　とき、国の　友だちから　電話が　かかって　きました。わたしは　いつものように　（　2　）。すると、となりの　人が　わたしの　ほうを　見ました。わたしは　はずかしく　なって、すぐに　電話を　切りました。\n　あとで、日本人の　友だちに　この　話を　すると、「電車の　中では、みんな　電話で　話さない　（　3　）　して　いるんだよ」と　教えて　くれました。\n　それから　わたしは、電車の　中で　電話が　かかって　きたら、駅で　おりてから　（　4　）。" }],
-    "questions": [
-      { "q": "（　1　）", "choices": ["だから", "それに", "でも", "それで"], "answer": 2,
-        "why": "Her country (many people talk on the phone) is contrasted with Japan (almost nobody does), so でも. だから and それで give a result, and それに adds a similar point." },
-      { "q": "（　2　）", "choices": ["電話に　出ませんでした", "電話に　出て　話しました", "電話を　かけて　あげました", "電話に　出て　もらいました"], "answer": 1,
-        "why": "The person next to her looked at her and she then hung up, so she must have answered and talked as usual. She did not make the call, and nobody answered it for her." },
-      { "q": "（　3　）", "choices": ["そうに", "ために", "ながら", "ように"], "answer": 3,
-        "why": "〜ない ように する means to make a point of not doing something: everyone tries not to talk on the phone on the train. The other forms do not go with する here." },
-      { "q": "（　4　）", "choices": ["電話する　ことに　しました", "電話して　しまいました", "電話する　ことが　できませんでした", "電話した　ことが　ありません"], "answer": 0,
-        "why": "After learning the custom, she decided to call back after getting off: 〜ことに しました (decided to). The others do not express a new habit she chose." }
-    ] }
-] }
+{
+  "level": 4,
+  "part": "language",
+  "items": [
+    {
+      "id": "n4-l-paraphrase-01",
+      "type": "paraphrase",
+      "questions": [
+        {
+          "q": "__きのう　先生に　ほめられました。__",
+          "choices": [
+            "きのう　先生に　「もっと　がんばりなさい」と　言われました。",
+            "きのう　先生に　「しずかに　しなさい」と　言われました。",
+            "きのう　先生に　「よく　できましたね」と　言われました。",
+            "きのう　先生に　「早く　帰りなさい」と　言われました。"
+          ],
+          "answer": 2,
+          "why": "ほめる means to praise, and only 「よく できましたね」 (well done) is praise. The other remarks are orders or a telling-off."
+        }
+      ]
+    },
+    {
+      "id": "n4-l-paraphrase-02",
+      "type": "paraphrase",
+      "questions": [
+        {
+          "q": "__兄は　いま　るすです。__",
+          "choices": [
+            "兄は　いま　ねて　います。",
+            "兄は　いま　家に　いません。",
+            "兄は　いま　いそがしいです。",
+            "兄は　いま　ひまです。"
+          ],
+          "answer": 1,
+          "why": "るす means being out, not at home. Sleeping means he is at home, and busy or free says nothing about where he is."
+        }
+      ]
+    },
+    {
+      "id": "n4-l-paraphrase-03",
+      "type": "paraphrase",
+      "questions": [
+        {
+          "q": "__けさの　電車は　すいて　いました。__",
+          "choices": [
+            "けさの　電車には　人が　たくさん　のって　いました。",
+            "けさの　電車は　いつもより　おそく　来ました。",
+            "けさの　電車は　いつもより　早く　来ました。",
+            "けさの　電車には　人が　あまり　のって　いませんでした。"
+          ],
+          "answer": 3,
+          "why": "すいている (of a train, shop and so on) means there are few people in it. Choice 1 is the opposite (こんでいる), and 2 and 3 are about the train's timing."
+        }
+      ]
+    },
+    {
+      "id": "n4-l-paraphrase-04",
+      "type": "paraphrase",
+      "questions": [
+        {
+          "q": "__妹は　いっしょうけんめい　ピアノを　れんしゅうして　います。__",
+          "choices": [
+            "妹は　とても　がんばって　ピアノを　れんしゅうして　います。",
+            "妹は　ひとりで　ピアノを　れんしゅうして　います。",
+            "妹は　ときどき　ピアノを　れんしゅうして　います。",
+            "妹は　楽しそうに　ピアノを　れんしゅうして　います。"
+          ],
+          "answer": 0,
+          "why": "いっしょうけんめい means with all one's effort, which is とても がんばって. Alone, sometimes and happily describe other things."
+        }
+      ]
+    },
+    {
+      "id": "n4-l-paraphrase-05",
+      "type": "paraphrase",
+      "questions": [
+        {
+          "q": "__しゅくだいは　ほとんど　おわりました。__",
+          "choices": [
+            "しゅくだいは　だいたい　おわりました。",
+            "しゅくだいは　少しだけ　おわりました。",
+            "しゅくだいは　ぜんぶ　おわりました。",
+            "しゅくだいは　まだ　はじめて　いません。"
+          ],
+          "answer": 0,
+          "why": "ほとんど with an affirmative verb means almost all, which is だいたい. ぜんぶ (all) goes too far, 少しだけ is too little, and まだ はじめていない contradicts the sentence."
+        }
+      ]
+    },
+    {
+      "id": "n4-l-paraphrase-06",
+      "type": "paraphrase",
+      "questions": [
+        {
+          "q": "__きのうの　夜、じゅぎょうの　ふくしゅうを　しました。__",
+          "choices": [
+            "きのうの　夜、つぎの　じゅぎょうで　ならう　ことを　勉強しました。",
+            "きのうの　夜、じゅぎょうで　わからなかった　ことを　先生に　ききました。",
+            "きのうの　夜、じゅぎょうで　ならった　ことを　友だちに　教えました。",
+            "きのうの　夜、じゅぎょうで　ならった　ことを　もう　一度　勉強しました。"
+          ],
+          "answer": 3,
+          "why": "ふくしゅう is review: studying again what you have already learned. Choice 1 is よしゅう (preparing for the next class), and asking or teaching someone is not review."
+        }
+      ]
+    },
+    {
+      "id": "n4-l-paraphrase-07",
+      "type": "paraphrase",
+      "questions": [
+        {
+          "q": "__日曜日に　友だちが　町を　あんないして　くれました。__",
+          "choices": [
+            "日曜日に　友だちが　町の　地図を　かいて　くれました。",
+            "日曜日に　友だちが　町に　あそびに　来て　くれました。",
+            "日曜日に　友だちが　町の　いろいろな　所に　つれて　行って　くれました。",
+            "日曜日に　友だちが　町の　しゃしんを　見せて　くれました。"
+          ],
+          "answer": 2,
+          "why": "町を あんないする means to show someone around the town, taking them to different places. Drawing a map, visiting, or showing photos is not the same."
+        }
+      ]
+    },
+    {
+      "id": "n4-l-paraphrase-08",
+      "type": "paraphrase",
+      "questions": [
+        {
+          "q": "__きのうは　ちっとも　ねむれませんでした。__",
+          "choices": [
+            "きのうは　あまり　ねむれませんでした。",
+            "きのうは　ぜんぜん　ねむれませんでした。",
+            "きのうは　よく　ねむれました。",
+            "きのうは　少し　ねむれました。"
+          ],
+          "answer": 1,
+          "why": "ちっとも〜ない means not at all, the same as ぜんぜん〜ない. あまり〜ない is only not much, and the other two say the person did sleep."
+        }
+      ]
+    },
+    {
+      "id": "n4-l-paraphrase-09",
+      "type": "paraphrase",
+      "questions": [
+        {
+          "q": "__うちの　エアコンは　こしょうして　います。__",
+          "choices": [
+            "うちの　エアコンは　とても　古いです。",
+            "うちの　エアコンは　音が　うるさいです。",
+            "うちの　エアコンは　こわれて　います。",
+            "うちの　エアコンは　ずっと　ついて　います。"
+          ],
+          "answer": 2,
+          "why": "こしょうする means a machine has broken down, the same as こわれて いる. An old or noisy air conditioner may still work, and ついて いる means it is switched on."
+        }
+      ]
+    },
+    {
+      "id": "n4-l-paraphrase-10",
+      "type": "paraphrase",
+      "questions": [
+        {
+          "q": "__母は　ばんごはんの　したくを　して　います。__",
+          "choices": [
+            "母は　ばんごはんの　じゅんびを　して　います。",
+            "母は　ばんごはんの　かたづけを　して　います。",
+            "母は　ばんごはんの　よやくを　して　います。",
+            "母は　ばんごはんの　そうだんを　して　います。"
+          ],
+          "answer": 0,
+          "why": "したく means getting something ready, which is じゅんび. かたづけ is clearing up afterwards, よやく is booking a table, and そうだん is talking about what to do."
+        }
+      ]
+    },
+    {
+      "id": "n4-l-paraphrase-11",
+      "type": "paraphrase",
+      "questions": [
+        {
+          "q": "__きのう　ひさしぶりに　兄と　会いました。__",
+          "choices": [
+            "きのう　はじめて　兄と　二人だけで　会いました。",
+            "きのう　兄と　会って、長い　時間　話しました。",
+            "毎週　会って　いる　兄と、きのうも　会いました。",
+            "長い　間　会って　いなかった　兄と、きのう　会いました。"
+          ],
+          "answer": 3,
+          "why": "ひさしぶりに means for the first time in a long while, so the two had not met for a long time. 長い 時間 話しました is about how long they talked, はじめて means never before, and 毎週 is the opposite."
+        }
+      ]
+    },
+    {
+      "id": "n4-l-paraphrase-12",
+      "type": "paraphrase",
+      "questions": [
+        {
+          "q": "__この　町は　サッカーが　さかんです。__",
+          "choices": [
+            "この　町には　サッカーの　大きな　会場が　できます。",
+            "この　町では　おおぜいの　人が　サッカーを　します。",
+            "この　町では　サッカーの　どうぐが　安く　買えます。",
+            "この　町では　きのう　サッカーの　しあいが　ありました。"
+          ],
+          "answer": 1,
+          "why": "さかん means an activity is popular and widely done, so many people play football there. A new stadium, cheap equipment or one match yesterday does not say that."
+        }
+      ]
+    },
+    {
+      "id": "n4-l-paraphrase-13",
+      "type": "paraphrase",
+      "questions": [
+        {
+          "q": "__あした　先生の　おたくに　うかがいます。__",
+          "choices": [
+            "あした　先生の　家へ　行きます。",
+            "あした　先生の　家に　電話を　します。",
+            "あした　先生が　わたしの　家へ　来ます。",
+            "あした　先生に　家の　場所を　聞きます。"
+          ],
+          "answer": 0,
+          "why": "おたくに うかがう is the humble way to say you visit someone's home. うかがう can also mean to ask, but here おたくに is the place the speaker goes to, and it is the speaker who moves, not the teacher."
+        }
+      ]
+    },
+    {
+      "id": "n4-l-paraphrase-14",
+      "type": "paraphrase",
+      "questions": [
+        {
+          "q": "__弟の　話は　うそでした。__",
+          "choices": [
+            "弟の　話は　とても　みじかかったです。",
+            "弟の　話は　よく　わかりませんでした。",
+            "弟の　話は　ほんとうでは　ありませんでした。",
+            "弟の　話は　前にも　聞いた　ことが　ありました。"
+          ],
+          "answer": 2,
+          "why": "うそ is something that is not true, so ほんとうでは ありませんでした. The other sentences are about its length, whether it was clear, and whether it was new."
+        }
+      ]
+    },
+    {
+      "id": "n4-l-usage-01",
+      "type": "usage",
+      "questions": [
+        {
+          "q": "__おれい__",
+          "choices": [
+            "あさ　会った　人に　「おはようございます」と　おれいを　しました。",
+            "友だちに　本を　かして　もらったので、おれいに　おかしを　あげました。",
+            "たんじょうびの　おれいに、友だちに　「おめでとう」と　言いました。",
+            "わからない　ことが　あったので、先生に　おれいを　しました。"
+          ],
+          "answer": 1,
+          "why": "おれい is thanks, often a small gift in return for a kindness, as in 2. Choice 1 needs あいさつ, 3 needs おいわい (congratulations), and 4 needs しつもん."
+        }
+      ]
+    },
+    {
+      "id": "n4-l-usage-02",
+      "type": "usage",
+      "questions": [
+        {
+          "q": "__すっかり__",
+          "choices": [
+            "この　本は　むずかしくて、すっかり　わかりませんでした。",
+            "雨が　すっかり　ふって　きたので、かさを　さしました。",
+            "毎日　すっかり　うんどうを　して　います。",
+            "くすりを　のんで　ねたら、かぜが　すっかり　よく　なりました。"
+          ],
+          "answer": 3,
+          "why": "すっかり means completely, about a change that is now finished (かぜが すっかり よくなった). Choice 1 needs ぜんぜん, 2 needs きゅうに, and 3 needs かならず."
+        }
+      ]
+    },
+    {
+      "id": "n4-l-usage-03",
+      "type": "usage",
+      "questions": [
+        {
+          "q": "__そだてる__",
+          "choices": [
+            "母は　にわで　トマトを　そだてて　います。",
+            "駅の　前に　大きな　ビルが　そだてられました。",
+            "子どもの　ころの　しゃしんを　だいじに　そだてて　います。",
+            "かみが　長く　なったので、店で　そだてて　もらいました。"
+          ],
+          "answer": 0,
+          "why": "そだてる is to raise or grow a living thing, such as plants, animals or children. A building is たてる, photos are とっておく, and hair is きる."
+        }
+      ]
+    },
+    {
+      "id": "n4-l-usage-04",
+      "type": "usage",
+      "questions": [
+        {
+          "q": "__かざる__",
+          "choices": [
+            "さむいので、コートを　かざって　出かけました。",
+            "先生の　話を　ノートに　かざりました。",
+            "テーブルに　花を　かざったら、へやが　明るく　なりました。",
+            "りょうりに　しおを　少し　かざりました。"
+          ],
+          "answer": 2,
+          "why": "かざる means to put something out to decorate a place, like flowers on a table. A coat is きる, notes are 書く, and salt is 入れる."
+        }
+      ]
+    },
+    {
+      "id": "n4-l-usage-05",
+      "type": "usage",
+      "questions": [
+        {
+          "q": "__ていねい__",
+          "choices": [
+            "けさは　ていねいに　おきたので、学校に　おくれませんでした。",
+            "きょうは　ていねいな　天気で、とても　あたたかいです。",
+            "この　かばんは　ていねいで、本が　たくさん　入ります。",
+            "この　店の　人は、どんな　しつもんにも　ていねいに　こたえて　くれます。"
+          ],
+          "answer": 3,
+          "why": "ていねい means polite or careful, about how a person speaks or does something. Choice 1 needs 早く, 2 needs いい, and 3 needs 大きくて."
+        }
+      ]
+    },
+    {
+      "id": "n4-l-usage-06",
+      "type": "usage",
+      "questions": [
+        {
+          "q": "__たりる__",
+          "choices": [
+            "この　みちを　まっすぐ　たりると、駅が　あります。",
+            "５人で　ピザを　２まい　たのみましたが、たりませんでした。",
+            "さいふを　家に　たりて　きて　しまいました。",
+            "りょこうの　にもつを　かばんに　たりて　ください。"
+          ],
+          "answer": 1,
+          "why": "たりる means to be enough: two pizzas were not enough for five people. Choice 1 needs 行く, 3 needs わすれる, and 4 needs 入れる."
+        }
+      ]
+    },
+    {
+      "id": "n4-l-usage-07",
+      "type": "usage",
+      "questions": [
+        {
+          "q": "__しょうたい__",
+          "choices": [
+            "新しい　先生を　クラスの　みんなに　しょうたいしました。",
+            "りょこうに　行く　前に、ホテルを　しょうたいしました。",
+            "友だちを　わたしの　たんじょうびの　パーティーに　しょうたいしました。",
+            "わからない　ことばを　じしょで　しょうたいしました。"
+          ],
+          "answer": 2,
+          "why": "しょうたい is inviting someone to an event such as a party. Choice 1 needs しょうかい (introduce), 2 needs よやく (book), and 4 needs しらべる (look up)."
+        }
+      ]
+    },
+    {
+      "id": "n4-l-usage-08",
+      "type": "usage",
+      "questions": [
+        {
+          "q": "__そろそろ__",
+          "choices": [
+            "もう　１０時ですね。そろそろ　帰りましょう。",
+            "この　しごとは　あしたまでに　そろそろ　おわらせて　ください。",
+            "ゆうべは　あつくて、そろそろ　ねむれませんでした。",
+            "子どもの　ころ、そろそろ　この　こうえんで　あそびました。"
+          ],
+          "answer": 0,
+          "why": "そろそろ means it is about time to do something soon, as in leaving at ten o'clock. Choice 2 needs かならず, 3 needs あまり, and 4 needs よく."
+        }
+      ]
+    },
+    {
+      "id": "n4-l-usage-09",
+      "type": "usage",
+      "questions": [
+        {
+          "q": "__ひろう__",
+          "choices": [
+            "ゆうびんきょくへ　行って、国の　母に　にもつを　ひろいました。",
+            "わからない　ことばの　いみを　じしょで　ひろいました。",
+            "駅の　かいだんを　ひろって、３がいまで　行きました。",
+            "道で　さいふを　ひろったので、けいさつに　とどけました。"
+          ],
+          "answer": 3,
+          "why": "ひろう means to pick up something that is lying on the ground, like a wallet in the street. A parcel is おくる, a word in the dictionary is しらべる, and stairs are のぼる."
+        }
+      ]
+    },
+    {
+      "id": "n4-l-usage-10",
+      "type": "usage",
+      "questions": [
+        {
+          "q": "__ねっしん__",
+          "choices": [
+            "つくえが　とても　ねっしんで、一人では　はこべません。",
+            "山田さんは　先生の　話を　ねっしんに　聞いて　います。",
+            "夕方から、雨が　ねっしんに　ふって　きました。",
+            "ねっしんな　おふろに　入って、早く　ねました。"
+          ],
+          "answer": 1,
+          "why": "ねっしん describes a person who does something with real interest and effort, like listening to a teacher. The desk needs 重い, the rain needs 強く, and the bath needs あつい."
+        }
+      ]
+    },
+    {
+      "id": "n4-l-usage-11",
+      "type": "usage",
+      "questions": [
+        {
+          "q": "__ゆれる__",
+          "choices": [
+            "強い　風で、木の　えだが　ゆれて　います。",
+            "つぎの　かどを　右に　ゆれると、びょういんが　あります。",
+            "つくえの　上から　コップが　ゆれて、われて　しまいました。",
+            "弟は　ボールを　とても　遠くまで　ゆれました。"
+          ],
+          "answer": 0,
+          "why": "ゆれる means to shake or sway, like branches in the wind. Turning a corner is まがる, a cup coming off a desk is おちる, and a ball is なげる."
+        }
+      ]
+    },
+    {
+      "id": "n4-l-usage-12",
+      "type": "usage",
+      "questions": [
+        {
+          "q": "__ぐあい__",
+          "choices": [
+            "わたしの　ぐあいは、休みの　日に　えいがを　見る　ことです。",
+            "友だちと、あした　３時に　会う　ぐあいを　しました。",
+            "おなかの　ぐあいが　わるいので、今日は　何も　食べません。",
+            "ホテルまでの　ぐあいを、駅の　人に　教えて　もらいました。"
+          ],
+          "answer": 2,
+          "why": "ぐあい is the condition of something, very often of the body, as in おなかの ぐあいが わるい. The film sentence needs しゅみ, meeting at three needs やくそく, and the way to the hotel needs 行き方."
+        }
+      ]
+    },
+    {
+      "id": "n4-l-usage-13",
+      "type": "usage",
+      "questions": [
+        {
+          "q": "__きびしい__",
+          "choices": [
+            "この　パンは　きびしくて、なかなか　切れません。",
+            "この　カレーは　きびしいので、水を　たくさん　のみました。",
+            "へやの　電気が　きびしくて、本が　よく　読めません。",
+            "父は　時間に　きびしくて、少し　おくれても　おこります。"
+          ],
+          "answer": 3,
+          "why": "きびしい means strict, as with a father who gets angry if you are even a little late. The bread needs かたい, the curry needs からい, and the light needs くらい."
+        }
+      ]
+    },
+    {
+      "id": "n4-l-usage-14",
+      "type": "usage",
+      "questions": [
+        {
+          "q": "__やっと__",
+          "choices": [
+            "すみませんが、やっと　ここで　待って　いて　ください。",
+            "３時間も　歩いて、やっと　ホテルに　着きました。",
+            "しゅくだいは、やっと　おわって　いません。",
+            "この　本は　やっと　おもしろく　ないので、もう　読みません。"
+          ],
+          "answer": 1,
+          "why": "やっと means at last, after a long time or a lot of trouble, like arriving after a three-hour walk. The request needs ちょっと, the unfinished homework needs まだ, and the dull book needs ぜんぜん."
+        }
+      ]
+    },
+    {
+      "id": "n4-l-ordering-01",
+      "type": "ordering",
+      "questions": [
+        {
+          "q": "駅の　前に　＿＿＿　＿＿＿　★　＿＿＿　行きました。",
+          "choices": [
+            "母と",
+            "できた",
+            "いっしょに",
+            "パン屋へ"
+          ],
+          "answer": 0,
+          "why": "駅の 前に できた パン屋へ 母と いっしょに 行きました (I went with my mother to the bakery that opened in front of the station). 母と goes in ★."
+        }
+      ]
+    },
+    {
+      "id": "n4-l-ordering-02",
+      "type": "ordering",
+      "questions": [
+        {
+          "q": "Ａ「その　ケーキ、おいしそうですね。」\nＢ「ええ、これは　＿＿＿　＿＿＿　★　＿＿＿　です。」",
+          "choices": [
+            "作って",
+            "もの",
+            "母が",
+            "くれた"
+          ],
+          "answer": 3,
+          "why": "これは 母が 作って くれた もの です (This is something my mother made for me). くれた goes in ★."
+        }
+      ]
+    },
+    {
+      "id": "n4-l-ordering-03",
+      "type": "ordering",
+      "questions": [
+        {
+          "q": "雨が　＿＿＿　＿＿＿　★　＿＿＿　出かけましょう。",
+          "choices": [
+            "から",
+            "やんで",
+            "ふって",
+            "いるので"
+          ],
+          "answer": 1,
+          "why": "雨が ふって いるので やんで から 出かけましょう (It is raining, so let's go out after it stops). やんで goes in ★."
+        }
+      ]
+    },
+    {
+      "id": "n4-l-ordering-04",
+      "type": "ordering",
+      "questions": [
+        {
+          "q": "わたしは　大学を　＿＿＿　★　＿＿＿　＿＿＿　思って　います。",
+          "choices": [
+            "会社で",
+            "はたらこうと",
+            "日本の",
+            "そつぎょうしたら"
+          ],
+          "answer": 2,
+          "why": "わたしは 大学を そつぎょうしたら 日本の 会社で はたらこうと 思って います (I'm thinking of working for a Japanese company after I graduate). 日本の goes in ★."
+        }
+      ]
+    },
+    {
+      "id": "n4-l-ordering-05",
+      "type": "ordering",
+      "questions": [
+        {
+          "q": "あしたは　＿＿＿　＿＿＿　★　＿＿＿　ので、今日は　早く　ねます。",
+          "choices": [
+            "なければ",
+            "ならない",
+            "起き",
+            "６時に"
+          ],
+          "answer": 0,
+          "why": "あしたは ６時に 起き なければ ならない ので、今日は 早く ねます (I have to get up at six tomorrow, so I'll go to bed early today). なければ goes in ★."
+        }
+      ]
+    },
+    {
+      "id": "n4-l-ordering-06",
+      "type": "ordering",
+      "questions": [
+        {
+          "q": "これは　去年　＿＿＿　★　＿＿＿　＿＿＿　写真です。",
+          "choices": [
+            "ときに",
+            "行った",
+            "京都へ",
+            "とった"
+          ],
+          "answer": 1,
+          "why": "これは 去年 京都へ 行った ときに とった 写真です (This is a photo I took when I went to Kyoto last year). 行った goes in ★."
+        }
+      ]
+    },
+    {
+      "id": "n4-l-ordering-07",
+      "type": "ordering",
+      "questions": [
+        {
+          "q": "Ａ「きのうは　どうして　学校を　休んだんですか。」\nＢ「＿＿＿　＿＿＿　★　＿＿＿　休みました。」",
+          "choices": [
+            "ので",
+            "出て",
+            "ねつが",
+            "しまった"
+          ],
+          "answer": 3,
+          "why": "ねつが 出て しまった ので 休みました (I got a fever, so I stayed home). しまった goes in ★."
+        }
+      ]
+    },
+    {
+      "id": "n4-l-ordering-08",
+      "type": "ordering",
+      "questions": [
+        {
+          "q": "テーブルの　上に　＿＿＿　＿＿＿　★　＿＿＿　は　だれの　ですか。",
+          "choices": [
+            "かばん",
+            "ある",
+            "大きい",
+            "おいて"
+          ],
+          "answer": 2,
+          "why": "テーブルの 上に おいて ある 大きい かばん は だれの ですか (Whose is the big bag that has been put on the table?). おいて ある describes the bag, and 大きい goes right before かばん, so 大きい goes in ★."
+        }
+      ]
+    },
+    {
+      "id": "n4-l-ordering-09",
+      "type": "ordering",
+      "questions": [
+        {
+          "q": "日本へ　来てから、＿＿＿　★　＿＿＿　＿＿＿　なりました。",
+          "choices": [
+            "料理が",
+            "ように",
+            "からい",
+            "食べられる"
+          ],
+          "answer": 0,
+          "why": "日本へ 来てから、からい 料理が 食べられる ように なりました (Since coming to Japan I have become able to eat spicy food). 料理が goes in ★."
+        }
+      ]
+    },
+    {
+      "id": "n4-l-ordering-10",
+      "type": "ordering",
+      "questions": [
+        {
+          "q": "Ａ「だれか、駅までの　地図を　かいて　くれませんか。」\nＢ「あ、それは　＿＿＿　★　＿＿＿　＿＿＿　か。」",
+          "choices": [
+            "ません",
+            "いただけ",
+            "わたしに",
+            "かかせて"
+          ],
+          "answer": 3,
+          "why": "それは わたしに かかせて いただけ ません か (Could you let me draw it?). かかせて goes in ★."
+        }
+      ]
+    },
+    {
+      "id": "n4-l-ordering-11",
+      "type": "ordering",
+      "questions": [
+        {
+          "q": "つぎの　バスが　＿＿＿　★　＿＿＿　＿＿＿　ください。",
+          "choices": [
+            "おいて",
+            "何時に",
+            "来るか",
+            "しらべて"
+          ],
+          "answer": 2,
+          "why": "つぎの バスが 何時に 来るか しらべて おいて ください (Please find out what time the next bus comes). 来るか goes in ★."
+        }
+      ]
+    },
+    {
+      "id": "n4-l-ordering-12",
+      "type": "ordering",
+      "questions": [
+        {
+          "q": "この　＿＿＿　＿＿＿　＿＿＿　★　なのに、もう　こわれて　しまいました。",
+          "choices": [
+            "買った",
+            "ばかり",
+            "とけいは",
+            "先週"
+          ],
+          "answer": 1,
+          "why": "この とけいは 先週 買った ばかり なのに、もう こわれて しまいました (I only bought this watch last week, but it has already broken). ばかり goes in ★."
+        }
+      ]
+    },
+    {
+      "id": "n4-l-ordering-13",
+      "type": "ordering",
+      "questions": [
+        {
+          "q": "姉は　＿＿＿　＿＿＿　★　＿＿＿　毎日　勉強して　います。",
+          "choices": [
+            "ために",
+            "大学に",
+            "入る",
+            "東京の"
+          ],
+          "answer": 2,
+          "why": "姉は 東京の 大学に 入る ために 毎日 勉強して います (My sister studies every day to get into a university in Tokyo). 入る goes in ★."
+        }
+      ]
+    },
+    {
+      "id": "n4-l-ordering-14",
+      "type": "ordering",
+      "questions": [
+        {
+          "q": "きのうは　＿＿＿　★　＿＿＿　＿＿＿　なりました。",
+          "choices": [
+            "食べすぎて",
+            "おなかが",
+            "ケーキを",
+            "いたく"
+          ],
+          "answer": 0,
+          "why": "きのうは ケーキを 食べすぎて おなかが いたく なりました (Yesterday I ate too much cake and my stomach hurt). 食べすぎて goes in ★."
+        }
+      ]
+    },
+    {
+      "id": "n4-l-textgrammar-01",
+      "type": "textgrammar",
+      "texts": [
+        {
+          "title": "わたしの　すきな　場所",
+          "body": "　　　　　　　　　　　　　　　　マリア・ロペス\n\n　わたしは　毎週　日曜日に、家の　近くの　図書館へ　行きます。この　図書館は　古いですが、とても　しずかで、まどから　大きな　木が　見えます。（　1　）、わたしは　この　図書館が　大好きです。\n　図書館には　日本語の　本が　たくさん　あります。はじめは、むずかしくて　読めない　本ばかりでした。でも、図書館の　人が　子ども用の　やさしい　本を　（　2　）。それから、少しずつ　読める　本が　ふえました。\n　先週は、はじめて　日本語の　しょうせつを　（　3　）。じしょを　使いながら　読んだので、二週間も　かかりました。\n　これからも　たくさん　本を　読んで、もっと　日本語が　（　4　）　なりたいです。"
+        }
+      ],
+      "questions": [
+        {
+          "q": "（　1　）",
+          "choices": [
+            "それに",
+            "だから",
+            "しかし",
+            "たとえば"
+          ],
+          "answer": 1,
+          "why": "The library is quiet and has a nice view, and that is why she loves it, so the result connective だから fits. それに adds another point, しかし needs a contrast, and たとえば introduces an example."
+        },
+        {
+          "q": "（　2　）",
+          "choices": [
+            "さがして　あげました",
+            "さがして　もらいました",
+            "さがして　いただきました",
+            "さがして　くれました"
+          ],
+          "answer": 3,
+          "why": "The subject is 図書館の 人が and the favour is done for the writer, so 〜て くれました. もらう and いただく would need 図書館の 人に, and あげる is a favour to someone else."
+        },
+        {
+          "q": "（　3　）",
+          "choices": [
+            "読みおわりました",
+            "読みはじめます",
+            "読んで　みたいです",
+            "読む　ことが　できません"
+          ],
+          "answer": 0,
+          "why": "先週 and the next sentence (読んだので、二週間も かかりました) show she finished the book, so 読みおわりました. The others are not past or do not match having read it."
+        },
+        {
+          "q": "（　4　）",
+          "choices": [
+            "上手な",
+            "上手だ",
+            "上手に",
+            "上手の"
+          ],
+          "answer": 2,
+          "why": "Before なる, a な-adjective takes に: 上手に なりたい (I want to become good at it)."
+        }
+      ]
+    },
+    {
+      "id": "n4-l-textgrammar-02",
+      "type": "textgrammar",
+      "texts": [
+        {
+          "title": "電車の　中で",
+          "body": "　　　　　　　　　　　　　　　　キム・ジウ\n\n　日本に　来て、おどろいた　ことが　あります。それは、電車の　中が　とても　しずかな　ことです。\n　わたしの　国では、電車の　中で　電話を　する　人が　多いです。友だちと　大きな　声で　話す　人も　います。（　1　）、日本では　電車の　中で　電話で　話して　いる　人は　ほとんど　いません。みんな　本を　読んだり、スマートフォンを　見たり　して　います。\n　ある日、電車に　のって　いる　とき、国の　友だちから　電話が　かかって　きました。わたしは　いつものように　（　2　）。すると、となりの　人が　わたしの　ほうを　見ました。わたしは　はずかしく　なって、すぐに　電話を　切りました。\n　あとで、日本人の　友だちに　この　話を　すると、「電車の　中では、みんな　電話で　話さない　（　3　）　して　いるんだよ」と　教えて　くれました。\n　それから　わたしは、電車の　中で　電話が　かかって　きたら、駅で　おりてから　（　4　）。"
+        }
+      ],
+      "questions": [
+        {
+          "q": "（　1　）",
+          "choices": [
+            "だから",
+            "それに",
+            "でも",
+            "それで"
+          ],
+          "answer": 2,
+          "why": "Her country (many people talk on the phone) is contrasted with Japan (almost nobody does), so でも. だから and それで give a result, and それに adds a similar point."
+        },
+        {
+          "q": "（　2　）",
+          "choices": [
+            "電話に　出ませんでした",
+            "電話に　出て　話しました",
+            "電話を　かけて　あげました",
+            "電話に　出て　もらいました"
+          ],
+          "answer": 1,
+          "why": "The person next to her looked at her and she then hung up, so she must have answered and talked as usual. She did not make the call, and nobody answered it for her."
+        },
+        {
+          "q": "（　3　）",
+          "choices": [
+            "そうに",
+            "ために",
+            "ながら",
+            "ように"
+          ],
+          "answer": 3,
+          "why": "〜ない ように する means to make a point of not doing something: everyone tries not to talk on the phone on the train. The other forms do not go with する here."
+        },
+        {
+          "q": "（　4　）",
+          "choices": [
+            "電話する　ことに　しました",
+            "電話して　しまいました",
+            "電話する　ことが　できませんでした",
+            "電話した　ことが　ありません"
+          ],
+          "answer": 0,
+          "why": "After learning the custom, she decided to call back after getting off: 〜ことに しました (decided to). The others do not express a new habit she chose."
+        }
+      ]
+    },
+    {
+      "id": "n4-l-textgrammar-03",
+      "type": "textgrammar",
+      "texts": [
+        {
+          "title": "まちがえた　バス",
+          "body": "　　　　　　　　　　　　　　　　ダニエル・シルバ\n\n　先月、わたしは　はじめて　一人で　バスに　のって、友だちの　家へ　行きました。わたしは　いちばん　前の　せきに　すわって、外の　けしきを　見て　いました。（　1　）、３０分　たっても、友だちに　聞いた　バスていに　着きません。しんぱいに　なって、うんてんしゅさんに　聞くと、「この　バスは　そこへは　（　2　）よ」と　言われました。わたしは　ちがう　バスに　のって　しまったのです。\n　うんてんしゅさんは、どこで　おりて、どの　バスに　のれば　（　3　）、ていねいに　教えて　くれました。その　おかげで、わたしは　友だちの　家に　着く　ことが　できました。\n　１時間も　おくれたので、友だちは　とても　しんぱいして　いました。これからは、のる　前に、どこへ　行く　バスか　よく　（　4　）と　思います。"
+        }
+      ],
+      "questions": [
+        {
+          "q": "（　1　）",
+          "choices": [
+            "だから",
+            "けれども",
+            "たとえば",
+            "それに"
+          ],
+          "answer": 1,
+          "why": "He was enjoying the view, but the stop did not come even after 30 minutes, so a word of contrast is needed: けれども. だから gives a result, たとえば an example, and それに adds a similar point."
+        },
+        {
+          "q": "（　2　）",
+          "choices": [
+            "行きたいです",
+            "行きました",
+            "行きません",
+            "行って　ください"
+          ],
+          "answer": 2,
+          "why": "The next sentence says he had taken the wrong bus, so the driver told him this bus does not go there: 行きません. A bus does not want to go somewhere, 行きました would mean it did go there, and 行って ください is a request."
+        },
+        {
+          "q": "（　3　）",
+          "choices": [
+            "いいか",
+            "いいのに",
+            "いいと",
+            "いいから"
+          ],
+          "answer": 0,
+          "why": "A question inside a sentence (どの バスに…) ends with か before 教えて くれました: どの バスに のれば いいか. いいのに, いいと and いいから cannot close a question with どの."
+        },
+        {
+          "q": "（　4　）",
+          "choices": [
+            "見た",
+            "見なさい",
+            "見ないで",
+            "見よう"
+          ],
+          "answer": 3,
+          "why": "これからは shows a plan for the future, and 見ようと 思います means he intends to look carefully. 見た is past, 見なさい is an order to someone else, and 見ないで means without looking."
+        }
+      ]
+    },
+    {
+      "id": "n4-l-textgrammar-04",
+      "type": "textgrammar",
+      "texts": [
+        {
+          "title": "パン屋の　アルバイト",
+          "body": "　　　　　　　　　　　　　　　　グエン・ラン\n\n　わたしは　今年の　４月から、パン屋で　アルバイトを　して　います。\n　はじめに　こまったのは、パンの　名前を　おぼえる　ことでした。この　店には、パンが　たくさん　あります。名前が　にて　いる　パンも　多くて、わたしは　よく　まちがえました。（　1　）、パンの　しゃしんを　とって、家で　名前を　おぼえる　れんしゅうを　しました。ぜんぶ　おぼえるのに、１か月（　2　）　かかりました。\n　ある日、いつも　店に　来る　おばあさんが、「きのう　あなたが　えらんで　くれた　パン、おいしかったよ」と　言って　くれました。わたしは　うれしくて、つかれて　いるのも　（　3　）。\n　今は、店の　人に　パンの　作り方を　ならって　います。いつか、わたしが　（　4　）　パンを　おばあさんに　食べて　もらいたいです。"
+        }
+      ],
+      "questions": [
+        {
+          "q": "（　1　）",
+          "choices": [
+            "しかし",
+            "たとえば",
+            "または",
+            "それで"
+          ],
+          "answer": 3,
+          "why": "She kept making mistakes, and for that reason she took photos and practised at home: それで. しかし needs a contrast, たとえば introduces an example, and または means or."
+        },
+        {
+          "q": "（　2　）",
+          "choices": [
+            "も",
+            "しか",
+            "ずつ",
+            "なら"
+          ],
+          "answer": 0,
+          "why": "A number with も shows the speaker feels it is a lot: it took a whole month. しか needs a negative verb, ずつ means so much each time or each person, and なら gives a condition."
+        },
+        {
+          "q": "（　3　）",
+          "choices": [
+            "わすれて　おきました",
+            "わすれて　ください",
+            "わすれて　しまいました",
+            "わすれて　みました"
+          ],
+          "answer": 2,
+          "why": "She was so happy that she forgot her tiredness without meaning to: わすれて しまいました. 〜て おく and 〜て みる are for things you do on purpose, and わすれて ください is a request."
+        },
+        {
+          "q": "（　4　）",
+          "choices": [
+            "作らせた",
+            "作った",
+            "作られた",
+            "作りました"
+          ],
+          "answer": 1,
+          "why": "わたしが is the person who makes the bread, so わたしが 作った パン. 作らせた means making someone else do it, 作られた is passive, and 作りました cannot stand in front of a noun."
+        }
+      ]
+    }
+  ]
+}

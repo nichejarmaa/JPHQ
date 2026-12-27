@@ -4,8 +4,8 @@ import type { DB } from "../core/db.ts";
 import { CATEGORY_LABEL, type NumberCategory } from "./numbers.ts";
 import { FORM_INFO, GROUP_LABEL, formLabel, type Form, type Group } from "./conjugate.ts";
 
-export type Drill = "particle" | "conjugation" | "numbers" | "keigo" | "sounds" | "loanword" | "verbpair" | "lookalike" | "unscramble" | "writing" | "sayword" | "shadow" | "pitch";
-export const DRILLS: Drill[] = ["particle", "conjugation", "numbers", "keigo", "sounds", "loanword", "verbpair", "lookalike", "unscramble", "writing", "sayword", "shadow", "pitch"];
+export type Drill = "particle" | "conjugation" | "numbers" | "keigo" | "sounds" | "loanword" | "verbpair" | "lookalike" | "unscramble" | "wordchoice" | "soundword" | "writing" | "sayword" | "shadow" | "pitch";
+export const DRILLS: Drill[] = ["particle", "conjugation", "numbers", "keigo", "sounds", "loanword", "verbpair", "lookalike", "unscramble", "wordchoice", "soundword", "writing", "sayword", "shadow", "pitch"];
 const SOUND_LABEL: Record<string, string> = { long: "Long vowels", sokuon: "Small っ", yoon: "Small ゃゅょ", voicing: "Voicing (゛)" };
 
 export interface LogEntry { drill: Drill; key: string; correct: boolean; answer: string | null; expected: string | null; ms?: number | null }
@@ -40,7 +40,7 @@ export function keyLabel(drill: Drill, key: string): string {
   if (drill === "particle" || drill === "lookalike" || drill === "writing" || drill === "sayword" || drill === "shadow" || drill === "pitch") return key;
   if (drill === "sounds") return SOUND_LABEL[key] ?? key;
   if (drill === "unscramble") return `${key} pieces`;
-  if (drill === "verbpair") return key; // 開く・開ける
+  if (drill === "verbpair" || drill === "wordchoice" || drill === "soundword") return key; // 開く・開ける, 傘をさす, ワクワク
   if (drill === "numbers") return CATEGORY_LABEL[key as NumberCategory] ?? key;
   if (drill === "keigo") { const [verb, kind] = key.split(":"); return `${verb} → ${kind === "sonkei" ? "尊敬語" : "謙譲語"}`; }
   const [a, b] = key.split(":");

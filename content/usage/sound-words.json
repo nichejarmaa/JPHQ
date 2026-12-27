@@ -1,0 +1,3122 @@
+[
+ {
+  "id": "m-n5-01",
+  "kind": "sound",
+  "level": 5,
+  "key": "ワクワク",
+  "en": "excited, thrilled",
+  "words": [
+   {
+    "w": "ワクワク",
+    "r": "ワクワク",
+    "en": "excited, thrilled"
+   }
+  ],
+  "note": "The happy, restless feeling when something fun is coming. Usually ワクワクする.",
+  "questions": [
+   {
+    "jp": "この映画[えいが]、{ワクワク}するなぁ。",
+    "en": "This movie is exciting.",
+    "src": 10614366,
+    "wrong": [
+     {
+      "t": "ニコニコ",
+      "note": "for smiling: にこにこ笑う"
+     },
+     {
+      "t": "フラフラ",
+      "note": "for being unsteady on your feet: 熱でふらふらする"
+     },
+     {
+      "t": "ゴロゴロ",
+      "note": "for thunder, or lazing around: 家でごろごろする"
+     }
+    ]
+   },
+   {
+    "jp": "明日[あした]は旅行[りょこう]です。{ワクワク}して、寝[ね]られません。",
+    "en": "I'm going on a trip tomorrow. I'm so excited that I can't sleep.",
+    "src": null,
+    "wrong": [
+     {
+      "t": "ニコニコ",
+      "note": "for smiling: にこにこ笑う"
+     },
+     {
+      "t": "のんびり",
+      "note": "for relaxing: 休みの日にのんびりする"
+     },
+     {
+      "t": "うっかり",
+      "note": "for a careless slip: うっかり忘れる"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "m-n5-02",
+  "kind": "sound",
+  "level": 5,
+  "key": "ドキドキ",
+  "en": "(heart) pounding, beating fast",
+  "words": [
+   {
+    "w": "ドキドキ",
+    "r": "ドキドキ",
+    "en": "(heart) pounding, beating fast"
+   }
+  ],
+  "note": "Your heart beating hard, from nerves, fear, love or running. Say 胸がドキドキする or 心臓がドキドキする.",
+  "questions": [
+   {
+    "jp": "走[はし]ったので、胸[むね]が{ドキドキ}しています。",
+    "en": "I ran, so my heart is pounding.",
+    "src": null,
+    "wrong": [
+     {
+      "t": "ニコニコ",
+      "note": "for smiling: にこにこ笑う"
+     },
+     {
+      "t": "ピカピカ",
+      "note": "for something shiny or brand new: 靴をぴかぴかに磨く"
+     },
+     {
+      "t": "ベタベタ",
+      "note": "for something sticky: 手がべたべたする"
+     }
+    ]
+   },
+   {
+    "jp": "テストの前[まえ]は、いつも胸[むね]が{ドキドキ}します。",
+    "en": "My heart always pounds before a test.",
+    "src": null,
+    "wrong": [
+     {
+      "t": "キラキラ",
+      "note": "for sparkling: 星がきらきら光る"
+     },
+     {
+      "t": "ツルツル",
+      "note": "for a smooth, slippery surface: 床がつるつるだ"
+     },
+     {
+      "t": "サラサラ",
+      "note": "for smooth, dry hair or sand: 髪がさらさらだ"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "m-n5-03",
+  "kind": "sound",
+  "level": 5,
+  "key": "ニコニコ",
+  "en": "smiling, beaming",
+  "words": [
+   {
+    "w": "ニコニコ",
+    "r": "ニコニコ",
+    "en": "smiling, beaming"
+   }
+  ],
+  "note": "A warm, friendly smile that lasts a while. Say ニコニコする or ニコニコ笑う.",
+  "questions": [
+   {
+    "jp": "あの子[こ]はいつも{ニコニコ}している。",
+    "en": "She's always smiling.",
+    "src": 230970,
+    "wrong": [
+     {
+      "t": "イライラ",
+      "note": "for being irritated: 待たされていらいらする"
+     },
+     {
+      "t": "ビクビク",
+      "note": "for being timid or afraid: 怒られないかとびくびくする"
+     },
+     {
+      "t": "ダラダラ",
+      "note": "for being lazy or dragging on: 一日中だらだらする"
+     }
+    ]
+   },
+   {
+    "jp": "「なんで{ニコニコ}してるの？」「嬉[うれ]しいからよ」",
+    "en": "\"Why are you smiling?\" \"Because I'm happy.\"",
+    "src": 9819436,
+    "wrong": [
+     {
+      "t": "イライラ",
+      "note": "for being irritated: 待たされていらいらする"
+     },
+     {
+      "t": "フラフラ",
+      "note": "for being unsteady on your feet: 熱でふらふらする"
+     },
+     {
+      "t": "グズグズ",
+      "note": "for dawdling: ぐずぐずしないで"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "m-n5-04",
+  "kind": "sound",
+  "level": 5,
+  "key": "ペコペコ",
+  "en": "very hungry, starving",
+  "words": [
+   {
+    "w": "ペコペコ",
+    "r": "ペコペコ",
+    "en": "very hungry, starving"
+   }
+  ],
+  "note": "An empty stomach: お腹がペコペコだ. With する it means bowing again and again to please someone.",
+  "questions": [
+   {
+    "jp": "お腹[なか]が{ペコペコ}でした。",
+    "en": "I was very hungry.",
+    "src": 11386897,
+    "wrong": [
+     {
+      "t": "ペラペラ",
+      "note": "for speaking fluently: 英語がぺらぺらだ"
+     },
+     {
+      "t": "ピカピカ",
+      "note": "for something shiny or brand new: 靴をぴかぴかに磨く"
+     },
+     {
+      "t": "ニコニコ",
+      "note": "for smiling: にこにこ笑う"
+     }
+    ]
+   },
+   {
+    "jp": "朝[あさ]から何[なに]も食[た]べてなくて、お腹[なか]が{ペコペコ}だよ。",
+    "en": "I haven't eaten anything since this morning and I'm quite hungry.",
+    "src": 1031892,
+    "wrong": [
+     {
+      "t": "カラカラ",
+      "note": "for being dried out: 喉がからからだ"
+     },
+     {
+      "t": "ツルツル",
+      "note": "for a smooth, slippery surface: 床がつるつるだ"
+     },
+     {
+      "t": "バラバラ",
+      "note": "for being in separate pieces: ばらばらに壊れる"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "m-n5-05",
+  "kind": "sound",
+  "level": 5,
+  "key": "ワンワン",
+  "en": "woof woof, bow-wow",
+  "words": [
+   {
+    "w": "ワンワン",
+    "r": "ワンワン",
+    "en": "woof woof, bow-wow"
+   }
+  ],
+  "note": "The sound a dog makes: ワンワンと鳴く. Small children also call a dog ワンワン.",
+  "questions": [
+   {
+    "jp": "犬[いぬ]は「{ワンワン}」と鳴[な]く。",
+    "en": "The dog goes \"woof-woof\".",
+    "src": 11605430,
+    "wrong": [
+     {
+      "t": "ニャーニャー",
+      "note": "for a cat's meow: 猫がにゃーにゃー鳴く"
+     },
+     {
+      "t": "モーモー",
+      "note": "for a cow's moo: 牛がもーもー鳴く"
+     },
+     {
+      "t": "チュンチュン",
+      "note": "for small birds: すずめがちゅんちゅん鳴く"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "m-n5-06",
+  "kind": "sound",
+  "level": 5,
+  "key": "ニャーニャー",
+  "en": "meow",
+  "words": [
+   {
+    "w": "ニャーニャー",
+    "r": "ニャーニャー",
+    "en": "meow"
+   }
+  ],
+  "note": "The sound a cat makes: ニャーニャーと鳴く.",
+  "questions": [
+   {
+    "jp": "猫[ねこ]は{にゃーにゃー}と鳴[な]く。",
+    "en": "Cats go \"meow, meow.\"",
+    "src": 121966,
+    "wrong": [
+     {
+      "t": "わんわん",
+      "note": "for a dog's bark: 犬がわんわん鳴く"
+     },
+     {
+      "t": "もーもー",
+      "note": "for a cow's moo: 牛がもーもー鳴く"
+     },
+     {
+      "t": "ぶーぶー",
+      "note": "for a pig's oink: 豚がぶーぶー鳴く"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "m-n5-07",
+  "kind": "sound",
+  "level": 5,
+  "key": "どんどん",
+  "en": "more and more, rapidly",
+  "words": [
+   {
+    "w": "どんどん",
+    "r": "どんどん",
+    "en": "more and more, rapidly"
+   }
+  ],
+  "note": "Something keeps going or changing fast, without stopping: どんどん増える, どんどん食べる. It is also the sound of loud banging.",
+  "questions": [
+   {
+    "jp": "風[かぜ]が{どんどん}強[つよ]くなった。",
+    "en": "The wind got stronger and stronger.",
+    "src": 84062,
+    "wrong": [
+     {
+      "t": "ごくごく",
+      "note": "for gulping a drink: 水をごくごく飲む"
+     },
+     {
+      "t": "もぐもぐ",
+      "note": "for chewing: パンをもぐもぐ食べる"
+     },
+     {
+      "t": "ぺらぺら",
+      "note": "for speaking fluently: 英語がぺらぺらだ"
+     }
+    ]
+   },
+   {
+    "jp": "日本語[にほんご]が{どんどん}上手[じょうず]になりますね。",
+    "en": "Your Japanese is getting better and better, isn't it?",
+    "src": null,
+    "wrong": [
+     {
+      "t": "ぐっすり",
+      "note": "for sleeping deeply: ぐっすり眠る"
+     },
+     {
+      "t": "ごくごく",
+      "note": "for gulping a drink: 水をごくごく飲む"
+     },
+     {
+      "t": "ざあざあ",
+      "note": "for heavy rain: 雨がざあざあ降る"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "m-n5-08",
+  "kind": "sound",
+  "level": 5,
+  "key": "ピカピカ",
+  "en": "shiny, sparkling clean, brand new",
+  "words": [
+   {
+    "w": "ピカピカ",
+    "r": "ピカピカ",
+    "en": "shiny, sparkling clean, brand new"
+   }
+  ],
+  "note": "A clean surface that shines, or something brand new: ピカピカの靴, ピカピカに磨く.",
+  "questions": [
+   {
+    "jp": "床[ゆか]が{ピカピカ}に光[ひか]っていた。",
+    "en": "The floor had a good shine.",
+    "src": 146486,
+    "wrong": [
+     {
+      "t": "ペコペコ",
+      "note": "for hunger: お腹がぺこぺこだ"
+     },
+     {
+      "t": "バラバラ",
+      "note": "for being in separate pieces: ばらばらに壊れる"
+     },
+     {
+      "t": "フラフラ",
+      "note": "for being unsteady on your feet: 熱でふらふらする"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "m-n5-09",
+  "kind": "sound",
+  "level": 5,
+  "key": "ざあざあ",
+  "en": "(raining) heavily, pouring",
+  "words": [
+   {
+    "w": "ざあざあ",
+    "r": "ざあざあ",
+    "en": "(raining) heavily, pouring"
+   }
+  ],
+  "note": "The sound of heavy rain or a lot of falling water: 雨がざあざあ降る. Also written ザーザー.",
+  "questions": [
+   {
+    "jp": "{ざあざあ}雨[あめ]が降[ふ]った。",
+    "en": "It poured down.",
+    "src": 216904,
+    "wrong": [
+     {
+      "t": "もぐもぐ",
+      "note": "for chewing: パンをもぐもぐ食べる"
+     },
+     {
+      "t": "ごくごく",
+      "note": "for gulping a drink: 水をごくごく飲む"
+     },
+     {
+      "t": "ぺらぺら",
+      "note": "for speaking fluently: 英語がぺらぺらだ"
+     }
+    ]
+   },
+   {
+    "jp": "外[そと]は雨[あめ]が{ざあざあ}降[ふ]っています。傘[かさ]がいりますよ。",
+    "en": "It's pouring outside. You'll need an umbrella.",
+    "src": null,
+    "wrong": [
+     {
+      "t": "わんわん",
+      "note": "for a dog's bark: 犬がわんわん鳴く"
+     },
+     {
+      "t": "ぐっすり",
+      "note": "for sleeping deeply: ぐっすり眠る"
+     },
+     {
+      "t": "とんとん",
+      "note": "for light knocking: ドアをとんとんたたく"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "m-n5-10",
+  "kind": "sound",
+  "level": 5,
+  "key": "ごくごく",
+  "en": "(drinking) in gulps",
+  "words": [
+   {
+    "w": "ごくごく",
+    "r": "ごくごく",
+    "en": "(drinking) in gulps"
+   }
+  ],
+  "note": "Drinking a lot in big swallows: 水をごくごく飲む. It only goes with drinks.",
+  "questions": [
+   {
+    "jp": "子[こ]どもが牛乳[ぎゅうにゅう]を{ごくごく}飲[の]んでいます。",
+    "en": "The child is gulping down some milk.",
+    "src": null,
+    "wrong": [
+     {
+      "t": "もぐもぐ",
+      "note": "for chewing: パンをもぐもぐ食べる"
+     },
+     {
+      "t": "ぺらぺら",
+      "note": "for speaking fluently: 英語がぺらぺらだ"
+     },
+     {
+      "t": "とんとん",
+      "note": "for light knocking: ドアをとんとんたたく"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "m-n5-11",
+  "kind": "sound",
+  "level": 5,
+  "key": "もぐもぐ",
+  "en": "munching, chewing",
+  "words": [
+   {
+    "w": "もぐもぐ",
+    "r": "もぐもぐ",
+    "en": "munching, chewing"
+   }
+  ],
+  "note": "Chewing with your mouth full and closed: もぐもぐ食べる.",
+  "questions": [
+   {
+    "jp": "うさぎがにんじんを{もぐもぐ}食[た]べています。",
+    "en": "The rabbit is munching on a carrot.",
+    "src": null,
+    "wrong": [
+     {
+      "t": "ごくごく",
+      "note": "for gulping a drink: 水をごくごく飲む"
+     },
+     {
+      "t": "ぺらぺら",
+      "note": "for speaking fluently: 英語がぺらぺらだ"
+     },
+     {
+      "t": "ざあざあ",
+      "note": "for heavy rain: 雨がざあざあ降る"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "m-n5-12",
+  "kind": "sound",
+  "level": 5,
+  "key": "ふわふわ",
+  "en": "soft and fluffy",
+  "words": [
+   {
+    "w": "ふわふわ",
+    "r": "ふわふわ",
+    "en": "soft and fluffy"
+   }
+  ],
+  "note": "Something light, soft and full of air: ふわふわのタオル, ふわふわのパン. It can also mean floating lightly.",
+  "questions": [
+   {
+    "jp": "羊[ひつじ]の毛[け]は、{ふわふわ}です。",
+    "en": "Sheep wool is fluffy.",
+    "src": 11052486,
+    "wrong": [
+     {
+      "t": "つるつる",
+      "note": "for a smooth, slippery surface: 床がつるつるだ"
+     },
+     {
+      "t": "ぺこぺこ",
+      "note": "for hunger: お腹がぺこぺこだ"
+     },
+     {
+      "t": "ぐらぐら",
+      "note": "for something loose or wobbly: 歯がぐらぐらする"
+     }
+    ]
+   },
+   {
+    "jp": "このタオル、{ふわふわ}で気持[きも]ちいいよ。",
+    "en": "This towel is so soft and fluffy. It feels good!",
+    "src": 978645,
+    "wrong": [
+     {
+      "t": "べたべた",
+      "note": "for something sticky: 手がべたべたする"
+     },
+     {
+      "t": "ぼろぼろ",
+      "note": "for something worn out: ぼろぼろの靴"
+     },
+     {
+      "t": "ぬるぬる",
+      "note": "for something slimy: うなぎはぬるぬるしている"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "m-n5-13",
+  "kind": "sound",
+  "level": 5,
+  "key": "トントン",
+  "en": "knock knock, tapping",
+  "words": [
+   {
+    "w": "トントン",
+    "r": "トントン",
+    "en": "knock knock, tapping"
+   }
+  ],
+  "note": "Light, repeated knocking or tapping: ドアをトントンたたく. Loud banging is ドンドン.",
+  "questions": [
+   {
+    "jp": "彼[かれ]は戸[と]を{トントン}とたたいた。",
+    "en": "He gave a rap on the door.",
+    "src": 107536,
+    "wrong": [
+     {
+      "t": "ワンワン",
+      "note": "for a dog's bark: 犬がわんわん鳴く"
+     },
+     {
+      "t": "ペラペラ",
+      "note": "for speaking fluently: 英語がぺらぺらだ"
+     },
+     {
+      "t": "ゴクゴク",
+      "note": "for gulping a drink: 水をごくごく飲む"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "m-n5-14",
+  "kind": "sound",
+  "level": 5,
+  "key": "ぐっすり",
+  "en": "(sleeping) soundly, deeply",
+  "words": [
+   {
+    "w": "ぐっすり",
+    "r": "ぐっすり",
+    "en": "(sleeping) soundly, deeply"
+   }
+  ],
+  "note": "Deep sleep without waking up. It goes only with sleeping: ぐっすり寝る, ぐっすり眠る.",
+  "questions": [
+   {
+    "jp": "赤[あか]ちゃんは{ぐっすり}寝[ね]ている。",
+    "en": "The baby is fast asleep.",
+    "src": 142255,
+    "wrong": [
+     {
+      "t": "そっくり",
+      "note": "for looking just alike: 父にそっくりだ"
+     },
+     {
+      "t": "はっきり",
+      "note": "for being clear: はっきり見える"
+     },
+     {
+      "t": "がっかり",
+      "note": "for being disappointed: 試合に負けてがっかりする"
+     }
+    ]
+   },
+   {
+    "jp": "{ぐっすり}寝[ね]ました。",
+    "en": "I slept soundly.",
+    "src": 225658,
+    "wrong": [
+     {
+      "t": "ぴったり",
+      "note": "for a perfect fit: サイズがぴったりだ"
+     },
+     {
+      "t": "くっきり",
+      "note": "for sharp outlines: 山がくっきり見える"
+     },
+     {
+      "t": "はっきり",
+      "note": "for being clear: はっきり見える"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "m-n4-01",
+  "kind": "sound",
+  "level": 4,
+  "key": "イライラ",
+  "en": "irritated, on edge",
+  "words": [
+   {
+    "w": "イライラ",
+    "r": "イライラ",
+    "en": "irritated, on edge"
+   }
+  ],
+  "note": "Being annoyed or impatient because things don't go the way you want: イライラする.",
+  "questions": [
+   {
+    "jp": "彼[かれ]は彼女[かのじょ]が遅[おそ]いので{いらいら}した。",
+    "en": "He was irritated by her delay.",
+    "src": 101098,
+    "wrong": [
+     {
+      "t": "にこにこ",
+      "note": "for smiling: にこにこ笑う"
+     },
+     {
+      "t": "わくわく",
+      "note": "for happy excitement: 旅行の前にわくわくする"
+     },
+     {
+      "t": "のんびり",
+      "note": "for relaxing: 休みの日にのんびりする"
+     }
+    ]
+   },
+   {
+    "jp": "彼[かれ]はその音[おと]に{いらいら}していた。",
+    "en": "He was irritated by the sound.",
+    "src": 113089,
+    "wrong": [
+     {
+      "t": "うとうと",
+      "note": "for dozing off: 電車でうとうとする"
+     },
+     {
+      "t": "にこにこ",
+      "note": "for smiling: にこにこ笑う"
+     },
+     {
+      "t": "だらだら",
+      "note": "for being lazy or dragging on: 一日中だらだらする"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "m-n4-02",
+  "kind": "sound",
+  "level": 4,
+  "key": "ペラペラ",
+  "en": "fluent, fluently",
+  "words": [
+   {
+    "w": "ペラペラ",
+    "r": "ペラペラ",
+    "en": "fluent, fluently"
+   }
+  ],
+  "note": "Speaking a foreign language easily: 英語がペラペラだ, ペラペラ話す. It can also describe thin, cheap paper or cloth.",
+  "questions": [
+   {
+    "jp": "彼[かれ]は英語[えいご]が{ペラペラ}だ。",
+    "en": "He has a good command of English.",
+    "src": 109748,
+    "wrong": [
+     {
+      "t": "ペコペコ",
+      "note": "for hunger: お腹がぺこぺこだ"
+     },
+     {
+      "t": "ガラガラ",
+      "note": "for an empty place: 電車ががらがらだ"
+     },
+     {
+      "t": "ツルツル",
+      "note": "for a smooth, slippery surface: 床がつるつるだ"
+     }
+    ]
+   },
+   {
+    "jp": "英語[えいご]を{ペラペラ}にしゃべりたい。",
+    "en": "I want to speak fluent English.",
+    "src": 1125162,
+    "wrong": [
+     {
+      "t": "バラバラ",
+      "note": "for being in separate pieces: ばらばらに壊れる"
+     },
+     {
+      "t": "ピカピカ",
+      "note": "for something shiny or brand new: 靴をぴかぴかに磨く"
+     },
+     {
+      "t": "カラカラ",
+      "note": "for being dried out: 喉がからからだ"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "m-n4-03",
+  "kind": "sound",
+  "level": 4,
+  "key": "キラキラ",
+  "en": "sparkling, twinkling",
+  "words": [
+   {
+    "w": "キラキラ",
+    "r": "キラキラ",
+    "en": "sparkling, twinkling"
+   }
+  ],
+  "note": "Many small, pretty lights: stars, jewels, water in the sun, happy eyes. Say キラキラ光る or キラキラする.",
+  "questions": [
+   {
+    "jp": "星[ほし]が空[そら]で{きらきら}光[ひか]っていた。",
+    "en": "The stars were twinkling in the sky.",
+    "src": 143050,
+    "wrong": [
+     {
+      "t": "ごろごろ",
+      "note": "for thunder, or lazing around: 家でごろごろする"
+     },
+     {
+      "t": "ひらひら",
+      "note": "for something thin fluttering: 花びらがひらひら落ちる"
+     },
+     {
+      "t": "ぐるぐる",
+      "note": "for going round and round: ぐるぐる回る"
+     }
+    ]
+   },
+   {
+    "jp": "わあ、きれい。海[うみ]が{きらきら}してる。",
+    "en": "Wow, that's pretty. The sea is shining.",
+    "src": 894615,
+    "wrong": [
+     {
+      "t": "ぐずぐず",
+      "note": "for dawdling: ぐずぐずしないで"
+     },
+     {
+      "t": "いらいら",
+      "note": "for being irritated: 待たされていらいらする"
+     },
+     {
+      "t": "ふらふら",
+      "note": "for being unsteady on your feet: 熱でふらふらする"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "m-n4-04",
+  "kind": "sound",
+  "level": 4,
+  "key": "すっきり",
+  "en": "refreshed, clear",
+  "words": [
+   {
+    "w": "すっきり",
+    "r": "すっきり",
+    "en": "refreshed, clear"
+   }
+  ],
+  "note": "Something heavy or messy is gone and you feel clear: 頭がすっきりする, 気分がすっきりする.",
+  "questions": [
+   {
+    "jp": "シャワーを浴[あ]びたら、気分[きぶん]が{スッキリ}した。",
+    "en": "I felt refreshed after showering.",
+    "src": 215744,
+    "wrong": [
+     {
+      "t": "ガッカリ",
+      "note": "for being disappointed: 試合に負けてがっかりする"
+     },
+     {
+      "t": "ウッカリ",
+      "note": "for a careless slip: うっかり忘れる"
+     },
+     {
+      "t": "ウンザリ",
+      "note": "for being fed up: 長い話にうんざりする"
+     }
+    ]
+   },
+   {
+    "jp": "コーヒー１杯[ぱい]で頭[あたま]が{すっきり}したよ。",
+    "en": "A cup of coffee cleared my head.",
+    "src": 1153141,
+    "wrong": [
+     {
+      "t": "がっかり",
+      "note": "for being disappointed: 試合に負けてがっかりする"
+     },
+     {
+      "t": "しっとり",
+      "note": "for something pleasantly moist: 肌がしっとりする"
+     },
+     {
+      "t": "ぴったり",
+      "note": "for a perfect fit: サイズがぴったりだ"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "m-n4-05",
+  "kind": "sound",
+  "level": 4,
+  "key": "びっくり",
+  "en": "surprised, startled",
+  "words": [
+   {
+    "w": "びっくり",
+    "r": "びっくり",
+    "en": "surprised, startled"
+   }
+  ],
+  "note": "The everyday word for being surprised, by good or bad things: ニュースにびっくりする.",
+  "questions": [
+   {
+    "jp": "私[わたし]はその知[し]らせに{びっくり}した。",
+    "en": "I was astonished at the news.",
+    "src": 159970,
+    "wrong": [
+     {
+      "t": "ゆっくり",
+      "note": "for doing things slowly or resting: ゆっくり休む"
+     },
+     {
+      "t": "のんびり",
+      "note": "for relaxing: 休みの日にのんびりする"
+     },
+     {
+      "t": "さっぱり",
+      "note": "for feeling clean and fresh, or 'not at all': さっぱり分からない"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "m-n4-06",
+  "kind": "sound",
+  "level": 4,
+  "key": "のんびり",
+  "en": "relaxed, taking it easy",
+  "words": [
+   {
+    "w": "のんびり",
+    "r": "のんびり",
+    "en": "relaxed, taking it easy"
+   }
+  ],
+  "note": "Spending time without hurrying or worrying: 家でのんびりする, のんびり暮らす.",
+  "questions": [
+   {
+    "jp": "日曜日[にちようび]は{のんびり}しています。",
+    "en": "We always take it easy on Sundays.",
+    "src": 122138,
+    "wrong": [
+     {
+      "t": "がっかり",
+      "note": "for being disappointed: 試合に負けてがっかりする"
+     },
+     {
+      "t": "びっくり",
+      "note": "for being surprised: 大きな音にびっくりする"
+     },
+     {
+      "t": "うっかり",
+      "note": "for a careless slip: うっかり忘れる"
+     }
+    ]
+   },
+   {
+    "jp": "今日[きょう]はビーチで{のんびり}しよう。",
+    "en": "Let's take it easy at the beach today.",
+    "src": 171727,
+    "wrong": [
+     {
+      "t": "いらいら",
+      "note": "for being irritated: 待たされていらいらする"
+     },
+     {
+      "t": "びくびく",
+      "note": "for being timid or afraid: 怒られないかとびくびくする"
+     },
+     {
+      "t": "がっかり",
+      "note": "for being disappointed: 試合に負けてがっかりする"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "m-n4-07",
+  "kind": "sound",
+  "level": 4,
+  "key": "はっきり",
+  "en": "clearly, distinctly",
+  "words": [
+   {
+    "w": "はっきり",
+    "r": "はっきり",
+    "en": "clearly, distinctly"
+   }
+  ],
+  "note": "Easy to see, hear or understand, with no doubt: はっきり見える, はっきり言う.",
+  "questions": [
+   {
+    "jp": "今日[きょう]は富士山[ふじさん]が{はっきり}と見[み]える。",
+    "en": "We can see Mt. Fuji clearly today.",
+    "src": 171509,
+    "wrong": [
+     {
+      "t": "ぐっすり",
+      "note": "for sleeping deeply: ぐっすり眠る"
+     },
+     {
+      "t": "こっそり",
+      "note": "for doing something in secret: こっそり部屋を出る"
+     },
+     {
+      "t": "きっぱり",
+      "note": "for a firm refusal: きっぱり断る"
+     }
+    ]
+   },
+   {
+    "jp": "住所[じゅうしょ]を{はっきり}書[か]いてください。",
+    "en": "Write the address clearly.",
+    "src": 11541986,
+    "wrong": [
+     {
+      "t": "ぐっすり",
+      "note": "for sleeping deeply: ぐっすり眠る"
+     },
+     {
+      "t": "びっくり",
+      "note": "for being surprised: 大きな音にびっくりする"
+     },
+     {
+      "t": "がっかり",
+      "note": "for being disappointed: 試合に負けてがっかりする"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "m-n4-08",
+  "kind": "sound",
+  "level": 4,
+  "key": "バラバラ",
+  "en": "in pieces, scattered, separate",
+  "words": [
+   {
+    "w": "バラバラ",
+    "r": "バラバラ",
+    "en": "in pieces, scattered, separate"
+   }
+  ],
+  "note": "Something that was whole or together is now in separate parts: バラバラになる, バラバラにする.",
+  "questions": [
+   {
+    "jp": "彼[かれ]は電気製品[でんきせいひん]を{ばらばら}にするのが好[す]きだ。",
+    "en": "He likes to take electric devices apart.",
+    "src": 101895,
+    "wrong": [
+     {
+      "t": "ぺこぺこ",
+      "note": "for hunger: お腹がぺこぺこだ"
+     },
+     {
+      "t": "ぺらぺら",
+      "note": "for speaking fluently: 英語がぺらぺらだ"
+     },
+     {
+      "t": "からから",
+      "note": "for being dried out: 喉がからからだ"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "m-n4-09",
+  "kind": "sound",
+  "level": 4,
+  "key": "ゴロゴロ",
+  "en": "rumbling; lying around lazily",
+  "words": [
+   {
+    "w": "ゴロゴロ",
+    "r": "ゴロゴロ",
+    "en": "rumbling; lying around lazily"
+   }
+  ],
+  "note": "Two common uses: thunder rumbling (雷がゴロゴロ鳴る) and lying around at home doing nothing (家でゴロゴロする). A cat's purr is ゴロゴロ too.",
+  "questions": [
+   {
+    "jp": "遠[とお]くで雷[かみなり]が{ゴロゴロ}鳴[な]ってるよ。",
+    "en": "Distantly the thunder is rumbling.",
+    "src": 10230600,
+    "wrong": [
+     {
+      "t": "ニャーニャー",
+      "note": "for a cat's meow: 猫がにゃーにゃー鳴く"
+     },
+     {
+      "t": "ペラペラ",
+      "note": "for speaking fluently: 英語がぺらぺらだ"
+     },
+     {
+      "t": "クスクス",
+      "note": "for giggling: くすくす笑う"
+     }
+    ]
+   },
+   {
+    "jp": "トムは一日中[いちにちじゅう]{ゴロゴロ}していた。",
+    "en": "Tom spent all day goofing off.",
+    "src": 11741998,
+    "wrong": [
+     {
+      "t": "ビクビク",
+      "note": "for being timid or afraid: 怒られないかとびくびくする"
+     },
+     {
+      "t": "ピカピカ",
+      "note": "for something shiny or brand new: 靴をぴかぴかに磨く"
+     },
+     {
+      "t": "イライラ",
+      "note": "for being irritated: 待たされていらいらする"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "m-n4-10",
+  "kind": "sound",
+  "level": 4,
+  "key": "ぐるぐる",
+  "en": "round and round",
+  "words": [
+   {
+    "w": "ぐるぐる",
+    "r": "ぐるぐる",
+    "en": "round and round"
+   }
+  ],
+  "note": "Turning or going around many times: ぐるぐる回る.",
+  "questions": [
+   {
+    "jp": "犬[いぬ]は木[き]の周[まわ]りを{ぐるぐる}回[まわ]った。",
+    "en": "The dog ran around and around the tree.",
+    "src": 175236,
+    "wrong": [
+     {
+      "t": "ぺらぺら",
+      "note": "for speaking fluently: 英語がぺらぺらだ"
+     },
+     {
+      "t": "きらきら",
+      "note": "for sparkling: 星がきらきら光る"
+     },
+     {
+      "t": "ざあざあ",
+      "note": "for heavy rain: 雨がざあざあ降る"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "m-n4-11",
+  "kind": "sound",
+  "level": 4,
+  "key": "しとしと",
+  "en": "(raining) softly, steadily",
+  "words": [
+   {
+    "w": "しとしと",
+    "r": "しとしと",
+    "en": "(raining) softly, steadily"
+   }
+  ],
+  "note": "Quiet, light rain that goes on for a long time: 雨がしとしと降る. Heavy rain is ざあざあ.",
+  "questions": [
+   {
+    "jp": "今日[きょう]は一日中[いちにちじゅう]雨[あめ]が{しとしと}降[ふ]っていた。",
+    "en": "It rained gently the whole day.",
+    "src": 1077272,
+    "wrong": [
+     {
+      "t": "ざあざあ",
+      "note": "for heavy rain: 雨がざあざあ降る"
+     },
+     {
+      "t": "ぐるぐる",
+      "note": "for going round and round: ぐるぐる回る"
+     },
+     {
+      "t": "ごくごく",
+      "note": "for gulping a drink: 水をごくごく飲む"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "m-n4-12",
+  "kind": "sound",
+  "level": 4,
+  "key": "ニヤニヤ",
+  "en": "grinning, smirking",
+  "words": [
+   {
+    "w": "ニヤニヤ",
+    "r": "ニヤニヤ",
+    "en": "grinning, smirking"
+   }
+  ],
+  "note": "A grin to yourself that can look strange or unpleasant to others: 一人でニヤニヤする. A friendly smile is ニコニコ.",
+  "questions": [
+   {
+    "jp": "何[なに]{にやにや}してんの？ 気持[きも]ち悪[わる]い。",
+    "en": "What are you grinning for like that? It creeps me out.",
+    "src": 2684888,
+    "wrong": [
+     {
+      "t": "うとうと",
+      "note": "for dozing off: 電車でうとうとする"
+     },
+     {
+      "t": "めそめそ",
+      "note": "for weak, tearful crying: めそめそ泣く"
+     },
+     {
+      "t": "いらいら",
+      "note": "for being irritated: 待たされていらいらする"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "m-n4-13",
+  "kind": "sound",
+  "level": 4,
+  "key": "カラカラ",
+  "en": "dried out, parched",
+  "words": [
+   {
+    "w": "カラカラ",
+    "r": "カラカラ",
+    "en": "dried out, parched"
+   }
+  ],
+  "note": "Completely dry. The usual pattern is 喉がカラカラだ, 'I'm very thirsty'.",
+  "questions": [
+   {
+    "jp": "喉[のど]が{カラカラ}だよ。",
+    "en": "I'm very thirsty.",
+    "src": 10200102,
+    "wrong": [
+     {
+      "t": "ペコペコ",
+      "note": "for hunger: お腹がぺこぺこだ"
+     },
+     {
+      "t": "ペラペラ",
+      "note": "for speaking fluently: 英語がぺらぺらだ"
+     },
+     {
+      "t": "フワフワ",
+      "note": "for something soft and light: ふわふわのパン"
+     }
+    ]
+   },
+   {
+    "jp": "お腹[なか]はぺこぺこだし、のどは{からから}だ。",
+    "en": "I'm hungry and thirsty.",
+    "src": 2310214,
+    "wrong": [
+     {
+      "t": "ぴかぴか",
+      "note": "for something shiny or brand new: 靴をぴかぴかに磨く"
+     },
+     {
+      "t": "ふわふわ",
+      "note": "for something soft and light: ふわふわのパン"
+     },
+     {
+      "t": "ばらばら",
+      "note": "for being in separate pieces: ばらばらに壊れる"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "m-n4-14",
+  "kind": "sound",
+  "level": 4,
+  "key": "ガタガタ",
+  "en": "rattling, shaking",
+  "words": [
+   {
+    "w": "ガタガタ",
+    "r": "ガタガタ",
+    "en": "rattling, shaking"
+   }
+  ],
+  "note": "Something hard shaking and making noise: 窓がガタガタ鳴る, バスがガタガタ揺れる.",
+  "questions": [
+   {
+    "jp": "道[みち]が悪[わる]くてバスが{ガタガタ}揺[ゆ]れた。",
+    "en": "The bus jolted over the rough road.",
+    "src": 123626,
+    "wrong": [
+     {
+      "t": "ペラペラ",
+      "note": "for speaking fluently: 英語がぺらぺらだ"
+     },
+     {
+      "t": "ゴクゴク",
+      "note": "for gulping a drink: 水をごくごく飲む"
+     },
+     {
+      "t": "キラキラ",
+      "note": "for sparkling: 星がきらきら光る"
+     }
+    ]
+   },
+   {
+    "jp": "風[かぜ]が強[つよ]くて家[いえ]が{ガタガタ}鳴[な]ってる。",
+    "en": "The wind is strong, and the house is rattling.",
+    "src": 11027858,
+    "wrong": [
+     {
+      "t": "ワンワン",
+      "note": "for a dog's bark: 犬がわんわん鳴く"
+     },
+     {
+      "t": "ペラペラ",
+      "note": "for speaking fluently: 英語がぺらぺらだ"
+     },
+     {
+      "t": "クスクス",
+      "note": "for giggling: くすくす笑う"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "m-n4-15",
+  "kind": "sound",
+  "level": 4,
+  "key": "グラグラ",
+  "en": "loose, wobbly",
+  "words": [
+   {
+    "w": "グラグラ",
+    "r": "グラグラ",
+    "en": "loose, wobbly"
+   }
+  ],
+  "note": "Something that should be fixed in place moves: 歯がグラグラする, 机がグラグラする.",
+  "questions": [
+   {
+    "jp": "この歯[は]が{グラグラ}します。",
+    "en": "This tooth is loose.",
+    "src": 221695,
+    "wrong": [
+     {
+      "t": "ニコニコ",
+      "note": "for smiling: にこにこ笑う"
+     },
+     {
+      "t": "ゴロゴロ",
+      "note": "for thunder, or lazing around: 家でごろごろする"
+     },
+     {
+      "t": "イライラ",
+      "note": "for being irritated: 待たされていらいらする"
+     }
+    ]
+   },
+   {
+    "jp": "テーブルが{ぐらぐら}するよ。",
+    "en": "The table is wobbling.",
+    "src": 9143074,
+    "wrong": [
+     {
+      "t": "わくわく",
+      "note": "for happy excitement: 旅行の前にわくわくする"
+     },
+     {
+      "t": "うとうと",
+      "note": "for dozing off: 電車でうとうとする"
+     },
+     {
+      "t": "ふわふわ",
+      "note": "for something soft and light: ふわふわのパン"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "m-n4-16",
+  "kind": "sound",
+  "level": 4,
+  "key": "サラサラ",
+  "en": "smooth and dry, silky",
+  "words": [
+   {
+    "w": "サラサラ",
+    "r": "サラサラ",
+    "en": "smooth and dry, silky"
+   }
+  ],
+  "note": "Hair, sand or powder that runs smoothly through your fingers: 髪がサラサラだ.",
+  "questions": [
+   {
+    "jp": "あの子[こ]の髪[かみ]、{サラサラ}よ。",
+    "en": "Her hair is silky smooth.",
+    "src": 10832924,
+    "wrong": [
+     {
+      "t": "ボサボサ",
+      "note": "for messy hair: 髪がぼさぼさだ"
+     },
+     {
+      "t": "ガラガラ",
+      "note": "for an empty place: 電車ががらがらだ"
+     },
+     {
+      "t": "ペコペコ",
+      "note": "for hunger: お腹がぺこぺこだ"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "m-n4-17",
+  "kind": "sound",
+  "level": 4,
+  "key": "ベタベタ",
+  "en": "sticky",
+  "words": [
+   {
+    "w": "ベタベタ",
+    "r": "ベタベタ",
+    "en": "sticky"
+   }
+  ],
+  "note": "Something that sticks to you unpleasantly, like sweat, juice or glue: 手がベタベタする.",
+  "questions": [
+   {
+    "jp": "手[て]が{べたべた}する。",
+    "en": "I have sticky hands.",
+    "src": 9954404,
+    "wrong": [
+     {
+      "t": "すべすべ",
+      "note": "for smooth, soft skin: 肌がすべすべする"
+     },
+     {
+      "t": "ぐらぐら",
+      "note": "for something loose or wobbly: 歯がぐらぐらする"
+     },
+     {
+      "t": "わくわく",
+      "note": "for happy excitement: 旅行の前にわくわくする"
+     }
+    ]
+   },
+   {
+    "jp": "ジュースをこぼして、床[ゆか]が{べたべた}になった。",
+    "en": "I spilled some juice and now the floor is all sticky.",
+    "src": null,
+    "wrong": [
+     {
+      "t": "さらさら",
+      "note": "for smooth, dry hair or sand: 髪がさらさらだ"
+     },
+     {
+      "t": "ふわふわ",
+      "note": "for something soft and light: ふわふわのパン"
+     },
+     {
+      "t": "ぴかぴか",
+      "note": "for something shiny or brand new: 靴をぴかぴかに磨く"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "m-n4-18",
+  "kind": "sound",
+  "level": 4,
+  "key": "ポカポカ",
+  "en": "pleasantly warm",
+  "words": [
+   {
+    "w": "ポカポカ",
+    "r": "ポカポカ",
+    "en": "pleasantly warm"
+   }
+  ],
+  "note": "A nice, gentle warmth from sunshine, a heater or a bath: 体がポカポカする.",
+  "questions": [
+   {
+    "jp": "家[いえ]の中[なか]は{ポカポカ}していた。",
+    "en": "It was warm inside the house.",
+    "src": 1089418,
+    "wrong": [
+     {
+      "t": "ジメジメ",
+      "note": "for being damp: 梅雨はじめじめする"
+     },
+     {
+      "t": "ガタガタ",
+      "note": "for rattling: 窓ががたがた鳴る"
+     },
+     {
+      "t": "ツルツル",
+      "note": "for a smooth, slippery surface: 床がつるつるだ"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "m-n4-19",
+  "kind": "sound",
+  "level": 4,
+  "key": "くすくす",
+  "en": "giggling, chuckling",
+  "words": [
+   {
+    "w": "くすくす",
+    "r": "くすくす",
+    "en": "giggling, chuckling"
+   }
+  ],
+  "note": "Laughing quietly, often while trying to hide it: くすくす笑う.",
+  "questions": [
+   {
+    "jp": "彼[かれ]は漫画[まんが]を見[み]て{くすくす}笑[わら]った。",
+    "en": "He chuckled at the comics.",
+    "src": 99754,
+    "wrong": [
+     {
+      "t": "しくしく",
+      "note": "for quiet sobbing: しくしく泣く"
+     },
+     {
+      "t": "ぶつぶつ",
+      "note": "for muttering: ぶつぶつ文句を言う"
+     },
+     {
+      "t": "ぐうぐう",
+      "note": "for snoring: ぐうぐう寝る"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "m-n4-20",
+  "kind": "sound",
+  "level": 4,
+  "key": "ぶるぶる",
+  "en": "trembling, shivering",
+  "words": [
+   {
+    "w": "ぶるぶる",
+    "r": "ぶるぶる",
+    "en": "trembling, shivering"
+   }
+  ],
+  "note": "The body or hands shaking from cold, fear or nerves: ぶるぶる震える.",
+  "questions": [
+   {
+    "jp": "しゃべり出[だ]した時[とき]彼[かれ]の両手[りょうて]は{ぶるぶる}震[ふる]えた。",
+    "en": "His hands quivered when he began to speak.",
+    "src": 215760,
+    "wrong": [
+     {
+      "t": "ぽかぽか",
+      "note": "for pleasant warmth: 体がぽかぽかする"
+     },
+     {
+      "t": "ごくごく",
+      "note": "for gulping a drink: 水をごくごく飲む"
+     },
+     {
+      "t": "ぴかぴか",
+      "note": "for something shiny or brand new: 靴をぴかぴかに磨く"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "m-n3-01",
+  "kind": "sound",
+  "level": 3,
+  "key": "うっかり",
+  "en": "carelessly, by mistake",
+  "words": [
+   {
+    "w": "うっかり",
+    "r": "うっかり",
+    "en": "carelessly, by mistake"
+   }
+  ],
+  "note": "Doing something wrong, or forgetting it, because you weren't paying attention: うっかり忘れる, うっかりする.",
+  "questions": [
+   {
+    "jp": "電車[でんしゃ]に傘[かさ]を{うっかり}忘[わす]れた。",
+    "en": "I carelessly left my umbrella on the train.",
+    "src": null,
+    "wrong": [
+     {
+      "t": "にっこり",
+      "note": "for one smile: にっこり笑う"
+     },
+     {
+      "t": "ぴったり",
+      "note": "for a perfect fit: サイズがぴったりだ"
+     },
+     {
+      "t": "ぐっすり",
+      "note": "for sleeping deeply: ぐっすり眠る"
+     }
+    ]
+   },
+   {
+    "jp": "つい{うっかり}してバスを乗[の]り間違[まちが]えた。",
+    "en": "I wasn't being mindful and got on a wrong bus by mistake.",
+    "src": 202697,
+    "wrong": [
+     {
+      "t": "さっぱり",
+      "note": "for feeling clean and fresh, or 'not at all': さっぱり分からない"
+     },
+     {
+      "t": "すっきり",
+      "note": "for feeling clear and refreshed: 頭がすっきりする"
+     },
+     {
+      "t": "しっかり",
+      "note": "for being firm or reliable: しっかりした人"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "m-n3-02",
+  "kind": "sound",
+  "level": 3,
+  "key": "がっかり",
+  "en": "disappointed",
+  "words": [
+   {
+    "w": "がっかり",
+    "r": "がっかり",
+    "en": "disappointed"
+   }
+  ],
+  "note": "Feeling let down because something didn't go as you hoped: がっかりする.",
+  "questions": [
+   {
+    "jp": "{がっかり}しながら店[みせ]を出[で]た。",
+    "en": "I left the store disappointed.",
+    "src": 11032270,
+    "wrong": [
+     {
+      "t": "すっきり",
+      "note": "for feeling clear and refreshed: 頭がすっきりする"
+     },
+     {
+      "t": "のんびり",
+      "note": "for relaxing: 休みの日にのんびりする"
+     },
+     {
+      "t": "ゆったり",
+      "note": "for being relaxed or roomy: ゆったり座る"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "m-n3-03",
+  "kind": "sound",
+  "level": 3,
+  "key": "ぎりぎり",
+  "en": "just barely, at the last moment",
+  "words": [
+   {
+    "w": "ぎりぎり",
+    "r": "ぎりぎり",
+    "en": "just barely, at the last moment"
+   }
+  ],
+  "note": "Almost no time or room left, but still within the limit: ぎりぎり間に合う.",
+  "questions": [
+   {
+    "jp": "{ギリギリ}電車[でんしゃ]に間[ま]に合[あ]った。",
+    "en": "I barely made the train.",
+    "src": 11323827,
+    "wrong": [
+     {
+      "t": "グズグズ",
+      "note": "for dawdling: ぐずぐずしないで"
+     },
+     {
+      "t": "バラバラ",
+      "note": "for being in separate pieces: ばらばらに壊れる"
+     },
+     {
+      "t": "イライラ",
+      "note": "for being irritated: 待たされていらいらする"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "m-n3-04",
+  "kind": "sound",
+  "level": 3,
+  "key": "ぐずぐず",
+  "en": "dawdling, being slow to act",
+  "words": [
+   {
+    "w": "ぐずぐず",
+    "r": "ぐずぐず",
+    "en": "dawdling, being slow to act"
+   }
+  ],
+  "note": "Wasting time instead of getting on with something: ぐずぐずする. Often used to tell someone to hurry.",
+  "questions": [
+   {
+    "jp": "急[いそ]いで。{ぐずぐず}してはいられない。",
+    "en": "Hurry up. We've little time to waste.",
+    "src": 182602,
+    "wrong": [
+     {
+      "t": "わくわく",
+      "note": "for happy excitement: 旅行の前にわくわくする"
+     },
+     {
+      "t": "はきはき",
+      "note": "for speaking clearly and briskly: はきはき答える"
+     },
+     {
+      "t": "ぴかぴか",
+      "note": "for something shiny or brand new: 靴をぴかぴかに磨く"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "m-n3-05",
+  "kind": "sound",
+  "level": 3,
+  "key": "こっそり",
+  "en": "secretly, on the sly",
+  "words": [
+   {
+    "w": "こっそり",
+    "r": "こっそり",
+    "en": "secretly, on the sly"
+   }
+  ],
+  "note": "Doing something quietly so that nobody notices: こっそり出る, こっそり教える.",
+  "questions": [
+   {
+    "jp": "トムは{こっそり}教室[きょうしつ]を抜[ぬ]け出[だ]した。",
+    "en": "Tom slipped out of the classroom.",
+    "src": 2733788,
+    "wrong": [
+     {
+      "t": "はっきり",
+      "note": "for being clear: はっきり見える"
+     },
+     {
+      "t": "ぐっすり",
+      "note": "for sleeping deeply: ぐっすり眠る"
+     },
+     {
+      "t": "ぴったり",
+      "note": "for a perfect fit: サイズがぴったりだ"
+     }
+    ]
+   },
+   {
+    "jp": "私[わたし]は彼[かれ]に{こっそり}手紙[てがみ]をわたした。",
+    "en": "I slipped the letter to him.",
+    "src": 154262,
+    "wrong": [
+     {
+      "t": "がっかり",
+      "note": "for being disappointed: 試合に負けてがっかりする"
+     },
+     {
+      "t": "ぐっすり",
+      "note": "for sleeping deeply: ぐっすり眠る"
+     },
+     {
+      "t": "さっぱり",
+      "note": "for feeling clean and fresh, or 'not at all': さっぱり分からない"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "m-n3-06",
+  "kind": "sound",
+  "level": 3,
+  "key": "さっぱり",
+  "en": "not at all; feeling fresh and clean",
+  "words": [
+   {
+    "w": "さっぱり",
+    "r": "さっぱり",
+    "en": "not at all; feeling fresh and clean"
+   }
+  ],
+  "note": "With a negative it means 'not at all': さっぱり分からない. With する it is the clean, fresh feeling after a bath or a haircut.",
+  "questions": [
+   {
+    "jp": "その説明書[せつめいしょ]の意味[いみ]が{さっぱり}分[わ]かりません。",
+    "en": "I can't make head or tail of those directions.",
+    "src": 208549,
+    "wrong": [
+     {
+      "t": "うっかり",
+      "note": "for a careless slip: うっかり忘れる"
+     },
+     {
+      "t": "こっそり",
+      "note": "for doing something in secret: こっそり部屋を出る"
+     },
+     {
+      "t": "のんびり",
+      "note": "for relaxing: 休みの日にのんびりする"
+     }
+    ]
+   },
+   {
+    "jp": "一風呂[ひとふろ]浴[あ]びて{さっぱり}した。",
+    "en": "I feel quite refreshed after taking a bath.",
+    "src": 190071,
+    "wrong": [
+     {
+      "t": "うんざり",
+      "note": "for being fed up: 長い話にうんざりする"
+     },
+     {
+      "t": "がっかり",
+      "note": "for being disappointed: 試合に負けてがっかりする"
+     },
+     {
+      "t": "びっくり",
+      "note": "for being surprised: 大きな音にびっくりする"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "m-n3-07",
+  "kind": "sound",
+  "level": 3,
+  "key": "じっと",
+  "en": "still, without moving; (looking) steadily",
+  "words": [
+   {
+    "w": "じっと",
+    "r": "じっと",
+    "en": "still, without moving; (looking) steadily"
+   }
+  ],
+  "note": "Keeping your body or eyes in one place: じっとしている, じっと見る.",
+  "questions": [
+   {
+    "jp": "皆[みな]さん{じっと}していてください。",
+    "en": "Could you keep still, everyone?",
+    "src": 195074,
+    "wrong": [
+     {
+      "t": "ほっと",
+      "note": "for relief: 終わってほっとする"
+     },
+     {
+      "t": "むっと",
+      "note": "for getting offended: 失礼な言葉にむっとする"
+     },
+     {
+      "t": "ぞっと",
+      "note": "for a shiver of fear: 怖い話にぞっとする"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "m-n3-08",
+  "kind": "sound",
+  "level": 3,
+  "key": "そっくり",
+  "en": "exactly alike, spitting image",
+  "words": [
+   {
+    "w": "そっくり",
+    "r": "そっくり",
+    "en": "exactly alike, spitting image"
+   }
+  ],
+  "note": "Two people or things look almost the same: 母にそっくりだ. Note the particle に.",
+  "questions": [
+   {
+    "jp": "彼[かれ]は兄[あに]に{そっくり}だ。",
+    "en": "He looks exactly like his brother.",
+    "src": 108006,
+    "wrong": [
+     {
+      "t": "がっかり",
+      "note": "for being disappointed: 試合に負けてがっかりする"
+     },
+     {
+      "t": "うんざり",
+      "note": "for being fed up: 長い話にうんざりする"
+     },
+     {
+      "t": "びっくり",
+      "note": "for being surprised: 大きな音にびっくりする"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "m-n3-09",
+  "kind": "sound",
+  "level": 3,
+  "key": "だらだら",
+  "en": "lazily; dragging on",
+  "words": [
+   {
+    "w": "だらだら",
+    "r": "だらだら",
+    "en": "lazily; dragging on"
+   }
+  ],
+  "note": "Spending time without energy or purpose (だらだらする), or something going on far too long (だらだら続く).",
+  "questions": [
+   {
+    "jp": "会合[かいごう]は{だらだら}と続[つづ]いた。",
+    "en": "The meeting dragged on.",
+    "src": 185308,
+    "wrong": [
+     {
+      "t": "きらきら",
+      "note": "for sparkling: 星がきらきら光る"
+     },
+     {
+      "t": "ひらひら",
+      "note": "for something thin fluttering: 花びらがひらひら落ちる"
+     },
+     {
+      "t": "にこにこ",
+      "note": "for smiling: にこにこ笑う"
+     }
+    ]
+   },
+   {
+    "jp": "今日[きょう]は家[いえ]で、{ダラダラ}してたい。",
+    "en": "Today, I just want to stay home and relax.",
+    "src": 11637454,
+    "wrong": [
+     {
+      "t": "ビクビク",
+      "note": "for being timid or afraid: 怒られないかとびくびくする"
+     },
+     {
+      "t": "イライラ",
+      "note": "for being irritated: 待たされていらいらする"
+     },
+     {
+      "t": "ムカムカ",
+      "note": "for feeling sick or angry: 胃がむかむかする"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "m-n3-10",
+  "kind": "sound",
+  "level": 3,
+  "key": "ぴったり",
+  "en": "a perfect fit, just right",
+  "words": [
+   {
+    "w": "ぴったり",
+    "r": "ぴったり",
+    "en": "a perfect fit, just right"
+   }
+  ],
+  "note": "Size, time or character matches exactly: 足にぴったりの靴, 彼にぴったりの仕事.",
+  "questions": [
+   {
+    "jp": "彼[かれ]はその仕事[しごと]に{ぴったり}だ。",
+    "en": "He is just right for the job.",
+    "src": 112854,
+    "wrong": [
+     {
+      "t": "そっくり",
+      "note": "for looking just alike: 父にそっくりだ"
+     },
+     {
+      "t": "がっかり",
+      "note": "for being disappointed: 試合に負けてがっかりする"
+     },
+     {
+      "t": "うんざり",
+      "note": "for being fed up: 長い話にうんざりする"
+     }
+    ]
+   },
+   {
+    "jp": "このシャツ、私[わたし]に{ピッタリ}。",
+    "en": "This shirt fits me perfectly.",
+    "src": 10759948,
+    "wrong": [
+     {
+      "t": "ソックリ",
+      "note": "for looking just alike: 父にそっくりだ"
+     },
+     {
+      "t": "ガッカリ",
+      "note": "for being disappointed: 試合に負けてがっかりする"
+     },
+     {
+      "t": "ウッカリ",
+      "note": "for a careless slip: うっかり忘れる"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "m-n3-11",
+  "kind": "sound",
+  "level": 3,
+  "key": "ふらふら",
+  "en": "unsteady, dizzy",
+  "words": [
+   {
+    "w": "ふらふら",
+    "r": "ふらふら",
+    "en": "unsteady, dizzy"
+   }
+  ],
+  "note": "Your body sways and you can't stand or walk straight, from tiredness, fever or drink: 足がふらふらする.",
+  "questions": [
+   {
+    "jp": "熱[ねつ]があって、足[あし]が{フラフラ}する。",
+    "en": "I have a fever, and I'm unsteady on my feet.",
+    "src": null,
+    "wrong": [
+     {
+      "t": "ワクワク",
+      "note": "for happy excitement: 旅行の前にわくわくする"
+     },
+     {
+      "t": "ニコニコ",
+      "note": "for smiling: にこにこ笑う"
+     },
+     {
+      "t": "キラキラ",
+      "note": "for sparkling: 星がきらきら光る"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "m-n3-12",
+  "kind": "sound",
+  "level": 3,
+  "key": "ぼんやり",
+  "en": "vague, dim; absent-mindedly",
+  "words": [
+   {
+    "w": "ぼんやり",
+    "r": "ぼんやり",
+    "en": "vague, dim; absent-mindedly"
+   }
+  ],
+  "note": "Something you can't see or remember clearly, or a person whose mind is elsewhere: ぼんやり見える, ぼんやりする.",
+  "questions": [
+   {
+    "jp": "遠[とお]くに{ぼんやり}した明[あ]かりが見[み]えた。",
+    "en": "We saw a dim light in the distance.",
+    "src": 188692,
+    "wrong": [
+     {
+      "t": "うっかり",
+      "note": "for a careless slip: うっかり忘れる"
+     },
+     {
+      "t": "がっかり",
+      "note": "for being disappointed: 試合に負けてがっかりする"
+     },
+     {
+      "t": "のんびり",
+      "note": "for relaxing: 休みの日にのんびりする"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "m-n3-13",
+  "kind": "sound",
+  "level": 3,
+  "key": "めちゃくちゃ",
+  "en": "a complete mess, wrecked",
+  "words": [
+   {
+    "w": "めちゃくちゃ",
+    "r": "めちゃくちゃ",
+    "en": "a complete mess, wrecked"
+   }
+  ],
+  "note": "Things are ruined or in total disorder: めちゃくちゃになる. In casual speech it also means 'extremely': めちゃくちゃ暑い.",
+  "questions": [
+   {
+    "jp": "その地震[じしん]は何[なに]もかも{めちゃくちゃ}にした。",
+    "en": "The earthquake smashed everything.",
+    "src": 207872,
+    "wrong": [
+     {
+      "t": "ぴかぴか",
+      "note": "for something shiny or brand new: 靴をぴかぴかに磨く"
+     },
+     {
+      "t": "ぺらぺら",
+      "note": "for speaking fluently: 英語がぺらぺらだ"
+     },
+     {
+      "t": "ほかほか",
+      "note": "for food that is steaming hot: ほかほかのご飯"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "m-n3-14",
+  "kind": "sound",
+  "level": 3,
+  "key": "すらすら",
+  "en": "smoothly, without getting stuck",
+  "words": [
+   {
+    "w": "すらすら",
+    "r": "すらすら",
+    "en": "smoothly, without getting stuck"
+   }
+  ],
+  "note": "Reading, writing, answering or speaking without stopping: すらすら読む, すらすら答える.",
+  "questions": [
+   {
+    "jp": "彼[かれ]は英語[えいご]が{すらすら}読[よ]める。",
+    "en": "He can read English easily.",
+    "src": 1082371,
+    "wrong": [
+     {
+      "t": "ごくごく",
+      "note": "for gulping a drink: 水をごくごく飲む"
+     },
+     {
+      "t": "きらきら",
+      "note": "for sparkling: 星がきらきら光る"
+     },
+     {
+      "t": "ふらふら",
+      "note": "for being unsteady on your feet: 熱でふらふらする"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "m-n3-15",
+  "kind": "sound",
+  "level": 3,
+  "key": "ボロボロ",
+  "en": "worn out, falling apart",
+  "words": [
+   {
+    "w": "ボロボロ",
+    "r": "ボロボロ",
+    "en": "worn out, falling apart"
+   }
+  ],
+  "note": "Something old and badly damaged, like clothes, shoes or a house: 靴がボロボロだ. Also used for a person who is exhausted.",
+  "questions": [
+   {
+    "jp": "私[わたし]の靴[くつ]、{ボロボロ}だわ。",
+    "en": "My shoes are worn out.",
+    "src": 9700881,
+    "wrong": [
+     {
+      "t": "ピカピカ",
+      "note": "for something shiny or brand new: 靴をぴかぴかに磨く"
+     },
+     {
+      "t": "フワフワ",
+      "note": "for something soft and light: ふわふわのパン"
+     },
+     {
+      "t": "カラカラ",
+      "note": "for being dried out: 喉がからからだ"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "m-n3-16",
+  "kind": "sound",
+  "level": 3,
+  "key": "ずきずき",
+  "en": "throbbing (pain)",
+  "words": [
+   {
+    "w": "ずきずき",
+    "r": "ずきずき",
+    "en": "throbbing (pain)"
+   }
+  ],
+  "note": "Pain that comes in beats, like a pulse, from a headache, a bad tooth or a cut: 頭がずきずきする, ずきずき痛む.",
+  "questions": [
+   {
+    "jp": "体中[からだじゅう]が{ずきずき}痛[いた]む。",
+    "en": "I have aches and pains all over my body.",
+    "src": 137966,
+    "wrong": [
+     {
+      "t": "すくすく",
+      "note": "for healthy growth: 子どもがすくすく育つ"
+     },
+     {
+      "t": "きらきら",
+      "note": "for sparkling: 星がきらきら光る"
+     },
+     {
+      "t": "すらすら",
+      "note": "for doing something smoothly: すらすら読む"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "m-n3-17",
+  "kind": "sound",
+  "level": 3,
+  "key": "へとへと",
+  "en": "exhausted, dead tired",
+  "words": [
+   {
+    "w": "へとへと",
+    "r": "へとへと",
+    "en": "exhausted, dead tired"
+   }
+  ],
+  "note": "So tired that you have no strength left: へとへとに疲れる, もうへとへとだ.",
+  "questions": [
+   {
+    "jp": "彼[かれ]は{へとへと}に疲[つか]れた。",
+    "en": "He was tired out.",
+    "src": 111018,
+    "wrong": [
+     {
+      "t": "ぴかぴか",
+      "note": "for something shiny or brand new: 靴をぴかぴかに磨く"
+     },
+     {
+      "t": "ぺらぺら",
+      "note": "for speaking fluently: 英語がぺらぺらだ"
+     },
+     {
+      "t": "つるつる",
+      "note": "for a smooth, slippery surface: 床がつるつるだ"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "m-n3-18",
+  "kind": "sound",
+  "level": 3,
+  "key": "うろうろ",
+  "en": "wandering around, hanging about",
+  "words": [
+   {
+    "w": "うろうろ",
+    "r": "うろうろ",
+    "en": "wandering around, hanging about"
+   }
+  ],
+  "note": "Walking here and there without a clear goal, or because you are lost: 駅の前をうろうろする.",
+  "questions": [
+   {
+    "jp": "今日[きょう]一日[いちにち]当[あ]ても無[な]く{うろうろ}した。",
+    "en": "I wandered about aimlessly all day.",
+    "src": 124113,
+    "wrong": [
+     {
+      "t": "うとうと",
+      "note": "for dozing off: 電車でうとうとする"
+     },
+     {
+      "t": "どきどき",
+      "note": "for a pounding heart: 胸がどきどきする"
+     },
+     {
+      "t": "にこにこ",
+      "note": "for smiling: にこにこ笑う"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "m-n3-19",
+  "kind": "sound",
+  "level": 3,
+  "key": "ぎっしり",
+  "en": "packed tightly, crammed",
+  "words": [
+   {
+    "w": "ぎっしり",
+    "r": "ぎっしり",
+    "en": "packed tightly, crammed"
+   }
+  ],
+  "note": "A space filled so full that nothing more fits: ぎっしり詰まる, 予定がぎっしりだ.",
+  "questions": [
+   {
+    "jp": "引[ひ]き出[だ]しはがらくたで{ぎっしり}詰[つ]まっている。",
+    "en": "The drawer is stuffed full of odds and ends.",
+    "src": 189993,
+    "wrong": [
+     {
+      "t": "こっそり",
+      "note": "for doing something in secret: こっそり部屋を出る"
+     },
+     {
+      "t": "がっかり",
+      "note": "for being disappointed: 試合に負けてがっかりする"
+     },
+     {
+      "t": "ぐっすり",
+      "note": "for sleeping deeply: ぐっすり眠る"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "m-n3-20",
+  "kind": "sound",
+  "level": 3,
+  "key": "うとうと",
+  "en": "dozing, nodding off",
+  "words": [
+   {
+    "w": "うとうと",
+    "r": "うとうと",
+    "en": "dozing, nodding off"
+   }
+  ],
+  "note": "Falling into a light sleep without meaning to: 電車でうとうとする. Deep sleep is ぐっすり.",
+  "questions": [
+   {
+    "jp": "授業中[じゅぎょうちゅう]に{ウトウト}してしまったんだ。",
+    "en": "I dozed off in class.",
+    "src": 10106246,
+    "wrong": [
+     {
+      "t": "ニヤニヤ",
+      "note": "for grinning: 一人でにやにやする"
+     },
+     {
+      "t": "イライラ",
+      "note": "for being irritated: 待たされていらいらする"
+     },
+     {
+      "t": "ウロウロ",
+      "note": "for wandering about: 駅の前をうろうろする"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "m-n3-21",
+  "kind": "sound",
+  "level": 3,
+  "key": "ばったり",
+  "en": "(meeting) by chance; (falling) with a thud",
+  "words": [
+   {
+    "w": "ばったり",
+    "r": "ばったり",
+    "en": "(meeting) by chance; (falling) with a thud"
+   }
+  ],
+  "note": "Running into someone you didn't expect: ばったり会う. It also describes falling down suddenly: ばったり倒れる.",
+  "questions": [
+   {
+    "jp": "{ばったり}昔[むかし]の友達[ともだち]に会[あ]った。",
+    "en": "I ran into an old friend.",
+    "src": 197961,
+    "wrong": [
+     {
+      "t": "ぐっすり",
+      "note": "for sleeping deeply: ぐっすり眠る"
+     },
+     {
+      "t": "ぴったり",
+      "note": "for a perfect fit: サイズがぴったりだ"
+     },
+     {
+      "t": "そっくり",
+      "note": "for looking just alike: 父にそっくりだ"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "m-n3-22",
+  "kind": "sound",
+  "level": 3,
+  "key": "ほっと",
+  "en": "relieved",
+  "words": [
+   {
+    "w": "ほっと",
+    "r": "ほっと",
+    "en": "relieved"
+   }
+  ],
+  "note": "The moment a worry ends and you can breathe again: ほっとする.",
+  "questions": [
+   {
+    "jp": "とにかく、試験[しけん]が終[お]わって{ほっと}したよ。",
+    "en": "Anyhow, I'm relieved the test is over.",
+    "src": 200472,
+    "wrong": [
+     {
+      "t": "じっと",
+      "note": "for keeping still or staring: じっとしている"
+     },
+     {
+      "t": "むっと",
+      "note": "for getting offended: 失礼な言葉にむっとする"
+     },
+     {
+      "t": "ぞっと",
+      "note": "for a shiver of fear: 怖い話にぞっとする"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "m-n2-01",
+  "kind": "sound",
+  "level": 2,
+  "key": "生き生き",
+  "en": "lively, full of life",
+  "words": [
+   {
+    "w": "生き生き",
+    "r": "いきいき",
+    "en": "lively, full of life"
+   }
+  ],
+  "note": "A person, face or plant full of energy and freshness: 生き生きとした表情, 生き生きしている.",
+  "questions": [
+   {
+    "jp": "休[やす]み時間[じかん]になると彼[かれ]は{生[い]き生[い]き}としている。",
+    "en": "He is lively during recess.",
+    "src": 182701,
+    "wrong": [
+     {
+      "t": "ぐったり",
+      "note": "for being limp with exhaustion: 暑さでぐったりする"
+     },
+     {
+      "t": "ぼんやり",
+      "note": "for being vague or absent-minded: ぼんやり考える"
+     },
+     {
+      "t": "しょんぼり",
+      "note": "for being downcast: 怒られてしょんぼりする"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "m-n2-02",
+  "kind": "sound",
+  "level": 2,
+  "key": "うんざり",
+  "en": "fed up, sick of",
+  "words": [
+   {
+    "w": "うんざり",
+    "r": "うんざり",
+    "en": "fed up, sick of"
+   }
+  ],
+  "note": "Having had far too much of something: 長い話にうんざりする, もううんざりだ.",
+  "questions": [
+   {
+    "jp": "君[きみ]の不平不満[ふへいふまん]には{うんざり}だよ。",
+    "en": "I'm tired of your complaints.",
+    "src": 178069,
+    "wrong": [
+     {
+      "t": "そっくり",
+      "note": "for looking just alike: 父にそっくりだ"
+     },
+     {
+      "t": "ぴったり",
+      "note": "for a perfect fit: サイズがぴったりだ"
+     },
+     {
+      "t": "ぎりぎり",
+      "note": "for just barely: ぎりぎり間に合う"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "m-n2-03",
+  "kind": "sound",
+  "level": 2,
+  "key": "きっぱり",
+  "en": "flatly, once and for all",
+  "words": [
+   {
+    "w": "きっぱり",
+    "r": "きっぱり",
+    "en": "flatly, once and for all"
+   }
+  ],
+  "note": "Saying or deciding something firmly, with no room for doubt: きっぱり断る, きっぱりやめる.",
+  "questions": [
+   {
+    "jp": "彼[かれ]は{きっぱり}と断[ことわ]った。",
+    "en": "He gave a flat refusal.",
+    "src": 113991,
+    "wrong": [
+     {
+      "t": "ぐったり",
+      "note": "for being limp with exhaustion: 暑さでぐったりする"
+     },
+     {
+      "t": "びっしり",
+      "note": "for being tightly covered or packed: 予定がびっしり入る"
+     },
+     {
+      "t": "うっとり",
+      "note": "for being enchanted: 美しい音楽にうっとりする"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "m-n2-04",
+  "kind": "sound",
+  "level": 2,
+  "key": "ぐったり",
+  "en": "limp, drained of strength",
+  "words": [
+   {
+    "w": "ぐったり",
+    "r": "ぐったり",
+    "en": "limp, drained of strength"
+   }
+  ],
+  "note": "The body has gone limp from heat, illness or tiredness: 暑さでぐったりする.",
+  "questions": [
+   {
+    "jp": "あまりの暑[あつ]さに、猫[ねこ]が床[ゆか]に{ぐったり}と寝[ね]そべっている。",
+    "en": "In the scorching heat, the cat is spread out lethargically on the ground.",
+    "src": 1132520,
+    "wrong": [
+     {
+      "t": "きっぱり",
+      "note": "for a firm refusal: きっぱり断る"
+     },
+     {
+      "t": "ずらり",
+      "note": "for a long row: 店がずらりと並ぶ"
+     },
+     {
+      "t": "はっきり",
+      "note": "for being clear: はっきり見える"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "m-n2-05",
+  "kind": "sound",
+  "level": 2,
+  "key": "コツコツ",
+  "en": "steadily, little by little",
+  "words": [
+   {
+    "w": "コツコツ",
+    "r": "コツコツ",
+    "en": "steadily, little by little"
+   }
+  ],
+  "note": "Patient effort every day toward a goal: コツコツ勉強する, コツコツ貯める. It is also the sound of tapping or footsteps.",
+  "questions": [
+   {
+    "jp": "今日[きょう]から{こつこつ}小銭[こぜに]を貯[た]めて、新[あたら]しいゲームソフトを買[か]うんだ。",
+    "en": "Starting today, I'll save all my small change so I can buy some new game software.",
+    "src": 1134462,
+    "wrong": [
+     {
+      "t": "はらはら",
+      "note": "for watching nervously: はらはらしながら見る"
+     },
+     {
+      "t": "べらべら",
+      "note": "for talking too much: 秘密をべらべら話す"
+     },
+     {
+      "t": "うとうと",
+      "note": "for dozing off: 電車でうとうとする"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "m-n2-06",
+  "kind": "sound",
+  "level": 2,
+  "key": "しみじみ",
+  "en": "deeply, with quiet feeling",
+  "words": [
+   {
+    "w": "しみじみ",
+    "r": "しみじみ",
+    "en": "deeply, with quiet feeling"
+   }
+  ],
+  "note": "Feeling something slowly and deeply in your heart: しみじみと感じる, しみじみ思う.",
+  "questions": [
+   {
+    "jp": "私[わたし]は教育[きょういく]の必要性[ひつようせい]を{しみじみ}と感[かん]じた。",
+    "en": "The necessity of education came home to me.",
+    "src": 157607,
+    "wrong": [
+     {
+      "t": "こそこそ",
+      "note": "for acting sneakily: こそこそ隠れる"
+     },
+     {
+      "t": "てきぱき",
+      "note": "for working briskly: てきぱき働く"
+     },
+     {
+      "t": "ひらひら",
+      "note": "for something thin fluttering: 花びらがひらひら落ちる"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "m-n2-07",
+  "kind": "sound",
+  "level": 2,
+  "key": "ずらり",
+  "en": "in a long row, lined up",
+  "words": [
+   {
+    "w": "ずらり",
+    "r": "ずらり",
+    "en": "in a long row, lined up"
+   }
+  ],
+  "note": "Many people or things standing in a line, an impressive sight: ずらりと並ぶ.",
+  "questions": [
+   {
+    "jp": "玄関[げんかん]に靴[くつ]が{ずらり}と並[なら]んでいたな。",
+    "en": "Shoes were lined up in the doorway.",
+    "src": 13714005,
+    "wrong": [
+     {
+      "t": "ちらり",
+      "note": "for a quick glance: ちらりと見る"
+     },
+     {
+      "t": "ぽろり",
+      "note": "for something small dropping: 涙がぽろりと落ちる"
+     },
+     {
+      "t": "にやり",
+      "note": "for a single grin: にやりと笑う"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "m-n2-08",
+  "kind": "sound",
+  "level": 2,
+  "key": "てきぱき",
+  "en": "briskly, efficiently",
+  "words": [
+   {
+    "w": "てきぱき",
+    "r": "てきぱき",
+    "en": "briskly, efficiently"
+   }
+  ],
+  "note": "Getting work done quickly and in good order: てきぱき働く, てきぱきと片付ける.",
+  "questions": [
+   {
+    "jp": "彼女[かのじょ]がもう少[すこ]し{てきぱき}と仕事[しごと]ができると助[たす]かるのだが。",
+    "en": "But it would be great if she could go about her work a little more briskly.",
+    "src": 906423,
+    "wrong": [
+     {
+      "t": "くよくよ",
+      "note": "for brooding: 失敗をくよくよ考える"
+     },
+     {
+      "t": "しぶしぶ",
+      "note": "for doing something reluctantly: しぶしぶ引き受ける"
+     },
+     {
+      "t": "おどおど",
+      "note": "for acting timidly: おどおど話す"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "m-n2-09",
+  "kind": "sound",
+  "level": 2,
+  "key": "はらはら",
+  "en": "anxious, in suspense",
+  "words": [
+   {
+    "w": "はらはら",
+    "r": "はらはら",
+    "en": "anxious, in suspense"
+   }
+  ],
+  "note": "Watching or waiting nervously, afraid that something will go wrong: はらはらしながら見る.",
+  "questions": [
+   {
+    "jp": "私[わたし]は{はらはら}しながら結果[けっか]を待[ま]っていました。",
+    "en": "I have been waiting for the results with anxiety.",
+    "src": 159099,
+    "wrong": [
+     {
+      "t": "のびのび",
+      "note": "for being free and at ease: のびのび育つ"
+     },
+     {
+      "t": "うっとり",
+      "note": "for being enchanted: 美しい音楽にうっとりする"
+     },
+     {
+      "t": "にやにや",
+      "note": "for grinning: 一人でにやにやする"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "m-n2-10",
+  "kind": "sound",
+  "level": 2,
+  "key": "ひそひそ",
+  "en": "in whispers",
+  "words": [
+   {
+    "w": "ひそひそ",
+    "r": "ひそひそ",
+    "en": "in whispers"
+   }
+  ],
+  "note": "Talking in a low voice so that others can't hear: ひそひそ話す, ひそひそ話.",
+  "questions": [
+   {
+    "jp": "少年[しょうねん]たちは{ひそひそ}話[はな]していた。何[なに]かをたくらんでいるのがわかった。",
+    "en": "The boys were whispering; I knew they were up to something.",
+    "src": 146623,
+    "wrong": [
+     {
+      "t": "はきはき",
+      "note": "for speaking clearly and briskly: はきはき答える"
+     },
+     {
+      "t": "ころころ",
+      "note": "for something small rolling: ボールがころころ転がる"
+     },
+     {
+      "t": "ずるずる",
+      "note": "for dragging: 荷物をずるずる引きずる"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "m-n2-11",
+  "kind": "sound",
+  "level": 2,
+  "key": "びしょびしょ",
+  "en": "soaking wet",
+  "words": [
+   {
+    "w": "びしょびしょ",
+    "r": "びしょびしょ",
+    "en": "soaking wet"
+   }
+  ],
+  "note": "So wet that water drips: 雨でびしょびしょになる.",
+  "questions": [
+   {
+    "jp": "川下[かわくだ]りで{びしょびしょ}になった。",
+    "en": "I got soaked boating downriver.",
+    "src": 141400,
+    "wrong": [
+     {
+      "t": "からから",
+      "note": "for being dried out: 喉がからからだ"
+     },
+     {
+      "t": "ぱさぱさ",
+      "note": "for food or hair that has gone dry: ぱさぱさのパン"
+     },
+     {
+      "t": "ぽかぽか",
+      "note": "for pleasant warmth: 体がぽかぽかする"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "m-n2-12",
+  "kind": "sound",
+  "level": 2,
+  "key": "ぶつぶつ",
+  "en": "muttering, grumbling",
+  "words": [
+   {
+    "w": "ぶつぶつ",
+    "r": "ぶつぶつ",
+    "en": "muttering, grumbling"
+   }
+  ],
+  "note": "Talking to yourself or complaining in a low voice: ぶつぶつ言う. As a noun it means small bumps on the skin.",
+  "questions": [
+   {
+    "jp": "彼[かれ]は何[なに]か{ぶつぶつ}言[い]っている。",
+    "en": "He's mumbling something.",
+    "src": 109464,
+    "wrong": [
+     {
+      "t": "はきはき",
+      "note": "for speaking clearly and briskly: はきはき答える"
+     },
+     {
+      "t": "すくすく",
+      "note": "for healthy growth: 子どもがすくすく育つ"
+     },
+     {
+      "t": "きらきら",
+      "note": "for sparkling: 星がきらきら光る"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "m-n2-13",
+  "kind": "sound",
+  "level": 2,
+  "key": "ムカムカ",
+  "en": "queasy; disgusted, angry",
+  "words": [
+   {
+    "w": "ムカムカ",
+    "r": "ムカムカ",
+    "en": "queasy; disgusted, angry"
+   }
+  ],
+  "note": "Feeling sick to your stomach (胃がムカムカする), or anger rising in you.",
+  "questions": [
+   {
+    "jp": "昨夜[さくや]、ご飯[はん]食[た]べた後[あと]、胃[い]が{ムカムカ}した。",
+    "en": "I had an upset stomach after dinner last night.",
+    "src": 11584351,
+    "wrong": [
+     {
+      "t": "ウキウキ",
+      "note": "for being cheerful: うきうき出かける"
+     },
+     {
+      "t": "ウトウト",
+      "note": "for dozing off: 電車でうとうとする"
+     },
+     {
+      "t": "スベスベ",
+      "note": "for smooth, soft skin: 肌がすべすべする"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "m-n2-14",
+  "kind": "sound",
+  "level": 2,
+  "key": "しぶしぶ",
+  "en": "reluctantly",
+  "words": [
+   {
+    "w": "しぶしぶ",
+    "r": "しぶしぶ",
+    "en": "reluctantly"
+   }
+  ],
+  "note": "Doing something you don't want to do because you have to: しぶしぶ同意する, しぶしぶ引き受ける.",
+  "questions": [
+   {
+    "jp": "彼[かれ]は僕[ぼく]の提案[ていあん]に{しぶしぶ}同意[どうい]した。",
+    "en": "He reluctantly agreed to my proposal.",
+    "src": 99935,
+    "wrong": [
+     {
+      "t": "すくすく",
+      "note": "for healthy growth: 子どもがすくすく育つ"
+     },
+     {
+      "t": "じろじろ",
+      "note": "for staring rudely: 人をじろじろ見る"
+     },
+     {
+      "t": "うとうと",
+      "note": "for dozing off: 電車でうとうとする"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "m-n2-15",
+  "kind": "sound",
+  "level": 2,
+  "key": "くよくよ",
+  "en": "brooding, fretting",
+  "words": [
+   {
+    "w": "くよくよ",
+    "r": "くよくよ",
+    "en": "brooding, fretting"
+   }
+  ],
+  "note": "Worrying again and again about something small or already over: くよくよする. Often said to cheer someone up: くよくよするな.",
+  "questions": [
+   {
+    "jp": "小[ちい]さなことで{くよくよ}するな。",
+    "en": "Don't trouble about small things.",
+    "src": 147022,
+    "wrong": [
+     {
+      "t": "うとうと",
+      "note": "for dozing off: 電車でうとうとする"
+     },
+     {
+      "t": "のびのび",
+      "note": "for being free and at ease: のびのび育つ"
+     },
+     {
+      "t": "てきぱき",
+      "note": "for working briskly: てきぱき働く"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "m-n2-16",
+  "kind": "sound",
+  "level": 2,
+  "key": "じろじろ",
+  "en": "(staring) rudely",
+  "words": [
+   {
+    "w": "じろじろ",
+    "r": "じろじろ",
+    "en": "(staring) rudely"
+   }
+  ],
+  "note": "Looking at someone long and openly, in a way that bothers them: じろじろ見る.",
+  "questions": [
+   {
+    "jp": "人[ひと]のことを{じろじろ}見[み]るのは失礼[しつれい]だよ。",
+    "en": "It's not polite to stare at people.",
+    "src": 11200743,
+    "wrong": [
+     {
+      "t": "ひらひら",
+      "note": "for something thin fluttering: 花びらがひらひら落ちる"
+     },
+     {
+      "t": "ずきずき",
+      "note": "for throbbing pain: 頭がずきずきする"
+     },
+     {
+      "t": "ぽかぽか",
+      "note": "for pleasant warmth: 体がぽかぽかする"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "m-n2-17",
+  "kind": "sound",
+  "level": 2,
+  "key": "すくすく",
+  "en": "(growing) quickly and healthily",
+  "words": [
+   {
+    "w": "すくすく",
+    "r": "すくすく",
+    "en": "(growing) quickly and healthily"
+   }
+  ],
+  "note": "Children or plants growing well: すくすく育つ.",
+  "questions": [
+   {
+    "jp": "雨[あめ]が降[ふ]った後[あと]は植物[しょくぶつ]が{すくすく}育[そだ]つ。",
+    "en": "Plants grow quickly after rain.",
+    "src": 189788,
+    "wrong": [
+     {
+      "t": "ひそひそ",
+      "note": "for whispering: ひそひそ話す"
+     },
+     {
+      "t": "ぶつぶつ",
+      "note": "for muttering: ぶつぶつ文句を言う"
+     },
+     {
+      "t": "じろじろ",
+      "note": "for staring rudely: 人をじろじろ見る"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "m-n2-18",
+  "kind": "sound",
+  "level": 2,
+  "key": "じめじめ",
+  "en": "damp, humid",
+  "words": [
+   {
+    "w": "じめじめ",
+    "r": "じめじめ",
+    "en": "damp, humid"
+   }
+  ],
+  "note": "Unpleasantly damp air, weather or rooms: 梅雨はじめじめする.",
+  "questions": [
+   {
+    "jp": "梅雨時[つゆどき]は{じめじめ}する。",
+    "en": "It is damp in the rainy season.",
+    "src": 13714043,
+    "wrong": [
+     {
+      "t": "ぽかぽか",
+      "note": "for pleasant warmth: 体がぽかぽかする"
+     },
+     {
+      "t": "からから",
+      "note": "for being dried out: 喉がからからだ"
+     },
+     {
+      "t": "さらさら",
+      "note": "for smooth, dry hair or sand: 髪がさらさらだ"
+     }
+    ]
+   }
+  ]
+ }
+]

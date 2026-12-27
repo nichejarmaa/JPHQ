@@ -1,102 +1,1140 @@
-{ "level": 3, "part": "language", "items": [
-  { "id": "n3-l-paraphrase-01", "type": "paraphrase", "questions": [
-    { "q": "この機械の使い方は__単純__です。", "choices": ["かんたん", "ふくざつ", "べんり", "ていねい"], "answer": 0,
-      "why": "単純 means simple, uncomplicated, so かんたん is closest. ふくざつ (complicated) is the opposite, and べんり (convenient) and ていねい (careful) describe other qualities." }] },
-  { "id": "n3-l-paraphrase-02", "type": "paraphrase", "questions": [
-    { "q": "会議で使う書類は、__すでに__みなさんに送ってあります。", "choices": ["まだ", "あとで", "もう", "すぐに"], "answer": 2,
-      "why": "すでに means already, the same as もう here (送ってあります shows the sending is done). まだ (not yet) and あとで (later) contradict that, and すぐに means right away." }] },
-  { "id": "n3-l-paraphrase-03", "type": "paraphrase", "questions": [
-    { "q": "雨のため、午後のサッカーの試合は__中止になった__。", "choices": ["始まる時間が遅くなった", "行われないことになった", "別の場所で行われることになった", "時間が短くなった"], "answer": 1,
-      "why": "中止になる means the event is called off, i.e. it will not be held. A later start, another venue or a shorter match would all mean the match still takes place." }] },
-  { "id": "n3-l-paraphrase-04", "type": "paraphrase", "questions": [
-    { "q": "楽しみにしていた旅行に行けなくなって、__がっかりした__。", "choices": ["びっくりした", "ほっとした", "はずかしかった", "残念だった"], "answer": 3,
-      "why": "がっかりする is to be disappointed, so 残念だった is closest. びっくりした is surprised, ほっとした is relieved, and はずかしかった is embarrassed." }] },
-  { "id": "n3-l-paraphrase-05", "type": "paraphrase", "questions": [
-    { "q": "妹は、話し方が母に__そっくりだ__。", "choices": ["よく似ている", "よく話す", "少しちがう", "ときどき合う"], "answer": 0,
-      "why": "そっくりだ means exactly alike, so よく似ている is the paraphrase. 少しちがう says the opposite, and よく話す / ときどき合う don't describe being alike." }] },
-  { "id": "n3-l-paraphrase-06", "type": "paraphrase", "questions": [
-    { "q": "駅のホームで、__偶然__高校のときの友だちに会った。", "choices": ["約束して", "ひさしぶりに", "たまたま", "やっと"], "answer": 2,
-      "why": "偶然 means by chance, the same as たまたま. 約束して (by arrangement) is the opposite; ひさしぶりに (for the first time in a while) and やっと (finally) are about time, not chance." }] },
-  { "id": "n3-l-paraphrase-07", "type": "paraphrase", "questions": [
-    { "q": "出かける前に、昼ごはんを__済ませた__。", "choices": ["作った", "食べ終わった", "買った", "用意した"], "answer": 1,
-      "why": "ごはんを済ませる means to finish a meal, so 食べ終わった is closest. Making, buying or preparing lunch doesn't mean it has been eaten." }] },
-
-  { "id": "n3-l-usage-01", "type": "usage", "questions": [
-    { "q": "__預ける__", "choices": [
-      "図書館で本を三冊預けて、家でゆっくり読んだ。",
-      "旅行に行っている間、ねこを近所の人に預けることにした。",
-      "母の誕生日に、きれいな花を預けて喜ばれた。",
-      "このいすは重いので、二人で預けて運ぼう。"], "answer": 1,
-      "why": "預ける is to leave something or someone in another person's care, as with the cat. Borrowing books needs 借りて, giving flowers needs あげて or 贈って, and carrying a chair needs 持って." }] },
-  { "id": "n3-l-usage-02", "type": "usage", "questions": [
-    { "q": "__似合う__", "choices": [
-      "兄と私は、顔がよく似合っているとよく言われる。",
-      "このかぎはドアに似合わないので、開けられない。",
-      "約束の時間に似合うように、急いで家を出た。",
-      "その青いシャツ、山田さんによく似合っていますね。"], "answer": 3,
-      "why": "似合う is said of clothes or styles that suit a person. Looking alike is 似ている, a key that doesn't fit is 合わない, and being in time is 間に合う." }] },
-  { "id": "n3-l-usage-03", "type": "usage", "questions": [
-    { "q": "__届く__", "choices": [
-      "この書類を、課長のところへ届いてください。",
-      "先週インターネットで注文した本が、今朝やっと届いた。",
-      "毎朝8時半には会社に届くようにしている。",
-      "春になって、公園の桜がきれいに届いた。"], "answer": 1,
-      "why": "届く (intransitive) is said of a thing such as a parcel arriving. Taking papers to someone needs the transitive 届けて, a person arriving at work is 着く, and flowers blooming is 咲いた." }] },
-  { "id": "n3-l-usage-04", "type": "usage", "questions": [
-    { "q": "__めったに__", "choices": [
-      "この店は人気があるので、めったに込んでいる。",
-      "ずっと探していた本が、めったに見つかった。",
-      "兄は仕事が忙しくて、めったに家に帰ってこない。",
-      "彼の話はめったにおもしろくて、みんな笑っていた。"], "answer": 2,
-      "why": "めったに means rarely and must be followed by a negative, as in めったに帰ってこない. The other sentences are affirmative and need いつも, やっと and とても instead." }] },
-  { "id": "n3-l-usage-05", "type": "usage", "questions": [
-    { "q": "__ぴったり__", "choices": [
-      "さっきまで晴れていたのに、ぴったり雨が降ってきた。",
-      "弟はぴったり遅刻するので、先生によくしかられる。",
-      "週末はぴったり休んだので、もう疲れはとれた。",
-      "このくつは大きさが私の足にぴったりで、とても歩きやすい。"], "answer": 3,
-      "why": "ぴったり means fitting exactly, as with shoes that are just the right size. Sudden rain needs 急に, being late all the time needs いつも, and resting well needs ゆっくり." }] },
-  { "id": "n3-l-usage-06", "type": "usage", "questions": [
-    { "q": "__夢中__", "choices": [
-      "明日の試験のことが夢中で、なかなか眠れない。",
-      "弟はゲームに夢中で、名前を呼んでも返事をしない。",
-      "夢中で寝ていたので、地震があったことに気づかなかった。",
-      "母が夢中な料理を作ってくれて、とてもうれしかった。"], "answer": 1,
-      "why": "〜に夢中だ means to be completely absorbed in something, like the brother and his game. Worrying about a test is 心配で, sleeping soundly is ぐっすり, and a wonderful meal is すてきな or おいしい." }] },
-
-  { "id": "n3-l-ordering-01", "type": "ordering", "questions": [
-    { "q": "この本は　＿＿＿　＿＿＿　★　＿＿＿　大人が読んでもおもしろい。", "choices": ["いるが", "書かれて", "子ども", "向けに"], "answer": 1,
-      "why": "この本は子ども向けに書かれているが、大人が読んでもおもしろい。 向けに attaches to 子ども, and 書かれて + いるが make the passive ている form, so 書かれて is third." }] },
-  { "id": "n3-l-ordering-02", "type": "ordering", "questions": [
-    { "q": "日本語は　＿＿＿　★　＿＿＿　＿＿＿　おもしろくなると思う。", "choices": ["する", "ほど", "すれば", "勉強"], "answer": 2,
-      "why": "日本語は勉強すればするほどおもしろくなると思う。 The pattern 〜ば〜ほど (the more…, the more…) gives 勉強すれば then するほど, so すれば is second." }] },
-  { "id": "n3-l-ordering-03", "type": "ordering", "questions": [
-    { "q": "先週　＿＿＿　＿＿＿　＿＿＿　★　、もうこわれてしまった。", "choices": ["かさ", "なのに", "買った", "ばかりの"], "answer": 1,
-      "why": "先週買ったばかりのかさなのに、もうこわれてしまった。 たばかり (just did) modifies かさ, and なのに links it to the surprising result, so なのに is last." }] },
-  { "id": "n3-l-ordering-04", "type": "ordering", "questions": [
-    { "q": "天気予報　＿＿＿　＿＿＿　★　＿＿＿　、一日中いい天気だった。", "choices": ["言って", "いたのに", "では", "雨だと"], "answer": 0,
-      "why": "天気予報では雨だと言っていたのに、一日中いい天気だった。 では follows 天気予報, 雨だと is the quoted content, and 言って + いたのに complete it, so 言って is third." }] },
-  { "id": "n3-l-ordering-05", "type": "ordering", "questions": [
-    { "q": "A「まだ帰らないんですか。」　B「ええ、部長に、この書類を　＿＿＿　＿＿＿　★　＿＿＿　言われているんです。」", "choices": ["までに", "ように", "明日の朝", "出す"], "answer": 3,
-      "why": "部長に、この書類を明日の朝までに出すように言われているんです。 明日の朝までに is the deadline, and 出すように言われる reports an instruction, so 出す is third." }] },
-  { "id": "n3-l-ordering-06", "type": "ordering", "questions": [
-    { "q": "肉は　＿＿＿　★　＿＿＿　＿＿＿　、今日はあまり食べたくない。", "choices": ["ない", "きらいな", "わけでは", "けれど"], "answer": 2,
-      "why": "肉はきらいなわけではないけれど、今日はあまり食べたくない。 The pattern is 〜わけではない (it's not that…): きらいな + わけでは + ない + けれど, so わけでは is second." }] },
-  { "id": "n3-l-ordering-07", "type": "ordering", "questions": [
-    { "q": "この店は　＿＿＿　＿＿＿　★　＿＿＿　、いつも込んでいる。", "choices": ["味も", "うえに", "いいので", "安い"], "answer": 0,
-      "why": "この店は安いうえに味もいいので、いつも込んでいる。 〜うえに (on top of) follows 安い and adds 味もいい, so 味も is third." }] },
-
-  { "id": "n3-l-textgrammar-01", "type": "textgrammar",
-    "texts": [{ "title": "となりの山田さん", "body": "　私のアパートのとなりには、山田さんというおばあさんが一人で住んでいます。\n　日本に来たばかりのころ、私はごみの出し方が分からなくて困っていました。（　1　）、山田さんが「いっしょに出しに行きましょう」と声をかけてくれました。山田さんによると、日本では町によってごみの出し方が（　2　）。私の国では何でもいっしょに出していたので、最初は本当に大変でした。\n　それから、山田さんとはよく話すようになりました。私の日本語はまだ上手ではありませんが、山田さんはいつも私の話を最後まで（　3　）。そのおかげで、前より日本語で話すことが好きになりました。\n　先月、私がかぜをひいて寝ていたとき、山田さんがおかゆを作って持ってきてくれました。家族から遠くはなれて、一人で寝ていたので、（　4　）。\n　来年の春、私は国へ帰ります。帰る前に、私の国の料理を作って、山田さんに（　5　）と思っています。" }],
-    "questions": [
-      { "q": "（　1　）", "choices": ["そんなとき", "それに", "それとも", "ところで"], "answer": 0,
-        "why": "The writer was in trouble, and at that moment Yamada-san offered help, so そんなとき fits. それに adds a point, それとも offers an alternative, and ところで changes the subject." },
-      { "q": "（　2　）", "choices": ["ちがうことにします", "ちがうそうです", "ちがってもいいです", "ちがうつもりです"], "answer": 1,
-        "why": "山田さんによると (according to Yamada-san) calls for hearsay そうです. ことにします and つもりです express someone's decision or plan, and てもいいです gives permission, none of which suits a fact about towns." },
-      { "q": "（　3　）", "choices": ["聞いてもらいます", "聞かれます", "聞いてくれます", "聞かせてくれます"], "answer": 2,
-        "why": "The subject is 山田さん and she does the listening for the writer's benefit, so 聞いてくれます. 聞いてもらいます would need the writer as subject, 聞かれます is passive, and 聞かせてくれます means she tells the writer something." },
-      { "q": "（　4　）", "choices": ["うれしがっていました", "うれしいかもしれません", "とてもうれしかったです", "うれしくなりそうです"], "answer": 2,
-        "why": "The writer is describing their own past feeling when the rice porridge arrived, so とてもうれしかったです. うれしがる is used for other people's feelings, and かもしれません / そうです are guesses about the present or future." },
-      { "q": "（　5　）", "choices": ["食べてくれよう", "食べてもらおう", "食べさせられよう", "食べてあげよう"], "answer": 1,
-        "why": "The writer wants Yamada-san to eat the food they make, so 食べてもらおう (have her eat it) with と思っています. 食べてくれよう is not a possible form, 食べてあげよう would mean the writer eats it for her, and 食べさせられよう means being made to eat." }] }
-] }
+{
+  "level": 3,
+  "part": "language",
+  "items": [
+    {
+      "id": "n3-l-paraphrase-01",
+      "type": "paraphrase",
+      "questions": [
+        {
+          "q": "この機械の使い方は__単純__です。",
+          "choices": [
+            "かんたん",
+            "ふくざつ",
+            "べんり",
+            "ていねい"
+          ],
+          "answer": 0,
+          "why": "単純 means simple, uncomplicated, so かんたん is closest. ふくざつ (complicated) is the opposite, and べんり (convenient) and ていねい (careful) describe other qualities."
+        }
+      ]
+    },
+    {
+      "id": "n3-l-paraphrase-02",
+      "type": "paraphrase",
+      "questions": [
+        {
+          "q": "会議で使う書類は、__すでに__みなさんに送ってあります。",
+          "choices": [
+            "まだ",
+            "あとで",
+            "もう",
+            "すぐに"
+          ],
+          "answer": 2,
+          "why": "すでに means already, the same as もう here (送ってあります shows the sending is done). まだ (not yet) and あとで (later) contradict that, and すぐに means right away."
+        }
+      ]
+    },
+    {
+      "id": "n3-l-paraphrase-03",
+      "type": "paraphrase",
+      "questions": [
+        {
+          "q": "雨のため、午後のサッカーの試合は__中止になった__。",
+          "choices": [
+            "始まる時間が遅くなった",
+            "行われないことになった",
+            "別の場所で行われることになった",
+            "時間が短くなった"
+          ],
+          "answer": 1,
+          "why": "中止になる means the event is called off, i.e. it will not be held. A later start, another venue or a shorter match would all mean the match still takes place."
+        }
+      ]
+    },
+    {
+      "id": "n3-l-paraphrase-04",
+      "type": "paraphrase",
+      "questions": [
+        {
+          "q": "楽しみにしていた旅行に行けなくなって、__がっかりした__。",
+          "choices": [
+            "びっくりした",
+            "ほっとした",
+            "はずかしかった",
+            "残念だった"
+          ],
+          "answer": 3,
+          "why": "がっかりする is to be disappointed, so 残念だった is closest. びっくりした is surprised, ほっとした is relieved, and はずかしかった is embarrassed."
+        }
+      ]
+    },
+    {
+      "id": "n3-l-paraphrase-05",
+      "type": "paraphrase",
+      "questions": [
+        {
+          "q": "妹は、話し方が母に__そっくりだ__。",
+          "choices": [
+            "よく似ている",
+            "よく話す",
+            "少しちがう",
+            "ときどき合う"
+          ],
+          "answer": 0,
+          "why": "そっくりだ means exactly alike, so よく似ている is the paraphrase. 少しちがう says the opposite, and よく話す / ときどき合う don't describe being alike."
+        }
+      ]
+    },
+    {
+      "id": "n3-l-paraphrase-06",
+      "type": "paraphrase",
+      "questions": [
+        {
+          "q": "駅のホームで、__偶然__高校のときの友だちに会った。",
+          "choices": [
+            "約束して",
+            "ひさしぶりに",
+            "たまたま",
+            "やっと"
+          ],
+          "answer": 2,
+          "why": "偶然 means by chance, the same as たまたま. 約束して (by arrangement) is the opposite; ひさしぶりに (for the first time in a while) and やっと (finally) are about time, not chance."
+        }
+      ]
+    },
+    {
+      "id": "n3-l-paraphrase-07",
+      "type": "paraphrase",
+      "questions": [
+        {
+          "q": "出かける前に、昼ごはんを__済ませた__。",
+          "choices": [
+            "作った",
+            "食べ終わった",
+            "買った",
+            "用意した"
+          ],
+          "answer": 1,
+          "why": "ごはんを済ませる means to finish a meal, so 食べ終わった is closest. Making, buying or preparing lunch doesn't mean it has been eaten."
+        }
+      ]
+    },
+    {
+      "id": "n3-l-paraphrase-08",
+      "type": "paraphrase",
+      "questions": [
+        {
+          "q": "姉はその話を聞いている間、ずっと__黙っていた__。",
+          "choices": [
+            "下を向いていた",
+            "小さく笑っていた",
+            "何も分からなかった",
+            "何も言わなかった"
+          ],
+          "answer": 3,
+          "why": "黙る means to say nothing, so 何も言わなかった is closest. Someone who is 黙っている might also be looking down (下を向いていた), smiling (小さく笑っていた) or failing to understand (何も分からなかった), but the word doesn't say so."
+        }
+      ]
+    },
+    {
+      "id": "n3-l-paraphrase-09",
+      "type": "paraphrase",
+      "questions": [
+        {
+          "q": "姉は子どものころから__おしゃべりだ__。",
+          "choices": [
+            "よく話す",
+            "よく笑う",
+            "よく食べる",
+            "よく働く"
+          ],
+          "answer": 0,
+          "why": "おしゃべり describes someone who talks a lot, so よく話す is closest. よく笑う (laughs a lot), よく食べる (eats a lot) and よく働く (works hard) are other qualities."
+        }
+      ]
+    },
+    {
+      "id": "n3-l-paraphrase-10",
+      "type": "paraphrase",
+      "questions": [
+        {
+          "q": "駅前のそのレストランは、__常に__込んでいる。",
+          "choices": [
+            "とても",
+            "意外に",
+            "最近",
+            "いつも"
+          ],
+          "answer": 3,
+          "why": "常に means always, so いつも is closest. とても (very) and 意外に (surprisingly) are about degree or expectation, and 最近 (recently) limits it to a short time."
+        }
+      ]
+    },
+    {
+      "id": "n3-l-paraphrase-11",
+      "type": "paraphrase",
+      "questions": [
+        {
+          "q": "弟はまた、私との約束を__破った__。",
+          "choices": [
+            "忘れなかった",
+            "守らなかった",
+            "断らなかった",
+            "変えなかった"
+          ],
+          "answer": 1,
+          "why": "約束を破る means to break a promise, i.e. 守らなかった (didn't keep it). 忘れなかった (didn't forget), 断らなかった (didn't refuse) and 変えなかった (didn't change) don't say the promise was broken."
+        }
+      ]
+    },
+    {
+      "id": "n3-l-paraphrase-12",
+      "type": "paraphrase",
+      "questions": [
+        {
+          "q": "弟は、その人の話を__疑っている__。",
+          "choices": [
+            "とてもおもしろいと思っている",
+            "だれかに伝えたいと思っている",
+            "本当ではないと思っている",
+            "少し難しいと思っている"
+          ],
+          "answer": 2,
+          "why": "疑う is to doubt that something is true, so 本当ではないと思っている is closest. Finding the story interesting, wanting to pass it on or finding it difficult has nothing to do with doubting it."
+        }
+      ]
+    },
+    {
+      "id": "n3-l-paraphrase-13",
+      "type": "paraphrase",
+      "questions": [
+        {
+          "q": "この町に住む外国人は、__次第に__増えている。",
+          "choices": [
+            "とつぜん",
+            "もちろん",
+            "とうぜん",
+            "だんだん"
+          ],
+          "answer": 3,
+          "why": "次第に means gradually, the same as だんだん. とつぜん (suddenly) is the opposite kind of change, and もちろん and とうぜん (of course, naturally) are about what is expected, not speed."
+        }
+      ]
+    },
+    {
+      "id": "n3-l-paraphrase-14",
+      "type": "paraphrase",
+      "questions": [
+        {
+          "q": "初めて会った日のことは、__一生__忘れないだろう。",
+          "choices": [
+            "死ぬまで",
+            "しばらく",
+            "なかなか",
+            "大人になるまで"
+          ],
+          "answer": 0,
+          "why": "一生 means for one's whole life, so 死ぬまで is closest. しばらく (for a while) and 大人になるまで (until growing up) are shorter periods, and なかなか (not easily) isn't about a period at all."
+        }
+      ]
+    },
+    {
+      "id": "n3-l-paraphrase-15",
+      "type": "paraphrase",
+      "questions": [
+        {
+          "q": "留学を許してくれた両親に、とても__感謝している__。",
+          "choices": [
+            "申し訳ないと思っている",
+            "さびしいと思っている",
+            "ありがたいと思っている",
+            "会いたいと思っている"
+          ],
+          "answer": 2,
+          "why": "感謝する is to be grateful, so ありがたいと思っている is closest. 申し訳ない means feeling sorry, which is a different feeling, and さびしい and 会いたい are about missing them."
+        }
+      ]
+    },
+    {
+      "id": "n3-l-paraphrase-16",
+      "type": "paraphrase",
+      "questions": [
+        {
+          "q": "二人には__共通の__趣味がある。",
+          "choices": [
+            "別の",
+            "同じ",
+            "最近の",
+            "特別な"
+          ],
+          "answer": 1,
+          "why": "共通の means shared by both, so they have 同じ hobby. 別の (different) is the opposite, and 特別な (special) and 最近の (recent) don't mean shared."
+        }
+      ]
+    },
+    {
+      "id": "n3-l-paraphrase-17",
+      "type": "paraphrase",
+      "questions": [
+        {
+          "q": "この雨は、__おそらく__夜まで続くだろう。",
+          "choices": [
+            "ずっと",
+            "たぶん",
+            "やはり",
+            "もちろん"
+          ],
+          "answer": 1,
+          "why": "おそらく means probably, so たぶん is closest. ずっと (the whole time) is about duration, やはり (as expected) and もちろん (of course) express something other than a guess."
+        }
+      ]
+    },
+    {
+      "id": "n3-l-usage-01",
+      "type": "usage",
+      "questions": [
+        {
+          "q": "__預ける__",
+          "choices": [
+            "図書館で本を三冊預けて、家でゆっくり読んだ。",
+            "旅行に行っている間、ねこを近所の人に預けることにした。",
+            "母の誕生日に、きれいな花を預けて喜ばれた。",
+            "このいすは重いので、二人で預けて運ぼう。"
+          ],
+          "answer": 1,
+          "why": "預ける is to leave something or someone in another person's care, as with the cat. Borrowing books needs 借りて, giving flowers needs あげて or 贈って, and carrying a chair needs 持って."
+        }
+      ]
+    },
+    {
+      "id": "n3-l-usage-02",
+      "type": "usage",
+      "questions": [
+        {
+          "q": "__似合う__",
+          "choices": [
+            "兄と私は、顔がよく似合っているとよく言われる。",
+            "このかぎはドアに似合わないので、開けられない。",
+            "約束の時間に似合うように、急いで家を出た。",
+            "その青いシャツ、山田さんによく似合っていますね。"
+          ],
+          "answer": 3,
+          "why": "似合う is said of clothes or styles that suit a person. Looking alike is 似ている, a key that doesn't fit is 合わない, and being in time is 間に合う."
+        }
+      ]
+    },
+    {
+      "id": "n3-l-usage-03",
+      "type": "usage",
+      "questions": [
+        {
+          "q": "__届く__",
+          "choices": [
+            "先週インターネットで注文した本が、今朝やっと届いた。",
+            "この書類を、課長のところへ届いてください。",
+            "毎朝8時半には会社に届くようにしている。",
+            "春になって、公園の桜がきれいに届いた。"
+          ],
+          "answer": 0,
+          "why": "届く (intransitive) is said of a thing such as a parcel arriving. Taking papers to someone needs the transitive 届けて, a person arriving at work is 着く, and flowers blooming is 咲いた."
+        }
+      ]
+    },
+    {
+      "id": "n3-l-usage-04",
+      "type": "usage",
+      "questions": [
+        {
+          "q": "__めったに__",
+          "choices": [
+            "この店は人気があるので、めったに込んでいる。",
+            "ずっと探していた本が、めったに見つかった。",
+            "兄は仕事が忙しくて、めったに家に帰ってこない。",
+            "彼の話はめったにおもしろくて、みんな笑っていた。"
+          ],
+          "answer": 2,
+          "why": "めったに means rarely and must be followed by a negative, as in めったに帰ってこない. The other sentences are affirmative and need いつも, やっと and とても instead."
+        }
+      ]
+    },
+    {
+      "id": "n3-l-usage-05",
+      "type": "usage",
+      "questions": [
+        {
+          "q": "__ぴったり__",
+          "choices": [
+            "さっきまで晴れていたのに、ぴったり雨が降ってきた。",
+            "弟はぴったり遅刻するので、先生によくしかられる。",
+            "週末はぴったり休んだので、もう疲れはとれた。",
+            "このくつは大きさが私の足にぴったりで、とても歩きやすい。"
+          ],
+          "answer": 3,
+          "why": "ぴったり means fitting exactly, as with shoes that are just the right size. Sudden rain needs 急に, being late all the time needs いつも, and resting well needs ゆっくり."
+        }
+      ]
+    },
+    {
+      "id": "n3-l-usage-06",
+      "type": "usage",
+      "questions": [
+        {
+          "q": "__夢中__",
+          "choices": [
+            "明日の試験のことが夢中で、なかなか眠れない。",
+            "弟はゲームに夢中で、名前を呼んでも返事をしない。",
+            "夢中で寝ていたので、地震があったことに気づかなかった。",
+            "母が夢中な料理を作ってくれて、とてもうれしかった。"
+          ],
+          "answer": 1,
+          "why": "〜に夢中だ means to be completely absorbed in something, like the brother and his game. Worrying about a test is 心配で, sleeping soundly is ぐっすり, and a wonderful meal is すてきな or おいしい."
+        }
+      ]
+    },
+    {
+      "id": "n3-l-usage-07",
+      "type": "usage",
+      "questions": [
+        {
+          "q": "__断る__",
+          "choices": [
+            "今週はとても忙しいので、食事のさそいを断るつもりだ。",
+            "悪いことをしたら、すぐに「ごめんなさい」と断るべきだ。",
+            "雨が強くなってきたので、今日の花火大会は断るそうだ。",
+            "医者に注意されて、父は今日からたばこを断ることにした。"
+          ],
+          "answer": 0,
+          "why": "断る is to turn down a request or invitation, like the meal invitation. Giving up smoking is やめる, saying ごめんなさい is 謝る, and calling off an event is 中止する."
+        }
+      ]
+    },
+    {
+      "id": "n3-l-usage-08",
+      "type": "usage",
+      "questions": [
+        {
+          "q": "__ゆずる__",
+          "choices": [
+            "図書館で借りた本を、昨日やっと図書館にゆずった。",
+            "なくすと困るので、パスポートを引き出しにゆずった。",
+            "引っ越すとき、使っていた机を大学の後輩にゆずった。",
+            "先生がゆずったとおりに書いたら、正しい答えになった。"
+          ],
+          "answer": 2,
+          "why": "ゆずる is to give up something of yours to someone else, like the desk to a younger student. Putting a passport away is しまった, giving back a library book is 返した, and doing as the teacher taught is 教えたとおりに."
+        }
+      ]
+    },
+    {
+      "id": "n3-l-usage-09",
+      "type": "usage",
+      "questions": [
+        {
+          "q": "__期待__",
+          "choices": [
+            "駅の前で友だちを三十分も期待したが、だれも来なかった。",
+            "弟は体が弱い人を助けたくて、医者になるのが期待だそうだ。",
+            "人気のある映画なので期待して見に行ったが、つまらなかった。",
+            "大学に入れるように、毎日夜遅くまで期待して勉強している。"
+          ],
+          "answer": 2,
+          "why": "期待する is to look forward to something being good, like a popular film. Standing at the station until a friend comes is 待った, a hope of becoming a doctor is 夢, and studying hard is がんばって."
+        }
+      ]
+    },
+    {
+      "id": "n3-l-usage-10",
+      "type": "usage",
+      "questions": [
+        {
+          "q": "__確かめる__",
+          "choices": [
+            "夕方友だちが遊びに来るので、部屋をきれいに確かめた。",
+            "買ったばかりのかさを、電車の中に確かめてしまった。",
+            "入社して一か月たち、新しい仕事にもだんだん確かめてきた。",
+            "出かける前に、まどが閉まっているかどうか確かめた。"
+          ],
+          "answer": 3,
+          "why": "確かめる is to make sure of something, such as whether the windows are shut. Tidying a room is 片付けた, leaving an umbrella on a train is 忘れて, and getting used to a job is 慣れて."
+        }
+      ]
+    },
+    {
+      "id": "n3-l-usage-11",
+      "type": "usage",
+      "questions": [
+        {
+          "q": "__効く__",
+          "choices": [
+            "となりの部屋から、楽しそうな笑い声が効いてきた。",
+            "ゆうべ飲んだ薬が効いて、今朝はもう熱が下がっていた。",
+            "姉は三か国語が効くので、海外の友だちがたくさんいる。",
+            "この電車は、朝の五時から夜の十二時まで効いている。"
+          ],
+          "answer": 1,
+          "why": "効く means to have an effect, as medicine does. Laughter being heard is 聞こえて, being able to speak languages is できる or 話せる, and a train running is 走っている."
+        }
+      ]
+    },
+    {
+      "id": "n3-l-usage-12",
+      "type": "usage",
+      "questions": [
+        {
+          "q": "__親しい__",
+          "choices": [
+            "山田さんとは家が近くて、子どものころから親しくしている。",
+            "この料理は作り方が親しいので、だれでもすぐに覚えられる。",
+            "道に迷っていたら、駅員さんがとても親しく案内してくれた。",
+            "山の上は空気が親しくて、息をするだけで気持ちがよかった。"
+          ],
+          "answer": 0,
+          "why": "親しい describes people who are close to each other, like childhood friends. A helpful station worker is 親切に, a simple recipe is 簡単な or やさしい, and clean mountain air is きれいで or 新鮮で."
+        }
+      ]
+    },
+    {
+      "id": "n3-l-usage-13",
+      "type": "usage",
+      "questions": [
+        {
+          "q": "__あきる__",
+          "choices": [
+            "このゲームは、毎日同じことをするだけなので、もうあきてしまった。",
+            "坂の多い町を一日中歩いたので、足がすっかりあきてしまった。",
+            "暑い日が続いて水が足りなかったので、庭の花が全部あきてしまった。",
+            "大切なさいふを落としたことに気づいて、とてもあきてしまった。"
+          ],
+          "answer": 0,
+          "why": "あきる is to lose interest in something after too much of it, like the repetitive game. Tired legs are 疲れて, dying flowers are 枯れて, and the feeling after losing a wallet is がっかりして or 困って."
+        }
+      ]
+    },
+    {
+      "id": "n3-l-usage-14",
+      "type": "usage",
+      "questions": [
+        {
+          "q": "__離れる__",
+          "choices": [
+            "熱がやっと離れたので、明日は学校に行けると思う。",
+            "シャツのボタンが離れてしまったので、母につけてもらった。",
+            "大学に入ってからは、家族と離れて一人で暮らしている。",
+            "長かった夏休みが離れて、明日からまた授業が始まる。"
+          ],
+          "answer": 2,
+          "why": "離れる is to be or move away from someone or somewhere, like living apart from family. A fever going is 下がった, a button coming off is 取れて, and a holiday ending is 終わって."
+        }
+      ]
+    },
+    {
+      "id": "n3-l-usage-15",
+      "type": "usage",
+      "questions": [
+        {
+          "q": "__交換__",
+          "choices": [
+            "都合が悪くなったので、旅行の日を来週に交換することにした。",
+            "次の駅で地下鉄に交換すれば、空港まで三十分で行ける。",
+            "姉は去年結婚して、名字が「林」から「中村」に交換した。",
+            "買ったシャツが小さかったので、大きいサイズと交換してもらった。"
+          ],
+          "answer": 3,
+          "why": "交換 is swapping one thing for another, like a shirt for a larger one. Changing trains is 乗り換え, a surname changing is 変わった, and moving a trip to another day is 変更."
+        }
+      ]
+    },
+    {
+      "id": "n3-l-usage-16",
+      "type": "usage",
+      "questions": [
+        {
+          "q": "__加える__",
+          "choices": [
+            "健康のために、来月から水泳教室に加えるつもりだ。",
+            "スープの味がうすかったので、塩を少し加えた。",
+            "朝起きたら、まずまどを加えて、新しい空気を入れる。",
+            "足がつかれたので、このいすに少し加えてもいいですか。"
+          ],
+          "answer": 1,
+          "why": "加える is to add something to something else, like salt to soup. Joining a swimming class is 入る, sitting on a chair is 座って, and opening a window is 開けて."
+        }
+      ]
+    },
+    {
+      "id": "n3-l-usage-17",
+      "type": "usage",
+      "questions": [
+        {
+          "q": "__区別__",
+          "choices": [
+            "大きなケーキを六つに区別して、みんなで食べた。",
+            "この塩とさとうは、見ただけでは区別ができない。",
+            "駅の前で友だちと区別して、一人で歩いて帰った。",
+            "国とは時間の区別があるので、夜に電話をかけている。"
+          ],
+          "answer": 1,
+          "why": "区別 is telling one thing from another, like salt from sugar. Cutting up a cake is 分けて or 切って, parting from a friend is 別れて, and a gap in time between countries is 差."
+        }
+      ]
+    },
+    {
+      "id": "n3-l-ordering-01",
+      "type": "ordering",
+      "questions": [
+        {
+          "q": "この本は　＿＿＿　＿＿＿　★　＿＿＿　大人が読んでもおもしろい。",
+          "choices": [
+            "いるが",
+            "書かれて",
+            "子ども",
+            "向けに"
+          ],
+          "answer": 1,
+          "why": "この本は子ども向けに書かれているが、大人が読んでもおもしろい。 向けに attaches to 子ども, and 書かれて + いるが make the passive ている form, so 書かれて is third."
+        }
+      ]
+    },
+    {
+      "id": "n3-l-ordering-02",
+      "type": "ordering",
+      "questions": [
+        {
+          "q": "日本語は　＿＿＿　★　＿＿＿　＿＿＿　おもしろくなると思う。",
+          "choices": [
+            "する",
+            "ほど",
+            "すれば",
+            "勉強"
+          ],
+          "answer": 2,
+          "why": "日本語は勉強すればするほどおもしろくなると思う。 The pattern 〜ば〜ほど (the more…, the more…) gives 勉強すれば then するほど, so すれば is second."
+        }
+      ]
+    },
+    {
+      "id": "n3-l-ordering-03",
+      "type": "ordering",
+      "questions": [
+        {
+          "q": "先週　＿＿＿　＿＿＿　＿＿＿　★　、もうこわれてしまった。",
+          "choices": [
+            "なのに",
+            "かさ",
+            "買った",
+            "ばかりの"
+          ],
+          "answer": 0,
+          "why": "先週買ったばかりのかさなのに、もうこわれてしまった。 たばかり (just did) modifies かさ, and なのに links it to the surprising result, so なのに is last."
+        }
+      ]
+    },
+    {
+      "id": "n3-l-ordering-04",
+      "type": "ordering",
+      "questions": [
+        {
+          "q": "天気予報　＿＿＿　＿＿＿　★　＿＿＿　、一日中いい天気だった。",
+          "choices": [
+            "雨だと",
+            "いたのに",
+            "では",
+            "言って"
+          ],
+          "answer": 3,
+          "why": "天気予報では雨だと言っていたのに、一日中いい天気だった。 では follows 天気予報, 雨だと is the quoted content, and 言って + いたのに complete it, so 言って is third."
+        }
+      ]
+    },
+    {
+      "id": "n3-l-ordering-05",
+      "type": "ordering",
+      "questions": [
+        {
+          "q": "A「まだ帰らないんですか。」　B「ええ、部長に、この書類を　＿＿＿　＿＿＿　★　＿＿＿　言われているんです。」",
+          "choices": [
+            "までに",
+            "ように",
+            "明日の朝",
+            "出す"
+          ],
+          "answer": 3,
+          "why": "部長に、この書類を明日の朝までに出すように言われているんです。 明日の朝までに is the deadline, and 出すように言われる reports an instruction, so 出す is third."
+        }
+      ]
+    },
+    {
+      "id": "n3-l-ordering-06",
+      "type": "ordering",
+      "questions": [
+        {
+          "q": "肉は　＿＿＿　★　＿＿＿　＿＿＿　、今日はあまり食べたくない。",
+          "choices": [
+            "ない",
+            "きらいな",
+            "わけでは",
+            "けれど"
+          ],
+          "answer": 2,
+          "why": "肉はきらいなわけではないけれど、今日はあまり食べたくない。 The pattern is 〜わけではない (it's not that…): きらいな + わけでは + ない + けれど, so わけでは is second."
+        }
+      ]
+    },
+    {
+      "id": "n3-l-ordering-07",
+      "type": "ordering",
+      "questions": [
+        {
+          "q": "この店は　＿＿＿　＿＿＿　★　＿＿＿　、いつも込んでいる。",
+          "choices": [
+            "味も",
+            "うえに",
+            "いいので",
+            "安い"
+          ],
+          "answer": 0,
+          "why": "この店は安いうえに味もいいので、いつも込んでいる。 〜うえに (on top of) follows 安い and adds 味もいい, so 味も is third."
+        }
+      ]
+    },
+    {
+      "id": "n3-l-ordering-08",
+      "type": "ordering",
+      "questions": [
+        {
+          "q": "弟は、私の顔を　＿＿＿　＿＿＿　★　＿＿＿　。",
+          "choices": [
+            "泣き出した",
+            "大きな声で",
+            "とたん",
+            "見た"
+          ],
+          "answer": 1,
+          "why": "弟は、私の顔を見たとたん大きな声で泣き出した。 〜たとたん (the moment…) follows 見た, and 大きな声で describes how he 泣き出した, so 大きな声で is third."
+        }
+      ]
+    },
+    {
+      "id": "n3-l-ordering-09",
+      "type": "ordering",
+      "questions": [
+        {
+          "q": "同じ料理でも、だれが　＿＿＿　＿＿＿　★　＿＿＿　違ってくる。",
+          "choices": [
+            "によって",
+            "か",
+            "味が",
+            "作る"
+          ],
+          "answer": 0,
+          "why": "同じ料理でも、だれが作るかによって味が違ってくる。 だれが作るか is an embedded question that によって (depending on) attaches to, and 味が is the subject of 違ってくる, so によって is third."
+        }
+      ]
+    },
+    {
+      "id": "n3-l-ordering-10",
+      "type": "ordering",
+      "questions": [
+        {
+          "q": "雨が　＿＿＿　★　＿＿＿　＿＿＿　帰ろう。",
+          "choices": [
+            "うちに",
+            "走って",
+            "強く",
+            "ならない"
+          ],
+          "answer": 3,
+          "why": "雨が強くならないうちに走って帰ろう。 〜ないうちに (before…) needs 強くならない in front of it, and 走って goes with 帰ろう, so ならない is second."
+        }
+      ]
+    },
+    {
+      "id": "n3-l-ordering-11",
+      "type": "ordering",
+      "questions": [
+        {
+          "q": "この寮では、夜10時　＿＿＿　★　＿＿＿　＿＿＿　ことになっている。",
+          "choices": [
+            "聴いては",
+            "音楽を",
+            "いけない",
+            "以降は"
+          ],
+          "answer": 1,
+          "why": "この寮では、夜10時以降は音楽を聴いてはいけないことになっている。 以降は (from… on) attaches to 夜10時, and 〜てはいけない gives the rule, so 音楽を is second."
+        }
+      ]
+    },
+    {
+      "id": "n3-l-ordering-12",
+      "type": "ordering",
+      "questions": [
+        {
+          "q": "たとえ　＿＿＿　＿＿＿　★　＿＿＿　つもりだ。",
+          "choices": [
+            "留学する",
+            "家族に",
+            "としても",
+            "反対された"
+          ],
+          "answer": 2,
+          "why": "たとえ家族に反対されたとしても留学するつもりだ。 たとえ pairs with 〜としても (even if), which follows 反対された, and 留学する goes before つもりだ, so としても is third."
+        }
+      ]
+    },
+    {
+      "id": "n3-l-ordering-13",
+      "type": "ordering",
+      "questions": [
+        {
+          "q": "先輩が　＿＿＿　★　＿＿＿　＿＿＿　慣れることができた。",
+          "choices": [
+            "教えてくれた",
+            "この仕事にも",
+            "ていねいに",
+            "おかげで"
+          ],
+          "answer": 0,
+          "why": "先輩がていねいに教えてくれたおかげで、この仕事にも慣れることができた。 ていねいに describes the teaching, おかげで (thanks to) follows 教えてくれた, and この仕事にも goes with 慣れる, so 教えてくれた is second."
+        }
+      ]
+    },
+    {
+      "id": "n3-l-ordering-14",
+      "type": "ordering",
+      "questions": [
+        {
+          "q": "この映画は、友だちが　＿＿＿　＿＿＿　★　＿＿＿　。",
+          "choices": [
+            "ほど",
+            "なかった",
+            "言っていた",
+            "おもしろく"
+          ],
+          "answer": 3,
+          "why": "この映画は、友だちが言っていたほどおもしろくなかった。 〜ほど…ない (not as… as) follows 言っていた, and おもしろく joins なかった, so おもしろく is third."
+        }
+      ]
+    },
+    {
+      "id": "n3-l-ordering-15",
+      "type": "ordering",
+      "questions": [
+        {
+          "q": "ちょうど今、そちらに　＿＿＿　＿＿＿　★　＿＿＿　です。",
+          "choices": [
+            "かけようと",
+            "思っていた",
+            "電話を",
+            "ところ"
+          ],
+          "answer": 1,
+          "why": "ちょうど今、そちらに電話をかけようと思っていたところです。 〜ようと思う gives the intention, and ところ (just at that point) comes after 思っていた, so 思っていた is third."
+        }
+      ]
+    },
+    {
+      "id": "n3-l-ordering-16",
+      "type": "ordering",
+      "questions": [
+        {
+          "q": "今日は大事な会議があるので、少しぐらい　＿＿＿　＿＿＿　＿＿＿　★　いかない。",
+          "choices": [
+            "あっても",
+            "休む",
+            "わけには",
+            "熱が"
+          ],
+          "answer": 2,
+          "why": "今日は大事な会議があるので、少しぐらい熱があっても休むわけにはいかない。 〜わけにはいかない (can't very well…) follows the dictionary form 休む, so わけには comes last."
+        }
+      ]
+    },
+    {
+      "id": "n3-l-ordering-17",
+      "type": "ordering",
+      "questions": [
+        {
+          "q": "昨日の夜は、上の階の　＿＿＿　＿＿＿　★　＿＿＿　眠れなかった。",
+          "choices": [
+            "三時間しか",
+            "騒いでいた",
+            "せいで",
+            "人が"
+          ],
+          "answer": 2,
+          "why": "昨日の夜は、上の階の人が騒いでいたせいで三時間しか眠れなかった。 せいで (because of, with a bad result) follows 騒いでいた, and しか goes with the negative 眠れなかった, so せいで is third."
+        }
+      ]
+    },
+    {
+      "id": "n3-l-textgrammar-01",
+      "type": "textgrammar",
+      "texts": [
+        {
+          "title": "となりの山田さん",
+          "body": "　私のアパートのとなりには、山田さんというおばあさんが一人で住んでいます。\n　日本に来たばかりのころ、私はごみの出し方が分からなくて困っていました。（　1　）、山田さんが「いっしょに出しに行きましょう」と声をかけてくれました。山田さんによると、日本では町によってごみの出し方が（　2　）。私の国では何でもいっしょに出していたので、最初は本当に大変でした。\n　それから、山田さんとはよく話すようになりました。私の日本語はまだ上手ではありませんが、山田さんはいつも私の話を最後まで（　3　）。そのおかげで、前より日本語で話すことが好きになりました。\n　先月、私がかぜをひいて寝ていたとき、山田さんがおかゆを作って持ってきてくれました。家族から遠くはなれて、一人で寝ていたので、（　4　）。\n　来年の春、私は国へ帰ります。帰る前に、私の国の料理を作って、山田さんに（　5　）と思っています。"
+        }
+      ],
+      "questions": [
+        {
+          "q": "（　1　）",
+          "choices": [
+            "そんなとき",
+            "それに",
+            "それとも",
+            "ところで"
+          ],
+          "answer": 0,
+          "why": "The writer was in trouble, and at that moment Yamada-san offered help, so そんなとき fits. それに adds a point, それとも offers an alternative, and ところで changes the subject."
+        },
+        {
+          "q": "（　2　）",
+          "choices": [
+            "ちがうことにします",
+            "ちがうそうです",
+            "ちがってもいいです",
+            "ちがうつもりです"
+          ],
+          "answer": 1,
+          "why": "山田さんによると (according to Yamada-san) calls for hearsay そうです. ことにします and つもりです express someone's decision or plan, and てもいいです gives permission, none of which suits a fact about towns."
+        },
+        {
+          "q": "（　3　）",
+          "choices": [
+            "聞いてもらいます",
+            "聞かれます",
+            "聞いてくれます",
+            "聞かせてくれます"
+          ],
+          "answer": 2,
+          "why": "The subject is 山田さん and she does the listening for the writer's benefit, so 聞いてくれます. 聞いてもらいます would need the writer as subject, 聞かれます is passive, and 聞かせてくれます means she tells the writer something."
+        },
+        {
+          "q": "（　4　）",
+          "choices": [
+            "うれしがっていました",
+            "うれしいかもしれません",
+            "うれしくなりそうです",
+            "とてもうれしかったです"
+          ],
+          "answer": 3,
+          "why": "The writer is describing their own past feeling when the rice porridge arrived, so とてもうれしかったです. うれしがる is used for other people's feelings, and かもしれません / そうです are guesses about the present or future."
+        },
+        {
+          "q": "（　5　）",
+          "choices": [
+            "食べてくれよう",
+            "食べてもらおう",
+            "食べさせられよう",
+            "食べてあげよう"
+          ],
+          "answer": 1,
+          "why": "The writer wants Yamada-san to eat the food they make, so 食べてもらおう (have her eat it) with と思っています. 食べてくれよう is not a possible form, 食べてあげよう would mean the writer eats it for her, and 食べさせられよう means being made to eat."
+        }
+      ]
+    },
+    {
+      "id": "n3-l-textgrammar-02",
+      "type": "textgrammar",
+      "texts": [
+        {
+          "title": "はじめての朝市",
+          "body": "　私の町では、毎月第一日曜日に、駅前の広場で朝市が開かれます。朝市というのは、朝早くから野菜や魚などを売る市場の（　1　）です。\n　先月、寮の友だちにさそわれて、初めて行ってみました。朝五時に起きるのはつらかったのですが、着いてみると、広場はもう大勢の人で（　2　）。\n　私が見たことのない野菜の前で立ち止まっていると、店のおじさんが「それは、みそしるに入れるとおいしいよ」と教えてくれました。（　3　）、「学生さん？　じゃあ、これもあげるよ」と、トマトを二つもくれたのです。スーパーで買い物をするとき、店の人と話すことは（　4　）。だから、こんなふうに話しながら買い物をするのは、とても楽しかったです。\n　寮に帰って、さっそくその野菜でみそしるを作りました。おじさんが（　5　）とおり、本当においしかったです。来月もまた、早起きして行くつもりです。"
+        }
+      ],
+      "questions": [
+        {
+          "q": "（　1　）",
+          "choices": [
+            "こと",
+            "もの",
+            "ところ",
+            "ため"
+          ],
+          "answer": 0,
+          "why": "The pattern 〜というのは…のことです explains what a word means, so こと fits. もの and ところ after 市場の would mean something or somewhere belonging to the market, and ため gives a purpose."
+        },
+        {
+          "q": "（　2　）",
+          "choices": [
+            "いっぱいだそうです",
+            "いっぱいにしました",
+            "いっぱいになりそうです",
+            "いっぱいでした"
+          ],
+          "answer": 3,
+          "why": "The writer is describing what they saw on arriving, and もう shows it was already so: いっぱいでした. だそうです is hearsay, にしました means someone filled the square on purpose, and になりそうです is a guess about what is still to come."
+        },
+        {
+          "q": "（　3　）",
+          "choices": [
+            "ところが",
+            "それとも",
+            "そのうえ",
+            "なぜなら"
+          ],
+          "answer": 2,
+          "why": "The man gave advice and, on top of that, two tomatoes, so そのうえ fits. ところが signals an unexpected contrast, それとも offers an alternative, and なぜなら introduces a reason."
+        },
+        {
+          "q": "（　4　）",
+          "choices": [
+            "よくあるでしょう",
+            "ほとんどありません",
+            "あるかもしれません",
+            "なければなりません"
+          ],
+          "answer": 1,
+          "why": "The next sentence says だから talking while shopping was fun and different, so at supermarkets it must hardly ever happen: ほとんどありません. よくあるでしょう and あるかもしれません would not lead to that, and なければなりません says it is required."
+        },
+        {
+          "q": "（　5　）",
+          "choices": [
+            "言わされた",
+            "言いたがる",
+            "言わせてくれた",
+            "言っていた"
+          ],
+          "answer": 3,
+          "why": "It was delicious just as the man had said, so 言っていたとおり. 言わされた means he was made to say it, 言いたがる means he wants to say it, and 言わせてくれた means he let someone else say it."
+        }
+      ]
+    },
+    {
+      "id": "n3-l-textgrammar-03",
+      "type": "textgrammar",
+      "texts": [
+        {
+          "title": "古い自転車",
+          "body": "　先週、十年間乗ってきた自転車がとうとう動かなくなった。新しいのを買おうと思い、古い自転車を押して近所の自転車屋へ行った。（　1　）、店の主人は私の自転車を見て、「これはまだ直せますよ。捨てるのはもったいない」と言った。新しい自転車を売ったほうが店はもうかる（　2　）、直すことをすすめてくれたのだ。\n　店の中で一時間（　3　）待っていると、自転車はきれいになって戻ってきた。ブレーキもタイヤも新しくなって、まるで新しい自転車の（　4　）。払ったお金は、新しい自転車の値段の五分の一だった。\n　最近は、こわれたらすぐに買いかえる人が多い。私もその一人だった。しかし、主人の「物は、直しながら使うと、もっと好きになりますよ」という言葉を聞いて、考えが変わった。これからは、すぐに捨てないで、まず直せるかどうか（　5　）。"
+        }
+      ],
+      "questions": [
+        {
+          "q": "（　1　）",
+          "choices": [
+            "すると",
+            "つまり",
+            "または",
+            "たとえば"
+          ],
+          "answer": 0,
+          "why": "すると introduces what happened next when the writer got to the shop. つまり restates, または offers an alternative, and たとえば gives an example, and none of those links the two events."
+        },
+        {
+          "q": "（　2　）",
+          "choices": [
+            "はずだから",
+            "つもりなので",
+            "はずなのに",
+            "ことになって"
+          ],
+          "answer": 2,
+          "why": "Selling a new bicycle ought to earn more, yet the owner recommended repair, so the contrast はずなのに is needed. はずだから makes it a reason, which runs the wrong way, つもりなので needs a person's intention, and ことになって means it was decided."
+        },
+        {
+          "q": "（　3　）",
+          "choices": [
+            "しか",
+            "さえ",
+            "までに",
+            "ほど"
+          ],
+          "answer": 3,
+          "why": "一時間ほど means about an hour. しか needs a negative verb, さえ (even) doesn't fit a plain statement of how long someone waited, and までに marks a deadline."
+        },
+        {
+          "q": "（　4　）",
+          "choices": [
+            "はずだった",
+            "ようだった",
+            "つもりだった",
+            "せいだった"
+          ],
+          "answer": 1,
+          "why": "まるで…のようだ means just like: the repaired bicycle was just like a new one. はずだった (was supposed to be), つもりだった (was intended to be) and せいだった (was the fault of) don't go with まるで."
+        },
+        {
+          "q": "（　5　）",
+          "choices": [
+            "調べてくれたと思う",
+            "調べたことがある",
+            "調べてみようと思う",
+            "調べてもらったそうだ"
+          ],
+          "answer": 2,
+          "why": "これからは introduces the writer's own resolution for the future, so 調べてみようと思う fits. 調べてくれたと思う and 調べてもらったそうだ are about the past and other people, and 調べたことがある is about past experience."
+        }
+      ]
+    },
+    {
+      "id": "n3-l-textgrammar-04",
+      "type": "textgrammar",
+      "texts": [
+        {
+          "body": "山本さんご家族のみなさま\n\n　お元気ですか。私は先週の土曜日、無事に大学の寮に戻りました。\n　夏休みの二週間、本当にお世話になりました。最初の日は、とてもきんちょうしていて、自分の名前（　1　）うまく言えませんでした。でも、みなさんが毎日たくさん話しかけて（　2　）ので、すぐに楽しく話せるようになりました。\n　いちばん心に残っているのは、お母さんに手伝っていただいて、私の国の料理を作ったことです。少し辛かったのに、みなさんが全部食べてくださったのを見て、作って（　3　）と思いました。\n　（　4　）、一つお願いがあります。お父さんがとってくださった花火大会の写真を、送っていただけないでしょうか。国の両親にも見せたいのです。\n　来年の春休みにまた遊びに行ける（　5　）、これからアルバイトをしてお金をためるつもりです。みなさんにお会いできる日を楽しみにしています。\n\n八月二十八日\nリン"
+        }
+      ],
+      "questions": [
+        {
+          "q": "（　1　）",
+          "choices": [
+            "さえ",
+            "ほど",
+            "ずつ",
+            "ばかり"
+          ],
+          "answer": 0,
+          "why": "自分の名前さえ…言えない means not even one's own name, which shows how nervous Lin was. ほど makes a comparison, ずつ means so many each, and ばかり means nothing but, and none fits here."
+        },
+        {
+          "q": "（　2　）",
+          "choices": [
+            "いただいた",
+            "さしあげた",
+            "くださった",
+            "もらった"
+          ],
+          "answer": 2,
+          "why": "The subject is みなさんが and the kindness is towards Lin, so くださった. いただいた and もらった need Lin as the subject (みなさんに), and さしあげた means Lin did it for them."
+        },
+        {
+          "q": "（　3　）",
+          "choices": [
+            "よかった",
+            "ほしい",
+            "おこう",
+            "みたい"
+          ],
+          "answer": 0,
+          "why": "作ってよかった means Lin is glad to have made the dish, because everyone finished it. 作ってほしい wants someone else to make it, and 作っておこう and 作ってみたい are about cooking it in the future."
+        },
+        {
+          "q": "（　4　）",
+          "choices": [
+            "だから",
+            "つまり",
+            "それなのに",
+            "ところで"
+          ],
+          "answer": 3,
+          "why": "The letter turns from memories to a request, so the topic changer ところで fits. だから gives a result, つまり restates, and それなのに introduces a contrast with what came before."
+        },
+        {
+          "q": "（　5　）",
+          "choices": [
+            "ために",
+            "ように",
+            "とおりに",
+            "わりに"
+          ],
+          "answer": 1,
+          "why": "The aim is expressed with the potential verb 行ける, which takes ように. ために needs a verb of deliberate action such as 行く, とおりに means in the same way as, and わりに means considering."
+        }
+      ]
+    }
+  ]
+}

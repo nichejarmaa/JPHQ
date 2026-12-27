@@ -21,6 +21,8 @@ function practiseLink(drill: Drill, keys: string[]) {
   if (drill === "verbpair") return `/basics/verbpairs?pairs=${encodeURIComponent(keys.join(","))}`;
   if (drill === "lookalike") return `/basics/lookalike?k=${encodeURIComponent(keys.join(","))}`;
   if (drill === "unscramble") return "/basics/unscramble";
+  if (drill === "wordchoice") return `/basics/wordchoice?k=${encodeURIComponent(keys.join(","))}`;
+  if (drill === "soundword") return `/basics/soundwords?k=${encodeURIComponent(keys.join(","))}`;
   if (drill === "writing") return "/writing";
   if (drill === "sayword") return "/speak/words";
   if (drill === "shadow") return "/speak/shadow";
@@ -58,7 +60,7 @@ function Weakest({ drill, weakest }: { drill: Drill; weakest: KeyStat[] }) {
       {weakest.map((w, i) => (
         <span key={w.key}>
           {i > 0 && <span className="text-ink-faint"> · </span>}
-          <span className={cx(["particle", "lookalike", "writing", "verbpair", "loanword", "sayword", "shadow", "pitch"].includes(drill) && "jp")}>{w.label}</span> <span className="tabular-nums text-accent">{pct(w.accuracy)}</span>
+          <span className={cx(["particle", "lookalike", "writing", "verbpair", "loanword", "wordchoice", "soundword", "sayword", "shadow", "pitch"].includes(drill) && "jp")}>{w.label}</span> <span className="tabular-nums text-accent">{pct(w.accuracy)}</span>
         </span>
       ))}
     </div>
@@ -140,6 +142,13 @@ export function BasicsHub() {
         </DrillCard>
         <DrillCard to="/basics/unscramble" title="Unscramble" jp="並べ替え" drill="unscramble" stat={d?.unscramble}>
           A real sentence in pieces (友達と · 映画を · 見に · 行きました); put them in order. Sentences with your words first.
+        </DrillCard>
+        <DrillCard to="/basics/wordchoice" title="Word choice" jp="コロケーション・類義語" drill="wordchoice" stat={d?.wordchoice}>
+          Which word goes with which: シャワーを浴びる, 傘をさす, 電話をかける. And words that mean nearly the same: 知る or 分かる?
+          Every answer says what the others are for.
+        </DrillCard>
+        <DrillCard to="/basics/soundwords" title="Sound words" jp="擬音語・擬態語" drill="soundword" stat={d?.soundword}>
+          ワクワク, ペコペコ, ザーザー: words that sound like what they describe. Pick the one that fits the scene, from easy to hard.
         </DrillCard>
         <DrillCard to="/writing" title="Writing" jp="書く" drill="writing" stat={d?.writing}>
           Write kana and your kanji stroke by stroke with your finger or mouse; each stroke's order and direction is checked.

@@ -4,6 +4,7 @@ import { masteryMap, itemCards, mastery } from "./srs.ts";
 import { wordSummaries } from "./dict.ts";
 import { isKanji } from "./import/components.ts";
 import { displayPart, meaningPart, radicalName } from "./kanjiMeaning.ts";
+import { levelSql } from "./pathWords.ts";
 import type {
   Dimension, Graph, GraphEdge, GraphNode, KanjiData, KanjiSummary, Mastery,
 } from "../shared/model.ts";
@@ -89,7 +90,7 @@ export function kanjiDetail(db: DB, literal: string) {
   const wordIds = (db.prepare(
     `SELECT kw.entry_id FROM kanji_words kw JOIN dict_entries e ON e.id = kw.entry_id
      WHERE kw.kanji = ? AND instr(json_extract(e.data, '$.kanji[0].text'), ?) > 0 AND json_extract(e.data, '$.sense[0].misc') NOT LIKE '%"uk"%'
-     ORDER BY kw.common DESC, e.jlpt DESC NULLS LAST, e.freq_rank IS NULL, e.freq_rank, length(json_extract(e.data, '$.kanji[0].text')) LIMIT 40`,
+     ORDER BY kw.common DESC, ${levelSql()} DESC NULLS LAST, e.freq_rank IS NULL, e.freq_rank, length(json_extract(e.data, '$.kanji[0].text')) LIMIT 40`,
   ).all(literal, literal) as { entry_id: number }[]).map((w) => w.entry_id);
 
   const cards = itemCards(db, "kanji", literal).map((c) => ({
@@ -125,7 +126,7 @@ export function readingsInWords(db: DB, literal: string) {
   const rows = db.prepare(
     `SELECT kw.reading, kw.entry_id FROM kanji_words kw JOIN dict_entries e ON e.id = kw.entry_id
      WHERE kw.kanji = ? AND kw.common = 1 AND instr(json_extract(e.data, '$.kanji[0].text'), ?) > 0 AND json_extract(e.data, '$.sense[0].misc') NOT LIKE '%"uk"%'
-     ORDER BY e.jlpt DESC NULLS LAST, e.freq_rank IS NULL, e.freq_rank, length(json_extract(e.data, '$.kanji[0].text'))`,
+     ORDER BY ${levelSql()} DESC NULLS LAST, e.freq_rank IS NULL, e.freq_rank, length(json_extract(e.data, '$.kanji[0].text'))`,
   ).all(literal, literal) as { reading: string | null; entry_id: number }[];
   const byReading = new Map<string, number[]>();
   for (const r of rows) {

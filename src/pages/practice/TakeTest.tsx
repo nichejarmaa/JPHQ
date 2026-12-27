@@ -4,7 +4,7 @@ import { Navigate, useNavigate, useParams } from "react-router-dom";
 import { api, ApiError, useApi } from "../../lib/api.ts";
 import { Button, ErrorNote, Loading, cx } from "../../components/ui.tsx";
 import { AnswerSheet, type OfficialView } from "./AnswerSheet.tsx";
-import { Disclaimer, ListenPlayer, PassageView, Sentence, clock, sectionInfo, type ClientQuestion, type TestView } from "./shared.tsx";
+import { Disclaimer, ListenPlayer, RepeatsNote, PassageView, Sentence, clock, sectionInfo, type ClientQuestion, type TestView } from "./shared.tsx";
 
 export function TakeTest() {
   const { id = "" } = useParams();
@@ -48,6 +48,7 @@ function MockRunner({ test, reload }: { test: TestView; reload: () => void }) {
     <div className="mx-auto w-full max-w-xl px-4 py-6 space-y-4">
       <h1 className="text-xl font-semibold">N{test.level} {official ? "official workbook test" : "mock exam"}</h1>
       {official && <p lang="ja" className="jp text-sm text-ink-soft -mt-2">{official.jp}</p>}
+      {!official && <RepeatsNote r={test.repeats} />}
       <ol className="rounded-lg border border-line bg-panel divide-y divide-line">
         {m.sections.map((s) => (
           <li key={s.key} className="flex items-center gap-3 px-4 py-3">

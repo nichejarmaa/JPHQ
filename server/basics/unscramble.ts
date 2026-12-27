@@ -6,6 +6,7 @@ import type { DB } from "../core/db.ts";
 import { HttpError } from "../srs.ts";
 import { tokenize, type Token } from "../reader.ts";
 import { logPractice, rng, shuffle } from "./log.ts";
+import { fromLevel } from "../pathWords.ts";
 
 const STARTS = new Set(["名詞", "動詞", "形容詞", "副詞", "連体詞", "接続詞", "感動詞", "接頭詞"]);
 const END = /[。！？!?]+$/;
@@ -47,7 +48,7 @@ export async function unscrambleQuestion(db: DB, o: { seed?: number; size?: "sho
      WHERE length(s.jp) BETWEEN 8 AND ? AND s.jp NOT GLOB '*[A-Za-z0-9]*' AND s.en IS NOT NULL
      ORDER BY (s.id * ?) % 1000003 LIMIT 40`,
   ).all(o.size === "long" ? 34 : 22, 1 + Math.floor(rand() * 9999)) as { id: number; jp: string; en: string | null }[];
-  const easy = db.prepare(`SELECT 1 FROM dict_entries WHERE id = ? AND jlpt >= 4`);
+  const easy = db.prepare(`SELECT 1 FROM dict_entries e WHERE e.id = ? AND ${fromLevel(4)}`);
   for (const s of [...shuffle(mine, rand), ...shuffle(any, rand)]) {
     const { body, end, chunks } = await pieces(db, s.jp);
     if (chunks.length < min || chunks.length > max || /[、,]/.test(body)) continue;

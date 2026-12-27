@@ -2,7 +2,7 @@
 import { Hono } from "hono";
 import { z } from "zod";
 import type { DB } from "../core/db.ts";
-import { SECTIONS, SECTION_INFO, DISCLAIMER, OFFICIAL_SAMPLES, createTest, createMock, createOfficial, mockStep, getTest, answerQuestion, finishTest, history, readiness } from "../jlpt.ts";
+import { SECTIONS, SECTION_INFO, DISCLAIMER, OFFICIAL_SAMPLES, createTest, createMock, mockForecast, createOfficial, mockStep, getTest, answerQuestion, finishTest, history, readiness } from "../jlpt.ts";
 import { MOCK } from "../jlptMock.ts";
 import { OFFICIAL_SETS } from "../jlptOfficial.ts";
 
@@ -27,7 +27,7 @@ export function jlptRoutes(db: DB) {
   });
 
   // Full mock exam in the official structure (server/jlptMock.ts).
-  app.get("/mock/:level", (c) => c.json(MOCK[level.parse(c.req.param("level"))]));
+  app.get("/mock/:level", (c) => { const l = level.parse(c.req.param("level")); return c.json({ ...MOCK[l], forecast: mockForecast(db, l) }); });
   app.post("/mock", async (c) => {
     const b = z.object({ level, seed: z.number().int().min(0).max(2 ** 31).optional() }).parse(await c.req.json());
     return c.json(createMock(db, b.level, { seed: b.seed }), 201);

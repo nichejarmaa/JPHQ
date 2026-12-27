@@ -2,7 +2,7 @@
 // what you know about it (dotted underline = not studying, faint tint = being learned). Tap or
 // click a word (or use the arrow keys and Enter) for a popover with meaning, reading, pitch and
 // actions. Used by the Reader and the Lookup inbox.
-import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { Fragment, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { Tags } from "./WordType.tsx";
 import { Link } from "react-router-dom";
 import { api } from "../lib/api.ts";
@@ -51,12 +51,17 @@ function rubyParts(surface: string, reading: string): [string, string | null][] 
   return [[surface.slice(0, a), null], [core, rt || null], [surface.slice(surface.length - b), null]].filter(([t]) => t) as [string, string | null][];
 }
 
+// small: body-sized text, where half size would be too small to read.
+export function Ruby({ text, rt, small }: { text: string; rt: string; small?: boolean }) {
+  return <ruby>{text}<rt className={cx(small ? "text-[0.62em]" : "text-[0.5em]", "text-reading font-normal select-none")}>{rt}</rt></ruby>;
+}
+
 function Word({ t, furigana }: { t: Token; furigana: FuriganaMode }) {
   const show = t.reading && HAS_KANJI.test(t.surface) && kataToHira(t.surface) !== t.reading &&
     (furigana === "always" || (furigana === "unknown" && !KNOWN.includes(t.readingMastery)));
   if (!show) return <>{t.surface}</>;
-  return <>{rubyParts(t.surface, t.reading).map(([text, rt], i) => rt
-    ? <ruby key={i}>{text}<rt className="text-[0.5em] text-reading font-normal select-none">{rt}</rt></ruby>
+  return <>{(t.ruby ?? rubyParts(t.surface, t.reading)).map(([text, rt], i) => rt
+    ? <Ruby key={i} text={text} rt={rt} />
     : <span key={i}>{text}</span>)}</>;
 }
 
@@ -69,9 +74,10 @@ interface Props {
   className?: string;
   onStudied?: (entryId: number) => void;
   onMined?: () => void;
+  afterParagraph?: (index: number) => ReactNode; // shown under each paragraph (a translation, for graded texts)
 }
 
-export function LookupText({ sentences: given, text, source, furigana, hideEnglish, className, onStudied, onMined }: Props) {
+export function LookupText({ sentences: given, text, source, furigana, hideEnglish, className, onStudied, onMined, afterParagraph }: Props) {
   const settings = useReaderSettings();
   const [sentences, setSentences] = useState<Sentence[] | null>(given ?? null);
   const [error, setError] = useState<string | null>(null);
@@ -127,7 +133,8 @@ export function LookupText({ sentences: given, text, source, furigana, hideEngli
     <div ref={box} tabIndex={0} onKeyDown={onKey} lang="ja" aria-label="Japanese text. Use the arrow keys to move between words and Enter to look one up."
       className={cx("jp outline-none focus-visible:ring-2 focus-visible:ring-accent/30 rounded-md", className)}>
       {paragraphs.filter((p) => p.length).map((p, pi) => (
-        <p key={pi} className="mb-[0.9em] last:mb-0">
+        <Fragment key={pi}>
+        <p className={cx(afterParagraph ? "mb-[0.2em]" : "mb-[0.9em] last:mb-0")}>
           {p.map(({ s, si }) => (
             <span key={si} data-start={s.start} data-sentence={si}>
               {s.tokens.map((t, ti) => {
@@ -154,6 +161,8 @@ export function LookupText({ sentences: given, text, source, furigana, hideEngli
             </span>
           ))}
         </p>
+        {afterParagraph?.(pi)}
+        </Fragment>
       ))}
       {open && current && (
         <WordPopover

@@ -3,7 +3,7 @@ import { useState } from "react";
 import { Link, Navigate, useParams } from "react-router-dom";
 import { api, useApi } from "../../lib/api.ts";
 import { Button, ErrorNote, Loading, Page, Section, cx } from "../../components/ui.tsx";
-import { Disclaimer, PassageView, ScoreBar, Sentence, pct, sectionInfo, type MockScore, type ReviewQuestion, type TestView } from "./shared.tsx";
+import { Disclaimer, PassageView, RepeatsNote, ScoreBar, Sentence, pct, sectionInfo, type MockScore, type ReviewQuestion, type TestView } from "./shared.tsx";
 
 export function Results() {
   const { id = "" } = useParams();
@@ -23,6 +23,7 @@ export function Results() {
       {official
         ? <p className="rounded-md border border-line bg-panel px-3 py-2 text-[12px] text-ink-soft mb-4"><span lang="ja" className="jp">{official.jp}</span>. {t.disclaimer}</p>
         : <Disclaimer className="mb-4" mock={!!t.mock} />}
+      {!official && <RepeatsNote r={t.repeats} done className="mb-4" />}
       {t.mockScore && <MockScorePanel s={t.mockScore} level={t.level} />}
       <div className="grid gap-4 lg:grid-cols-3 [&>*]:min-w-0">
         <Section title="Raw score">

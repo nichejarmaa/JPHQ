@@ -8,6 +8,7 @@ import { tokenize, type Token } from "../reader.ts";
 import { logPractice, rng, shuffle } from "./log.ts";
 
 import { PARTICLES, isParticle, type Particle } from "./particle-list.ts";
+import { pathLevel } from "../pathWords.ts";
 export { PARTICLES, type Particle };
 
 // Distractors per original: the first is the contrast worth practising and is always offered.
@@ -124,7 +125,7 @@ function wordInfo(db: DB, ids: number[]) {
     `SELECT id, jlpt, json_extract(data, '$.sense[0].partOfSpeech') pos FROM dict_entries WHERE id IN (${ids.map(() => "?").join(",")})`,
   ).all(...ids) as { id: number; jlpt: number | null; pos: string | null }[];
   for (const r of rows) {
-    if ((r.jlpt ?? 0) >= 4) easy.add(r.id);
+    if ((pathLevel(r.id, r.jlpt) ?? 0) >= 4) easy.add(r.id);
     if (json<string[] | null>(r.pos)?.includes("adj-na")) naAdj.add(r.id);
   }
   const studied = db.prepare(`SELECT ref FROM items WHERE kind = 'vocab' AND ref IN (${ids.map(() => "?").join(",")})`).all(...ids.map(String)) as { ref: string }[];

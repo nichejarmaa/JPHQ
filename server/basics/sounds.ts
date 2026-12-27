@@ -7,6 +7,7 @@ import type { DB } from "../core/db.ts";
 import { HttpError } from "../srs.ts";
 import { wordAudioFor } from "../audio.ts";
 import { logPractice, rng, shuffle } from "./log.ts";
+import { pathLevel } from "../pathWords.ts";
 
 export const SOUND_KINDS = ["long", "sokuon", "yoon", "voicing"] as const;
 export type SoundKind = (typeof SOUND_KINDS)[number];
@@ -85,7 +86,7 @@ export function soundPairs(db: DB): SoundPair[] {
   ).all() as { id: number; reading: string; jlpt: number | null; freq_rank: number | null; data: string }[];
   const byReading = new Map<string, Word>();
   for (const r of rows) {
-    const rank = (r.jlpt ? (6 - r.jlpt) * 10_000 : 60_000) + (r.freq_rank ?? 50_000);
+    const level = pathLevel(r.id, r.jlpt), rank = (level ? (6 - level) * 10_000 : 60_000) + (r.freq_rank ?? 50_000);
     const prev = byReading.get(r.reading);
     if (prev && prev.rank <= rank) continue;
     const d = JSON.parse(r.data) as { kanji: { text: string }[]; sense: { misc: string[]; gloss: { text: string }[] }[] };

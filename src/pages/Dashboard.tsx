@@ -218,10 +218,13 @@ function PathSection({ words, onChange }: { words: PathWord[]; onChange: () => v
         <ul className="divide-y divide-line">
           {words.map((w) => (
             <li key={w.id} className="flex items-baseline gap-3 py-1.5">
-              <span className="text-[10.5px] font-medium text-ink-faint w-6 shrink-0">N{w.jlpt}</span>
+              <span className="text-[10.5px] font-medium text-ink-faint w-6 shrink-0">{w.jlpt ? `N${w.jlpt}` : "–"}</span>
               <Link to={`/word/${w.id}`} className="jp text-[17px] shrink-0 hover:text-accent">{w.text}</Link>
               {w.reading !== w.text && <span className="jp text-[13px] text-reading shrink-0">{w.reading}</span>}
-              <span className="text-[13px] text-ink-soft truncate flex-1 min-w-0">{w.gloss}</span>
+              <span className="flex-1 min-w-0">
+                <span className="block text-[13px] text-ink-soft truncate">{w.gloss}</span>
+                {w.onNoList && <span className="block text-[10.5px] text-ink-faint" title={`Not on the JLPT lists, but about as common as the N${w.level} words it comes with`}>common, on no list</span>}
+              </span>
               {w.newKanji.length > 0 && <span className="jp text-[11px] text-accent shrink-0" title="New kanji this word brings">+{w.newKanji.join("")}</span>}
               {w.radicals.length > 0 && (
                 <span className="jp text-[11px] text-m-mature shrink-0" title={`Moved up: built on radicals you know (${w.radicals.map((r) => `${r.kanji} ← ${r.form} ${r.name}`).join("; ")})`}>
@@ -231,9 +234,10 @@ function PathSection({ words, onChange }: { words: PathWord[]; onChange: () => v
             </li>
           ))}
         </ul>
-      ) : <p className="text-sm text-ink-faint">Every JLPT-listed word is already on your list.</p>}
+      ) : <p className="text-sm text-ink-faint">Every word on the path is already on your list.</p>}
       <p className="mt-3 text-[11px] text-ink-faint">
         Order: JLPT level (Waller's lists — unofficial, no official lists exist since 2010), then frequency in Japanese Wikipedia.
+        Everyday words those lists miss (父, りんご, 週末) are mixed in where equally common words sit; they don't count as JLPT words.
         Red kanji are new and get a meaning card first. Green parts: the word was moved up from a little further along because its new
         kanji are built on <Link to="/radicals" className="underline">radicals</Link> you know.
       </p>

@@ -1,125 +1,1430 @@
-{ "level": 2, "part": "language", "items": [
-  { "id": "n2-l-formation-01", "type": "formation",
-    "questions": [{ "q": "すでに記入（　　）の申込書は、受付の横にある箱に入れてください。",
-      "choices": ["付き", "込み", "済み", "切り"], "answer": 2,
-      "why": "記入済み = 'already filled in' (〜済み: already done). 〜付き means 'with ~ attached', 〜込み 'including ~' (税込み) and 〜切り 'only/exhausted'; none of them makes a word with 記入." }] },
-  { "id": "n2-l-formation-02", "type": "formation",
-    "questions": [{ "q": "一度引き受けた仕事を途中でやめてしまうのは、（　　）責任だと言われても仕方がない。",
-      "choices": ["不", "非", "未", "無"], "answer": 3,
-      "why": "無責任 = 'irresponsible'. 不・非・未 do not combine with 責任 (compare 不注意, 非常識, 未経験)." }] },
-  { "id": "n2-l-formation-03", "type": "formation",
-    "questions": [{ "q": "引っ越してきたばかりのころは、夜があまりに静かで、かえって違和（　　）を覚えた。",
-      "choices": ["感", "性", "観", "心"], "answer": 0,
-      "why": "違和感 = 'a feeling that something is off', and 違和感を覚える is the set phrase. 違和性, 違和観 and 違和心 are not words." }] },
-  { "id": "n2-l-formation-04", "type": "formation",
-    "questions": [{ "q": "提出したレポートに不備が見つかったため、来週までに（　　）提出するよう求められた。",
-      "choices": ["改", "再", "重", "復"], "answer": 1,
-      "why": "再提出 = 'resubmission' (再〜: do again, as in 再開, 再利用). 改 (改正), 重 (重複) and 復 (復習) are not used as prefixes with 提出." }] },
-  { "id": "n2-l-formation-05", "type": "formation",
-    "questions": [{ "q": "連休（　　）の月曜日は、電車がいつもより混み合うことが多い。",
-      "choices": ["抜け", "明け", "切れ", "上がり"], "answer": 1,
-      "why": "連休明け = 'the day right after a holiday period' (〜明け: just after a period ends, as in 梅雨明け). 〜抜け, 〜切れ (期限切れ) and 〜上がり (病み上がり) do not attach to 連休." }] },
-
-  { "id": "n2-l-paraphrase-01", "type": "paraphrase",
-    "questions": [{ "q": "明日の会議の前に、この資料に__ざっと__目を通しておいてください。",
-      "choices": ["細かく", "何度も", "大まかに", "前もって"], "answer": 2,
-      "why": "ざっと means 'roughly, quickly without detail', i.e. 大まかに. 細かく is the opposite, 何度も means 'many times', and 前もって ('in advance') is already expressed by 会議の前に." }] },
-  { "id": "n2-l-paraphrase-02", "type": "paraphrase",
-    "questions": [{ "q": "午後の会議が__長引いた__ので、予定していた電車に乗れなかった。",
-      "choices": ["予定より長く続いた", "予定より遅く始まった", "予定より早く終わった", "何度も中断された"], "answer": 0,
-      "why": "長引く means to drag on, to last longer than planned: 予定より長く続いた. Starting late or being interrupted could also make someone miss a train, but neither is what 長引く means." }] },
-  { "id": "n2-l-paraphrase-03", "type": "paraphrase",
-    "questions": [{ "q": "新しい企画について、皆さんの__率直な__意見を聞かせてください。",
-      "choices": ["前向きな", "正直な", "詳しい", "専門的な"], "answer": 1,
-      "why": "率直 means frank, saying what you really think: 正直な. 前向きな ('positive'), 詳しい ('detailed') and 専門的な ('expert') describe other kinds of opinion." }] },
-  { "id": "n2-l-paraphrase-04", "type": "paraphrase",
-    "questions": [{ "q": "やり方を変えてみたが、結果は__たいして__変わらなかった。",
-      "choices": ["まったく", "少しずつ", "ますます", "あまり"], "answer": 3,
-      "why": "たいして〜ない = 'not very much', the same as あまり〜ない. まったく〜ない is 'not at all', which is stronger; 少しずつ and ますます describe gradual change and do not fit the negative meaning." }] },
-  { "id": "n2-l-paraphrase-05", "type": "paraphrase",
-    "questions": [{ "q": "十年ぶりに会った先輩は、__相変わらず__よく笑う人だった。",
-      "choices": ["以前とは違って", "思っていたより", "以前と同じように", "誰に対しても"], "answer": 2,
-      "why": "相変わらず means 'as always, unchanged': 以前と同じように. 以前とは違って is the opposite, 思っていたより compares with an expectation, and 誰に対しても means 'towards anyone'." }] },
-
-  { "id": "n2-l-usage-01", "type": "usage",
-    "questions": [{ "q": "__手入れ__",
-      "choices": [
-        "風邪がなかなか治らないので、病院で手入れを受けた。",
-        "パーティーの料理の手入れを、朝から手伝った。",
-        "庭の木は、毎年春に植木屋さんに手入れをしてもらっている。",
-        "新入社員の手入れは、先輩社員の大切な仕事だ。"],
-      "answer": 2,
-      "why": "手入れ is care and upkeep of things such as gardens, tools or skin, as with the trees in choice 3. Medical care is 治療 (1), preparing food is 準備 or 用意 (2), and training new staff is 指導 or 教育 (4)." }] },
-  { "id": "n2-l-usage-02", "type": "usage",
-    "questions": [{ "q": "__補う__",
-      "choices": [
-        "不足しがちな栄養を補うために、毎朝果物を食べるようにしている。",
-        "雨で中止になった試合は、来週の土曜日に補うことになった。",
-        "友人に借りたお金を、来月の給料日までに補うつもりだ。",
-        "壊れたいすを、自分で補ってみることにした。"],
-      "answer": 0,
-      "why": "補う means to make up for something lacking, as with the nutrients in choice 1. A postponed match is 行う or 振り替える (2), money is 返す (3), and a broken chair is 直す or 修理する (4)." }] },
-  { "id": "n2-l-usage-03", "type": "usage",
-    "questions": [{ "q": "__心当たり__",
-      "choices": [
-        "母の誕生日に、心当たりのある手作りのプレゼントを渡した。",
-        "試験の前日は心当たりで、なかなか眠れなかった。",
-        "彼は心当たりが広く、誰とでもすぐに親しくなれる。",
-        "財布をどこに置いたのか、まったく心当たりがない。"],
-      "answer": 3,
-      "why": "心当たり is an idea or clue about something (〜に心当たりがある/ない), as in choice 4. Choice 1 needs 心のこもった, choice 2 心配, and choice 3 顔が広い or 心が広い." }] },
-  { "id": "n2-l-usage-04", "type": "usage",
-    "questions": [{ "q": "__発揮__",
-      "choices": [
-        "事故の影響で、電車の発揮が三十分ほど遅れている。",
-        "彼女は新しい職場で、持っている力を十分に発揮している。",
-        "人気の作家の新しい小説が、来月発揮されるそうだ。",
-        "会議で、自分の考えをはっきりと発揮することができた。"],
-      "answer": 1,
-      "why": "発揮する means to show or make full use of an ability or skill (力・能力・実力), as in choice 2. A train leaving is 発車 (1), a book coming out is 発売 or 出版 (3), and stating an opinion is 述べる or 発言する (4)." }] },
-  { "id": "n2-l-usage-05", "type": "usage",
-    "questions": [{ "q": "__打ち明ける__",
-      "choices": [
-        "来月、駅前に新しいパン屋が打ち明けるそうだ。",
-        "会議の初めに、部長が今日の議題を打ち明けた。",
-        "長い間誰にも言えなかった悩みを、親友に打ち明けた。",
-        "箱を打ち明けると、中から古い手紙が出てきた。"],
-      "answer": 2,
-      "why": "打ち明ける means to confide something you have kept to yourself, as in choice 3. A shop opening is 開店する/オープンする (1), announcing an agenda is 説明する or 発表する, with nothing secret about it (2), and opening a box is 開ける (4)." }] },
-
-  { "id": "n2-l-ordering-01", "type": "ordering",
-    "questions": [{ "q": "この問題は、＿＿＿　＿＿＿　★　＿＿＿　解決できそうにない。",
-      "choices": ["ことには", "専門家の", "聞いてみない", "意見を"], "answer": 2,
-      "why": "この問題は、専門家の 意見を 聞いてみない ことには 解決できそうにない。 〜ないことには…ない = 'unless ~, cannot …'. The ★ slot is the third: 聞いてみない." }] },
-  { "id": "n2-l-ordering-02", "type": "ordering",
-    "questions": [{ "q": "父は医者に　＿＿＿　★　＿＿＿　＿＿＿　、毎晩ビールを飲んでいる。",
-      "choices": ["飲むのを", "止められている", "お酒を", "にもかかわらず"], "answer": 0,
-      "why": "父は医者に お酒を 飲むのを 止められている にもかかわらず、毎晩ビールを飲んでいる。 (Nに〜のを止められる: be told by N not to ~). The ★ slot is the second: 飲むのを." }] },
-  { "id": "n2-l-ordering-03", "type": "ordering",
-    "questions": [{ "q": "彼女は　＿＿＿　＿＿＿　＿＿＿　★　、作家としても活躍している。",
-      "choices": ["として", "成功を収めた", "ばかりか", "歌手"], "answer": 2,
-      "why": "彼女は 歌手 として 成功を収めた ばかりか、作家としても活躍している。 〜ばかりか…も = 'not only ~ but also …', so ばかりか comes right before the comma and goes in ★." }] },
-  { "id": "n2-l-ordering-04", "type": "ordering",
-    "questions": [{ "q": "駅前の再開発は、＿＿＿　★　＿＿＿　＿＿＿　進められている。",
-      "choices": ["取り入れ", "意見を", "ながら", "住民の"], "answer": 1,
-      "why": "駅前の再開発は、住民の 意見を 取り入れ ながら 進められている。 住民の must come before the noun it modifies, and 取り入れ+ながら goes right before 進められている. The ★ slot is the second: 意見を." }] },
-  { "id": "n2-l-ordering-05", "type": "ordering",
-    "questions": [{ "q": "経験を積む　＿＿＿　＿＿＿　★　＿＿＿　ようになった。",
-      "choices": ["自分の", "自信が持てる", "につれて", "判断に"], "answer": 3,
-      "why": "経験を積む につれて 自分の 判断に 自信が持てる ようになった。 〜につれて attaches to 積む, 自分の modifies 判断, and 自信が持てる comes before ようになった. The ★ slot is the third: 判断に." }] },
-
-  { "id": "n2-l-textgrammar-01", "type": "textgrammar",
-    "texts": [{ "title": "「迷う」ということ", "body": "　先日、友人に会うために、初めて訪れる町に出かけた。いつもなら、スマートフォンの地図で目的地までの道順を確かめてから歩き出すのだが、その日は（　1　）電池が切れてしまい、地図を見ることができなかった。\n　仕方なく、駅の案内板や通りの名前を頼りに歩き始めた。何度か道を間違え、通りがかりの人に道を尋ねることにもなった。約束の時間より三十分も遅れて着いたときには、すっかり疲れていた。\n　（　2　）、不思議なことに、その日のことは今でもよく覚えている。道を教えてくれた八百屋の主人の笑顔、偶然入った路地の奥にあった小さな神社、坂の上から見えた海。地図に従って最短の道を歩いていたら、（　3　）。\n　考えてみると、最近の私たちは、迷うことを必要以上に避けるようになった。目的地に早く確実に着けるのは、確かに便利なことだ。しかし、迷わなくなった分、途中で何かに出会う機会も失っている（　4　）。\n　もちろん、急いでいるときにわざわざ迷う必要はない。ただ、時間に余裕のある休日くらいは、地図を閉じて歩いてみるのも悪くないだろう。（　5　）、思いがけない発見が待っているかもしれない。" }],
-    "questions": [
-      { "q": "（　1　）", "choices": ["せっかく", "あいにく", "わざわざ", "かえって"], "answer": 1,
-        "why": "あいにく = 'unfortunately, as luck would have it', for a bad turn of events beyond one's control (the battery dying). せっかく needs a wasted effort or chance, わざわざ means doing something on purpose, and かえって ('on the contrary') has nothing to contrast with." },
-      { "q": "（　2　）", "choices": ["そのうえ", "そのため", "ところが", "要するに"], "answer": 2,
-        "why": "The writer was exhausted, yet remembers the day well: an unexpected contrast, so ところが. そのうえ adds a similar point, そのため gives a result, and 要するに sums up." },
-      { "q": "（　3　）", "choices": ["それらのどれにも出会うことはなかっただろう", "それらのどれにも出会えたかもしれない", "それらのどれかには出会えたはずだ", "それらのどれにも出会いたくなかった"], "answer": 0,
-        "why": "The writer met these people and places only because of getting lost; on the shortest route they would never have come across them. The other choices say the opposite or state an unrelated wish." },
-      { "q": "（　4　）", "choices": ["わけではない", "のではないだろうか", "はずがない", "とは限らない"], "answer": 1,
-        "why": "After しかし the writer suggests a cost of never getting lost: 'aren't we also losing chances to come across things?' The other three choices deny that we lose such chances, which contradicts the essay." },
-      { "q": "（　5　）", "choices": ["そうしたところで", "そうしないと", "そうしても", "そうすれば"], "answer": 3,
-        "why": "そうすれば = 'if you do that (walk without a map), a discovery may be waiting'. そうしたところで and そうしても mean 'even if you do', which clashes with the hopeful ending, and そうしないと means 'unless you do'." }
-    ] }
-] }
+{
+  "level": 2,
+  "part": "language",
+  "items": [
+    {
+      "id": "n2-l-formation-01",
+      "type": "formation",
+      "questions": [
+        {
+          "q": "すでに記入（　　）の申込書は、受付の横にある箱に入れてください。",
+          "choices": [
+            "付き",
+            "込み",
+            "済み",
+            "切り"
+          ],
+          "answer": 2,
+          "why": "記入済み = 'already filled in' (〜済み: already done). 〜付き means 'with ~ attached', 〜込み 'including ~' (税込み) and 〜切り 'only/exhausted'; none of them makes a word with 記入."
+        }
+      ]
+    },
+    {
+      "id": "n2-l-formation-02",
+      "type": "formation",
+      "questions": [
+        {
+          "q": "一度引き受けた仕事を途中でやめてしまうのは、（　　）責任だと言われても仕方がない。",
+          "choices": [
+            "不",
+            "非",
+            "未",
+            "無"
+          ],
+          "answer": 3,
+          "why": "無責任 = 'irresponsible'. 不・非・未 do not combine with 責任 (compare 不注意, 非常識, 未経験)."
+        }
+      ]
+    },
+    {
+      "id": "n2-l-formation-03",
+      "type": "formation",
+      "questions": [
+        {
+          "q": "引っ越してきたばかりのころは、夜があまりに静かで、かえって違和（　　）を覚えた。",
+          "choices": [
+            "感",
+            "性",
+            "観",
+            "心"
+          ],
+          "answer": 0,
+          "why": "違和感 = 'a feeling that something is off', and 違和感を覚える is the set phrase. 違和性, 違和観 and 違和心 are not words."
+        }
+      ]
+    },
+    {
+      "id": "n2-l-formation-04",
+      "type": "formation",
+      "questions": [
+        {
+          "q": "提出したレポートに不備が見つかったため、来週までに（　　）提出するよう求められた。",
+          "choices": [
+            "改",
+            "再",
+            "重",
+            "復"
+          ],
+          "answer": 1,
+          "why": "再提出 = 'resubmission' (再〜: do again, as in 再開, 再利用). 改 (改正), 重 (重複) and 復 (復習) are not used as prefixes with 提出."
+        }
+      ]
+    },
+    {
+      "id": "n2-l-formation-05",
+      "type": "formation",
+      "questions": [
+        {
+          "q": "連休（　　）の月曜日は、電車がいつもより混み合うことが多い。",
+          "choices": [
+            "抜け",
+            "明け",
+            "切れ",
+            "上がり"
+          ],
+          "answer": 1,
+          "why": "連休明け = 'the day right after a holiday period' (〜明け: just after a period ends, as in 梅雨明け). 〜抜け, 〜切れ (期限切れ) and 〜上がり (病み上がり) do not attach to 連休."
+        }
+      ]
+    },
+    {
+      "id": "n2-l-formation-06",
+      "type": "formation",
+      "questions": [
+        {
+          "q": "あと一つ勝てば決勝に進めたのに、残念ながら（　　）決勝で負けてしまった。",
+          "choices": [
+            "準",
+            "副",
+            "補",
+            "次"
+          ],
+          "answer": 0,
+          "why": "準決勝 = 'semi-final' (準〜: next in rank below, as in 準優勝). 副〜 (副社長), 補〜 and 次〜 (次年度) do not combine with 決勝."
+        }
+      ]
+    },
+    {
+      "id": "n2-l-formation-07",
+      "type": "formation",
+      "questions": [
+        {
+          "q": "この本は、人口の減少が引き起こす（　　）問題を、多くの例を挙げて説明している。",
+          "choices": [
+            "総",
+            "群",
+            "複",
+            "諸"
+          ],
+          "answer": 3,
+          "why": "諸問題 = 'various problems' (諸〜: various, as in 諸外国). 総〜 means 'total' (総人口); 群〜 and 複〜 do not attach to 問題."
+        }
+      ]
+    },
+    {
+      "id": "n2-l-formation-08",
+      "type": "formation",
+      "questions": [
+        {
+          "q": "天気のよい日曜日だったので、動物園は家族（　　）でにぎわっていた。",
+          "choices": [
+            "込み",
+            "付き",
+            "連れ",
+            "添え"
+          ],
+          "answer": 2,
+          "why": "家族連れ = 'people with their family along' (〜連れ, as in 子ども連れ). 〜付き ('with ~ attached'), 〜込み ('~ included') and 〜添え ('served with ~') are not used for people who come together."
+        }
+      ]
+    },
+    {
+      "id": "n2-l-formation-09",
+      "type": "formation",
+      "questions": [
+        {
+          "q": "妻とは、学生時代のアルバイト（　　）で知り合った。",
+          "choices": [
+            "元",
+            "場",
+            "先",
+            "所"
+          ],
+          "answer": 2,
+          "why": "アルバイト先 = 'the place where one works part-time' (〜先: the place one goes to, as in 勤め先, 旅行先). 〜元, 〜場 and 〜所 do not attach to アルバイト."
+        }
+      ]
+    },
+    {
+      "id": "n2-l-formation-10",
+      "type": "formation",
+      "questions": [
+        {
+          "q": "駅を出ると、（　　）正面に大きな時計台が見えた。",
+          "choices": [
+            "正",
+            "真",
+            "直",
+            "本"
+          ],
+          "answer": 1,
+          "why": "真正面 = 'directly in front' (真〜: exactly, as in 真上, 真夜中). 正〜, 直〜 and 本〜 do not combine with 正面."
+        }
+      ]
+    },
+    {
+      "id": "n2-l-formation-11",
+      "type": "formation",
+      "questions": [
+        {
+          "q": "このカメラは小型で軽いうえに（　　）性能なので、写真家にも人気がある。",
+          "choices": [
+            "高",
+            "強",
+            "上",
+            "大"
+          ],
+          "answer": 0,
+          "why": "高性能 = 'high-performance' (高〜, as in 高収入, 高品質). 強性能, 上性能 and 大性能 are not words."
+        }
+      ]
+    },
+    {
+      "id": "n2-l-formation-12",
+      "type": "formation",
+      "questions": [
+        {
+          "q": "市長選挙の投票（　　）は年々下がっており、今回は四割に届かなかった。",
+          "choices": [
+            "割",
+            "度",
+            "比",
+            "率"
+          ],
+          "answer": 3,
+          "why": "投票率 = 'voter turnout' (〜率: rate, as in 合格率). 〜割, 〜度 and 〜比 can also relate to amounts, but none of them forms a word with 投票."
+        }
+      ]
+    },
+    {
+      "id": "n2-l-formation-13",
+      "type": "formation",
+      "questions": [
+        {
+          "q": "彼は入社して一年（　　）で、新しい店の店長を任された。",
+          "choices": [
+            "不足",
+            "足らず",
+            "欠け",
+            "抜き"
+          ],
+          "answer": 1,
+          "why": "一年足らず = 'in less than a year' (〜足らず after an amount: not quite). 〜不足 follows things that are lacking (寝不足), 〜抜き means 'without' (朝食抜き), and 〜欠け is not used with a length of time."
+        }
+      ]
+    },
+    {
+      "id": "n2-l-formation-14",
+      "type": "formation",
+      "questions": [
+        {
+          "q": "この券を買えば、市内のバスが一日中乗り（　　）になる。",
+          "choices": [
+            "放題",
+            "自由",
+            "次第",
+            "任せ"
+          ],
+          "answer": 0,
+          "why": "乗り放題 = 'unlimited rides' (〜放題: as much as you like, as in 食べ放題). 〜自由, 〜次第 and 〜任せ do not follow 乗り with this meaning."
+        }
+      ]
+    },
+    {
+      "id": "n2-l-formation-15",
+      "type": "formation",
+      "questions": [
+        {
+          "q": "子どもを厳しく叱りすぎると、かえって（　　）効果になることもある。",
+          "choices": [
+            "反",
+            "裏",
+            "対",
+            "逆"
+          ],
+          "answer": 3,
+          "why": "逆効果 = 'the opposite of the effect intended'. 反〜 (反比例), 裏〜 (裏通り) and 対〜 also suggest an opposite side, but do not combine with 効果."
+        }
+      ]
+    },
+    {
+      "id": "n2-l-formation-16",
+      "type": "formation",
+      "questions": [
+        {
+          "q": "妹は飲み（　　）のジュースをテーブルに置いたまま、遊びに出かけてしまった。",
+          "choices": [
+            "ぬき",
+            "たて",
+            "かけ",
+            "ざかり"
+          ],
+          "answer": 2,
+          "why": "飲みかけ = 'half-drunk, not finished' (〜かけ, as in 食べかけ). 〜たて means 'just made' (焼きたて), 〜ぬき 'without', and 〜ざかり 'at the height of' (育ちざかり)."
+        }
+      ]
+    },
+    {
+      "id": "n2-l-formation-17",
+      "type": "formation",
+      "questions": [
+        {
+          "q": "この発見は、医学（　　）に大きな影響を与えた。",
+          "choices": [
+            "帯",
+            "圏",
+            "界",
+            "層"
+          ],
+          "answer": 2,
+          "why": "医学界 = 'the medical world' (〜界: the world or circle of a field, as in 芸能界). 〜帯 (時間帯), 〜圏 (首都圏) and 〜層 (若年層) mean a zone, an area and a layer or group."
+        }
+      ]
+    },
+    {
+      "id": "n2-l-paraphrase-01",
+      "type": "paraphrase",
+      "questions": [
+        {
+          "q": "明日の会議の前に、この資料に__ざっと__目を通しておいてください。",
+          "choices": [
+            "細かく",
+            "何度も",
+            "大まかに",
+            "前もって"
+          ],
+          "answer": 2,
+          "why": "ざっと means 'roughly, quickly without detail', i.e. 大まかに. 細かく is the opposite, 何度も means 'many times', and 前もって ('in advance') is already expressed by 会議の前に."
+        }
+      ]
+    },
+    {
+      "id": "n2-l-paraphrase-02",
+      "type": "paraphrase",
+      "questions": [
+        {
+          "q": "午後の会議が__長引いた__ので、予定していた電車に乗れなかった。",
+          "choices": [
+            "予定より長く続いた",
+            "予定より遅く始まった",
+            "予定より早く終わった",
+            "何度も中断された"
+          ],
+          "answer": 0,
+          "why": "長引く means to drag on, to last longer than planned: 予定より長く続いた. Starting late or being interrupted could also make someone miss a train, but neither is what 長引く means."
+        }
+      ]
+    },
+    {
+      "id": "n2-l-paraphrase-03",
+      "type": "paraphrase",
+      "questions": [
+        {
+          "q": "新しい企画について、皆さんの__率直な__意見を聞かせてください。",
+          "choices": [
+            "前向きな",
+            "正直な",
+            "詳しい",
+            "専門的な"
+          ],
+          "answer": 1,
+          "why": "率直 means frank, saying what you really think: 正直な. 前向きな ('positive'), 詳しい ('detailed') and 専門的な ('expert') describe other kinds of opinion."
+        }
+      ]
+    },
+    {
+      "id": "n2-l-paraphrase-04",
+      "type": "paraphrase",
+      "questions": [
+        {
+          "q": "やり方を変えてみたが、結果は__たいして__変わらなかった。",
+          "choices": [
+            "まったく",
+            "少しずつ",
+            "ますます",
+            "あまり"
+          ],
+          "answer": 3,
+          "why": "たいして〜ない = 'not very much', the same as あまり〜ない. まったく〜ない is 'not at all', which is stronger; 少しずつ and ますます describe gradual change and do not fit the negative meaning."
+        }
+      ]
+    },
+    {
+      "id": "n2-l-paraphrase-05",
+      "type": "paraphrase",
+      "questions": [
+        {
+          "q": "十年ぶりに会った先輩は、__相変わらず__よく笑う人だった。",
+          "choices": [
+            "以前とは違って",
+            "思っていたより",
+            "以前と同じように",
+            "誰に対しても"
+          ],
+          "answer": 2,
+          "why": "相変わらず means 'as always, unchanged': 以前と同じように. 以前とは違って is the opposite, 思っていたより compares with an expectation, and 誰に対しても means 'towards anyone'."
+        }
+      ]
+    },
+    {
+      "id": "n2-l-paraphrase-06",
+      "type": "paraphrase",
+      "questions": [
+        {
+          "q": "展示してある作品には、__じかに__手を触れないでください。",
+          "choices": [
+            "直接",
+            "何度も",
+            "勝手に",
+            "強く"
+          ],
+          "answer": 0,
+          "why": "じかに means 'directly, with nothing in between': 直接. 勝手に ('without permission'), 何度も ('many times') and 強く ('hard') describe other ways of touching."
+        }
+      ]
+    },
+    {
+      "id": "n2-l-paraphrase-07",
+      "type": "paraphrase",
+      "questions": [
+        {
+          "q": "大雪で飛行機が飛ばず、__やむを得ず__出張を取りやめた。",
+          "choices": [
+            "思い切って",
+            "しかたなく",
+            "念のために",
+            "とりあえず"
+          ],
+          "answer": 1,
+          "why": "やむを得ず means 'having no other choice': しかたなく. 思い切って is 'boldly', 念のために 'just in case' and とりあえず 'for the time being'."
+        }
+      ]
+    },
+    {
+      "id": "n2-l-paraphrase-08",
+      "type": "paraphrase",
+      "questions": [
+        {
+          "q": "お客様から電話があったので、__至急__担当者に連絡してください。",
+          "choices": [
+            "もう一度",
+            "必ず",
+            "直接",
+            "すぐに"
+          ],
+          "answer": 3,
+          "why": "至急 means 'urgently, at once': すぐに. もう一度 ('once more'), 必ず ('without fail') and 直接 ('directly') could all go with 連絡する, but none of them is about speed."
+        }
+      ]
+    },
+    {
+      "id": "n2-l-paraphrase-09",
+      "type": "paraphrase",
+      "questions": [
+        {
+          "q": "この辺りには、__かつて__工場が立ち並んでいた。",
+          "choices": [
+            "一面に",
+            "以前",
+            "最近まで",
+            "次々と"
+          ],
+          "answer": 1,
+          "why": "かつて means 'once, in the past': 以前. 最近まで ('until recently') says when it ended, which かつて does not; 一面に is 'all over' and 次々と 'one after another'."
+        }
+      ]
+    },
+    {
+      "id": "n2-l-paraphrase-10",
+      "type": "paraphrase",
+      "questions": [
+        {
+          "q": "契約書は、名前を書く前に__慎重に__読んだほうがいい。",
+          "choices": [
+            "最初から",
+            "何回か",
+            "注意深く",
+            "声に出して"
+          ],
+          "answer": 2,
+          "why": "慎重に means 'carefully, prudently': 注意深く. Reading from the beginning, several times or aloud are other ways to read, not the meaning of 慎重に."
+        }
+      ]
+    },
+    {
+      "id": "n2-l-paraphrase-11",
+      "type": "paraphrase",
+      "questions": [
+        {
+          "q": "誰がこの花を送ってくれたのか、まったく__見当がつかない__。",
+          "choices": [
+            "思い出せない",
+            "信じられない",
+            "説明できない",
+            "想像できない"
+          ],
+          "answer": 3,
+          "why": "見当がつかない means one has no idea and cannot even guess: 想像できない. 思い出せない would mean the speaker once knew; 信じられない is 'cannot believe' and 説明できない 'cannot explain'."
+        }
+      ]
+    },
+    {
+      "id": "n2-l-paraphrase-12",
+      "type": "paraphrase",
+      "questions": [
+        {
+          "q": "山道の途中で霧が濃くなってきたので、私たちは__引き返した__。",
+          "choices": [
+            "来た道を戻った",
+            "少し休んだ",
+            "先を急いだ",
+            "別の道を通った"
+          ],
+          "answer": 0,
+          "why": "引き返す means to turn back the way one came: 来た道を戻った. Resting, hurrying on and taking another road are all things one might do in fog, but not what 引き返す means."
+        }
+      ]
+    },
+    {
+      "id": "n2-l-paraphrase-13",
+      "type": "paraphrase",
+      "questions": [
+        {
+          "q": "人の物を勝手に使って礼も言わないとは、なんて__ずうずうしい__人だろう。",
+          "choices": [
+            "気が短い",
+            "落ち着きがない",
+            "遠慮がない",
+            "頼りない"
+          ],
+          "answer": 2,
+          "why": "ずうずうしい means shameless, taking advantage without holding back: 遠慮がない. 気が短い is 'short-tempered', 落ち着きがない 'restless' and 頼りない 'unreliable'."
+        }
+      ]
+    },
+    {
+      "id": "n2-l-paraphrase-14",
+      "type": "paraphrase",
+      "questions": [
+        {
+          "q": "店の売り上げが、春になってようやく__上向いてきた__。",
+          "choices": [
+            "よくなってきた",
+            "分かってきた",
+            "落ち着いてきた",
+            "下がってきた"
+          ],
+          "answer": 0,
+          "why": "上向く means to start improving: よくなってきた. 落ち着いてきた is 'has settled', 分かってきた 'has become clear', and 下がってきた is the opposite."
+        }
+      ]
+    },
+    {
+      "id": "n2-l-paraphrase-15",
+      "type": "paraphrase",
+      "questions": [
+        {
+          "q": "お世話になった先生に、__ささやかな__贈り物を用意した。",
+          "choices": [
+            "心のこもった",
+            "ちょっとした",
+            "手作りの",
+            "思いがけない"
+          ],
+          "answer": 1,
+          "why": "ささやかな means small and modest: ちょっとした. 心のこもった ('heartfelt'), 手作りの ('handmade') and 思いがけない ('unexpected') could describe a present but say nothing about it being modest."
+        }
+      ]
+    },
+    {
+      "id": "n2-l-paraphrase-16",
+      "type": "paraphrase",
+      "questions": [
+        {
+          "q": "その話なら、__とっくに__知っていますよ。",
+          "choices": [
+            "だいたい",
+            "なんとなく",
+            "誰よりも詳しく",
+            "ずっと前から"
+          ],
+          "answer": 3,
+          "why": "とっくに means 'long ago, long since': ずっと前から. だいたい ('mostly'), なんとなく ('vaguely') and 誰よりも詳しく ('in more detail than anyone') are about how well one knows, not since when."
+        }
+      ]
+    },
+    {
+      "id": "n2-l-paraphrase-17",
+      "type": "paraphrase",
+      "questions": [
+        {
+          "q": "この地方で、十一月に雪が積もるのは__まれだ__。",
+          "choices": [
+            "珍しくない",
+            "めったにない",
+            "初めてだ",
+            "当然だ"
+          ],
+          "answer": 1,
+          "why": "まれだ means 'rare': めったにない. 珍しくない is the opposite, 初めてだ would mean it had never happened before, and 当然だ is 'only natural'."
+        }
+      ]
+    },
+    {
+      "id": "n2-l-usage-01",
+      "type": "usage",
+      "questions": [
+        {
+          "q": "__手入れ__",
+          "choices": [
+            "風邪がなかなか治らないので、病院で手入れを受けた。",
+            "パーティーの料理の手入れを、朝から手伝った。",
+            "庭の木は、毎年春に植木屋さんに手入れをしてもらっている。",
+            "新入社員の手入れは、先輩社員の大切な仕事だ。"
+          ],
+          "answer": 2,
+          "why": "手入れ is care and upkeep of things such as gardens, tools or skin, as with the trees in choice 3. Medical care is 治療 (1), preparing food is 準備 or 用意 (2), and training new staff is 指導 or 教育 (4)."
+        }
+      ]
+    },
+    {
+      "id": "n2-l-usage-02",
+      "type": "usage",
+      "questions": [
+        {
+          "q": "__補う__",
+          "choices": [
+            "不足しがちな栄養を補うために、毎朝果物を食べるようにしている。",
+            "雨で中止になった試合は、来週の土曜日に補うことになった。",
+            "友人に借りたお金を、来月の給料日までに補うつもりだ。",
+            "壊れたいすを、自分で補ってみることにした。"
+          ],
+          "answer": 0,
+          "why": "補う means to make up for something lacking, as with the nutrients in choice 1. A postponed match is 行う or 振り替える (2), money is 返す (3), and a broken chair is 直す or 修理する (4)."
+        }
+      ]
+    },
+    {
+      "id": "n2-l-usage-03",
+      "type": "usage",
+      "questions": [
+        {
+          "q": "__心当たり__",
+          "choices": [
+            "母の誕生日に、心当たりのある手作りのプレゼントを渡した。",
+            "試験の前日は心当たりで、なかなか眠れなかった。",
+            "彼は心当たりが広く、誰とでもすぐに親しくなれる。",
+            "財布をどこに置いたのか、まったく心当たりがない。"
+          ],
+          "answer": 3,
+          "why": "心当たり is an idea or clue about something (〜に心当たりがある/ない), as in choice 4. Choice 1 needs 心のこもった, choice 2 心配, and choice 3 顔が広い or 心が広い."
+        }
+      ]
+    },
+    {
+      "id": "n2-l-usage-04",
+      "type": "usage",
+      "questions": [
+        {
+          "q": "__発揮__",
+          "choices": [
+            "事故の影響で、電車の発揮が三十分ほど遅れている。",
+            "彼女は新しい職場で、持っている力を十分に発揮している。",
+            "人気の作家の新しい小説が、来月発揮されるそうだ。",
+            "会議で、自分の考えをはっきりと発揮することができた。"
+          ],
+          "answer": 1,
+          "why": "発揮する means to show or make full use of an ability or skill (力・能力・実力), as in choice 2. A train leaving is 発車 (1), a book coming out is 発売 or 出版 (3), and stating an opinion is 述べる or 発言する (4)."
+        }
+      ]
+    },
+    {
+      "id": "n2-l-usage-05",
+      "type": "usage",
+      "questions": [
+        {
+          "q": "__打ち明ける__",
+          "choices": [
+            "来月、駅前に新しいパン屋が打ち明けるそうだ。",
+            "会議の初めに、部長が今日の議題を打ち明けた。",
+            "長い間誰にも言えなかった悩みを、親友に打ち明けた。",
+            "箱を打ち明けると、中から古い手紙が出てきた。"
+          ],
+          "answer": 2,
+          "why": "打ち明ける means to confide something you have kept to yourself, as in choice 3. A shop opening is 開店する/オープンする (1), announcing an agenda is 説明する or 発表する, with nothing secret about it (2), and opening a box is 開ける (4)."
+        }
+      ]
+    },
+    {
+      "id": "n2-l-usage-06",
+      "type": "usage",
+      "questions": [
+        {
+          "q": "__一斉に__",
+          "choices": [
+            "兄は会社員と作家の仕事を、十年も一斉に続けている。",
+            "開始の合図とともに、選手たちは一斉に走り出した。",
+            "母と私は、昔から一斉に同じ部屋を使っている。",
+            "この道を一斉に進むと、左側に郵便局が見えます。"
+          ],
+          "answer": 1,
+          "why": "一斉に means many people or things doing something at the same moment, as in 「選手たちは一斉に走り出した」. One person keeping two jobs needs 同時に or 両方, sharing a room 一緒に, and going along a road まっすぐ."
+        }
+      ]
+    },
+    {
+      "id": "n2-l-usage-07",
+      "type": "usage",
+      "questions": [
+        {
+          "q": "__分解__",
+          "choices": [
+            "クラスを四つのグループに分解して、話し合いをした。",
+            "一つしかないパンを、妹と半分ずつ分解して食べた。",
+            "駅の前で友人と分解してから、一人で本屋に寄った。",
+            "動かなくなった時計を分解して、原因を調べてみた。"
+          ],
+          "answer": 3,
+          "why": "分解 means to take something made of parts to pieces, as with the clock. Dividing a class into groups and sharing bread is 分ける, and parting from a friend is 別れる."
+        }
+      ]
+    },
+    {
+      "id": "n2-l-usage-08",
+      "type": "usage",
+      "questions": [
+        {
+          "q": "__妥当__",
+          "choices": [
+            "彼の作品が一位に選ばれたのは、妥当な結果だった。",
+            "この靴は私の足に妥当で、一日中歩いても疲れない。",
+            "彼女はどんなに忙しくても、約束の時間に妥当にやって来る。",
+            "来週の金曜日なら、私も都合が妥当です。"
+          ],
+          "answer": 0,
+          "why": "妥当 means appropriate and reasonable, said of a judgement, result or price, as in 「妥当な結果」. Shoes that fit are ぴったり, coming exactly on time is ちょうど or 正確に, and a convenient time is 都合がいい."
+        }
+      ]
+    },
+    {
+      "id": "n2-l-usage-09",
+      "type": "usage",
+      "questions": [
+        {
+          "q": "__契機__",
+          "choices": [
+            "電車が大幅に遅れている契機は、線路の点検だそうだ。",
+            "せっかくの契機だから、旅行中に現地の料理を食べてみたい。",
+            "工場での事故を契機に、会社の安全対策が全面的に見直された。",
+            "この洗濯機は古くて契機が悪く、時々途中で止まってしまう。"
+          ],
+          "answer": 2,
+          "why": "契機 is an event that sets off a change (〜を契機に), as with the accident that led to the safety review. Why a train is late is 原因 or 理由, a chance not to be wasted is 機会, and a machine runs badly when its 調子 is bad."
+        }
+      ]
+    },
+    {
+      "id": "n2-l-usage-10",
+      "type": "usage",
+      "questions": [
+        {
+          "q": "__掲示__",
+          "choices": [
+            "受付で、身分を証明できるものを掲示してください。",
+            "この作家が書いた短い小説は、毎週日曜日の新聞に掲示されている。",
+            "妹は買ってもらった時計を、うれしそうに私に掲示した。",
+            "試験の教室は、当日の朝、校舎の入り口に掲示されます。"
+          ],
+          "answer": 3,
+          "why": "掲示 means to put up a notice where people can read it, as with the exam rooms at the entrance. Showing ID is 提示, a novel appearing in a newspaper is 掲載 or 連載, and showing someone a watch is simply 見せる."
+        }
+      ]
+    },
+    {
+      "id": "n2-l-usage-11",
+      "type": "usage",
+      "questions": [
+        {
+          "q": "__省略__",
+          "choices": [
+            "時間が限られているので、細かい説明は省略します。",
+            "電気代を省略するために、使わない部屋の明かりを消した。",
+            "朝から熱があったので、今日は学校を省略することにした。",
+            "机の上の要らない物を省略したら、仕事がしやすくなった。"
+          ],
+          "answer": 0,
+          "why": "省略 means to leave out part of a text, a talk or a procedure, as with the detailed explanation. Cutting electricity costs is 節約, not going to school is 休む, and clearing things off a desk is 片付ける."
+        }
+      ]
+    },
+    {
+      "id": "n2-l-usage-12",
+      "type": "usage",
+      "questions": [
+        {
+          "q": "__縮む__",
+          "choices": [
+            "毎晩一時間ずつ歩いていたら、体重が三キロも縮んだ。",
+            "お気に入りのセーターを洗ったら、縮んで着られなくなった。",
+            "夕方になると風がだんだん縮んで、海も静かになってきた。",
+            "仕事の都合で、夏休みの旅行の日程を二日縮むことにした。"
+          ],
+          "answer": 1,
+          "why": "縮む means to become smaller or shorter in size, as with the sweater. Weight goes down with 減る, making a schedule shorter is 縮める or 短くする, and the wind dies down with 弱まる."
+        }
+      ]
+    },
+    {
+      "id": "n2-l-usage-13",
+      "type": "usage",
+      "questions": [
+        {
+          "q": "__頼もしい__",
+          "choices": [
+            "天気が崩れそうで、明日の遠足がとても頼もしい。",
+            "入社したころは失敗ばかりしていた彼も、今では頼もしい先輩になった。",
+            "来週から始まる旅行が頼もしくて、なかなか眠れない。",
+            "店員に頼もしい態度で文句を言う客を見て、腹が立った。"
+          ],
+          "answer": 1,
+          "why": "頼もしい describes someone you can rely on, as in 「頼もしい先輩」. Worrying about the weather is 心配, looking forward to a trip is 楽しみ, and a customer who complains rudely has an 偉そうな or 失礼な attitude."
+        }
+      ]
+    },
+    {
+      "id": "n2-l-usage-14",
+      "type": "usage",
+      "questions": [
+        {
+          "q": "__ひとまず__",
+          "choices": [
+            "彼は曲をひとまず聞いただけで、正確に弾くことができる。",
+            "彼女とは小学生のころからひとまず仲がよく、今も毎週会っている。",
+            "友人との約束をひとまず忘れていて、ひどく怒られた。",
+            "けが人がいないことが分かり、ひとまず安心した。"
+          ],
+          "answer": 3,
+          "why": "ひとまず means 'for now, for the time being', as in 「ひとまず安心した」. Hearing a tune only once is 一度, forgetting completely is すっかり, and staying friends all along is ずっと."
+        }
+      ]
+    },
+    {
+      "id": "n2-l-usage-15",
+      "type": "usage",
+      "questions": [
+        {
+          "q": "__散らかす__",
+          "choices": [
+            "弟はおもちゃを散らかしたまま、外へ遊びに行ってしまった。",
+            "駅前で、新しい店の案内を通る人に散らかしている人がいた。",
+            "昨日の強い風で、公園の桜の花がすっかり散らかしてしまった。",
+            "毎朝、庭の花に水を散らかすのが祖父の日課になっている。"
+          ],
+          "answer": 0,
+          "why": "散らかす means to leave things lying about in a mess, as with the toys. Watering flowers is 水をやる or 水をまく, handing out leaflets is 配る, and blossoms fall with 散る."
+        }
+      ]
+    },
+    {
+      "id": "n2-l-usage-16",
+      "type": "usage",
+      "questions": [
+        {
+          "q": "__有効__",
+          "choices": [
+            "兄は子どものころから数学が有効で、よく教えてくれた。",
+            "彼女は社内で最も有効な社員として、皆に信頼されている。",
+            "この割引券は、今月の末日まで有効です。",
+            "この辺りは駅から近く、交通がとても有効だ。"
+          ],
+          "answer": 2,
+          "why": "有効 means valid or effective, as with a ticket that can still be used. A capable employee is 有能 or 優秀, being good at maths is 得意, and good transport is 便利."
+        }
+      ]
+    },
+    {
+      "id": "n2-l-usage-17",
+      "type": "usage",
+      "questions": [
+        {
+          "q": "__鮮やか__",
+          "choices": [
+            "今朝市場に届いたばかりの鮮やかな魚を、刺身にして食べた。",
+            "高原の朝の空気は、冷たくて鮮やかだった。",
+            "雨が上がると、山の緑がいっそう鮮やかに見えた。",
+            "この部屋は日当たりがよく、冬でも鮮やかで過ごしやすい。"
+          ],
+          "answer": 2,
+          "why": "鮮やか describes vivid colours, as with the green of the mountains. Fresh fish is 新鮮, crisp morning air is さわやか, and a sunny room in winter is 暖か."
+        }
+      ]
+    },
+    {
+      "id": "n2-l-ordering-01",
+      "type": "ordering",
+      "questions": [
+        {
+          "q": "この問題は、＿＿＿　＿＿＿　★　＿＿＿　解決できそうにない。",
+          "choices": [
+            "ことには",
+            "専門家の",
+            "聞いてみない",
+            "意見を"
+          ],
+          "answer": 2,
+          "why": "この問題は、専門家の 意見を 聞いてみない ことには 解決できそうにない。 〜ないことには…ない = 'unless ~, cannot …'. The ★ slot is the third: 聞いてみない."
+        }
+      ]
+    },
+    {
+      "id": "n2-l-ordering-02",
+      "type": "ordering",
+      "questions": [
+        {
+          "q": "父は医者に　＿＿＿　★　＿＿＿　＿＿＿　、毎晩ビールを飲んでいる。",
+          "choices": [
+            "飲むのを",
+            "止められている",
+            "お酒を",
+            "にもかかわらず"
+          ],
+          "answer": 0,
+          "why": "父は医者に お酒を 飲むのを 止められている にもかかわらず、毎晩ビールを飲んでいる。 (Nに〜のを止められる: be told by N not to ~). The ★ slot is the second: 飲むのを."
+        }
+      ]
+    },
+    {
+      "id": "n2-l-ordering-03",
+      "type": "ordering",
+      "questions": [
+        {
+          "q": "彼女は　＿＿＿　＿＿＿　＿＿＿　★　、作家としても活躍している。",
+          "choices": [
+            "として",
+            "成功を収めた",
+            "歌手",
+            "ばかりか"
+          ],
+          "answer": 3,
+          "why": "彼女は 歌手 として 成功を収めた ばかりか、作家としても活躍している。 〜ばかりか…も = 'not only ~ but also …', so ばかりか comes right before the comma and goes in ★."
+        }
+      ]
+    },
+    {
+      "id": "n2-l-ordering-04",
+      "type": "ordering",
+      "questions": [
+        {
+          "q": "駅前の再開発は、＿＿＿　★　＿＿＿　＿＿＿　進められている。",
+          "choices": [
+            "取り入れ",
+            "意見を",
+            "ながら",
+            "住民の"
+          ],
+          "answer": 1,
+          "why": "駅前の再開発は、住民の 意見を 取り入れ ながら 進められている。 住民の must come before the noun it modifies, and 取り入れ+ながら goes right before 進められている. The ★ slot is the second: 意見を."
+        }
+      ]
+    },
+    {
+      "id": "n2-l-ordering-05",
+      "type": "ordering",
+      "questions": [
+        {
+          "q": "経験を積む　＿＿＿　＿＿＿　★　＿＿＿　ようになった。",
+          "choices": [
+            "自分の",
+            "自信が持てる",
+            "につれて",
+            "判断に"
+          ],
+          "answer": 3,
+          "why": "経験を積む につれて 自分の 判断に 自信が持てる ようになった。 〜につれて attaches to 積む, 自分の modifies 判断, and 自信が持てる comes before ようになった. The ★ slot is the third: 判断に."
+        }
+      ]
+    },
+    {
+      "id": "n2-l-ordering-06",
+      "type": "ordering",
+      "questions": [
+        {
+          "q": "この仕事は、　＿＿＿　＿＿＿　★　＿＿＿　続けられない。",
+          "choices": [
+            "なければ",
+            "ある人で",
+            "体力に",
+            "自信が"
+          ],
+          "answer": 1,
+          "why": "この仕事は、 体力に 自信が ある人で なければ 続けられない。 〜に自信がある is the set pattern, and 〜でなければ…ない = 'only someone who ~ can …'. The ★ slot holds 「ある人で」."
+        }
+      ]
+    },
+    {
+      "id": "n2-l-ordering-07",
+      "type": "ordering",
+      "questions": [
+        {
+          "q": "有名な大学を　＿＿＿　＿＿＿　★　＿＿＿　とは限らない。",
+          "choices": [
+            "仕事が",
+            "からといって",
+            "できる",
+            "出た"
+          ],
+          "answer": 0,
+          "why": "有名な大学を 出た からといって 仕事が できる とは限らない。 大学を出る = 'graduate from university', and 〜からといって…とは限らない = 'just because ~ doesn't mean …'. The ★ slot holds 「仕事が」."
+        }
+      ]
+    },
+    {
+      "id": "n2-l-ordering-08",
+      "type": "ordering",
+      "questions": [
+        {
+          "q": "詳しい日程は、　＿＿＿　★　＿＿＿　＿＿＿　ことになっている。",
+          "choices": [
+            "うえで決める",
+            "参加者の",
+            "人数が",
+            "確定した"
+          ],
+          "answer": 2,
+          "why": "詳しい日程は、 参加者の 人数が 確定した うえで決める ことになっている。 参加者の modifies 人数, and past verb + うえで = 'after first doing/having ~'. The ★ slot holds 「人数が」."
+        }
+      ]
+    },
+    {
+      "id": "n2-l-ordering-09",
+      "type": "ordering",
+      "questions": [
+        {
+          "q": "手術からまだ三か月なのに、祖父は歩く　＿＿＿　＿＿＿　★　＿＿＿　という。",
+          "choices": [
+            "階段を",
+            "ほどだ",
+            "駆け上がれる",
+            "どころか"
+          ],
+          "answer": 2,
+          "why": "手術からまだ三か月なのに、祖父は歩く どころか 階段を 駆け上がれる ほどだ という。 歩くどころか = 'far from merely walking', and 〜ほどだ gives the surprising degree. The ★ slot holds 「駆け上がれる」."
+        }
+      ]
+    },
+    {
+      "id": "n2-l-ordering-10",
+      "type": "ordering",
+      "questions": [
+        {
+          "q": "そんなに無理をして働いていたら、　＿＿＿　＿＿＿　＿＿＿　★　かねない。",
+          "choices": [
+            "ことに",
+            "体を",
+            "こわす",
+            "なり"
+          ],
+          "answer": 3,
+          "why": "そんなに無理をして働いていたら、 体を こわす ことに なり かねない。 体をこわす = 'ruin one's health', 〜ことになる = 'end up ~', and ます-stem + かねない = 'could well ~ (a bad result)'. The ★ slot holds 「なり」."
+        }
+      ]
+    },
+    {
+      "id": "n2-l-ordering-11",
+      "type": "ordering",
+      "questions": [
+        {
+          "q": "クラスの代表に　＿＿＿　＿＿＿　＿＿＿　★　頑張りたい。",
+          "choices": [
+            "負けないように",
+            "からには",
+            "選ばれた",
+            "誰にも"
+          ],
+          "answer": 0,
+          "why": "クラスの代表に 選ばれた からには 誰にも 負けないように 頑張りたい。 代表に選ばれる = 'be chosen as representative', 〜からには = 'now that ~', and 誰にも goes with 負けない. The ★ slot holds 「負けないように」."
+        }
+      ]
+    },
+    {
+      "id": "n2-l-ordering-12",
+      "type": "ordering",
+      "questions": [
+        {
+          "q": "書類を一枚　＿＿＿　★　＿＿＿　＿＿＿　なってしまった。",
+          "choices": [
+            "忘れた",
+            "ばかりに",
+            "会社まで",
+            "取りに戻ることに"
+          ],
+          "answer": 1,
+          "why": "書類を一枚 忘れた ばかりに 会社まで 取りに戻ることに なってしまった。 〜たばかりに = 'just because ~ (with a bad result)', and 〜ことになってしまった comes last. The ★ slot holds 「ばかりに」."
+        }
+      ]
+    },
+    {
+      "id": "n2-l-ordering-13",
+      "type": "ordering",
+      "questions": [
+        {
+          "q": "子どものころ、　＿＿＿　＿＿＿　★　＿＿＿　今も忘れられない。",
+          "choices": [
+            "連れて行って",
+            "祖父に",
+            "海の景色が",
+            "もらった"
+          ],
+          "answer": 3,
+          "why": "子どものころ、 祖父に 連れて行って もらった 海の景色が 今も忘れられない。 祖父に連れて行ってもらった is one clause that modifies 海の景色. The ★ slot holds 「もらった」."
+        }
+      ]
+    },
+    {
+      "id": "n2-l-ordering-14",
+      "type": "ordering",
+      "questions": [
+        {
+          "q": "あの二人は、友達　＿＿＿　★　＿＿＿　＿＿＿　見える。",
+          "choices": [
+            "本当の",
+            "姉妹の",
+            "というより",
+            "ように"
+          ],
+          "answer": 0,
+          "why": "あの二人は、友達 というより 本当の 姉妹の ように 見える。 AというよりB = 'B rather than A', and 本当の modifies 姉妹 before のように見える. The ★ slot holds 「本当の」."
+        }
+      ]
+    },
+    {
+      "id": "n2-l-ordering-15",
+      "type": "ordering",
+      "questions": [
+        {
+          "q": "この会社では、給料は　＿＿＿　＿＿＿　＿＿＿　★　仕組みになっている。",
+          "choices": [
+            "成果に",
+            "決まる",
+            "上げた",
+            "応じて"
+          ],
+          "answer": 1,
+          "why": "この会社では、給料は 上げた 成果に 応じて 決まる 仕組みになっている。 Nに応じて = 'according to N', and 決まる modifies 仕組み. The ★ slot holds 「決まる」."
+        }
+      ]
+    },
+    {
+      "id": "n2-l-ordering-16",
+      "type": "ordering",
+      "questions": [
+        {
+          "q": "このスープは、必要な材料さえ　＿＿＿　★　＿＿＿　＿＿＿　簡単に作れます。",
+          "choices": [
+            "料理が苦手な",
+            "人でも",
+            "おけば",
+            "そろえて"
+          ],
+          "answer": 2,
+          "why": "このスープは、必要な材料さえ そろえて おけば 料理が苦手な 人でも 簡単に作れます。 〜さえ…ば = 'as long as ~', so そろえておけば completes 材料さえ, and 料理が苦手な modifies 人. The ★ slot holds 「おけば」."
+        }
+      ]
+    },
+    {
+      "id": "n2-l-ordering-17",
+      "type": "ordering",
+      "questions": [
+        {
+          "q": "一度引き受けた　＿＿＿　＿＿＿　★　＿＿＿　いかない。",
+          "choices": [
+            "やめる",
+            "わけには",
+            "以上",
+            "途中で"
+          ],
+          "answer": 0,
+          "why": "一度引き受けた 以上 途中で やめる わけには いかない。 〜た以上 = 'now that ~', and dictionary form + わけにはいかない = 'cannot (in good conscience) ~'. The ★ slot holds 「やめる」."
+        }
+      ]
+    },
+    {
+      "id": "n2-l-textgrammar-01",
+      "type": "textgrammar",
+      "texts": [
+        {
+          "title": "「迷う」ということ",
+          "body": "　先日、友人に会うために、初めて訪れる町に出かけた。いつもなら、スマートフォンの地図で目的地までの道順を確かめてから歩き出すのだが、その日は（　1　）電池が切れてしまい、地図を見ることができなかった。\n　仕方なく、駅の案内板や通りの名前を頼りに歩き始めた。何度か道を間違え、通りがかりの人に道を尋ねることにもなった。約束の時間より三十分も遅れて着いたときには、すっかり疲れていた。\n　（　2　）、不思議なことに、その日のことは今でもよく覚えている。道を教えてくれた八百屋の主人の笑顔、偶然入った路地の奥にあった小さな神社、坂の上から見えた海。地図に従って最短の道を歩いていたら、（　3　）。\n　考えてみると、最近の私たちは、迷うことを必要以上に避けるようになった。目的地に早く確実に着けるのは、確かに便利なことだ。しかし、迷わなくなった分、途中で何かに出会う機会も失っている（　4　）。\n　もちろん、急いでいるときにわざわざ迷う必要はない。ただ、時間に余裕のある休日くらいは、地図を閉じて歩いてみるのも悪くないだろう。（　5　）、思いがけない発見が待っているかもしれない。"
+        }
+      ],
+      "questions": [
+        {
+          "q": "（　1　）",
+          "choices": [
+            "せっかく",
+            "あいにく",
+            "わざわざ",
+            "かえって"
+          ],
+          "answer": 1,
+          "why": "あいにく = 'unfortunately, as luck would have it', for a bad turn of events beyond one's control (the battery dying). せっかく needs a wasted effort or chance, わざわざ means doing something on purpose, and かえって ('on the contrary') has nothing to contrast with."
+        },
+        {
+          "q": "（　2　）",
+          "choices": [
+            "そのうえ",
+            "そのため",
+            "ところが",
+            "要するに"
+          ],
+          "answer": 2,
+          "why": "The writer was exhausted, yet remembers the day well: an unexpected contrast, so ところが. そのうえ adds a similar point, そのため gives a result, and 要するに sums up."
+        },
+        {
+          "q": "（　3　）",
+          "choices": [
+            "それらのどれにも出会うことはなかっただろう",
+            "それらのどれにも出会えたかもしれない",
+            "それらのどれかには出会えたはずだ",
+            "それらのどれにも出会いたくなかった"
+          ],
+          "answer": 0,
+          "why": "The writer met these people and places only because of getting lost; on the shortest route they would never have come across them. The other choices say the opposite or state an unrelated wish."
+        },
+        {
+          "q": "（　4　）",
+          "choices": [
+            "わけではない",
+            "とは限らない",
+            "はずがない",
+            "のではないだろうか"
+          ],
+          "answer": 3,
+          "why": "After しかし the writer suggests a cost of never getting lost: 'aren't we also losing chances to come across things?' The other three choices deny that we lose such chances, which contradicts the essay."
+        },
+        {
+          "q": "（　5　）",
+          "choices": [
+            "そうしたところで",
+            "そうしないと",
+            "そうしても",
+            "そうすれば"
+          ],
+          "answer": 3,
+          "why": "そうすれば = 'if you do that (walk without a map), a discovery may be waiting'. そうしたところで and そうしても mean 'even if you do', which clashes with the hopeful ending, and そうしないと means 'unless you do'."
+        }
+      ]
+    },
+    {
+      "id": "n2-l-textgrammar-02",
+      "type": "textgrammar",
+      "texts": [
+        {
+          "title": "祖母の「適当に」",
+          "body": "　祖母は煮物の名人だった。近所の人が、わざわざ作り方を聞きに来る（　1　）の味だった。ところが、祖母の答えはいつも同じで、「しょうゆは適当に、砂糖は少しだけ」と言う。聞いた人は、困った顔をして帰っていった。\n　祖母が亡くなってから、私は何度もあの煮物を作ろうとした。（　2　）、どうしても同じ味にならない。材料も鍋も同じものを使っているのに、何かが足りないのである。\n　ある日、叔母にその話をすると、叔母は笑って言った。「おばあちゃんはね、途中で何度も味を見て、その日の野菜に合わせて変えていたのよ」。それを聞いて、私は（　3　）。正しい分量さえ分かれば、同じ味になると信じていたのだ。しかし、同じ大根でも、季節によって甘さも水分も違う。祖母の「適当に」は、いい加減にという意味（　4　）、ちょうどよくという意味だったのである。\n　それ以来、私は分量を量るのをやめ、途中で味を確かめながら作る（　5　）。まだ祖母の味には遠い。それでも、鍋の前に立つ時間は、以前よりずっと楽しくなった。"
+        }
+      ],
+      "questions": [
+        {
+          "q": "（　1　）",
+          "choices": [
+            "とおり",
+            "ため",
+            "ほど",
+            "ばかり"
+          ],
+          "answer": 2,
+          "why": "〜ほどの味 = 'so good that people came to ask'. 〜とおり ('just as'), 〜ため ('in order to') and 〜ばかり ('only') do not express degree here."
+        },
+        {
+          "q": "（　2　）",
+          "choices": [
+            "だが",
+            "したがって",
+            "しかも",
+            "すなわち"
+          ],
+          "answer": 0,
+          "why": "The writer tried again and again, but the taste never came out the same: a contrast, so だが. したがって gives a result, しかも adds a similar point, and すなわち restates."
+        },
+        {
+          "q": "（　3　）",
+          "choices": [
+            "祖母と同じ作り方をしていたことに安心した",
+            "大きな思い違いをしていたことに気づいた",
+            "叔母も作り方を覚えていないことにがっかりした",
+            "祖母の書いた分量が間違っていたことを知った"
+          ],
+          "answer": 1,
+          "why": "The next sentence explains it: the writer had wrongly assumed that knowing the exact amounts was enough. The writer had not cooked like the grandmother, she never wrote amounts down, and the aunt does know how she cooked."
+        },
+        {
+          "q": "（　4　）",
+          "choices": [
+            "にしても",
+            "ではなく",
+            "のせいで",
+            "によって"
+          ],
+          "answer": 1,
+          "why": "AではなくB = 'not A but B': her 適当に did not mean 'carelessly' but 'just right'. 〜にしても ('even if'), 〜のせいで ('because of') and 〜によって ('by means of') do not set the two meanings against each other."
+        },
+        {
+          "q": "（　5　）",
+          "choices": [
+            "ことになっている",
+            "に違いない",
+            "ところだった",
+            "ようにしている"
+          ],
+          "answer": 3,
+          "why": "〜ようにしている = 'make a point of doing', a habit the writer has kept since then. 〜ことになっている is a rule or arrangement, 〜ところだった 'almost did', and 〜に違いない a guess, which makes no sense about oneself."
+        }
+      ]
+    },
+    {
+      "id": "n2-l-textgrammar-03",
+      "type": "textgrammar",
+      "texts": [
+        {
+          "title": "静かではない図書館",
+          "body": "　図書館といえば、静かに本を読む場所だと考えている人が多いだろう。私も（　1　）。ところが、去年新しくなった市の図書館を訪れて、驚いた。一階では、高校生が机を囲んで議論をし、子どもたちが声を出して絵本を読んでいた（　2　）。\n　初めは、こんなに騒がしくては落ち着いて本が読めないと思った。しかし、職員に聞くと、静かに過ごしたい人（　3　）、三階には話をしてはいけない部屋が用意されているという。つまり、この図書館は、静かさを（　4　）、階によって過ごし方を分けているのである。\n　三階で一時間ほど本を読み、帰りに一階を通ると、さっきの高校生たちがまだ熱心に話し合っていた。机の上には、図書館の本が何冊も積まれている。一人がページを開いて指さすと、別の一人が違う本を開いて反論する。（　5　）。楽しそうな声を聞きながら、私はそう思った。"
+        }
+      ],
+      "questions": [
+        {
+          "q": "（　1　）",
+          "choices": [
+            "そうではなかった",
+            "そう思われていた",
+            "その一人だった",
+            "それほどでもなかった"
+          ],
+          "answer": 2,
+          "why": "The writer was surprised by the noisy library, so the writer too had been one of the people who think of it as a quiet place. 「そうではなかった」 and 「それほどでもなかった」 say the opposite and clash with 私も, and 「そう思われていた」 is about what others thought of the writer."
+        },
+        {
+          "q": "（　2　）",
+          "choices": [
+            "のである",
+            "ことがある",
+            "はずだった",
+            "べきだった"
+          ],
+          "answer": 0,
+          "why": "〜のである explains what surprised the writer. 〜ことがある ('sometimes/once'), 〜はずだった ('was supposed to') and 〜べきだった ('should have') do not fit a scene the writer actually saw."
+        },
+        {
+          "q": "（　3　）",
+          "choices": [
+            "に比べて",
+            "をめぐって",
+            "のために",
+            "のおかげで"
+          ],
+          "answer": 2,
+          "why": "The silent rooms are provided for (のために) people who want quiet. 〜に比べて is 'compared with', 〜をめぐって 'over (a disputed matter)', and 〜のおかげで 'thanks to'."
+        },
+        {
+          "q": "（　4　）",
+          "choices": [
+            "失ったばかりに",
+            "嫌うあまり",
+            "気にすることなく",
+            "捨てたのではなく"
+          ],
+          "answer": 3,
+          "why": "The third floor is still silent, so the library has not thrown quiet away; it separates the uses by floor. 「失ったばかりに」, 「嫌うあまり」 and 「気にすることなく」 all say that the library lost, hates or ignores quiet, which the silent rooms contradict."
+        },
+        {
+          "q": "（　5　）",
+          "choices": [
+            "本は、一人で黙って読むだけのものではないのだ",
+            "図書館では、やはり静かにするべきなのだ",
+            "高校生は、本を読むことに関心がないのだ",
+            "静かな部屋は、もう誰にも必要とされていないのだ"
+          ],
+          "answer": 0,
+          "why": "The students' table was piled with library books they were using to talk together, so the writer sees that books are not only for silent reading alone. The books show they are interested, the writer has just used the silent room, and nothing here calls for silence everywhere."
+        }
+      ]
+    },
+    {
+      "id": "n2-l-textgrammar-04",
+      "type": "textgrammar",
+      "texts": [
+        {
+          "title": "五分だけ",
+          "body": "　やらなければならないことがあるのに、なかなか始められない。（　1　）、私は「五分だけやる」と決めることにしている。部屋の片付けでも報告書でも、五分たったらやめてもいいことにして、（　2　）手をつけてみるのである。\n　不思議なもので、一度始めてしまうと、五分でやめることはほとんどない。机の上の本を一冊棚に戻すと、隣の書類も気になり、気がつけば三十分が過ぎている。やる気があるから始められるのだと思っていたが、実際には、始めるからやる気が（　3　）。\n　もちろん、本当に五分でやめてしまう日もある。（　4　）、まったく手をつけなかった日に比べれば、五分だけは前に進んでいる。そう考えると、翌日また始めるのが少し楽になる。\n　大切なのは、最初から完璧にやろうとしないことだと思う。大きな目標を立てると、その大きさに気持ちが負けて、（　5　）。まずは五分。それくらいの小さな一歩が、私にはちょうどいい。"
+        }
+      ],
+      "questions": [
+        {
+          "q": "（　1　）",
+          "choices": [
+            "そのかわり",
+            "そんなとき",
+            "それにしても",
+            "そればかりか"
+          ],
+          "answer": 1,
+          "why": "そんなとき points back to the situation just described, when one cannot get started. そのかわり ('in exchange'), そればかりか ('not only that') and それにしても ('even so') do not introduce what one does in such a case."
+        },
+        {
+          "q": "（　2　）",
+          "choices": [
+            "ようやく",
+            "とりあえず",
+            "いつの間にか",
+            "めったに"
+          ],
+          "answer": 1,
+          "why": "とりあえず = 'just to begin with': get started without thinking about finishing. ようやく ('at last') and いつの間にか ('before one knows it') do not go with a deliberate 〜てみる, and めったに needs a negative."
+        },
+        {
+          "q": "（　3　）",
+          "choices": [
+            "出てくるのかもしれない",
+            "出てくるとは限らない",
+            "なくなるに違いない",
+            "なくなるおそれがある"
+          ],
+          "answer": 0,
+          "why": "実際には turns the usual belief around: motivation may come because one starts. 「出てくるとは限らない」 and the two with 「なくなる」 contradict the example of tidying for thirty minutes."
+        },
+        {
+          "q": "（　4　）",
+          "choices": [
+            "それなら",
+            "だからこそ",
+            "すなわち",
+            "それでも"
+          ],
+          "answer": 3,
+          "why": "Some days end after five minutes; even so (それでも) one has moved forward a little. それなら ('in that case'), だからこそ ('precisely because of that') and すなわち ('that is') do not express this 'nevertheless'."
+        },
+        {
+          "q": "（　5　）",
+          "choices": [
+            "動かずにはいられなくなる",
+            "少しずつ動けるようになる",
+            "かえって動けなくなってしまう",
+            "いつでも動けるはずだ"
+          ],
+          "answer": 2,
+          "why": "Being overwhelmed by a big goal has the opposite effect: one cannot move at all. The other three say that a big goal gets one moving, which goes against 気持ちが負けて and the advice not to aim for perfection."
+        }
+      ]
+    }
+  ]
+}

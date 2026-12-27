@@ -1,303 +1,3564 @@
-{ "level": 3, "part": "listening", "items": [
-  { "id": "n3-h-task-01", "type": "task",
-    "intro": [{ "who": "N", "text": "会社で、女の人と男の人が話しています。男の人はこのあとまず何をしなければなりませんか。" }],
-    "lines": [
-      { "who": "F", "text": "鈴木さん、来週の会議の準備、どうなってる？" },
-      { "who": "M", "text": "はい、会議室はもう予約しました。今から書類をコピーしようと思っていたところです。" },
-      { "who": "F", "text": "あ、その書類なんだけど、部長が、グラフを新しい数字に直してほしいって。聞いてる？" },
-      { "who": "M", "text": "いえ、聞いていません。" },
-      { "who": "F", "text": "そう。じゃあ、コピーの前に、まずグラフを直してくれる？新しい数字は、となりの課の山本さんが持ってるから。" },
-      { "who": "M", "text": "わかりました。山本さんに数字をもらって、グラフを直します。" },
-      { "who": "F", "text": "あ、山本さん、今日は午後から出かけるって言ってたから、急いだほうがいいよ。" },
-      { "who": "M", "text": "そうですか。じゃあ、すぐ行ってきます。グラフを直したら、部長に見せたほうがいいですか。" },
-      { "who": "F", "text": "うん。部長に見てもらってから、コピーしてね。" },
-      { "who": "M", "text": "はい、わかりました。" }],
-    "questions": [
-      { "q": "男の人はこのあとまず何をしなければなりませんか。", "choices": ["会議室を予約する", "書類をコピーする", "山本さんに新しい数字をもらう", "部長にグラフを見せる"], "answer": 2,
-        "why": "He needs the new figures from Yamamoto before he can fix the graph, and Yamamoto is leaving in the afternoon, so he goes to him first. The room is already booked, and showing the manager and copying come after the graph is fixed." }] },
-  { "id": "n3-h-task-02", "type": "task",
-    "intro": [{ "who": "N", "text": "大学で、男の学生と女の学生が話しています。女の学生はこのあと何を買いますか。" }],
-    "lines": [
-      { "who": "M", "text": "明日の田中先生のお別れ会、飲み物はもう買った？" },
-      { "who": "F", "text": "うん、ジュースとお茶は昨日買っておいたよ。あとは紙コップとお皿かな。" },
-      { "who": "M", "text": "お皿は、研究室にあるのを使えばいいって、先生が言ってたよ。" },
-      { "who": "F", "text": "そうなんだ。じゃあ、紙コップだけだね。" },
-      { "who": "M", "text": "紙コップも、たしか前のパーティーのが残ってたと思うけど…。あ、この棚にある。ほら、まだたくさんあるよ。" },
-      { "who": "F", "text": "ほんとだ。よかった。じゃあ、あとは先生にわたす花だね。" },
-      { "who": "M", "text": "花は、クラスのみんなでお金を出して、山田さんが注文してくれたって。" },
-      { "who": "F", "text": "え、そうなの？じゃあ、私は何も買わなくていいのかな。あ、でも、みんなで先生に書くカードがまだだったね。" },
-      { "who": "M", "text": "ああ、そうだね。カードはまだだれも用意してないと思う。" },
-      { "who": "F", "text": "じゃあ、帰りに買ってくるね。" }],
-    "questions": [
-      { "q": "女の学生はこのあと何を買いますか。", "choices": ["飲み物", "紙コップ", "花", "カード"], "answer": 3,
-        "why": "No one has prepared the card yet, so she will buy it on the way home. The drinks were bought yesterday, there are paper cups left on the shelf, and Yamada has ordered the flowers." }] },
-  { "id": "n3-h-task-03", "type": "task",
-    "intro": [{ "who": "N", "text": "男の人が歯医者に電話しています。男の人はいつ歯医者に行きますか。" }],
-    "lines": [
-      { "who": "F", "text": "はい、さくら歯科です。" },
-      { "who": "M", "text": "あの、予約をお願いしたいんですが。来週の月曜日の夕方は空いていますか。" },
-      { "who": "F", "text": "申し訳ありません。月曜日は、夕方はもういっぱいなんです。午前中なら空いているんですが。" },
-      { "who": "M", "text": "午前中は仕事なので…。火曜日はどうですか。" },
-      { "who": "F", "text": "火曜日はお休みをいただいております。水曜日の6時でしたら大丈夫ですが。" },
-      { "who": "M", "text": "水曜日は会議があって、遅くなるかもしれないんです。木曜日はどうでしょう。" },
-      { "who": "F", "text": "木曜日ですと、5時と6時半が空いております。" },
-      { "who": "M", "text": "5時だと会社を出られないので、6時半でお願いします。" },
-      { "who": "F", "text": "はい、では木曜日の6時半ですね。お待ちしております。" }],
-    "questions": [
-      { "q": "男の人はいつ歯医者に行きますか。", "choices": ["月曜日の午前", "水曜日の6時", "木曜日の5時", "木曜日の6時半"], "answer": 3,
-        "why": "He books Thursday at 6:30 because he can't leave work by 5. Monday morning he is working, the clinic is closed on Tuesday, and on Wednesday he may be late because of a meeting." }] },
-  { "id": "n3-h-task-04", "type": "task",
-    "intro": [{ "who": "N", "text": "先生が、明日行く工場について話しています。学生は、明日何を持っていかなければなりませんか。" }],
-    "lines": [
-      { "who": "M", "text": "明日は、みどり食品の工場に行きます。朝9時に駅前に集まってください。工場の中では写真をとってはいけないので、カメラは持ってこなくていいです。工場の人の説明を聞きながらメモをとるので、ノートとペンは必ず持ってきてください。それから、昼ごはんは、工場の食堂で食べられることになりました。ですから、お弁当はいりません。ただ、食堂は500円かかるので、お金を忘れないようにしてください。あ、工場の中ではヘルメットをかぶりますが、それは工場で貸してくれます。" }],
-    "questions": [
-      { "q": "学生は、明日何を持っていかなければなりませんか。", "choices": ["カメラ、ノートとペン", "ノートとペン、500円", "お弁当、500円", "ノートとペン、ヘルメット"], "answer": 1,
-        "why": "Students need a notebook and pen for notes and 500 yen for the canteen. Photos aren't allowed so no camera, lunch is in the canteen so no packed lunch, and the factory lends the helmets." }] },
-  { "id": "n3-h-task-05", "type": "task",
-    "intro": [{ "who": "N", "text": "家で、女の人と男の人が話しています。男の人はこのあとまず何をしますか。" }],
-    "lines": [
-      { "who": "F", "text": "ねえ、2時にお客さんが来るから、ちょっと手伝って。" },
-      { "who": "M", "text": "いいよ。何をすればいい？" },
-      { "who": "F", "text": "玄関の掃除は私がやったから、リビングに掃除機をかけてくれる？" },
-      { "who": "M", "text": "わかった。あ、その前に、さっき言ってた果物、スーパーで買ってこようか。" },
-      { "who": "F", "text": "果物はあとでいいよ。お客さんが来るまでに間に合えば。それより、先にお風呂場の電気を見てくれない？朝からつかないのよ。" },
-      { "who": "M", "text": "電球が切れたのかな。じゃあ、まずそれを見てみるよ。" },
-      { "who": "F", "text": "お願い。掃除機はそのあとでいいから。" }],
-    "questions": [
-      { "q": "男の人はこのあとまず何をしますか。", "choices": ["玄関の掃除をする", "リビングに掃除機をかける", "果物を買いに行く", "お風呂場の電気を見る"], "answer": 3,
-        "why": "The woman asks him to check the bathroom light first, and he agrees to do that before anything else. She has already cleaned the entrance, the vacuuming comes after the light, and the fruit can wait." }] },
-  { "id": "n3-h-task-06", "type": "task",
-    "intro": [{ "who": "N", "text": "市役所で、女の人と係の人が話しています。女の人はこのあとまず何をしなければなりませんか。" }],
-    "lines": [
-      { "who": "F", "text": "すみません、この町に引っ越してきたので、住所を変えたいんですが。" },
-      { "who": "M", "text": "はい。では、こちらの紙に、新しい住所とお名前を書いてください。それから、運転免許証のような、お名前と住所が分かるものはお持ちですか。" },
-      { "who": "F", "text": "はい、免許証があります。" },
-      { "who": "M", "text": "では、それもいっしょに出してください。前に住んでいた町の市役所には、もう行かれましたか。" },
-      { "who": "F", "text": "はい、先週行ってきました。そのときにもらった紙も持ってきました。" },
-      { "who": "M", "text": "ありがとうございます。では、紙を書いたら、あちらの機械で番号札を取って、お待ちください。" },
-      { "who": "F", "text": "番号札は、先に取らなくてもいいんですか。" },
-      { "who": "M", "text": "今日はすいていますから、書き終わってからで大丈夫ですよ。" }],
-    "questions": [
-      { "q": "女の人はこのあとまず何をしなければなりませんか。", "choices": ["紙に新しい住所と名前を書く", "運転免許証を作る", "前に住んでいた町の市役所に行く", "番号札を取る"], "answer": 0,
-        "why": "She must fill in the form first; the clerk says she can take a number after she has finished writing. She already has a licence and already went to her old town's office last week." }] },
-  { "id": "n3-h-task-07", "type": "task",
-    "intro": [{ "who": "N", "text": "男の人と女の人が電話で話しています。女の人は明日何時に駅に行きますか。" }],
-    "lines": [
-      { "who": "M", "text": "もしもし、明日のハイキングのことなんだけど、集まる時間が変わったんだ。" },
-      { "who": "F", "text": "え、8時に駅じゃなかったの？" },
-      { "who": "M", "text": "うん、そうだったんだけど、山の天気が午後から悪くなりそうだから、30分早くすることになったんだ。" },
-      { "who": "F", "text": "7時半か。早いね。" },
-      { "who": "M", "text": "それでね、切符はぼくがみんなの分を先に買っておきたいから、きみには7時20分に来てほしいんだ。お金をもらわないといけないから。" },
-      { "who": "F", "text": "わかった。じゃあ、7時20分に駅の北口ね。" },
-      { "who": "M", "text": "うん。7時には着いてる人もいると思うけど、きみは20分で大丈夫だよ。じゃあ、よろしく。" }],
-    "questions": [
-      { "q": "女の人は明日何時に駅に行きますか。", "choices": ["7時", "7時20分", "7時半", "8時"], "answer": 1,
-        "why": "The man asks her to come at 7:20 so he can collect her ticket money, and she agrees. 8:00 was the old time, 7:30 is the new meeting time for everyone, and 7:00 is when some others may arrive." }] },
-
-  { "id": "n3-h-point-01", "type": "point",
-    "intro": [{ "who": "N", "text": "男の人と女の人が話しています。女の人はどうしてアルバイトをやめましたか。" }],
-    "lines": [
-      { "who": "M", "text": "山下さん、駅前のパン屋のアルバイト、やめたんだって？" },
-      { "who": "F", "text": "うん、先月ね。" },
-      { "who": "M", "text": "どうして？店長がこわかったとか？" },
-      { "who": "F", "text": "ううん、店長はすごくやさしかったよ。給料もそんなに悪くなかったし。" },
-      { "who": "M", "text": "じゃあ、朝が早いから？パン屋って、朝早いよね。" },
-      { "who": "F", "text": "それは最初は大変だったけど、もう慣れてたんだ。実はね、来月から大学の研究が忙しくなるの。実験が毎日夜まであって、アルバイトの時間がとれなくなりそうだから。" },
-      { "who": "M", "text": "そうか。大変だね。" },
-      { "who": "F", "text": "でも、ときどきパンは買いに行くつもり。" }],
-    "questions": [
-      { "q": "女の人はどうしてアルバイトをやめましたか。", "choices": ["店長がこわかったから", "給料が安かったから", "朝早く起きるのが大変だったから", "大学の研究が忙しくなるから"], "answer": 3,
-        "why": "Her research will keep her in experiments until night every day, so she won't have time for the job. She says the manager was kind, the pay was fine, and she had got used to the early mornings." }] },
-  { "id": "n3-h-point-02", "type": "point",
-    "intro": [{ "who": "N", "text": "女の人と男の人が話しています。男の人は、新しいスマートフォンのどこがいちばん気に入っていると言っていますか。" }],
-    "lines": [
-      { "who": "F", "text": "あ、新しいスマートフォン、買ったの？" },
-      { "who": "M", "text": "うん、先週。前のが古くなっちゃって。" },
-      { "who": "F", "text": "いいね。カメラがよさそう。" },
-      { "who": "M", "text": "うん、写真はきれいにとれるよ。でも、ぼくはあまり写真をとらないからね。" },
-      { "who": "F", "text": "じゃあ、画面が大きいところ？" },
-      { "who": "M", "text": "大きいのはいいんだけど、そのぶん、ちょっと重いんだよね。それより、電池が長くもつのがいちばんうれしいかな。前のは一日に二回も充電しなきゃいけなかったから。" },
-      { "who": "F", "text": "ああ、それは便利だね。" }],
-    "questions": [
-      { "q": "男の人は、新しいスマートフォンのどこがいちばん気に入っていると言っていますか。", "choices": ["写真がきれいにとれるところ", "画面が大きいところ", "電池が長くもつところ", "軽いところ"], "answer": 2,
-        "why": "He says the long battery life makes him happiest, since his old phone needed charging twice a day. He rarely takes photos, and the big screen makes the phone a bit heavy, so it is not light." }] },
-  { "id": "n3-h-point-03", "type": "point",
-    "intro": [{ "who": "N", "text": "料理教室で、先生が話しています。先生は、クッキーをおいしく作るために、いちばん大切なことは何だと言っていますか。" }],
-    "lines": [
-      { "who": "F", "text": "では、今日はクッキーを作りましょう。材料は、バターと砂糖と小麦粉、それに卵です。作り方は簡単ですが、一つだけ気をつけてほしいことがあります。バターは、冷蔵庫から出してすぐに使わないで、やわらかくなってから使ってください。かたいまま混ぜると、砂糖とうまく混ざらなくて、焼いたときにかたいクッキーになってしまうんです。砂糖は、甘いのが好きな人は少し多めに入れてもかまいません。オーブンの温度は、家のオーブンによって少しちがうので、焼きながら色を見てください。でも、何よりも、バターをやわらかくしておくこと。これさえ忘れなければ、大丈夫ですよ。" }],
-    "questions": [
-      { "q": "先生は、クッキーをおいしく作るために、いちばん大切なことは何だと言っていますか。", "choices": ["バターをやわらかくしてから使うこと", "砂糖を多めに入れること", "オーブンの温度を高くすること", "卵を冷たいまま使うこと"], "answer": 0,
-        "why": "The teacher says 何よりも (above all) the butter must be softened first, or the cookies turn out hard. More sugar is only optional, she says to watch the colour rather than raise the oven temperature, and nothing is said about cold eggs." }] },
-  { "id": "n3-h-point-04", "type": "point",
-    "intro": [{ "who": "N", "text": "会社で、女の人と男の人が話しています。男の人はどうして昨日会社を休みましたか。" }],
-    "lines": [
-      { "who": "F", "text": "中村さん、昨日休んでたけど、かぜ？" },
-      { "who": "M", "text": "いや、体は元気だったんだけどね。" },
-      { "who": "F", "text": "じゃあ、お子さんが熱を出したとか？" },
-      { "who": "M", "text": "子どもも元気だよ。実は、おとといの夜、上の階の部屋で水道が壊れて、うちの部屋に水が入ってきちゃったんだ。" },
-      { "who": "F", "text": "えっ、大変！" },
-      { "who": "M", "text": "上の階の人はすぐに謝りに来てくれたんだけどね。それで、昨日は修理の人が来ることになって、だれか家にいなきゃいけなかったんだよ。妻も仕事だったから。" },
-      { "who": "F", "text": "そうだったの。もう直った？" },
-      { "who": "M", "text": "うん、なんとか。" }],
-    "questions": [
-      { "q": "男の人はどうして昨日会社を休みましたか。", "choices": ["かぜをひいたから", "子どもが熱を出したから", "修理の人が来るので、家にいなければならなかったから", "上の階の人と話し合わなければならなかったから"], "answer": 2,
-        "why": "Someone had to be at home for the repair person, and his wife was working. He wasn't ill, his child is fine, and the upstairs neighbour had already come round to apologise." }] },
-  { "id": "n3-h-point-05", "type": "point",
-    "intro": [{ "who": "N", "text": "大学で、男の学生と女の学生が話しています。女の学生は、何がいちばん心配だと言っていますか。" }],
-    "lines": [
-      { "who": "M", "text": "来月から留学だよね。準備は進んでる？" },
-      { "who": "F", "text": "うん。ビザはもう取れたし、住むところも決まったよ。" },
-      { "who": "M", "text": "向こうの言葉は？" },
-      { "who": "F", "text": "ふだんの会話くらいなら、なんとかなると思う。授業はちょっと不安だけど、先生がゆっくり話してくれるって聞いたし。" },
-      { "who": "M", "text": "じゃあ、心配なことはないね。" },
-      { "who": "F", "text": "それがね、大学の部屋が二人部屋なんだ。知らない人と一年間いっしょに住むって、うまくいくかなあって。私、夜遅くまで起きてることが多いから、相手に迷惑をかけないか、それがいちばん気になってるの。" },
-      { "who": "M", "text": "大丈夫だよ。きっと仲良くなれるよ。" }],
-    "questions": [
-      { "q": "女の学生は、何がいちばん心配だと言っていますか。", "choices": ["ビザが取れるかどうか", "授業の言葉が分かるかどうか", "同じ部屋の人とうまく生活できるかどうか", "住むところが見つかるかどうか"], "answer": 2,
-        "why": "She worries most about sharing a room for a year with a stranger and disturbing them by staying up late. Her visa and housing are already arranged, and she is only a little uneasy about classes." }] },
-  { "id": "n3-h-point-06", "type": "point",
-    "intro": [{ "who": "N", "text": "女の人と男の人が話しています。二人はどうして今夜映画を見に行かないことにしましたか。" }],
-    "lines": [
-      { "who": "F", "text": "ねえ、今夜の映画、何時からだっけ？" },
-      { "who": "M", "text": "7時半から。でもさ、さっきインターネットで見たら、もう席がほとんど残ってないんだって。" },
-      { "who": "F", "text": "前のほうの席なら空いてるんじゃない？" },
-      { "who": "M", "text": "それが、いちばん前の列しかないんだ。あそこは首が疲れるから、いやだなあ。" },
-      { "who": "F", "text": "うーん、たしかに。じゃあ、明日にする？" },
-      { "who": "M", "text": "明日はぼく、残業なんだよ。" },
-      { "who": "F", "text": "じゃあ、土曜日の朝はどう？早いけど、いい席がとれるかも。" },
-      { "who": "M", "text": "うん、そうしよう。" }],
-    "questions": [
-      { "q": "二人はどうして今夜映画を見に行かないことにしましたか。", "choices": ["映画が始まる時間が遅いから", "いちばん前の席しか残っていないから", "男の人が残業だから", "チケットが高いから"], "answer": 1,
-        "why": "Only front-row seats are left tonight, and the man doesn't want to strain his neck. The 7:30 start isn't a problem, his overtime is tomorrow, not tonight, and the price is never mentioned." }] },
-  { "id": "n3-h-point-07", "type": "point",
-    "intro": [{ "who": "N", "text": "テレビで、パン屋の主人が話しています。主人は、店にお客さんが多い理由は何だと言っていますか。" }],
-    "lines": [
-      { "who": "M", "text": "うちの店は、駅から少し遠いんですが、毎朝たくさんのお客さんが来てくださいます。パンの種類は、ほかの店に比べて、そんなに多くありません。値段も、特に安いわけではないんです。ただ、うちでは、その日の朝に焼いたパンは、その日のうちに売ってしまうようにしています。残ったパンを次の日に売ることはしません。ですから、いつ来ても、焼いたばかりに近いパンが買えるんですね。お客さんは、そこを喜んでくださっているようです。" }],
-    "questions": [
-      { "q": "主人は、店にお客さんが多い理由は何だと言っていますか。", "choices": ["駅から近いから", "パンの種類が多いから", "値段が安いから", "いつも新しいパンが買えるから"], "answer": 3,
-        "why": "Bread is sold on the day it is baked and never kept for the next day, so customers can always buy fresh bread. He says the shop is a little far from the station, has fewer kinds of bread than others, and isn't especially cheap." }] },
-
-  { "id": "n3-h-summary-01", "type": "summary",
-    "intro": [{ "who": "N", "text": "ラジオで、男の人が話しています。" }],
-    "lines": [
-      { "who": "M", "text": "みなさんは、寝る前に何をしていますか。最近は、ベッドの中でスマートフォンを見る人が多いそうです。私もそうでした。でも、画面の光を見ていると、頭が起きてしまって、なかなか眠れなくなるんですね。そこで私は、寝る一時間前には、スマートフォンを別の部屋に置くことにしました。最初は、何をしたらいいか分からなくて、夜がとても長く感じました。でも、本を読んだり、温かいお茶をゆっくり飲んだりしているうちに、自然に眠くなるようになりました。朝も、前より気持ちよく起きられます。よく眠れないという人は、ぜひ一度ためしてみてください。" }],
-    "questions": [
-      { "q": "男の人は、何について話していますか。", "choices": ["スマートフォンの選び方", "よく眠るための方法", "朝早く起きることのよさ", "本を読むことの楽しさ"], "answer": 1, "spokenChoices": true,
-        "why": "He explains how putting his phone in another room an hour before bed helped him sleep, and recommends it to people who sleep badly. Phones, waking up and reading come up only as parts of that." }] },
-  { "id": "n3-h-summary-02", "type": "summary",
-    "intro": [{ "who": "N", "text": "町の集まりで、市役所の人が話しています。" }],
-    "lines": [
-      { "who": "M", "text": "来月から、この地区のごみの集め方が変わります。今までは、燃えるごみを月曜日と木曜日に集めていましたが、来月からは火曜日と金曜日になります。また、プラスチックのごみは、今までは燃えるごみといっしょに出してもよかったのですが、これからは分けて、水曜日に出してください。びんとかんは、今までどおり、第一と第三土曜日です。分からないことがありましたら、市役所のごみの係まで、お電話ください。" }],
-    "questions": [
-      { "q": "市役所の人は、何について話していますか。", "choices": ["ごみを少なくする方法", "ごみを出す日や出し方が変わること", "新しいごみ置き場の場所", "市役所への電話のかけ方"], "answer": 1, "spokenChoices": true,
-        "why": "The whole talk explains the new collection days and the new rule for plastic. Nothing is said about reducing rubbish or a new collection point, and the phone call is only mentioned at the end for questions." }] },
-  { "id": "n3-h-summary-03", "type": "summary",
-    "intro": [{ "who": "N", "text": "女の人と男の人が、新しくできたレストランについて話しています。" }],
-    "lines": [
-      { "who": "F", "text": "駅前に新しくできたイタリア料理の店、行った？" },
-      { "who": "M", "text": "うん、先週の土曜日に行ったよ。" },
-      { "who": "F", "text": "どうだった？雑誌でもすごく評判がいいんだよね。" },
-      { "who": "M", "text": "うーん、店の中はきれいだし、店員さんも感じがよかったよ。でも、料理がね…。パスタはちょっと味がうすかったし、量も少なくて。あの値段なら、前によく行ってた店のほうがいいかな。" },
-      { "who": "F", "text": "そうなんだ。行ってみようと思ってたんだけど。" },
-      { "who": "M", "text": "雰囲気はいいから、お茶を飲むくらいならいいと思うよ。" }],
-    "questions": [
-      { "q": "男の人は、新しいレストランについてどう思っていますか。", "choices": ["店も料理もとてもいい", "店の雰囲気はいいが、料理はあまりよくない", "料理はおいしいが、値段が高い", "店員の感じがよくない"], "answer": 1, "spokenChoices": true,
-        "why": "He likes the clean room, friendly staff and atmosphere, but finds the pasta bland and small for the price. So the place is nice but the food is not; he never says the food is good or the staff unpleasant." }] },
-
-  { "id": "n3-h-utterance-01", "type": "utterance",
-    "scene": "友だちの家で、トイレを使いたい女の人が友だちに話しかけている。",
-    "intro": [],
-    "lines": [{ "who": "N", "text": "友だちの家で、トイレを使いたいです。何と言いますか。" }],
-    "questions": [
-      { "q": "何と言いますか。", "choices": ["ごめん、トイレ、借りてもいい？", "ごめん、トイレ、貸してもいい？", "ごめん、トイレ、借りてくれる？"], "answer": 0, "spokenChoices": true,
-        "why": "She wants to use (borrow) her friend's toilet, so 借りてもいい？ asks permission. 貸してもいい？ would offer to lend her own, and 借りてくれる？ asks the friend to borrow it." }] },
-  { "id": "n3-h-utterance-02", "type": "utterance",
-    "scene": "洋服の店で、女の人がシャツを持って、店員に話しかけている。",
-    "intro": [],
-    "lines": [{ "who": "N", "text": "店で、気に入ったシャツを着てみたいです。店の人に何と言いますか。" }],
-    "questions": [
-      { "q": "何と言いますか。", "choices": ["これ、着てみたらどうですか。", "これ、着てみせましょうか。", "これ、着てみてもいいですか。"], "answer": 2, "spokenChoices": true,
-        "why": "着てみてもいいですか asks permission to try the shirt on. 着てみたらどうですか suggests the clerk try it, and 着てみせましょうか offers to put it on to show someone." }] },
-  { "id": "n3-h-utterance-03", "type": "utterance",
-    "scene": "駅の階段で、友だちが大きな荷物を三つ持っている。男の人が声をかけている。",
-    "intro": [],
-    "lines": [{ "who": "N", "text": "友だちが重そうな荷物をたくさん持っています。何と言いますか。" }],
-    "questions": [
-      { "q": "何と言いますか。", "choices": ["一つ持ってくれる？", "一つ持とうか。", "一つ持ったらいいよ。"], "answer": 1, "spokenChoices": true,
-        "why": "持とうか offers to carry one. 持ってくれる？ asks the friend to carry something for him, and 持ったらいいよ tells the friend to carry one, which he already is." }] },
-  { "id": "n3-h-utterance-04", "type": "utterance",
-    "scene": "会社で、男の人が書類を持って課長の席に来ている。",
-    "intro": [],
-    "lines": [{ "who": "N", "text": "書いた書類を、課長にチェックしてほしいです。何と言いますか。" }],
-    "questions": [
-      { "q": "何と言いますか。", "choices": ["課長、この書類、見ていただけませんか。", "課長、この書類、拝見してもよろしいですか。", "課長、この書類、見てさしあげましょうか。"], "answer": 0, "spokenChoices": true,
-        "why": "見ていただけませんか politely asks the section chief to look at it. 拝見してもよろしいですか asks to look at something yourself, and 見てさしあげましょうか offers to check something for the chief." }] },
-  { "id": "n3-h-utterance-05", "type": "utterance",
-    "scene": "レストランで、男の人が店員を呼んでいる。テーブルには何もない。",
-    "intro": [],
-    "lines": [{ "who": "N", "text": "レストランで、ずいぶん前に注文した料理がまだ来ません。店の人に何と言いますか。" }],
-    "questions": [
-      { "q": "何と言いますか。", "choices": ["すみません、料理を注文してもらえませんか。", "すみません、注文した料理がまだなんですが。", "すみません、注文した料理はまだいいですか。"], "answer": 1, "spokenChoices": true,
-        "why": "注文した料理がまだなんですが politely points out that the order hasn't come. The first asks the staff to place an order, and the third sounds like asking whether it's fine for the food not to come yet." }] },
-
-  { "id": "n3-h-quick-01", "type": "quick",
-    "lines": [{ "who": "M", "text": "あれ、まだ帰らないの？" }],
-    "questions": [
-      { "q": "最もよい返事を選んでください。", "choices": ["うん、この仕事を終わらせてから帰る。", "うん、もう帰ったよ。", "うん、まだ来てないね。"], "answer": 0, "spokenChoices": true,
-        "why": "Asked why she hasn't gone home, she explains she'll leave after finishing this job. もう帰った contradicts her being there, and まだ来てない answers a different question." }] },
-  { "id": "n3-h-quick-02", "type": "quick",
-    "lines": [{ "who": "F", "text": "明日の会議、何時からか分かる？" }],
-    "questions": [
-      { "q": "最もよい返事を選んでください。", "choices": ["会議室でやるそうだよ。", "たしか10時からだったと思うよ。", "2時間ぐらいかかったよ。"], "answer": 1, "spokenChoices": true,
-        "why": "She asks the start time, so 10時から answers it. The room is a different detail, and かかった is past, about a meeting that has already happened." }] },
-  { "id": "n3-h-quick-03", "type": "quick",
-    "lines": [{ "who": "M", "text": "すみません、このいす、使ってもいいですか。" }],
-    "questions": [
-      { "q": "最もよい返事を選んでください。", "choices": ["いえ、もう使いましたよ。", "はい、使わせてください。", "あ、どうぞ。今、荷物をどけますね。"], "answer": 2, "spokenChoices": true,
-        "why": "He asks permission to use the chair, and どうぞ plus moving her bag grants it. 使わせてください is what the person asking would say, and もう使いました doesn't respond to the request." }] },
-  { "id": "n3-h-quick-04", "type": "quick",
-    "lines": [{ "who": "F", "text": "田中さん、今日はなんだか元気がないですね。" }],
-    "questions": [
-      { "q": "最もよい返事を選んでください。", "choices": ["ええ、ゆうべあまり寝ていなくて。", "ええ、元気そうでよかったです。", "そうですか。田中さんに聞いてみます。"], "answer": 0, "spokenChoices": true,
-        "why": "Tanaka is told he looks tired and explains he hardly slept. 元気そうでよかった is said about someone else looking well, and Tanaka can't go and ask Tanaka." }] },
-  { "id": "n3-h-quick-05", "type": "quick",
-    "lines": [{ "who": "M", "text": "このレポート、明日までに出せそう？" }],
-    "questions": [
-      { "q": "最もよい返事を選んでください。", "choices": ["はい、明日出してもらいました。", "はい、なんとか間に合わせます。", "いいえ、もう出しそうです。"], "answer": 1, "spokenChoices": true,
-        "why": "Asked if she can submit by tomorrow, she promises to make the deadline somehow. 出してもらいました is past and about someone else submitting, and 出しそうです is not a natural answer to 'will you manage it'." }] },
-  { "id": "n3-h-quick-06", "type": "quick",
-    "lines": [{ "who": "F", "text": "先週貸した本、もう読んだ？" }],
-    "questions": [
-      { "q": "最もよい返事を選んでください。", "choices": ["うん、まだ貸してないよ。", "ごめん、まだ途中なんだ。", "じゃあ、来週借りるね。"], "answer": 1, "spokenChoices": true,
-        "why": "She lent him the book and asks if he's finished it; he apologises that he's still in the middle. He is the borrower, so まだ貸してない and 来週借りる don't fit." }] },
-  { "id": "n3-h-quick-07", "type": "quick",
-    "lines": [{ "who": "M", "text": "駅まで、車で送っていきましょうか。" }],
-    "questions": [
-      { "q": "最もよい返事を選んでください。", "choices": ["はい、送っていただきました。", "じゃあ、駅で待っていますね。", "あ、助かります。お願いします。"], "answer": 2, "spokenChoices": true,
-        "why": "He offers her a lift and she accepts gratefully. 送っていただきました is past, and waiting at the station makes no sense when he is offering to drive her there." }] },
-  { "id": "n3-h-quick-08", "type": "quick",
-    "lines": [{ "who": "F", "text": "来週の土曜日、引っ越し、手伝ってもらえないかな。" }],
-    "questions": [
-      { "q": "最もよい返事を選んでください。", "choices": ["ごめん、その日はちょっと用事があって。", "うん、手伝ってもらうよ。", "引っ越し、手伝ってよかったね。"], "answer": 0, "spokenChoices": true,
-        "why": "She asks him to help her move, and he politely declines because he is busy that day. 手伝ってもらう reverses who helps whom, and 手伝ってよかった talks about help in the past." }] },
-  { "id": "n3-h-quick-09", "type": "quick",
-    "lines": [{ "who": "M", "text": "部長、この書類、見ていただけますか。" }],
-    "questions": [
-      { "q": "最もよい返事を選んでください。", "choices": ["ええ、どうぞご覧ください。", "ああ、そこに置いといて。あとで見るから。", "うん、もう見せてもらったよ。"], "answer": 1, "spokenChoices": true,
-        "why": "The manager agrees to look at the papers later and asks for them to be left there. ご覧ください is what the person showing the papers would say, and もう見せてもらった doesn't fit a request to check new papers." }] },
-  { "id": "n3-h-quick-10", "type": "quick",
-    "lines": [{ "who": "F", "text": "あ、雨降ってきた。かさ、持ってくればよかった。" }],
-    "questions": [
-      { "q": "最もよい返事を選んでください。", "choices": ["私の、いっしょに入る？", "かさ、持ってきてよかったね。", "雨、やんでよかったね。"], "answer": 0, "spokenChoices": true,
-        "why": "〜ばよかった means she regrets not bringing an umbrella, so offering to share one fits. She didn't bring one, and the rain has just started rather than stopped." }] },
-  { "id": "n3-h-quick-11", "type": "quick",
-    "lines": [{ "who": "M", "text": "さっき、もう少しで階段から落ちるところだったよ。" }],
-    "questions": [
-      { "q": "最もよい返事を選んでください。", "choices": ["え、どこが痛いの？", "え、大丈夫だった？", "じゃあ、エレベーターで来たんだね。"], "answer": 1, "spokenChoices": true,
-        "why": "もう少しで〜ところだった means he nearly fell but didn't, so a concerned 大丈夫だった？ fits. Asking where it hurts assumes he fell, and he clearly used the stairs, not the lift." }] },
-  { "id": "n3-h-quick-12", "type": "quick",
-    "lines": [{ "who": "F", "text": "今日のお昼、どこで食べる？" }],
-    "questions": [
-      { "q": "最もよい返事を選んでください。", "choices": ["お弁当、おいしかったよ。", "じゃあ、12時に食べたね。", "駅前のそば屋はどう？"], "answer": 2, "spokenChoices": true,
-        "why": "She asks where to have lunch, and he suggests a noodle shop. The other replies talk about a lunch already eaten and don't answer 'where'." }] }
-] }
+{
+  "level": 3,
+  "part": "listening",
+  "items": [
+    {
+      "id": "n3-h-task-01",
+      "type": "task",
+      "intro": [
+        {
+          "who": "N",
+          "text": "会社で、女の人と男の人が話しています。男の人はこのあとまず何をしなければなりませんか。"
+        }
+      ],
+      "lines": [
+        {
+          "who": "F",
+          "text": "鈴木さん、来週の会議の準備、どうなってる？"
+        },
+        {
+          "who": "M",
+          "text": "はい、会議室はもう予約しました。今から書類をコピーしようと思っていたところです。"
+        },
+        {
+          "who": "F",
+          "text": "あ、その書類なんだけど、部長が、グラフを新しい数字に直してほしいって。聞いてる？"
+        },
+        {
+          "who": "M",
+          "text": "いえ、聞いていません。"
+        },
+        {
+          "who": "F",
+          "text": "そう。じゃあ、コピーの前に、まずグラフを直してくれる？新しい数字は、となりの課の山本さんが持ってるから。"
+        },
+        {
+          "who": "M",
+          "text": "わかりました。山本さんに数字をもらって、グラフを直します。"
+        },
+        {
+          "who": "F",
+          "text": "あ、山本さん、今日は午後から出かけるって言ってたから、急いだほうがいいよ。"
+        },
+        {
+          "who": "M",
+          "text": "そうですか。じゃあ、すぐ行ってきます。グラフを直したら、部長に見せたほうがいいですか。"
+        },
+        {
+          "who": "F",
+          "text": "うん。部長に見てもらってから、コピーしてね。"
+        },
+        {
+          "who": "M",
+          "text": "はい、わかりました。"
+        }
+      ],
+      "questions": [
+        {
+          "q": "男の人はこのあとまず何をしなければなりませんか。",
+          "choices": [
+            "会議室を予約する",
+            "書類をコピーする",
+            "新しい数字をもらう",
+            "部長にグラフを見せる"
+          ],
+          "answer": 2,
+          "why": "He needs the new figures from Yamamoto before he can fix the graph, and Yamamoto is leaving in the afternoon, so he goes to him first. The room is already booked, and showing the manager and copying come after the graph is fixed."
+        }
+      ]
+    },
+    {
+      "id": "n3-h-task-02",
+      "type": "task",
+      "intro": [
+        {
+          "who": "N",
+          "text": "大学で、男の学生と女の学生が話しています。女の学生はこのあと何を買いますか。"
+        }
+      ],
+      "lines": [
+        {
+          "who": "M",
+          "text": "明日の田中先生のお別れ会、飲み物はもう買った？"
+        },
+        {
+          "who": "F",
+          "text": "うん、ジュースとお茶は昨日買っておいたよ。あとは紙コップとお皿かな。"
+        },
+        {
+          "who": "M",
+          "text": "お皿は、研究室にあるのを使えばいいって、先生が言ってたよ。"
+        },
+        {
+          "who": "F",
+          "text": "そうなんだ。じゃあ、紙コップだけだね。"
+        },
+        {
+          "who": "M",
+          "text": "紙コップも、たしか前のパーティーのが残ってたと思うけど…。あ、この棚にある。ほら、まだたくさんあるよ。"
+        },
+        {
+          "who": "F",
+          "text": "ほんとだ。よかった。じゃあ、あとは先生にわたす花だね。"
+        },
+        {
+          "who": "M",
+          "text": "花は、クラスのみんなでお金を出して、山田さんが注文してくれたって。"
+        },
+        {
+          "who": "F",
+          "text": "え、そうなの？じゃあ、私は何も買わなくていいのかな。あ、でも、みんなで先生に書くカードがまだだったね。"
+        },
+        {
+          "who": "M",
+          "text": "ああ、そうだね。カードはまだだれも用意してないと思う。"
+        },
+        {
+          "who": "F",
+          "text": "じゃあ、帰りに買ってくるね。"
+        }
+      ],
+      "questions": [
+        {
+          "q": "女の学生はこのあと何を買いますか。",
+          "choices": [
+            "飲み物",
+            "紙コップ",
+            "花",
+            "カード"
+          ],
+          "answer": 3,
+          "why": "No one has prepared the card yet, so she will buy it on the way home. The drinks were bought yesterday, there are paper cups left on the shelf, and Yamada has ordered the flowers."
+        }
+      ]
+    },
+    {
+      "id": "n3-h-task-03",
+      "type": "task",
+      "intro": [
+        {
+          "who": "N",
+          "text": "男の人が歯医者に電話しています。男の人はいつ歯医者に行きますか。"
+        }
+      ],
+      "lines": [
+        {
+          "who": "F",
+          "text": "はい、さくら歯科です。"
+        },
+        {
+          "who": "M",
+          "text": "あの、予約をお願いしたいんですが。来週の月曜日の夕方は空いていますか。"
+        },
+        {
+          "who": "F",
+          "text": "申し訳ありません。月曜日は、夕方はもういっぱいなんです。午前中なら空いているんですが。"
+        },
+        {
+          "who": "M",
+          "text": "午前中は仕事なので…。火曜日はどうですか。"
+        },
+        {
+          "who": "F",
+          "text": "火曜日はお休みをいただいております。水曜日の6時でしたら大丈夫ですが。"
+        },
+        {
+          "who": "M",
+          "text": "水曜日は会議があって、遅くなるかもしれないんです。木曜日はどうでしょう。"
+        },
+        {
+          "who": "F",
+          "text": "木曜日ですと、5時と6時半が空いております。"
+        },
+        {
+          "who": "M",
+          "text": "5時だと会社を出られないので、6時半でお願いします。"
+        },
+        {
+          "who": "F",
+          "text": "はい、では木曜日の6時半ですね。お待ちしております。"
+        }
+      ],
+      "questions": [
+        {
+          "q": "男の人はいつ歯医者に行きますか。",
+          "choices": [
+            "木曜日の6時半",
+            "水曜日の6時",
+            "木曜日の5時",
+            "月曜日の午前"
+          ],
+          "answer": 0,
+          "why": "He books Thursday at 6:30 because he can't leave work by 5. Monday morning he is working, the clinic is closed on Tuesday, and on Wednesday he may be late because of a meeting."
+        }
+      ]
+    },
+    {
+      "id": "n3-h-task-04",
+      "type": "task",
+      "intro": [
+        {
+          "who": "N",
+          "text": "先生が、明日行く工場について話しています。学生は、明日何を持っていかなければなりませんか。"
+        }
+      ],
+      "lines": [
+        {
+          "who": "M",
+          "text": "明日は、みどり食品の工場に行きます。朝9時に駅前に集まってください。工場の中では写真をとってはいけないので、カメラは持ってこなくていいです。工場の人の説明を聞きながらメモをとるので、ノートとペンは必ず持ってきてください。それから、昼ごはんは、工場の食堂で食べられることになりました。ですから、お弁当はいりません。ただ、食堂は500円かかるので、お金を忘れないようにしてください。あ、工場の中ではヘルメットをかぶりますが、それは工場で貸してくれます。"
+        }
+      ],
+      "questions": [
+        {
+          "q": "学生は、明日何を持っていかなければなりませんか。",
+          "choices": [
+            "カメラ、ノートとペン",
+            "ノートとペン、ヘルメット",
+            "お弁当、500円",
+            "ノートとペン、500円"
+          ],
+          "answer": 3,
+          "why": "Students need a notebook and pen for notes and 500 yen for the canteen. Photos aren't allowed so no camera, lunch is in the canteen so no packed lunch, and the factory lends the helmets."
+        }
+      ]
+    },
+    {
+      "id": "n3-h-task-05",
+      "type": "task",
+      "intro": [
+        {
+          "who": "N",
+          "text": "家で、女の人と男の人が話しています。男の人はこのあとまず何をしますか。"
+        }
+      ],
+      "lines": [
+        {
+          "who": "F",
+          "text": "ねえ、2時にお客さんが来るから、ちょっと手伝って。"
+        },
+        {
+          "who": "M",
+          "text": "いいよ。何をすればいい？"
+        },
+        {
+          "who": "F",
+          "text": "玄関の掃除は私がやったから、リビングに掃除機をかけてくれる？"
+        },
+        {
+          "who": "M",
+          "text": "わかった。あ、その前に、さっき言ってた果物、スーパーで買ってこようか。"
+        },
+        {
+          "who": "F",
+          "text": "果物はあとでいいよ。お客さんが来るまでに間に合えば。それより、先にお風呂場の電気を見てくれない？朝からつかないのよ。"
+        },
+        {
+          "who": "M",
+          "text": "電球が切れたのかな。じゃあ、まずそれを見てみるよ。"
+        },
+        {
+          "who": "F",
+          "text": "お願い。掃除機はそのあとでいいから。"
+        }
+      ],
+      "questions": [
+        {
+          "q": "男の人はこのあとまず何をしますか。",
+          "choices": [
+            "お風呂場の電気を見る",
+            "リビングに掃除機をかける",
+            "果物を買いに行く",
+            "玄関の掃除をする"
+          ],
+          "answer": 0,
+          "why": "The woman asks him to check the bathroom light first, and he agrees to do that before anything else. She has already cleaned the entrance, the vacuuming comes after the light, and the fruit can wait."
+        }
+      ]
+    },
+    {
+      "id": "n3-h-task-06",
+      "type": "task",
+      "intro": [
+        {
+          "who": "N",
+          "text": "市役所で、女の人と係の人が話しています。女の人はこのあとまず何をしなければなりませんか。"
+        }
+      ],
+      "lines": [
+        {
+          "who": "F",
+          "text": "すみません、この町に引っ越してきたので、住所を変えたいんですが。"
+        },
+        {
+          "who": "M",
+          "text": "はい。では、こちらの紙に、新しい住所とお名前を書いてください。それから、運転免許証のような、お名前と住所が分かるものはお持ちですか。"
+        },
+        {
+          "who": "F",
+          "text": "はい、免許証があります。"
+        },
+        {
+          "who": "M",
+          "text": "では、それもいっしょに出してください。前に住んでいた町の市役所には、もう行かれましたか。"
+        },
+        {
+          "who": "F",
+          "text": "はい、先週行ってきました。そのときにもらった紙も持ってきました。"
+        },
+        {
+          "who": "M",
+          "text": "ありがとうございます。では、紙を書いたら、あちらの機械で番号札を取って、お待ちください。"
+        },
+        {
+          "who": "F",
+          "text": "番号札は、先に取らなくてもいいんですか。"
+        },
+        {
+          "who": "M",
+          "text": "今日はすいていますから、書き終わってからで大丈夫ですよ。"
+        }
+      ],
+      "questions": [
+        {
+          "q": "女の人はこのあとまず何をしなければなりませんか。",
+          "choices": [
+            "前に住んでいた町の市役所に行く",
+            "運転免許証を作る",
+            "紙に新しい住所と名前を書く",
+            "番号札を取る"
+          ],
+          "answer": 2,
+          "why": "She must fill in the form first; the clerk says she can take a number after she has finished writing. She already has a licence and already went to her old town's office last week."
+        }
+      ]
+    },
+    {
+      "id": "n3-h-task-07",
+      "type": "task",
+      "intro": [
+        {
+          "who": "N",
+          "text": "男の人と女の人が電話で話しています。女の人は明日何時に駅に行きますか。"
+        }
+      ],
+      "lines": [
+        {
+          "who": "M",
+          "text": "もしもし、明日のハイキングのことなんだけど、集まる時間が変わったんだ。"
+        },
+        {
+          "who": "F",
+          "text": "え、8時に駅じゃなかったの？"
+        },
+        {
+          "who": "M",
+          "text": "うん、そうだったんだけど、山の天気が午後から悪くなりそうだから、30分早くすることになったんだ。"
+        },
+        {
+          "who": "F",
+          "text": "7時半か。早いね。"
+        },
+        {
+          "who": "M",
+          "text": "それでね、切符はぼくがみんなの分を先に買っておきたいから、きみには7時20分に来てほしいんだ。お金をもらわないといけないから。"
+        },
+        {
+          "who": "F",
+          "text": "わかった。じゃあ、7時20分に駅の北口ね。"
+        },
+        {
+          "who": "M",
+          "text": "うん。7時には着いてる人もいると思うけど、きみは20分で大丈夫だよ。じゃあ、よろしく。"
+        }
+      ],
+      "questions": [
+        {
+          "q": "女の人は明日何時に駅に行きますか。",
+          "choices": [
+            "7時",
+            "7時20分",
+            "7時半",
+            "8時"
+          ],
+          "answer": 1,
+          "why": "The man asks her to come at 7:20 so he can collect her ticket money, and she agrees. 8:00 was the old time, 7:30 is the new meeting time for everyone, and 7:00 is when some others may arrive."
+        }
+      ]
+    },
+    {
+      "id": "n3-h-task-08",
+      "type": "task",
+      "intro": [
+        {
+          "who": "N",
+          "text": "会社で、女の人と課長が話しています。女の人はこのあとまず何をしますか。"
+        }
+      ],
+      "lines": [
+        {
+          "who": "F",
+          "text": "課長、お客さまに送る商品、箱に入れました。これから郵便局へ行ってきます。"
+        },
+        {
+          "who": "M",
+          "text": "あ、ちょっと待って。お礼の手紙は入れた？"
+        },
+        {
+          "who": "F",
+          "text": "はい、きのう課長に見ていただいたものを入れました。"
+        },
+        {
+          "who": "M",
+          "text": "それなんだけど、さっき電話があって、担当の人が小林さんから森さんに変わったそうなんだ。"
+        },
+        {
+          "who": "F",
+          "text": "じゃあ、手紙の名前を書き直さないといけませんね。"
+        },
+        {
+          "who": "M",
+          "text": "うん。それから、新しいカタログも一冊入れてほしいんだ。倉庫にあると思うから。"
+        },
+        {
+          "who": "F",
+          "text": "分かりました。じゃあ、先に倉庫へ行って取ってきます。"
+        },
+        {
+          "who": "M",
+          "text": "いや、カタログは私があとで持ってくるよ。それより、手紙のほうを頼む。名前が違うと失礼だからね。"
+        },
+        {
+          "who": "F",
+          "text": "はい、すぐにやります。箱に書いた住所は、前と同じで大丈夫ですか。"
+        },
+        {
+          "who": "M",
+          "text": "うん、住所は変わらないから、そのままでいいよ。"
+        }
+      ],
+      "questions": [
+        {
+          "q": "女の人はこのあとまず何をしますか。",
+          "choices": [
+            "郵便局へ荷物を出しに行く",
+            "倉庫へカタログを取りに行く",
+            "手紙の名前を直す",
+            "箱の住所を書き直す"
+          ],
+          "answer": 2,
+          "why": "The contact person has changed, so the manager asks her to correct the name in the letter now. He will fetch the catalogue himself, the address stays the same, and the post office has to wait until the box is ready."
+        }
+      ]
+    },
+    {
+      "id": "n3-h-task-09",
+      "type": "task",
+      "intro": [
+        {
+          "who": "N",
+          "text": "川のそうじに来た人たちに、係の人が話しています。そうじに参加する人は、このあとまず何をしますか。"
+        }
+      ],
+      "lines": [
+        {
+          "who": "F",
+          "text": "みなさん、おはようございます。今日は川のそうじに来てくださって、ありがとうございます。受付は、もうみなさんお済みですね。では、始める前に少し説明します。いつもは、先に橋の下でごみ袋と手袋を受け取っていただくんですが、きのうの雨で、川のそばがとてもすべりやすくなっています。ですから、今日は先に、くつを長ぐつにはきかえてください。長ぐつは、あちらの白い車の前に並べてあります。はきかえた人から、橋の下へ行って、袋と手袋を取ってください。そうじは十一時半までです。終わったら、集めたごみを駐車場まで運んでください。そのあと、冷たいお茶をお配りします。"
+        }
+      ],
+      "questions": [
+        {
+          "q": "そうじに参加する人は、このあとまず何をしますか。",
+          "choices": [
+            "長ぐつにはきかえる",
+            "受付で名前を書く",
+            "ごみ袋と手袋をもらう",
+            "駐車場にごみを運ぶ"
+          ],
+          "answer": 0,
+          "why": "Because the riverside is slippery after yesterday's rain, everyone changes into boots before anything else today. Everybody has already registered, the bags and gloves come after the boots, and the rubbish is carried to the car park at the end."
+        }
+      ]
+    },
+    {
+      "id": "n3-h-task-10",
+      "type": "task",
+      "intro": [
+        {
+          "who": "N",
+          "text": "自転車を借りる店で、女の人と店の人が話しています。女の人は、全部でいくら払いますか。"
+        }
+      ],
+      "lines": [
+        {
+          "who": "F",
+          "text": "すみません、自転車を借りたいんですが。"
+        },
+        {
+          "who": "M",
+          "text": "いらっしゃいませ。一日ですと千円、四時間まででしたら六百円です。"
+        },
+        {
+          "who": "F",
+          "text": "夕方の電車に乗るので、三時間ぐらいでいいです。"
+        },
+        {
+          "who": "M",
+          "text": "でしたら、六百円のほうですね。この辺は坂が多いので、電気で動く自転車も人気がありますよ。四時間で千二百円です。"
+        },
+        {
+          "who": "F",
+          "text": "うーん、町の中を回るだけなので、普通のでいいです。"
+        },
+        {
+          "who": "M",
+          "text": "かしこまりました。ヘルメットはお持ちですか。百円でお貸ししていますが。"
+        },
+        {
+          "who": "F",
+          "text": "あ、持っていないので、お願いします。それから、この荷物を預かってもらうことはできますか。"
+        },
+        {
+          "who": "M",
+          "text": "はい。荷物は一つ二百円なんですが、自転車を借りた方は無料です。"
+        },
+        {
+          "who": "F",
+          "text": "よかった。じゃあ、お願いします。"
+        }
+      ],
+      "questions": [
+        {
+          "q": "女の人は、全部でいくら払いますか。",
+          "choices": [
+            "600円",
+            "700円",
+            "900円",
+            "1200円"
+          ],
+          "answer": 1,
+          "why": "An ordinary bicycle for up to four hours is 600 yen and the helmet is 100 yen, so she pays 700 yen. Keeping the bag costs nothing for people who rent a bicycle, and she turned down the 1,200-yen electric one."
+        }
+      ]
+    },
+    {
+      "id": "n3-h-task-11",
+      "type": "task",
+      "intro": [
+        {
+          "who": "N",
+          "text": "大学で、男の学生と女の学生が話しています。二人は、いつ発表の練習をしますか。"
+        }
+      ],
+      "lines": [
+        {
+          "who": "M",
+          "text": "金曜日の発表なんだけど、その前に一度集まって練習しない？"
+        },
+        {
+          "who": "F",
+          "text": "いいね。火曜日の昼休みはどう？"
+        },
+        {
+          "who": "M",
+          "text": "火曜日だと、まだ資料ができていないと思うんだ。水曜日の昼にはできるんだけど。"
+        },
+        {
+          "who": "F",
+          "text": "じゃあ、水曜日の夕方、授業のあとは？"
+        },
+        {
+          "who": "M",
+          "text": "ごめん、その日は夕方からアルバイトなんだ。木曜日の昼休みならあいてるよ。"
+        },
+        {
+          "who": "F",
+          "text": "木曜日の昼休みか。先生に会う約束があるんだよね。"
+        },
+        {
+          "who": "M",
+          "text": "そうか。じゃあ、金曜日の朝、発表の前に早く来てやる？"
+        },
+        {
+          "who": "F",
+          "text": "でも、それだと、悪いところが見つかっても直す時間がないよ。やっぱり、先生との約束を夕方に変えてもらう。先生、何時でもいいっておっしゃってたから。"
+        },
+        {
+          "who": "M",
+          "text": "ほんと？じゃあ、昼休みに食堂の前でね。"
+        }
+      ],
+      "questions": [
+        {
+          "q": "二人は、いつ発表の練習をしますか。",
+          "choices": [
+            "火曜日の昼休み",
+            "水曜日の夕方",
+            "金曜日の朝",
+            "木曜日の昼休み"
+          ],
+          "answer": 3,
+          "why": "She will move her appointment with the teacher to the evening, which frees Thursday lunchtime, the time he can also make. The materials are not ready on Tuesday, he works on Wednesday evening, and Friday morning leaves no time for corrections."
+        }
+      ]
+    },
+    {
+      "id": "n3-h-task-12",
+      "type": "task",
+      "intro": [
+        {
+          "who": "N",
+          "text": "女の人が、家にいる男の人に電話をしています。男の人は、女の人に何を届けますか。"
+        }
+      ],
+      "lines": [
+        {
+          "who": "F",
+          "text": "もしもし、今、家にいる？"
+        },
+        {
+          "who": "M",
+          "text": "うん、今日は仕事が休みだからね。どうしたの？"
+        },
+        {
+          "who": "F",
+          "text": "悪いんだけど、忘れ物をしちゃって。会社まで持ってきてくれないかな。机の上にない？"
+        },
+        {
+          "who": "M",
+          "text": "机の上には、青い封筒があるよ。会議の書類って書いてある。"
+        },
+        {
+          "who": "F",
+          "text": "あ、それはきのうの会議のだから、いらないの。小さい茶色のケースなんだけど。"
+        },
+        {
+          "who": "M",
+          "text": "ケース？黒いノートならあるけど。"
+        },
+        {
+          "who": "F",
+          "text": "ノートは、今日は使わないんだ。ケースの中に、私の名刺が入ってるの。今日初めて会うお客さんがいるから、ないと困るのよ。"
+        },
+        {
+          "who": "M",
+          "text": "ええと…。あ、いすの下に落ちてた。これだね。となりにめがねもあるけど。"
+        },
+        {
+          "who": "F",
+          "text": "めがねは会社にもう一つあるから、大丈夫。じゃあ、お願いね。"
+        }
+      ],
+      "questions": [
+        {
+          "q": "男の人は、女の人に何を届けますか。",
+          "choices": [
+            "会議で使う書類",
+            "名刺のケース",
+            "黒いノート",
+            "めがね"
+          ],
+          "answer": 1,
+          "why": "She needs the small brown case with her business cards because she is meeting a new customer. The documents are from yesterday's meeting, she won't use the notebook today, and she has another pair of glasses at the office."
+        }
+      ]
+    },
+    {
+      "id": "n3-h-task-13",
+      "type": "task",
+      "intro": [
+        {
+          "who": "N",
+          "text": "薬局で、薬局の人と男の人が話しています。男の人は、熱がなければ、今日の晩ご飯のあとにどの薬を飲みますか。"
+        }
+      ],
+      "lines": [
+        {
+          "who": "F",
+          "text": "お薬は三種類です。白い薬はせきの薬です。朝、昼、晩、食事のあとに飲んでください。"
+        },
+        {
+          "who": "M",
+          "text": "一日三回ですね。"
+        },
+        {
+          "who": "F",
+          "text": "はい。黄色い薬は、のどの痛みを取る薬です。こちらは朝と晩の二回です。飲むと眠くなることがありますので、気をつけてください。"
+        },
+        {
+          "who": "M",
+          "text": "あの、これから車で帰るんですが。"
+        },
+        {
+          "who": "F",
+          "text": "それでしたら、家に帰ってから飲んでください。今日は晩ご飯のあとからで大丈夫ですよ。"
+        },
+        {
+          "who": "M",
+          "text": "白い薬といっしょに飲んでもいいんですか。"
+        },
+        {
+          "who": "F",
+          "text": "はい、問題ありません。それから、赤い薬は、熱が高くなったときだけ飲んでください。"
+        },
+        {
+          "who": "M",
+          "text": "今は熱はないんですが、念のために飲んでおいたほうがいいですか。"
+        },
+        {
+          "who": "F",
+          "text": "いいえ、熱がなければ飲まないでください。"
+        },
+        {
+          "who": "M",
+          "text": "分かりました。"
+        }
+      ],
+      "questions": [
+        {
+          "q": "男の人は、熱がなければ、今日の晩ご飯のあとにどの薬を飲みますか。",
+          "choices": [
+            "白い薬と黄色い薬",
+            "白い薬と赤い薬",
+            "黄色い薬と赤い薬",
+            "白い薬だけ"
+          ],
+          "answer": 0,
+          "why": "The white medicine is taken after every meal and the yellow one in the morning and evening, and the two can be taken together once he is home. The red one is only for a high fever, so without a fever he must not take it."
+        }
+      ]
+    },
+    {
+      "id": "n3-h-task-14",
+      "type": "task",
+      "intro": [
+        {
+          "who": "N",
+          "text": "スポーツクラブで、女の人と受付の人が話しています。女の人は、月曜日に何を持ってこなければなりませんか。"
+        }
+      ],
+      "lines": [
+        {
+          "who": "F",
+          "text": "すみません、こちらに入りたいんですが。月曜日から来られますか。"
+        },
+        {
+          "who": "M",
+          "text": "はい、大丈夫です。では、この紙にお名前とご住所をお願いします。それから、写真が一枚必要なんですが。"
+        },
+        {
+          "who": "F",
+          "text": "あ、写真は持ってきていません。月曜日でもいいですか。"
+        },
+        {
+          "who": "M",
+          "text": "いえ、今ここでおとりしますので、ご心配なく。"
+        },
+        {
+          "who": "F",
+          "text": "よかった。月曜日は、何を持ってくればいいですか。"
+        },
+        {
+          "who": "M",
+          "text": "プールをお使いでしたら、水着と水泳用のぼうしをお持ちください。"
+        },
+        {
+          "who": "F",
+          "text": "プールは使わないと思います。機械を使って運動したいんです。"
+        },
+        {
+          "who": "M",
+          "text": "それでしたら、運動しやすい服をお持ちください。タオルは受付でお貸しします。"
+        },
+        {
+          "who": "F",
+          "text": "くつも、部屋の中ではくのがいりますよね。買っておかなくちゃ。"
+        },
+        {
+          "who": "M",
+          "text": "いえ、今月は、新しく入った方全員にくつをさしあげているんです。月曜日にお渡ししますよ。"
+        },
+        {
+          "who": "F",
+          "text": "えっ、いいんですか。ありがとうございます。"
+        }
+      ],
+      "questions": [
+        {
+          "q": "女の人は、月曜日に何を持ってこなければなりませんか。",
+          "choices": [
+            "水着と水泳用のぼうし",
+            "写真とタオル",
+            "部屋の中ではくくつ",
+            "運動しやすい服"
+          ],
+          "answer": 3,
+          "why": "She will use the machines, so she needs clothes she can exercise in. She isn't using the pool, the photo is taken on the spot, towels are lent, and new members are given shoes this month."
+        }
+      ]
+    },
+    {
+      "id": "n3-h-task-15",
+      "type": "task",
+      "intro": [
+        {
+          "who": "N",
+          "text": "会社で、女の人と男の人が話しています。男の人は、どの店を予約しますか。"
+        }
+      ],
+      "lines": [
+        {
+          "who": "F",
+          "text": "新しく入った人の歓迎会だけど、お店は決まった？"
+        },
+        {
+          "who": "M",
+          "text": "今、調べているところです。去年行った和食の店は、先月やめてしまったそうです。"
+        },
+        {
+          "who": "F",
+          "text": "そう、残念だね。ほかは？"
+        },
+        {
+          "who": "M",
+          "text": "駅前のイタリア料理の店が安くていいんですが、広い部屋が一つあるだけなんです。"
+        },
+        {
+          "who": "F",
+          "text": "十五人だから、ほかのお客さんとは別の部屋がいいね。"
+        },
+        {
+          "who": "M",
+          "text": "そうですよね。中国料理の店には別の部屋があるんですが、十二人までだそうです。"
+        },
+        {
+          "who": "F",
+          "text": "それじゃ、入れないね。"
+        },
+        {
+          "who": "M",
+          "text": "あとは、公園のそばのすしの店です。二階の部屋に二十人まで入れます。少し歩きますけど。"
+        },
+        {
+          "who": "F",
+          "text": "歩くのはかまわないけど、新しく入ったリンさん、生の魚が食べられないって言ってたよ。"
+        },
+        {
+          "who": "M",
+          "text": "はい、それで、店に電話で聞いてみたんです。てんぷらや肉の料理にもかえられるそうです。"
+        },
+        {
+          "who": "F",
+          "text": "そう。じゃあ、そこなら安心だね。お願いします。"
+        }
+      ],
+      "questions": [
+        {
+          "q": "男の人は、どの店を予約しますか。",
+          "choices": [
+            "イタリア料理の店",
+            "すしの店",
+            "中国料理の店",
+            "和食の店"
+          ],
+          "answer": 1,
+          "why": "The sushi restaurant has a separate room for up to twenty and can change the menu for Lin, who can't eat raw fish. The Italian place has no separate room, the Chinese one takes only twelve people, and the Japanese one has closed down."
+        }
+      ]
+    },
+    {
+      "id": "n3-h-task-16",
+      "type": "task",
+      "intro": [
+        {
+          "who": "N",
+          "text": "駅で、女の人と駅の人が話しています。女の人は、明日どこへかばんを取りに行きますか。"
+        }
+      ],
+      "lines": [
+        {
+          "who": "F",
+          "text": "すみません、さっき乗った山下行きの電車に、黒いかばんを忘れてしまったんです。駅の前の交番で聞いたら、こちらに行くように言われて。"
+        },
+        {
+          "who": "M",
+          "text": "では、終点の山下駅に聞いてみますので、少々お待ちください。…お待たせしました。黒いかばん、一つ届いているそうです。"
+        },
+        {
+          "who": "F",
+          "text": "ああ、よかった。じゃあ、今から山下駅へ行きます。"
+        },
+        {
+          "who": "M",
+          "text": "あ、でも、山下駅の窓口は五時までなんです。今から行っても、間に合わないと思います。"
+        },
+        {
+          "who": "F",
+          "text": "じゃあ、明日の朝行けばいいですか。"
+        },
+        {
+          "who": "M",
+          "text": "いえ、届いた物は、毎晩、中央駅の忘れ物センターに送られるんです。ですから、明日はそちらへお願いします。"
+        },
+        {
+          "who": "F",
+          "text": "この駅まで送ってもらうことはできませんか。"
+        },
+        {
+          "who": "M",
+          "text": "すみません、それはできないんです。センターは夜八時まであいていますよ。"
+        },
+        {
+          "who": "F",
+          "text": "分かりました。じゃあ、仕事の帰りに寄ります。"
+        }
+      ],
+      "questions": [
+        {
+          "q": "女の人は、明日どこへかばんを取りに行きますか。",
+          "choices": [
+            "終点の山下駅の窓口",
+            "今いる駅の窓口",
+            "中央駅のセンター",
+            "駅の前の交番"
+          ],
+          "answer": 2,
+          "why": "Lost items are sent every night to the centre at Chuo Station, so tomorrow the bag will be there. The Yamashita window will already be closed today, the bag can't be sent to the station where she is now, and the police box only told her to ask at the station."
+        }
+      ]
+    },
+    {
+      "id": "n3-h-task-17",
+      "type": "task",
+      "intro": [
+        {
+          "who": "N",
+          "text": "教室で、先生が話しています。学生は、来週の授業までに何をしなければなりませんか。"
+        }
+      ],
+      "lines": [
+        {
+          "who": "F",
+          "text": "では、町の歴史を調べる発表について説明します。グループは、さっき決めたとおりです。来週は、みんなで図書館へ行って、本や古い新聞を使って調べます。ただ、何を調べるかが決まっていないと、図書館へ行っても時間がむだになってしまいますね。ですから、来週までに、古い建物やお寺など、自分が気になる場所を一人一つ見つけて、写真をとってきてください。スマートフォンでとったものでかまいません。印刷は学校でしますから、そのまま持ってきてください。それから、毎年、早く作文を書いてくる人がいますが、作文は発表が全部終わってからでいいですよ。では、来週、写真を忘れないようにしてください。"
+        }
+      ],
+      "questions": [
+        {
+          "q": "学生は、来週の授業までに何をしなければなりませんか。",
+          "choices": [
+            "気になる場所の写真をとる",
+            "いっしょに調べるグループを作る",
+            "図書館の本で歴史を調べる",
+            "発表について作文を書く"
+          ],
+          "answer": 0,
+          "why": "Each student has to find one place in town that interests them and photograph it before next week. The groups are already decided, the library visit happens next week together, and the essay comes after all the presentations."
+        }
+      ]
+    },
+    {
+      "id": "n3-h-task-18",
+      "type": "task",
+      "intro": [
+        {
+          "who": "N",
+          "text": "家で、女の人と男の人が話しています。男の人はこのあとまず何をしますか。"
+        }
+      ],
+      "lines": [
+        {
+          "who": "F",
+          "text": "あと三十分で出発だね。忘れ物はない？"
+        },
+        {
+          "who": "M",
+          "text": "うん。荷物はもう全部車に入れたよ。あとは、庭の花に水をやるだけかな。"
+        },
+        {
+          "who": "F",
+          "text": "あ、天気予報を見たら、今夜から二日間、雨だって。"
+        },
+        {
+          "who": "M",
+          "text": "それなら、水はやらなくてもいいか。じゃあ、今のうちにガソリンを入れてくるよ。"
+        },
+        {
+          "who": "F",
+          "text": "ガソリンは、行く途中で入れればいいじゃない。それより、さっき二階に行ったら、窓があいたままだったよ。"
+        },
+        {
+          "who": "M",
+          "text": "えっ、しめたと思ってたけど。雨が入ったら大変だね。すぐ見てくる。"
+        },
+        {
+          "who": "F",
+          "text": "うん、お願い。私は冷蔵庫の中を片付けておくから。"
+        },
+        {
+          "who": "M",
+          "text": "分かった。"
+        }
+      ],
+      "questions": [
+        {
+          "q": "男の人はこのあとまず何をしますか。",
+          "choices": [
+            "庭の花に水をやる",
+            "ガソリンを入れに行く",
+            "冷蔵庫の中を片付ける",
+            "二階の窓をしめる"
+          ],
+          "answer": 3,
+          "why": "Rain is coming and an upstairs window is still open, so he goes to close it right away. The rain means the flowers need no water, they will buy petrol on the way, and the woman is clearing out the fridge."
+        }
+      ]
+    },
+    {
+      "id": "n3-h-task-19",
+      "type": "task",
+      "intro": [
+        {
+          "who": "N",
+          "text": "大学で、男の学生と女の学生が話しています。男の学生は、ポスターをどう直しますか。"
+        }
+      ],
+      "lines": [
+        {
+          "who": "M",
+          "text": "音楽会のポスター、作ってみたんだけど、ちょっと見てくれない？"
+        },
+        {
+          "who": "F",
+          "text": "わあ、きれいな色だね。あれ、場所は二階の教室だった？体育館じゃなくて？"
+        },
+        {
+          "who": "M",
+          "text": "うん、先週変わったんだ。体育館は、ほかのクラブが使うんだって。"
+        },
+        {
+          "who": "F",
+          "text": "そうなんだ。時間は十時から三時までね。"
+        },
+        {
+          "who": "M",
+          "text": "短いかな。五時までにしたほうがいいと思う？"
+        },
+        {
+          "who": "F",
+          "text": "でも、教室は三時までしか借りられないでしょう？それより、この写真、もう少し大きくしたらどう？"
+        },
+        {
+          "who": "M",
+          "text": "ぼくもそう思ったんだけど、そうすると、字が小さくなって読みにくいんだよ。"
+        },
+        {
+          "who": "F",
+          "text": "そっか。じゃあ、このままがいいね。あ、お金のことが書いてないよ。ただで入れるって分からないと、来ない人がいるかもしれない。"
+        },
+        {
+          "who": "M",
+          "text": "ほんとだ。忘れてた。すぐ書いておくよ。"
+        }
+      ],
+      "questions": [
+        {
+          "q": "男の学生は、ポスターをどう直しますか。",
+          "choices": [
+            "場所を変える",
+            "無料だと書く",
+            "時間を長くする",
+            "写真を大きくする"
+          ],
+          "answer": 1,
+          "why": "The poster doesn't say that entry is free, so he will add that. The second-floor classroom is correct, the room can't be used after three, and a bigger photo would make the writing too small."
+        }
+      ]
+    },
+    {
+      "id": "n3-h-task-20",
+      "type": "task",
+      "intro": [
+        {
+          "who": "N",
+          "text": "女の人が、荷物を届ける会社の人と電話で話しています。荷物は、いつ届きますか。"
+        }
+      ],
+      "lines": [
+        {
+          "who": "F",
+          "text": "もしもし、荷物が来たというお知らせが入っていたんですが、もう一度届けていただけますか。"
+        },
+        {
+          "who": "M",
+          "text": "はい。今日の夜九時まででしたら、これからお届けできますが。"
+        },
+        {
+          "who": "F",
+          "text": "今日は帰りが十時ごろになりそうなんです。"
+        },
+        {
+          "who": "M",
+          "text": "では、明日の午後はいかがですか。"
+        },
+        {
+          "who": "F",
+          "text": "昼間は仕事なんです。夜も友だちと食事の約束があって。あ、あさってなら休みなので、午前中から家にいます。"
+        },
+        {
+          "who": "M",
+          "text": "申し訳ありません。こちらは冷蔵の食品ですので、お預かりできるのが明日までなんです。"
+        },
+        {
+          "who": "F",
+          "text": "そうなんですか。困ったなあ。明日の夜、いちばん遅い時間は何時ですか。"
+        },
+        {
+          "who": "M",
+          "text": "八時から九時の間です。"
+        },
+        {
+          "who": "F",
+          "text": "じゃあ、食事のあと、早めに帰ることにします。その時間にお願いします。"
+        },
+        {
+          "who": "M",
+          "text": "かしこまりました。"
+        }
+      ],
+      "questions": [
+        {
+          "q": "荷物は、いつ届きますか。",
+          "choices": [
+            "今日の夜",
+            "明日の午後",
+            "明日の夜",
+            "あさっての午前"
+          ],
+          "answer": 2,
+          "why": "Chilled food can only be kept until tomorrow, so she will come home early from dinner and receive it between eight and nine tomorrow night. Tonight she is back too late, tomorrow afternoon she is at work, and the day after tomorrow is past the limit."
+        }
+      ]
+    },
+    {
+      "id": "n3-h-point-01",
+      "type": "point",
+      "intro": [
+        {
+          "who": "N",
+          "text": "男の人と女の人が話しています。女の人はどうしてアルバイトをやめましたか。"
+        }
+      ],
+      "lines": [
+        {
+          "who": "M",
+          "text": "山下さん、駅前のパン屋のアルバイト、やめたんだって？"
+        },
+        {
+          "who": "F",
+          "text": "うん、先月ね。"
+        },
+        {
+          "who": "M",
+          "text": "どうして？店長がこわかったとか？"
+        },
+        {
+          "who": "F",
+          "text": "ううん、店長はすごくやさしかったよ。給料もそんなに悪くなかったし。"
+        },
+        {
+          "who": "M",
+          "text": "じゃあ、朝が早いから？パン屋って、朝早いよね。"
+        },
+        {
+          "who": "F",
+          "text": "それは最初は大変だったけど、もう慣れてたんだ。実はね、来月から大学の研究が忙しくなるの。実験が毎日夜まであって、アルバイトの時間がとれなくなりそうだから。"
+        },
+        {
+          "who": "M",
+          "text": "そうか。大変だね。"
+        },
+        {
+          "who": "F",
+          "text": "でも、ときどきパンは買いに行くつもり。"
+        }
+      ],
+      "questions": [
+        {
+          "q": "女の人はどうしてアルバイトをやめましたか。",
+          "choices": [
+            "店長がこわかったから",
+            "給料が安かったから",
+            "朝早く起きるのが大変だったから",
+            "大学の研究が忙しくなるから"
+          ],
+          "answer": 3,
+          "why": "Her research will keep her in experiments until night every day, so she won't have time for the job. She says the manager was kind, the pay was fine, and she had got used to the early mornings."
+        }
+      ]
+    },
+    {
+      "id": "n3-h-point-02",
+      "type": "point",
+      "intro": [
+        {
+          "who": "N",
+          "text": "女の人と男の人が話しています。男の人は、新しいスマートフォンのどこがいちばん気に入っていると言っていますか。"
+        }
+      ],
+      "lines": [
+        {
+          "who": "F",
+          "text": "あ、新しいスマートフォン、買ったの？"
+        },
+        {
+          "who": "M",
+          "text": "うん、先週。前のが古くなっちゃって。"
+        },
+        {
+          "who": "F",
+          "text": "いいね。カメラがよさそう。"
+        },
+        {
+          "who": "M",
+          "text": "うん、写真はきれいにとれるよ。でも、ぼくはあまり写真をとらないからね。"
+        },
+        {
+          "who": "F",
+          "text": "じゃあ、画面が大きいところ？"
+        },
+        {
+          "who": "M",
+          "text": "大きいのはいいんだけど、そのぶん、ちょっと重いんだよね。それより、電池が長くもつのがいちばんうれしいかな。前のは一日に二回も充電しなきゃいけなかったから。"
+        },
+        {
+          "who": "F",
+          "text": "ああ、それは便利だね。"
+        }
+      ],
+      "questions": [
+        {
+          "q": "男の人は、新しいスマートフォンのどこがいちばん気に入っていると言っていますか。",
+          "choices": [
+            "写真がきれいにとれるところ",
+            "画面が大きいところ",
+            "電池が長くもつところ",
+            "軽いところ"
+          ],
+          "answer": 2,
+          "why": "He says the long battery life makes him happiest, since his old phone needed charging twice a day. He rarely takes photos, and the big screen makes the phone a bit heavy, so it is not light."
+        }
+      ]
+    },
+    {
+      "id": "n3-h-point-03",
+      "type": "point",
+      "intro": [
+        {
+          "who": "N",
+          "text": "料理教室で、先生が話しています。先生は、クッキーをおいしく作るために、いちばん大切なことは何だと言っていますか。"
+        }
+      ],
+      "lines": [
+        {
+          "who": "F",
+          "text": "では、今日はクッキーを作りましょう。材料は、バターと砂糖と小麦粉、それに卵です。作り方は簡単ですが、一つだけ気をつけてほしいことがあります。バターは、冷蔵庫から出してすぐに使わないで、やわらかくなってから使ってください。かたいまま混ぜると、砂糖とうまく混ざらなくて、焼いたときにかたいクッキーになってしまうんです。砂糖は、甘いのが好きな人は少し多めに入れてもかまいません。オーブンの温度は、家のオーブンによって少しちがうので、焼きながら色を見てください。でも、何よりも、バターをやわらかくしておくこと。これさえ忘れなければ、大丈夫ですよ。"
+        }
+      ],
+      "questions": [
+        {
+          "q": "先生は、クッキーをおいしく作るために、いちばん大切なことは何だと言っていますか。",
+          "choices": [
+            "バターをやわらかくしてから使うこと",
+            "砂糖を多めに入れること",
+            "オーブンの温度を高くすること",
+            "卵を冷たいまま使うこと"
+          ],
+          "answer": 0,
+          "why": "The teacher says 何よりも (above all) the butter must be softened first, or the cookies turn out hard. More sugar is only optional, she says to watch the colour rather than raise the oven temperature, and nothing is said about cold eggs."
+        }
+      ]
+    },
+    {
+      "id": "n3-h-point-04",
+      "type": "point",
+      "intro": [
+        {
+          "who": "N",
+          "text": "会社で、女の人と男の人が話しています。男の人はどうして昨日会社を休みましたか。"
+        }
+      ],
+      "lines": [
+        {
+          "who": "F",
+          "text": "中村さん、昨日休んでたけど、かぜ？"
+        },
+        {
+          "who": "M",
+          "text": "いや、体は元気だったんだけどね。"
+        },
+        {
+          "who": "F",
+          "text": "じゃあ、お子さんが熱を出したとか？"
+        },
+        {
+          "who": "M",
+          "text": "子どもも元気だよ。実は、おとといの夜、上の階の部屋で水道が壊れて、うちの部屋に水が入ってきちゃったんだ。"
+        },
+        {
+          "who": "F",
+          "text": "えっ、大変！"
+        },
+        {
+          "who": "M",
+          "text": "上の階の人はすぐに謝りに来てくれたんだけどね。それで、昨日は修理の人が来ることになって、だれか家にいなきゃいけなかったんだよ。妻も仕事だったから。"
+        },
+        {
+          "who": "F",
+          "text": "そうだったの。もう直った？"
+        },
+        {
+          "who": "M",
+          "text": "うん、なんとか。"
+        }
+      ],
+      "questions": [
+        {
+          "q": "男の人はどうして昨日会社を休みましたか。",
+          "choices": [
+            "かぜをひいたから",
+            "修理の人が来ることになっていたから",
+            "子どもが熱を出したから",
+            "上の階の人と話し合わなければならなかったから"
+          ],
+          "answer": 1,
+          "why": "Someone had to be at home for the repair person, and his wife was working. He wasn't ill, his child is fine, and the upstairs neighbour had already come round to apologise."
+        }
+      ]
+    },
+    {
+      "id": "n3-h-point-05",
+      "type": "point",
+      "intro": [
+        {
+          "who": "N",
+          "text": "大学で、男の学生と女の学生が話しています。女の学生は、何がいちばん心配だと言っていますか。"
+        }
+      ],
+      "lines": [
+        {
+          "who": "M",
+          "text": "来月から留学だよね。準備は進んでる？"
+        },
+        {
+          "who": "F",
+          "text": "うん。ビザはもう取れたし、住むところも決まったよ。"
+        },
+        {
+          "who": "M",
+          "text": "向こうの言葉は？"
+        },
+        {
+          "who": "F",
+          "text": "ふだんの会話くらいなら、なんとかなると思う。授業はちょっと不安だけど、先生がゆっくり話してくれるって聞いたし。"
+        },
+        {
+          "who": "M",
+          "text": "じゃあ、心配なことはないね。"
+        },
+        {
+          "who": "F",
+          "text": "それがね、大学の部屋が二人部屋なんだ。知らない人と一年間いっしょに住むって、うまくいくかなあって。私、夜遅くまで起きてることが多いから、相手に迷惑をかけないか、それがいちばん気になってるの。"
+        },
+        {
+          "who": "M",
+          "text": "大丈夫だよ。きっと仲良くなれるよ。"
+        }
+      ],
+      "questions": [
+        {
+          "q": "女の学生は、何がいちばん心配だと言っていますか。",
+          "choices": [
+            "ビザが取れるかどうか",
+            "大学の授業の言葉がよく分かるかどうか",
+            "同じ部屋の人とうまくいくかどうか",
+            "住むところが見つかるかどうか"
+          ],
+          "answer": 2,
+          "why": "She worries most about sharing a room for a year with a stranger and disturbing them by staying up late. Her visa and housing are already arranged, and she is only a little uneasy about classes."
+        }
+      ]
+    },
+    {
+      "id": "n3-h-point-06",
+      "type": "point",
+      "intro": [
+        {
+          "who": "N",
+          "text": "女の人と男の人が話しています。二人はどうして今夜映画を見に行かないことにしましたか。"
+        }
+      ],
+      "lines": [
+        {
+          "who": "F",
+          "text": "ねえ、今夜の映画、何時からだっけ？"
+        },
+        {
+          "who": "M",
+          "text": "7時半から。でもさ、さっきインターネットで見たら、もう席がほとんど残ってないんだって。"
+        },
+        {
+          "who": "F",
+          "text": "前のほうの席なら空いてるんじゃない？"
+        },
+        {
+          "who": "M",
+          "text": "それが、いちばん前の列しかないんだ。あそこは首が疲れるから、いやだなあ。"
+        },
+        {
+          "who": "F",
+          "text": "うーん、たしかに。じゃあ、明日にする？"
+        },
+        {
+          "who": "M",
+          "text": "明日はぼく、残業なんだよ。"
+        },
+        {
+          "who": "F",
+          "text": "じゃあ、土曜日の朝はどう？早いけど、いい席がとれるかも。"
+        },
+        {
+          "who": "M",
+          "text": "うん、そうしよう。"
+        }
+      ],
+      "questions": [
+        {
+          "q": "二人はどうして今夜映画を見に行かないことにしましたか。",
+          "choices": [
+            "映画が始まる時間が遅いから",
+            "前の席しか残っていないから",
+            "男の人が残業だから",
+            "チケットが高いから"
+          ],
+          "answer": 1,
+          "why": "Only front-row seats are left tonight, and the man doesn't want to strain his neck. The 7:30 start isn't a problem, his overtime is tomorrow, not tonight, and the price is never mentioned."
+        }
+      ]
+    },
+    {
+      "id": "n3-h-point-07",
+      "type": "point",
+      "intro": [
+        {
+          "who": "N",
+          "text": "テレビで、パン屋の主人が話しています。主人は、店にお客さんが多い理由は何だと言っていますか。"
+        }
+      ],
+      "lines": [
+        {
+          "who": "M",
+          "text": "うちの店は、駅から少し遠いんですが、毎朝たくさんのお客さんが来てくださいます。パンの種類は、ほかの店に比べて、そんなに多くありません。値段も、特に安いわけではないんです。ただ、うちでは、その日の朝に焼いたパンは、その日のうちに売ってしまうようにしています。残ったパンを次の日に売ることはしません。ですから、いつ来ても、焼いたばかりに近いパンが買えるんですね。お客さんは、そこを喜んでくださっているようです。"
+        }
+      ],
+      "questions": [
+        {
+          "q": "主人は、店にお客さんが多い理由は何だと言っていますか。",
+          "choices": [
+            "駅から近いから",
+            "パンの種類がとても多いから",
+            "値段が安いから",
+            "新しいパンが買えるから"
+          ],
+          "answer": 3,
+          "why": "Bread is sold on the day it is baked and never kept for the next day, so customers can always buy fresh bread. He says the shop is a little far from the station, has fewer kinds of bread than others, and isn't especially cheap."
+        }
+      ]
+    },
+    {
+      "id": "n3-h-point-08",
+      "type": "point",
+      "intro": [
+        {
+          "who": "N",
+          "text": "会社で、男の人と女の人が話しています。女の人は、どうして引っ越すことにしましたか。"
+        }
+      ],
+      "lines": [
+        {
+          "who": "F",
+          "text": "実は私、来月引っ越すことにしたんです。"
+        },
+        {
+          "who": "M",
+          "text": "えっ、今の部屋、気に入っているって言っていませんでしたか。駅まで遠いからですか。"
+        },
+        {
+          "who": "F",
+          "text": "いえ、歩くのは運動になるので、いやじゃないんです。"
+        },
+        {
+          "who": "M",
+          "text": "じゃあ、家賃が上がるとか。"
+        },
+        {
+          "who": "F",
+          "text": "いいえ。次の部屋のほうが、少し高いぐらいなんですよ。実は、犬を飼いたいと思っているんです。子どものころからの夢で。でも、今のアパートは、動物はだめなんです。"
+        },
+        {
+          "who": "M",
+          "text": "ああ、そうだったんですか。となりの部屋の音が気になるって、前におっしゃっていたので、それかと思いました。"
+        },
+        {
+          "who": "F",
+          "text": "ああ、あの人はもう引っ越したので、今はとても静かですよ。"
+        }
+      ],
+      "questions": [
+        {
+          "q": "女の人は、どうして引っ越すことにしましたか。",
+          "choices": [
+            "犬を飼いたいから",
+            "家賃が上がるから",
+            "駅まで遠いから",
+            "となりの部屋がうるさいから"
+          ],
+          "answer": 0,
+          "why": "She has always wanted a dog and her present building doesn't allow animals. She doesn't mind the walk, the new rent is actually higher, and the noisy neighbour has already left."
+        }
+      ]
+    },
+    {
+      "id": "n3-h-point-09",
+      "type": "point",
+      "intro": [
+        {
+          "who": "N",
+          "text": "会社で、女の人と男の人が話しています。男の人は、どうして自転車で会社に来るようになりましたか。"
+        }
+      ],
+      "lines": [
+        {
+          "who": "F",
+          "text": "山田さん、最近、自転車で来ていますね。健康のためですか。"
+        },
+        {
+          "who": "M",
+          "text": "そう言いたいところですが、違うんですよ。まあ、おかげで少しやせましたけどね。"
+        },
+        {
+          "who": "F",
+          "text": "じゃあ、朝の電車がこむからですか。"
+        },
+        {
+          "who": "M",
+          "text": "いえ、うちの駅からだと、いつも座れるんです。実は、先月から妻の仕事の時間が変わって、朝、私が娘を保育園に送ることになったんです。保育園が駅と反対のほうにあるので、歩いていたら会社に間に合わないんですよ。"
+        },
+        {
+          "who": "F",
+          "text": "ああ、それで自転車なんですね。電車代もかからなくていいですね。"
+        },
+        {
+          "who": "M",
+          "text": "電車代は会社が出してくれていたので、それは変わらないんです。でも、娘と話す時間が増えて、楽しいですよ。"
+        }
+      ],
+      "questions": [
+        {
+          "q": "男の人は、どうして自転車で会社に来るようになりましたか。",
+          "choices": [
+            "娘を保育園に送るから",
+            "運動をしてやせたいから",
+            "朝の電車がとてもこむから",
+            "電車代を節約したいから"
+          ],
+          "answer": 0,
+          "why": "Since last month he has had to take his daughter to nursery, which is in the opposite direction from the station, so walking would make him late. Losing weight is only a side effect, he always got a seat on the train, and the company paid his fares."
+        }
+      ]
+    },
+    {
+      "id": "n3-h-point-10",
+      "type": "point",
+      "intro": [
+        {
+          "who": "N",
+          "text": "ラジオで、水族館で働いている女の人が話しています。女の人は、仕事で何がいちばん難しいと言っていますか。"
+        }
+      ],
+      "lines": [
+        {
+          "who": "F",
+          "text": "水族館の仕事というと、魚にえさをやるところを思い出す方が多いでしょう。でも、実際は掃除の時間がとても長いんです。冬に冷たい水の中に入って掃除をするのは大変そうだとよく言われますが、これは慣れれば何とかなります。お客さまの前で魚の説明をするのも、初めは緊張しましたが、今では楽しみになりました。それよりずっと難しいのは、魚の具合が悪いとき、早く気がつくことなんです。魚は、苦しいとも痛いとも言ってくれませんよね。泳ぎ方がいつもと少し違うとか、色が少しうすいとか、そういう小さな変化を毎日見ていなければなりません。もう十年になりますが、今でも自信がありません。"
+        }
+      ],
+      "questions": [
+        {
+          "q": "女の人は、仕事で何がいちばん難しいと言っていますか。",
+          "choices": [
+            "冷たい水の中で掃除をすること",
+            "お客さんの前で説明すること",
+            "魚にえさをやること",
+            "魚の病気に早く気がつくこと"
+          ],
+          "answer": 3,
+          "why": "She says that noticing early when a fish is unwell is much harder than the rest, and that she still isn't confident after ten years. She got used to cleaning in cold water, and she now enjoys speaking to visitors."
+        }
+      ]
+    },
+    {
+      "id": "n3-h-point-11",
+      "type": "point",
+      "intro": [
+        {
+          "who": "N",
+          "text": "デパートで、男の人と女の人が話しています。女の人は、どうしてこのかばんを買わないことにしましたか。"
+        }
+      ],
+      "lines": [
+        {
+          "who": "M",
+          "text": "そのかばん、いいね。よく似合ってるよ。"
+        },
+        {
+          "who": "F",
+          "text": "ありがとう。色も形もすごく好きなんだけど、やっぱりやめる。"
+        },
+        {
+          "who": "M",
+          "text": "え、そんなに高いの？"
+        },
+        {
+          "who": "F",
+          "text": "ううん、今日は安くなってるから、値段は問題ないの。"
+        },
+        {
+          "who": "M",
+          "text": "じゃあ、重いとか。"
+        },
+        {
+          "who": "F",
+          "text": "見た目より軽いよ。ただ、仕事で使いたいのに、今持ってるパソコンを入れてみたら、入らなかったんだ。"
+        },
+        {
+          "who": "M",
+          "text": "そうか。もっと大きいのはないの？"
+        },
+        {
+          "who": "F",
+          "text": "さっき店員さんに聞いたんだけど、大きさはこれだけなんだって。"
+        },
+        {
+          "who": "M",
+          "text": "残念だね。でも、前に似たようなのを持ってなかった？"
+        },
+        {
+          "who": "F",
+          "text": "あれは、もう古くなったから捨てちゃった。また別の店で探してみる。"
+        }
+      ],
+      "questions": [
+        {
+          "q": "女の人は、どうしてこのかばんを買わないことにしましたか。",
+          "choices": [
+            "思ったより値段が高いから",
+            "パソコンが入らないから",
+            "重くて使いにくいから",
+            "似たかばんを持っているから"
+          ],
+          "answer": 1,
+          "why": "She wants it for work, but her computer doesn't fit and there is no larger size. The price is reduced, the bag is light, and the similar one she had has been thrown away."
+        }
+      ]
+    },
+    {
+      "id": "n3-h-point-12",
+      "type": "point",
+      "intro": [
+        {
+          "who": "N",
+          "text": "大学で、女の学生と男の学生が話しています。男の学生は、発表で何がいちばん残念だったと言っていますか。"
+        }
+      ],
+      "lines": [
+        {
+          "who": "F",
+          "text": "発表、お疲れさま。"
+        },
+        {
+          "who": "M",
+          "text": "ありがとう。でも、失敗しちゃったなあ。"
+        },
+        {
+          "who": "F",
+          "text": "そう？声も後ろまでよく聞こえたし、よかったと思うけど。もしかして、質問に答えられなかったこと？"
+        },
+        {
+          "who": "M",
+          "text": "ああ、あれは、先生も難しい質問だって言ってたから、しかたないよ。"
+        },
+        {
+          "who": "F",
+          "text": "じゃあ、スライドの字が小さかったこと？"
+        },
+        {
+          "who": "M",
+          "text": "それは、配った紙にも同じことが書いてあったから、大丈夫だったと思う。それより、時間がなくなって、最後のまとめが話せなかったのがね。いちばん聞いてほしいところだったのに。"
+        },
+        {
+          "who": "F",
+          "text": "そうか。途中の説明が少し長かったかもね。"
+        },
+        {
+          "who": "M",
+          "text": "うん。次は、家で時間をはかって練習するよ。"
+        }
+      ],
+      "questions": [
+        {
+          "q": "男の学生は、発表で何がいちばん残念だったと言っていますか。",
+          "choices": [
+            "質問に答えられなかったこと",
+            "スライドの字が小さかったこと",
+            "まとめが話せなかったこと",
+            "声がよく聞こえなかったこと"
+          ],
+          "answer": 2,
+          "why": "He ran out of time and couldn't give the conclusion, the part he most wanted people to hear. The question was hard even according to the teacher, the handout covered the small writing, and his voice carried to the back."
+        }
+      ]
+    },
+    {
+      "id": "n3-h-point-13",
+      "type": "point",
+      "intro": [
+        {
+          "who": "N",
+          "text": "テレビで、アナウンサーと本屋の店長が話しています。店長は、どうして店の中に喫茶店を作りましたか。"
+        }
+      ],
+      "lines": [
+        {
+          "who": "M",
+          "text": "こちらの本屋さんには、店の中に小さな喫茶店がありますね。コーヒーもよく売れているんでしょうね。"
+        },
+        {
+          "who": "F",
+          "text": "いえいえ、コーヒーではほとんどもうかりません。"
+        },
+        {
+          "who": "M",
+          "text": "では、どうして喫茶店を作ろうと思われたんですか。"
+        },
+        {
+          "who": "F",
+          "text": "七十歳ぐらいのお客さまに言われたんです。本を選ぶのは楽しいけれど、ずっと立っているのは疲れるって。それで、いすに座って、ゆっくり本を選んでいただける場所を作ろうと思いました。"
+        },
+        {
+          "who": "M",
+          "text": "なるほど。今日は、若いお客さまも多いですね。"
+        },
+        {
+          "who": "F",
+          "text": "ええ。喫茶店を始めてから、若い方も来てくださるようになりました。これは考えていなかったことなので、うれしいですね。"
+        },
+        {
+          "who": "M",
+          "text": "待ち合わせに使う方もいるそうですね。"
+        },
+        {
+          "who": "F",
+          "text": "はい。どうぞ自由に使ってくださいとお話ししています。"
+        }
+      ],
+      "questions": [
+        {
+          "q": "店長は、どうして店の中に喫茶店を作りましたか。",
+          "choices": [
+            "座って本を選んでほしかったから",
+            "コーヒーを売ってもうけたかったから",
+            "若いお客さんを増やしたかったから",
+            "待ち合わせに使ってほしかったから"
+          ],
+          "answer": 0,
+          "why": "An older customer said that standing for a long time was tiring, so she wanted a place where people could sit while choosing books. Coffee brings in almost no money, and the young customers and people meeting there came as a result, not as the aim."
+        }
+      ]
+    },
+    {
+      "id": "n3-h-point-14",
+      "type": "point",
+      "intro": [
+        {
+          "who": "N",
+          "text": "会社で、男の人と女の人が話しています。女の人は、どうして料理教室を続けていますか。"
+        }
+      ],
+      "lines": [
+        {
+          "who": "M",
+          "text": "料理教室、まだ通ってるの？"
+        },
+        {
+          "who": "F",
+          "text": "うん、もう二年になるよ。"
+        },
+        {
+          "who": "M",
+          "text": "へえ、じゃあ、ずいぶん上手になっただろうね。"
+        },
+        {
+          "who": "F",
+          "text": "それが、全然。家ではほとんど作らないから。"
+        },
+        {
+          "who": "M",
+          "text": "じゃあ、先生の教え方がいいの？"
+        },
+        {
+          "who": "F",
+          "text": "先生は毎月かわるんだよね。教え方も人によっていろいろ。"
+        },
+        {
+          "who": "M",
+          "text": "じゃあ、どうして続けてるの？できた料理が食べられるから？"
+        },
+        {
+          "who": "F",
+          "text": "それだけなら、レストランに行ったほうがおいしいよ。あの教室ね、高校生から八十歳のおばあさんまで来てるの。会社にいたら会えないような人たちと話せるのが、おもしろくて。"
+        },
+        {
+          "who": "M",
+          "text": "なるほど。料理より、そっちが楽しみなんだね。"
+        },
+        {
+          "who": "F",
+          "text": "うん、実はそうなの。"
+        }
+      ],
+      "questions": [
+        {
+          "q": "女の人は、どうして料理教室を続けていますか。",
+          "choices": [
+            "料理が上手になってきたから",
+            "先生の教え方がいいから",
+            "作った料理が食べられるから",
+            "いろいろな人と話せるから"
+          ],
+          "answer": 3,
+          "why": "She enjoys talking with people of all ages she would never meet at work. She says her cooking hasn't improved, the teacher changes every month, and for the food alone a restaurant would be better."
+        }
+      ]
+    },
+    {
+      "id": "n3-h-point-15",
+      "type": "point",
+      "intro": [
+        {
+          "who": "N",
+          "text": "町の集まりで、係の人が話しています。今年、夏祭りの場所が変わるのはどうしてですか。"
+        }
+      ],
+      "lines": [
+        {
+          "who": "M",
+          "text": "今年の夏祭りについてお知らせします。祭りは毎年、小学校の校庭でやってきましたが、今年は、川のそばの公園に場所を変えることになりました。学校で工事があるからだと思っている方もいらっしゃるようですが、工事は来年の春からです。来る方が増えて、せまくなったのではないかとも聞かれましたが、そういうわけでもありません。実は去年の祭りのあと、学校の近くに住んでいる方から、夜遅くまで音楽がうるさくて困ったという電話を、たくさんいただいたんです。公園のまわりには、ほとんど家がありません。駅からは少し遠くなりますので、当日は無料のバスを出す予定です。"
+        }
+      ],
+      "questions": [
+        {
+          "q": "今年、夏祭りの場所が変わるのはどうしてですか。",
+          "choices": [
+            "学校で工事が始まるから",
+            "音が近所の迷惑になったから",
+            "来る人が増えてせまくなったから",
+            "駅から近いほうが便利だから"
+          ],
+          "answer": 1,
+          "why": "Many people living near the school complained that last year's music was too loud, and there are hardly any houses around the park. The building work only starts next spring, the school grounds were not too small, and the park is actually farther from the station."
+        }
+      ]
+    },
+    {
+      "id": "n3-h-point-16",
+      "type": "point",
+      "intro": [
+        {
+          "who": "N",
+          "text": "学校で、女の学生と男の学生が話しています。男の学生は、試合に負けた原因は何だと言っていますか。"
+        }
+      ],
+      "lines": [
+        {
+          "who": "F",
+          "text": "きのうのサッカーの試合、どうだった？"
+        },
+        {
+          "who": "M",
+          "text": "二対一で負けちゃった。最初に一点取って、勝ってたんだけどね。"
+        },
+        {
+          "who": "F",
+          "text": "雨がひどかったもんね。"
+        },
+        {
+          "who": "M",
+          "text": "でも、雨は相手のチームも同じだから。"
+        },
+        {
+          "who": "F",
+          "text": "じゃあ、相手がすごく強かったの？"
+        },
+        {
+          "who": "M",
+          "text": "去年は勝った相手だし、そんなに強くはなかったよ。ただ、途中で、ゴールを守っていた林くんが足をけがしちゃって。かわりに、一度もやったことがない人が入ったんだ。それから二点取られたんだよ。"
+        },
+        {
+          "who": "F",
+          "text": "そうだったんだ。林くんは、もっと練習すればよかったって言ってたけど。"
+        },
+        {
+          "who": "M",
+          "text": "林くんはまじめだからね。でも、練習は毎日したし、足りなかったとは思わないな。あのけががなかったら、勝ってたよ。"
+        }
+      ],
+      "questions": [
+        {
+          "q": "男の学生は、試合に負けた原因は何だと言っていますか。",
+          "choices": [
+            "雨がひどかったこと",
+            "相手がとても強かったこと",
+            "選手がけがをしたこと",
+            "練習が足りなかったこと"
+          ],
+          "answer": 2,
+          "why": "He says they would have won without the goalkeeper's injury, since both goals came after a beginner took over. The rain was the same for both teams, they beat that team last year, and it is Hayashi, not he, who thinks they needed more practice."
+        }
+      ]
+    },
+    {
+      "id": "n3-h-point-17",
+      "type": "point",
+      "intro": [
+        {
+          "who": "N",
+          "text": "女の人が、家具の店に電話をしています。女の人は、何のために電話をしましたか。"
+        }
+      ],
+      "lines": [
+        {
+          "who": "F",
+          "text": "もしもし、先週そちらで机を買った山本ですが。"
+        },
+        {
+          "who": "M",
+          "text": "いつもありがとうございます。机に何か問題がありましたか。"
+        },
+        {
+          "who": "F",
+          "text": "いいえ、きのう届いて、とても気に入っています。"
+        },
+        {
+          "who": "M",
+          "text": "ありがとうございます。組み立て方で、分からないところはございませんでしたか。"
+        },
+        {
+          "who": "F",
+          "text": "ええ、それは大丈夫でした。それで、カタログを見ていたら、同じ色のいすがのっていたんですが、まだお店にありますか。"
+        },
+        {
+          "who": "M",
+          "text": "少々お待ちください。…はい、あと二つございます。"
+        },
+        {
+          "who": "F",
+          "text": "よかった。じゃあ、土曜日に見に行きますね。"
+        },
+        {
+          "who": "M",
+          "text": "お待ちしております。いすも、ご自宅までお届けできますよ。"
+        },
+        {
+          "who": "F",
+          "text": "いえ、車で行くので、気に入ったら自分で持って帰ります。"
+        }
+      ],
+      "questions": [
+        {
+          "q": "女の人は、何のために電話をしましたか。",
+          "choices": [
+            "いすがあるか聞くため",
+            "机を取りかえてもらうため",
+            "机の組み立て方を聞くため",
+            "いすを家に届けてもらうため"
+          ],
+          "answer": 0,
+          "why": "She called to ask whether the shop still has the chair that matches her desk. She is happy with the desk, put it together without trouble, and would take the chair home in her own car."
+        }
+      ]
+    },
+    {
+      "id": "n3-h-point-18",
+      "type": "point",
+      "intro": [
+        {
+          "who": "N",
+          "text": "女の人と男の人が話しています。男の人は、家で仕事をするとき、何に困っていると言っていますか。"
+        }
+      ],
+      "lines": [
+        {
+          "who": "F",
+          "text": "今、週に三日は家で仕事をしてるんでしょう？いいなあ。"
+        },
+        {
+          "who": "M",
+          "text": "うん、電車に乗らなくていいから、朝は楽だよ。"
+        },
+        {
+          "who": "F",
+          "text": "でも、一人だと、さびしくならない？"
+        },
+        {
+          "who": "M",
+          "text": "毎朝、画面で会社の人と話すから、それはないな。"
+        },
+        {
+          "who": "F",
+          "text": "部屋がせまくて困るって、前に言ってなかった？"
+        },
+        {
+          "who": "M",
+          "text": "ああ、小さい机を買ったら、なんとかなったよ。困ってるのは、仕事をやめる時間なんだ。会社だと、みんなが帰るから、そろそろ帰ろうと思うでしょう？でも、家だと、気がついたら夜の十時なんていうことがよくあって。"
+        },
+        {
+          "who": "F",
+          "text": "それは体によくないね。それに、電気代も高くなるんじゃない？"
+        },
+        {
+          "who": "M",
+          "text": "それは会社が出してくれるから、助かってる。でも、やめる時間は自分で決めないとね。"
+        }
+      ],
+      "questions": [
+        {
+          "q": "男の人は、家で仕事をするとき、何に困っていると言っていますか。",
+          "choices": [
+            "一人で仕事をしてさびしいこと",
+            "部屋がせまくて仕事がしにくいこと",
+            "電気代がたくさんかかること",
+            "遅くまで仕事をしてしまうこと"
+          ],
+          "answer": 3,
+          "why": "At home nobody else leaves, so he often finds he is still working at ten at night. He talks to colleagues on screen every morning, a small desk solved the space problem, and the company pays for the electricity."
+        }
+      ]
+    },
+    {
+      "id": "n3-h-point-19",
+      "type": "point",
+      "intro": [
+        {
+          "who": "N",
+          "text": "日本語の授業で、先生が話しています。先生は、作文の試験で、いちばん大切なことは何だと言っていますか。"
+        }
+      ],
+      "lines": [
+        {
+          "who": "F",
+          "text": "来週は作文の試験です。漢字を間違えたらどうしようと心配している人が多いようですが、少しぐらい間違えても、大きな問題ではありません。長さも、決められたより少し短いぐらいなら、かまいません。それより、去年の試験で気になったのは、聞かれたことと違うことを書いた人が多かったことです。例えば、「住んでいる町の好きな場所について書きなさい」という問題なのに、外国を旅行した思い出を書いた人がいました。これでは、どんなに上手な文でも、点はもらえません。ですから、書き始める前に、問題をもう一度よく読んで、何を聞かれているのか、必ず確かめてください。字も、きれいでなくていいですから、読めるように書いてくださいね。"
+        }
+      ],
+      "questions": [
+        {
+          "q": "先生は、作文の試験で、いちばん大切なことは何だと言っていますか。",
+          "choices": [
+            "漢字を正しく書くこと",
+            "聞かれたことに答えること",
+            "決められた長さまで書くこと",
+            "きれいな字で書くこと"
+          ],
+          "answer": 1,
+          "why": "She says that writing about something other than what was asked gets no marks however good the sentences are, so students must check the question. A few kanji mistakes, a slightly short text and untidy but readable writing are all acceptable."
+        }
+      ]
+    },
+    {
+      "id": "n3-h-point-20",
+      "type": "point",
+      "intro": [
+        {
+          "who": "N",
+          "text": "男の人と女の人が話しています。女の人は、どうして妹に怒っていますか。"
+        }
+      ],
+      "lines": [
+        {
+          "who": "M",
+          "text": "どうしたの？こわい顔して。"
+        },
+        {
+          "who": "F",
+          "text": "妹のことで怒ってるの。きのう、二人で母の誕生日のプレゼントを買いに行ったんだけどね。"
+        },
+        {
+          "who": "M",
+          "text": "また約束の時間に遅れてきたの？"
+        },
+        {
+          "who": "F",
+          "text": "三十分ね。でも、それはいつものことだから、もういいの。"
+        },
+        {
+          "who": "M",
+          "text": "じゃあ、お金を払ってくれなかったとか。"
+        },
+        {
+          "who": "F",
+          "text": "ううん、ちゃんと半分出してくれたよ。そうじゃなくて、誕生日まで秘密にしておこうって言ってたのに、夜、母に電話して、何を買ったか全部話しちゃったのよ。"
+        },
+        {
+          "who": "M",
+          "text": "ああ、うれしくて、早く言いたくなったんだね。"
+        },
+        {
+          "who": "F",
+          "text": "一か月も前から、母をびっくりさせようって考えてたのに。"
+        },
+        {
+          "who": "M",
+          "text": "でも、お母さんは喜んでくれると思うよ。"
+        },
+        {
+          "who": "F",
+          "text": "それはそうだけど。"
+        }
+      ],
+      "questions": [
+        {
+          "q": "女の人は、どうして妹に怒っていますか。",
+          "choices": [
+            "約束の時間に遅れてきたから",
+            "プレゼントのお金を払わなかったから",
+            "プレゼントのことを母に話したから",
+            "母の誕生日を忘れていたから"
+          ],
+          "answer": 2,
+          "why": "The present was meant to stay a surprise, but her sister told their mother on the phone what they had bought. The sister was late, but the woman says that is nothing new, and she did pay half."
+        }
+      ]
+    },
+    {
+      "id": "n3-h-summary-01",
+      "type": "summary",
+      "intro": [
+        {
+          "who": "N",
+          "text": "ラジオで、男の人が話しています。"
+        }
+      ],
+      "lines": [
+        {
+          "who": "M",
+          "text": "みなさんは、寝る前に何をしていますか。最近は、ベッドの中でスマートフォンを見る人が多いそうです。私もそうでした。でも、画面の光を見ていると、頭が起きてしまって、なかなか眠れなくなるんですね。そこで私は、寝る一時間前には、スマートフォンを別の部屋に置くことにしました。最初は、何をしたらいいか分からなくて、夜がとても長く感じました。でも、本を読んだり、温かいお茶をゆっくり飲んだりしているうちに、自然に眠くなるようになりました。朝も、前より気持ちよく起きられます。よく眠れないという人は、ぜひ一度ためしてみてください。"
+        }
+      ],
+      "questions": [
+        {
+          "q": "男の人は、何について話していますか。",
+          "choices": [
+            "スマートフォンの選び方",
+            "よく眠るための方法",
+            "朝早く起きることのよさ",
+            "本を読むことの楽しさ"
+          ],
+          "answer": 1,
+          "spokenChoices": true,
+          "why": "He explains how putting his phone in another room an hour before bed helped him sleep, and recommends it to people who sleep badly. Phones, waking up and reading come up only as parts of that."
+        }
+      ]
+    },
+    {
+      "id": "n3-h-summary-02",
+      "type": "summary",
+      "intro": [
+        {
+          "who": "N",
+          "text": "町の集まりで、市役所の人が話しています。"
+        }
+      ],
+      "lines": [
+        {
+          "who": "M",
+          "text": "来月から、この地区のごみの集め方が変わります。今までは、燃えるごみを月曜日と木曜日に集めていましたが、来月からは火曜日と金曜日になります。また、プラスチックのごみは、今までは燃えるごみといっしょに出してもよかったのですが、これからは分けて、水曜日に出してください。びんとかんは、今までどおり、第一と第三土曜日です。分からないことがありましたら、市役所のごみの係まで、お電話ください。"
+        }
+      ],
+      "questions": [
+        {
+          "q": "市役所の人は、何について話していますか。",
+          "choices": [
+            "ごみを少なくする方法",
+            "新しいごみ置き場ができる場所",
+            "ごみの出し方が変わること",
+            "市役所への電話のかけ方"
+          ],
+          "answer": 2,
+          "spokenChoices": true,
+          "why": "The whole talk explains the new collection days and the new rule for plastic. Nothing is said about reducing rubbish or a new collection point, and the phone call is only mentioned at the end for questions."
+        }
+      ]
+    },
+    {
+      "id": "n3-h-summary-03",
+      "type": "summary",
+      "intro": [
+        {
+          "who": "N",
+          "text": "女の人と男の人が、新しくできたレストランについて話しています。"
+        }
+      ],
+      "lines": [
+        {
+          "who": "F",
+          "text": "駅前に新しくできたイタリア料理の店、行った？"
+        },
+        {
+          "who": "M",
+          "text": "うん、先週の土曜日に行ったよ。"
+        },
+        {
+          "who": "F",
+          "text": "どうだった？雑誌でもすごく評判がいいんだよね。"
+        },
+        {
+          "who": "M",
+          "text": "うーん、店の中はきれいだし、店員さんも感じがよかったよ。でも、料理がね…。パスタはちょっと味がうすかったし、量も少なくて。あの値段なら、前によく行ってた店のほうがいいかな。"
+        },
+        {
+          "who": "F",
+          "text": "そうなんだ。行ってみようと思ってたんだけど。"
+        },
+        {
+          "who": "M",
+          "text": "雰囲気はいいから、お茶を飲むくらいならいいと思うよ。"
+        }
+      ],
+      "questions": [
+        {
+          "q": "男の人は、新しいレストランについてどう思っていますか。",
+          "choices": [
+            "雰囲気はいいが、料理はよくない",
+            "店も料理もとてもいい",
+            "料理はとてもおいしいが、値段が高すぎる",
+            "店員の感じがよくない"
+          ],
+          "answer": 0,
+          "spokenChoices": true,
+          "why": "He likes the clean room, friendly staff and atmosphere, but finds the pasta bland and small for the price. So the place is nice but the food is not; he never says the food is good or the staff unpleasant."
+        }
+      ]
+    },
+    {
+      "id": "n3-h-summary-04",
+      "type": "summary",
+      "intro": [
+        {
+          "who": "N",
+          "text": "ラジオで、女の人が話しています。"
+        }
+      ],
+      "lines": [
+        {
+          "who": "F",
+          "text": "私は、子どものころから、物を捨てるのが苦手でした。いつか使うかもしれないと思って、何でも取っておくので、部屋の中は物でいっぱいでした。休みの日に全部片付けようとしても、途中で疲れて、いやになってしまうんですね。そこで、去年から、寝る前に一つだけ、いらない物を選ぶことにしました。古い雑誌一冊でも、使っていないペン一本でもいいんです。一つだけなら、疲れませんし、時間もかかりません。三か月ぐらい続けたら、床が広くなって、探し物もしなくなりました。何から始めたらいいか分からないという方は、今夜、引き出しを一つあけてみてください。"
+        }
+      ],
+      "questions": [
+        {
+          "q": "女の人は、何について話していますか。",
+          "choices": [
+            "いらない物を高く売る方法",
+            "疲れたときの休み方",
+            "便利な引き出しの選び方",
+            "部屋を片付けるための工夫"
+          ],
+          "answer": 3,
+          "spokenChoices": true,
+          "why": "She describes how choosing just one unneeded thing every night gradually cleared her room, and suggests listeners try it. Being tired and the drawer are only mentioned along the way, and she never talks about selling things."
+        }
+      ]
+    },
+    {
+      "id": "n3-h-summary-05",
+      "type": "summary",
+      "intro": [
+        {
+          "who": "N",
+          "text": "会社で、社長が話しています。"
+        }
+      ],
+      "lines": [
+        {
+          "who": "M",
+          "text": "先月、お客さまから注文された数を間違えて、少なく送ってしまったことがありました。でも、担当の人がすぐに知らせてくれたので、次の日には足りない分を届けることができました。私も若いころ、同じような失敗をしたことがあります。そのとき、私は怒られるのがこわくて、三日間だれにも言えませんでした。そのせいで、小さな失敗が大きな問題になって、お客さまにも会社にも、たいへんな迷惑をかけてしまいました。失敗しない人はいません。ですから、失敗したことを怒るつもりはありません。ただ、一人で悩まないで、その日のうちに、近くの人に話してください。早ければ、助け合うことができます。"
+        }
+      ],
+      "questions": [
+        {
+          "q": "社長がいちばん言いたいことは何ですか。",
+          "choices": [
+            "失敗したらすぐ話してほしい",
+            "失敗しないように注意してほしい",
+            "注文の数をよく確かめてほしい",
+            "失敗した人を怒らないでほしい"
+          ],
+          "answer": 0,
+          "spokenChoices": true,
+          "why": "Both stories lead to the same request: tell someone the same day when something goes wrong. He says everyone makes mistakes, so avoiding them is not his point, and not getting angry is what he promises himself, not what he asks of the staff."
+        }
+      ]
+    },
+    {
+      "id": "n3-h-summary-06",
+      "type": "summary",
+      "intro": [
+        {
+          "who": "N",
+          "text": "大学で、男の学生と女の学生が、インターネットの授業について話しています。"
+        }
+      ],
+      "lines": [
+        {
+          "who": "M",
+          "text": "来年から、インターネットで受ける授業が増えるんだって。"
+        },
+        {
+          "who": "F",
+          "text": "うん、聞いた。雨の日なんか、家で受けられるのは助かるよね。"
+        },
+        {
+          "who": "M",
+          "text": "じゃあ、全部そうなったらいいと思う？"
+        },
+        {
+          "who": "F",
+          "text": "うーん、それはちょっと。先生の話を聞くだけの授業なら、家で受けるほうが集中できるけど、みんなで話し合う授業は、画面だとなかなか意見が出ないんだよね。"
+        },
+        {
+          "who": "M",
+          "text": "ああ、だれも話さなくなっちゃうよね。"
+        },
+        {
+          "who": "F",
+          "text": "そうそう。だから、話し合うときは教室に集まって、説明を聞くだけのときは家で、というふうにしてくれたらいいな。"
+        },
+        {
+          "who": "M",
+          "text": "なるほどね。ぼくは、全部家で受けたいけどなあ。"
+        }
+      ],
+      "questions": [
+        {
+          "q": "女の学生は、インターネットの授業についてどう思っていますか。",
+          "choices": [
+            "全部の授業を家で受けられるのがいい",
+            "全部の授業を教室で受けるのがいい",
+            "どちらで受けるか学生が選べるのがいい",
+            "授業のやり方によって分けるのがいい"
+          ],
+          "answer": 3,
+          "spokenChoices": true,
+          "why": "She likes online classes for lectures but wants discussion classes in the classroom, so it should depend on the kind of class. Taking everything at home is the man's wish, and she never says each student should choose."
+        }
+      ]
+    },
+    {
+      "id": "n3-h-summary-07",
+      "type": "summary",
+      "intro": [
+        {
+          "who": "N",
+          "text": "スーパーで、店の人が放送で話しています。"
+        }
+      ],
+      "lines": [
+        {
+          "who": "F",
+          "text": "本日もご来店くださいまして、ありがとうございます。お客さまにお知らせいたします。当店は、建物の古くなったところを直す工事のため、来月の五日から七日までの三日間、お休みさせていただきます。一階の食品売り場も、二階の喫茶店も、この三日間は営業いたしません。また、駐車場にも工事の車が入りますので、ご利用いただけません。お電話でのご注文と配達は、お休みの間も、いつものとおり受け付けております。八日からは、これまでと同じ時間に店をあけます。お客さまにはご不便をおかけしますが、どうぞよろしくお願いいたします。"
+        }
+      ],
+      "questions": [
+        {
+          "q": "店の人は、何を知らせていますか。",
+          "choices": [
+            "新しい喫茶店ができること",
+            "店がしばらく休みになること",
+            "店のあいている時間が変わること",
+            "電話で注文できるようになること"
+          ],
+          "answer": 1,
+          "spokenChoices": true,
+          "why": "The announcement says the shop will be closed for three days for repairs. The café already exists and closes too, opening hours stay the same afterwards, and phone orders simply continue as usual."
+        }
+      ]
+    },
+    {
+      "id": "n3-h-summary-08",
+      "type": "summary",
+      "intro": [
+        {
+          "who": "N",
+          "text": "ラジオで、男の人が旅行について話しています。"
+        }
+      ],
+      "lines": [
+        {
+          "who": "M",
+          "text": "以前の私は、旅行に行く前に、行く場所も、食べる店も、電車の時間も、全部細かく決めていました。むだな時間を作りたくなかったんです。でも、三年前、ある町で電車が止まってしまって、予定がすっかりだめになったことがありました。しかたなく知らない道を歩いていたら、小さな食堂を見つけましてね。そこで会った人たちに、近くのお祭りに連れていってもらったんです。その旅行でいちばんよく覚えているのは、有名なお寺ではなくて、その一日なんですよ。それからは、朝起きて、天気や気分で行くところを決める日を、必ず作るようにしています。みなさんも、次の旅行では、何も決めない日を作ってみませんか。"
+        }
+      ],
+      "questions": [
+        {
+          "q": "男の人は、旅行についてどう思っていますか。",
+          "choices": [
+            "むだがないように計画したほうがいい",
+            "有名な場所は必ず見たほうがいい",
+            "予定のない日があるほうが楽しい",
+            "知らない町では案内を頼んだほうがいい"
+          ],
+          "answer": 2,
+          "spokenChoices": true,
+          "why": "His best memory came on a day when his plans fell through, and he now always keeps a day with nothing decided. Planning every detail is what he used to do, and the famous temple is not what he remembers most."
+        }
+      ]
+    },
+    {
+      "id": "n3-h-summary-09",
+      "type": "summary",
+      "intro": [
+        {
+          "who": "N",
+          "text": "大学の授業で、先生が話しています。"
+        }
+      ],
+      "lines": [
+        {
+          "who": "F",
+          "text": "みなさんは、病院の壁がどんな色だったか、覚えていますか。昔は、真っ白な壁が多かったんですが、最近は、うすい緑やクリーム色の病院が増えています。真っ白な部屋に長くいると、緊張してしまう人が多いからです。緑を見ると、気持ちが落ち着くと言われています。反対に、赤やオレンジは、気持ちを元気にして、おなかがすいたと感じさせることがあるそうです。レストランの看板に赤が多いのは、そのためかもしれませんね。私たちは、自分では気がつかないうちに、毎日いろいろな色を見て、落ち着いたり、元気になったりしているんです。今日は、このことをくわしく見ていきましょう。"
+        }
+      ],
+      "questions": [
+        {
+          "q": "先生は、何について話していますか。",
+          "choices": [
+            "色と人の気持ちの関係",
+            "病院の建物の歴史",
+            "お客さんが集まる店の作り方",
+            "人によって好きな色が違う理由"
+          ],
+          "answer": 0,
+          "spokenChoices": true,
+          "why": "Hospitals and restaurants are only examples of how colours calm us or give us energy without our noticing. She doesn't go through the history of hospitals, explain how to attract customers, or discuss favourite colours."
+        }
+      ]
+    },
+    {
+      "id": "n3-h-summary-10",
+      "type": "summary",
+      "intro": [
+        {
+          "who": "N",
+          "text": "女の人が、留守番電話のメッセージを聞いています。"
+        }
+      ],
+      "lines": [
+        {
+          "who": "M",
+          "text": "もしもし、中村です。明日の食事会のことで電話しました。実は、行けないと言っていた川口さんが、仕事が早く終わるので、来られることになったんです。ただ、川口さんは、あの店に行ったことがなくて、場所がよく分からないそうなんです。ぼくが駅まで迎えに行ければいいんですが、準備があって、先に店に入っていなければなりません。それで、もしできたら、駅で川口さんと会って、店までいっしょに来てもらえないでしょうか。時間は、前にお知らせしたとおり、七時からです。人数が増えたことは、もうお店に言ってあります。もし難しかったら、今夜電話をください。よろしくお願いします。"
+        }
+      ],
+      "questions": [
+        {
+          "q": "男の人は、女の人に何を頼んでいますか。",
+          "choices": [
+            "川口さんを食事会に誘ってほしい",
+            "店に人数が増えたと伝えてほしい",
+            "先に店に行って準備をしてほしい",
+            "川口さんと店に来てほしい"
+          ],
+          "answer": 3,
+          "spokenChoices": true,
+          "why": "Kawaguchi doesn't know the way, so he asks her to meet him at the station and bring him along. Kawaguchi is already coming, the restaurant already knows about the extra person, and the caller does the preparation himself."
+        }
+      ]
+    },
+    {
+      "id": "n3-h-summary-11",
+      "type": "summary",
+      "intro": [
+        {
+          "who": "N",
+          "text": "テレビで、野菜を作っている男の人が話しています。"
+        }
+      ],
+      "lines": [
+        {
+          "who": "M",
+          "text": "これ、見てください。曲がったきゅうりに、小さすぎるトマト。こういう野菜は、店に送っても、買ってもらえないことが多いんです。形が悪いと、おいしくないと思われてしまうんですね。でも、同じ畑で、同じ水と太陽で育ったものですから、食べてみれば、違いは分かりません。去年から、月に一度、駅の前で、こういう野菜だけを売っています。初めは、安いから買うという人がほとんどでしたが、最近は、おいしかったからまた来たと言ってくれる人が増えてきました。みなさんも、店で曲がった野菜を見つけたら、形だけで決めないで、一度食べてみてほしいと思います。"
+        }
+      ],
+      "questions": [
+        {
+          "q": "男の人がいちばん伝えたいことは何ですか。",
+          "choices": [
+            "野菜は安い店で買うほうがいい",
+            "形が悪くても味は変わらない",
+            "野菜は自分で作るとおいしい",
+            "形のいい野菜を作るのは難しい"
+          ],
+          "answer": 1,
+          "spokenChoices": true,
+          "why": "He stresses that oddly shaped vegetables taste just the same and asks people not to judge by shape. The low price is only why customers first came, and he says nothing about growing your own or about how hard it is to get good shapes."
+        }
+      ]
+    },
+    {
+      "id": "n3-h-utterance-01",
+      "type": "utterance",
+      "scene": "友だちの家で、トイレを使いたい女の人が友だちに話しかけている。",
+      "intro": [],
+      "lines": [
+        {
+          "who": "N",
+          "text": "友だちの家で、トイレを使いたいです。何と言いますか。"
+        }
+      ],
+      "questions": [
+        {
+          "q": "何と言いますか。",
+          "choices": [
+            "ごめん、トイレ、借りてもいい？",
+            "ごめん、トイレ、貸してもいい？",
+            "ごめん、トイレ、借りてくれる？"
+          ],
+          "answer": 0,
+          "spokenChoices": true,
+          "why": "She wants to use (borrow) her friend's toilet, so 借りてもいい？ asks permission. 貸してもいい？ would offer to lend her own, and 借りてくれる？ asks the friend to borrow it."
+        }
+      ]
+    },
+    {
+      "id": "n3-h-utterance-02",
+      "type": "utterance",
+      "scene": "洋服の店で、女の人がシャツを持って、店員に話しかけている。",
+      "intro": [],
+      "lines": [
+        {
+          "who": "N",
+          "text": "店で、気に入ったシャツを着てみたいです。店の人に何と言いますか。"
+        }
+      ],
+      "questions": [
+        {
+          "q": "何と言いますか。",
+          "choices": [
+            "これ、着てみたらどうですか。",
+            "これ、着てみせましょうか。",
+            "これ、着てみてもいいですか。"
+          ],
+          "answer": 2,
+          "spokenChoices": true,
+          "why": "着てみてもいいですか asks permission to try the shirt on. 着てみたらどうですか suggests the clerk try it, and 着てみせましょうか offers to put it on to show someone."
+        }
+      ]
+    },
+    {
+      "id": "n3-h-utterance-03",
+      "type": "utterance",
+      "scene": "駅の階段で、友だちが大きな荷物を三つ持っている。男の人が声をかけている。",
+      "intro": [],
+      "lines": [
+        {
+          "who": "N",
+          "text": "友だちが重そうな荷物をたくさん持っています。何と言いますか。"
+        }
+      ],
+      "questions": [
+        {
+          "q": "何と言いますか。",
+          "choices": [
+            "一つ持ってくれる？",
+            "一つ持とうか。",
+            "一つ持ったらいいよ。"
+          ],
+          "answer": 1,
+          "spokenChoices": true,
+          "why": "持とうか offers to carry one. 持ってくれる？ asks the friend to carry something for him, and 持ったらいいよ tells the friend to carry one, which he already is."
+        }
+      ]
+    },
+    {
+      "id": "n3-h-utterance-04",
+      "type": "utterance",
+      "scene": "会社で、男の人が書類を持って課長の席に来ている。",
+      "intro": [],
+      "lines": [
+        {
+          "who": "N",
+          "text": "書いた書類を、課長にチェックしてほしいです。何と言いますか。"
+        }
+      ],
+      "questions": [
+        {
+          "q": "何と言いますか。",
+          "choices": [
+            "課長、この書類、見ていただけませんか。",
+            "課長、この書類、拝見してもよろしいですか。",
+            "課長、この書類、見てさしあげましょうか。"
+          ],
+          "answer": 0,
+          "spokenChoices": true,
+          "why": "見ていただけませんか politely asks the section chief to look at it. 拝見してもよろしいですか asks to look at something yourself, and 見てさしあげましょうか offers to check something for the chief."
+        }
+      ]
+    },
+    {
+      "id": "n3-h-utterance-05",
+      "type": "utterance",
+      "scene": "レストランで、男の人が店員を呼んでいる。テーブルには何もない。",
+      "intro": [],
+      "lines": [
+        {
+          "who": "N",
+          "text": "レストランで、ずいぶん前に注文した料理がまだ来ません。店の人に何と言いますか。"
+        }
+      ],
+      "questions": [
+        {
+          "q": "何と言いますか。",
+          "choices": [
+            "すみません、料理を注文してもらえませんか。",
+            "すみません、注文した料理がまだなんですが。",
+            "すみません、注文した料理はまだいいですか。"
+          ],
+          "answer": 1,
+          "spokenChoices": true,
+          "why": "注文した料理がまだなんですが politely points out that the order hasn't come. The first asks the staff to place an order, and the third sounds like asking whether it's fine for the food not to come yet."
+        }
+      ]
+    },
+    {
+      "id": "n3-h-utterance-06",
+      "type": "utterance",
+      "scene": "図書館で、本を読んでいる女の人の近くで、二人の人が大きな声で話している。",
+      "intro": [],
+      "lines": [
+        {
+          "who": "N",
+          "text": "図書館で、近くの人の話し声がうるさくて困っています。何と言いますか。"
+        }
+      ],
+      "questions": [
+        {
+          "q": "何と言いますか。",
+          "choices": [
+            "すみません、静かにしてもよろしいですか。",
+            "すみません、静かにいたしましょうか。",
+            "すみません、静かにしていただけませんか。"
+          ],
+          "answer": 2,
+          "spokenChoices": true,
+          "why": "「していただけませんか」 politely asks the other people to be quiet. 「してもよろしいですか」 and 「いたしましょうか」 are about the speaker being quiet."
+        }
+      ]
+    },
+    {
+      "id": "n3-h-utterance-07",
+      "type": "utterance",
+      "scene": "夕方の会社で、かばんを持った男の人が、まだ仕事をしている人たちに声をかけている。",
+      "intro": [],
+      "lines": [
+        {
+          "who": "N",
+          "text": "仕事が終わったので、帰ります。ほかの人はまだ仕事をしています。何と言いますか。"
+        }
+      ],
+      "questions": [
+        {
+          "q": "何と言いますか。",
+          "choices": [
+            "お先にどうぞ。",
+            "お待たせしました。",
+            "お先に失礼します。"
+          ],
+          "answer": 2,
+          "spokenChoices": true,
+          "why": "「お先に失礼します」 is what you say when you leave before others. 「お先にどうぞ」 lets someone else go first, and 「お待たせしました」 is for someone who has been waiting for you."
+        }
+      ]
+    },
+    {
+      "id": "n3-h-utterance-08",
+      "type": "utterance",
+      "scene": "駅で、前を歩いている人がハンカチを落とした。後ろの女の人が声をかけている。",
+      "intro": [],
+      "lines": [
+        {
+          "who": "N",
+          "text": "前を歩いている人が、ハンカチを落としました。何と言いますか。"
+        }
+      ],
+      "questions": [
+        {
+          "q": "何と言いますか。",
+          "choices": [
+            "あの、ハンカチ、落ちましたよ。",
+            "あの、ハンカチ、落としましょうか。",
+            "あの、ハンカチ、落としたらどうですか。"
+          ],
+          "answer": 0,
+          "spokenChoices": true,
+          "why": "「落ちましたよ」 tells the person what has happened. 「落としましょうか」 offers to drop it, and 「落としたらどうですか」 suggests that the person drop it."
+        }
+      ]
+    },
+    {
+      "id": "n3-h-utterance-09",
+      "type": "utterance",
+      "scene": "大学で、男の学生が、コーヒーで汚れた本を持って、友だちに話しかけている。",
+      "intro": [],
+      "lines": [
+        {
+          "who": "N",
+          "text": "友だちの本を借りていましたが、コーヒーで汚してしまいました。友だちに何と言いますか。"
+        }
+      ],
+      "questions": [
+        {
+          "q": "何と言いますか。",
+          "choices": [
+            "ごめん、貸した本、汚しちゃったんだ。",
+            "ごめん、借りた本、汚しちゃったんだ。",
+            "ごめん、借りた本、汚れてもいい？"
+          ],
+          "answer": 1,
+          "spokenChoices": true,
+          "why": "He borrowed the book and has already made it dirty, so 「借りた本、汚しちゃった」 fits. 「貸した本」 would mean he lent it, and 「汚れてもいい？」 asks permission for something that hasn't happened yet."
+        }
+      ]
+    },
+    {
+      "id": "n3-h-utterance-10",
+      "type": "utterance",
+      "scene": "レストランの入り口で、店の人が客に話している。席は全部いっぱいである。",
+      "intro": [],
+      "lines": [
+        {
+          "who": "N",
+          "text": "レストランの店員です。今、席がいっぱいなので、お客さんに待ってもらいたいです。何と言いますか。"
+        }
+      ],
+      "questions": [
+        {
+          "q": "何と言いますか。",
+          "choices": [
+            "申し訳ありません。少々お待ちしましょうか。",
+            "申し訳ありません。少々待たせていただけますか。",
+            "申し訳ありません。少々お待ちいただけますか。"
+          ],
+          "answer": 2,
+          "spokenChoices": true,
+          "why": "「お待ちいただけますか」 asks the customer to wait. 「お待ちしましょうか」 and 「待たせていただけますか」 both mean that the speaker would do the waiting."
+        }
+      ]
+    },
+    {
+      "id": "n3-h-utterance-11",
+      "type": "utterance",
+      "scene": "喫茶店で、アルバイトの女の人が店長に話しかけている。",
+      "intro": [],
+      "lines": [
+        {
+          "who": "N",
+          "text": "アルバイトをしています。明日、大事な用事があるので、休みたいです。店長に何と言いますか。"
+        }
+      ],
+      "questions": [
+        {
+          "q": "何と言いますか。",
+          "choices": [
+            "店長、明日、休ませていただけませんか。",
+            "店長、明日、休んでいただけませんか。",
+            "店長、明日、お休みになりませんか。"
+          ],
+          "answer": 0,
+          "spokenChoices": true,
+          "why": "「休ませていただけませんか」 asks for permission to take the day off herself. 「休んでいただけませんか」 and 「お休みになりませんか」 are about the manager taking the day off."
+        }
+      ]
+    },
+    {
+      "id": "n3-h-utterance-12",
+      "type": "utterance",
+      "scene": "美術館で、カメラを持った男の人が、係の人に話しかけている。",
+      "intro": [],
+      "lines": [
+        {
+          "who": "N",
+          "text": "美術館で、絵の写真をとりたいですが、とってもいいかどうか分かりません。係の人に何と言いますか。"
+        }
+      ],
+      "questions": [
+        {
+          "q": "何と言いますか。",
+          "choices": [
+            "ここで写真をとってもらえませんか。",
+            "ここで写真をとっても大丈夫ですか。",
+            "ここで写真をとってさしあげましょうか。"
+          ],
+          "answer": 1,
+          "spokenChoices": true,
+          "why": "「とっても大丈夫ですか」 asks whether it is allowed. 「とってもらえませんか」 asks the staff member to take the picture, and 「とってさしあげましょうか」 offers to take one for them."
+        }
+      ]
+    },
+    {
+      "id": "n3-h-utterance-13",
+      "type": "utterance",
+      "scene": "知り合いの家で、食事をしている女の人に、家の人が、おかわりをすすめている。",
+      "intro": [],
+      "lines": [
+        {
+          "who": "N",
+          "text": "知り合いの家で食事をしています。家の人が、もっと食べるように言ってくれましたが、もうおなかがいっぱいです。何と言いますか。"
+        }
+      ],
+      "questions": [
+        {
+          "q": "何と言いますか。",
+          "choices": [
+            "もうたくさん召し上がりました。",
+            "もう少しいただけますか。",
+            "もうたくさんいただきました。"
+          ],
+          "answer": 2,
+          "spokenChoices": true,
+          "why": "「いただきました」 is the humble way to say she herself has eaten plenty. 「召し上がりました」 is only for what another person eats, and 「もう少しいただけますか」 asks for more."
+        }
+      ]
+    },
+    {
+      "id": "n3-h-utterance-14",
+      "type": "utterance",
+      "scene": "学校で、男の学生が、顔色の悪い友だちに話しかけている。",
+      "intro": [],
+      "lines": [
+        {
+          "who": "N",
+          "text": "友だちは、朝から熱があって、とてもつらそうです。家で休んでほしいです。友だちに何と言いますか。"
+        }
+      ],
+      "questions": [
+        {
+          "q": "何と言いますか。",
+          "choices": [
+            "今日はもう帰ったほうがいいよ。",
+            "今日はもう帰ってもいいかな。",
+            "今日はもう帰らせてくれる？"
+          ],
+          "answer": 0,
+          "spokenChoices": true,
+          "why": "「帰ったほうがいいよ」 advises the friend to go home. 「帰ってもいいかな」 and 「帰らせてくれる？」 ask whether the speaker himself may leave."
+        }
+      ]
+    },
+    {
+      "id": "n3-h-quick-01",
+      "type": "quick",
+      "lines": [
+        {
+          "who": "M",
+          "text": "あれ、まだ帰らないの？"
+        }
+      ],
+      "questions": [
+        {
+          "q": "最もよい返事を選んでください。",
+          "choices": [
+            "うん、この仕事を終わらせてから帰る。",
+            "うん、もう帰ったよ。",
+            "うん、まだ来てないね。"
+          ],
+          "answer": 0,
+          "spokenChoices": true,
+          "why": "Asked why she hasn't gone home, she explains she'll leave after finishing this job. もう帰った contradicts her being there, and まだ来てない answers a different question."
+        }
+      ]
+    },
+    {
+      "id": "n3-h-quick-02",
+      "type": "quick",
+      "lines": [
+        {
+          "who": "F",
+          "text": "明日の会議、何時からか分かる？"
+        }
+      ],
+      "questions": [
+        {
+          "q": "最もよい返事を選んでください。",
+          "choices": [
+            "会議室でやるそうだよ。",
+            "たしか10時からだよ。",
+            "2時間ぐらいかかったよ。"
+          ],
+          "answer": 1,
+          "spokenChoices": true,
+          "why": "She asks the start time, so 10時から answers it. The room is a different detail, and かかった is past, about a meeting that has already happened."
+        }
+      ]
+    },
+    {
+      "id": "n3-h-quick-03",
+      "type": "quick",
+      "lines": [
+        {
+          "who": "M",
+          "text": "すみません、このいす、使ってもいいですか。"
+        }
+      ],
+      "questions": [
+        {
+          "q": "最もよい返事を選んでください。",
+          "choices": [
+            "いえ、もう使いましたよ。",
+            "はい、使わせてください。",
+            "あ、どうぞ。今、荷物をどけますね。"
+          ],
+          "answer": 2,
+          "spokenChoices": true,
+          "why": "He asks permission to use the chair, and どうぞ plus moving her bag grants it. 使わせてください is what the person asking would say, and もう使いました doesn't respond to the request."
+        }
+      ]
+    },
+    {
+      "id": "n3-h-quick-04",
+      "type": "quick",
+      "lines": [
+        {
+          "who": "F",
+          "text": "田中さん、今日はなんだか元気がないですね。"
+        }
+      ],
+      "questions": [
+        {
+          "q": "最もよい返事を選んでください。",
+          "choices": [
+            "ええ、ゆうべあまり寝ていなくて。",
+            "ええ、元気そうでよかったです。",
+            "そうですか。田中さんに聞いてみます。"
+          ],
+          "answer": 0,
+          "spokenChoices": true,
+          "why": "Tanaka is told he looks tired and explains he hardly slept. 元気そうでよかった is said about someone else looking well, and Tanaka can't go and ask Tanaka."
+        }
+      ]
+    },
+    {
+      "id": "n3-h-quick-05",
+      "type": "quick",
+      "lines": [
+        {
+          "who": "M",
+          "text": "このレポート、明日までに出せそう？"
+        }
+      ],
+      "questions": [
+        {
+          "q": "最もよい返事を選んでください。",
+          "choices": [
+            "はい、明日出してもらいました。",
+            "はい、なんとか間に合わせます。",
+            "いいえ、もう出しそうです。"
+          ],
+          "answer": 1,
+          "spokenChoices": true,
+          "why": "Asked if she can submit by tomorrow, she promises to make the deadline somehow. 出してもらいました is past and about someone else submitting, and 出しそうです is not a natural answer to 'will you manage it'."
+        }
+      ]
+    },
+    {
+      "id": "n3-h-quick-06",
+      "type": "quick",
+      "lines": [
+        {
+          "who": "F",
+          "text": "先週貸した本、もう読んだ？"
+        }
+      ],
+      "questions": [
+        {
+          "q": "最もよい返事を選んでください。",
+          "choices": [
+            "うん、まだ貸してないよ。",
+            "じゃあ、来週借りるね。",
+            "ごめん、まだ途中なんだ。"
+          ],
+          "answer": 2,
+          "spokenChoices": true,
+          "why": "She lent him the book and asks if he's finished it; he apologises that he's still in the middle. He is the borrower, so まだ貸してない and 来週借りる don't fit."
+        }
+      ]
+    },
+    {
+      "id": "n3-h-quick-07",
+      "type": "quick",
+      "lines": [
+        {
+          "who": "M",
+          "text": "駅まで、車で送っていきましょうか。"
+        }
+      ],
+      "questions": [
+        {
+          "q": "最もよい返事を選んでください。",
+          "choices": [
+            "はい、送っていただきました。",
+            "じゃあ、駅で待っていますね。",
+            "あ、助かります。お願いします。"
+          ],
+          "answer": 2,
+          "spokenChoices": true,
+          "why": "He offers her a lift and she accepts gratefully. 送っていただきました is past, and waiting at the station makes no sense when he is offering to drive her there."
+        }
+      ]
+    },
+    {
+      "id": "n3-h-quick-08",
+      "type": "quick",
+      "lines": [
+        {
+          "who": "F",
+          "text": "来週の土曜日、引っ越し、手伝ってもらえないかな。"
+        }
+      ],
+      "questions": [
+        {
+          "q": "最もよい返事を選んでください。",
+          "choices": [
+            "ごめん、その日は用事があって。",
+            "うん、手伝ってもらうよ。",
+            "引っ越し、手伝ってよかったね。"
+          ],
+          "answer": 0,
+          "spokenChoices": true,
+          "why": "She asks him to help her move, and he politely declines because he is busy that day. 手伝ってもらう reverses who helps whom, and 手伝ってよかった talks about help in the past."
+        }
+      ]
+    },
+    {
+      "id": "n3-h-quick-09",
+      "type": "quick",
+      "lines": [
+        {
+          "who": "M",
+          "text": "部長、この書類、見ていただけますか。"
+        }
+      ],
+      "questions": [
+        {
+          "q": "最もよい返事を選んでください。",
+          "choices": [
+            "ええ、どうぞご覧ください。",
+            "ああ、そこに置いといて。あとで見るから。",
+            "うん、見ていただけるよ。"
+          ],
+          "answer": 1,
+          "spokenChoices": true,
+          "why": "The manager agrees to look at the papers later and asks for them to be left there. ご覧ください is what the person showing the papers would say, and 見ていただける is respectful language the manager can't use about their own action."
+        }
+      ]
+    },
+    {
+      "id": "n3-h-quick-10",
+      "type": "quick",
+      "lines": [
+        {
+          "who": "F",
+          "text": "あ、雨降ってきた。かさ、持ってくればよかった。"
+        }
+      ],
+      "questions": [
+        {
+          "q": "最もよい返事を選んでください。",
+          "choices": [
+            "私の、いっしょに入る？",
+            "かさ、持ってきてよかったね。",
+            "雨、やんでよかったね。"
+          ],
+          "answer": 0,
+          "spokenChoices": true,
+          "why": "〜ばよかった means she regrets not bringing an umbrella, so offering to share one fits. She didn't bring one, and the rain has just started rather than stopped."
+        }
+      ]
+    },
+    {
+      "id": "n3-h-quick-11",
+      "type": "quick",
+      "lines": [
+        {
+          "who": "M",
+          "text": "さっき、もう少しで階段から落ちるところだったよ。"
+        }
+      ],
+      "questions": [
+        {
+          "q": "最もよい返事を選んでください。",
+          "choices": [
+            "え、どこが痛いの？",
+            "え、大丈夫だった？",
+            "じゃあ、エレベーターで来たんだね。"
+          ],
+          "answer": 1,
+          "spokenChoices": true,
+          "why": "もう少しで〜ところだった means he nearly fell but didn't, so a concerned 大丈夫だった？ fits. Asking where it hurts assumes he fell, and he clearly used the stairs, not the lift."
+        }
+      ]
+    },
+    {
+      "id": "n3-h-quick-12",
+      "type": "quick",
+      "lines": [
+        {
+          "who": "F",
+          "text": "今日のお昼、どこで食べる？"
+        }
+      ],
+      "questions": [
+        {
+          "q": "最もよい返事を選んでください。",
+          "choices": [
+            "お弁当、おいしかったよ。",
+            "じゃあ、12時に食べたね。",
+            "駅前のそば屋はどう？"
+          ],
+          "answer": 2,
+          "spokenChoices": true,
+          "why": "She asks where to have lunch, and he suggests a noodle shop. The other replies talk about a lunch already eaten and don't answer 'where'."
+        }
+      ]
+    },
+    {
+      "id": "n3-h-quick-13",
+      "type": "quick",
+      "lines": [
+        {
+          "who": "M",
+          "text": "お久しぶりです。お元気でしたか。"
+        }
+      ],
+      "questions": [
+        {
+          "q": "最もよい返事を選んでください。",
+          "choices": [
+            "ええ、お大事に。",
+            "ええ、おかげさまで。",
+            "ええ、お待たせしました。"
+          ],
+          "answer": 1,
+          "spokenChoices": true,
+          "why": "「おかげさまで」 is the usual answer when someone asks how you have been. 「お大事に」 is said to someone who is ill, and 「お待たせしました」 to someone who has been waiting."
+        }
+      ]
+    },
+    {
+      "id": "n3-h-quick-14",
+      "type": "quick",
+      "lines": [
+        {
+          "who": "F",
+          "text": "この仕事、今週中には終わらないんじゃない？"
+        }
+      ],
+      "questions": [
+        {
+          "q": "最もよい返事を選んでください。",
+          "choices": [
+            "うん、早く終わってよかったね。",
+            "うん、先週終わったばかりだよ。",
+            "うん、だれかに手伝ってもらおうか。"
+          ],
+          "answer": 2,
+          "spokenChoices": true,
+          "why": "She doubts the work will be finished in time, and getting help answers that. 「早く終わってよかった」 and 「先週終わったばかり」 both treat the work as already finished while agreeing with her."
+        }
+      ]
+    },
+    {
+      "id": "n3-h-quick-15",
+      "type": "quick",
+      "lines": [
+        {
+          "who": "M",
+          "text": "すみません、その資料、私にも見せてもらえませんか。"
+        }
+      ],
+      "questions": [
+        {
+          "q": "最もよい返事を選んでください。",
+          "choices": [
+            "ええ、どうぞ。",
+            "ええ、見せてもらいます。",
+            "いえ、よく見えますよ。"
+          ],
+          "answer": 0,
+          "spokenChoices": true,
+          "why": "He is asking to see the document, so 「どうぞ」 hands it over. 「見せてもらいます」 would mean the other person is the one being shown it, and 「よく見えます」 is about being able to see."
+        }
+      ]
+    },
+    {
+      "id": "n3-h-quick-16",
+      "type": "quick",
+      "lines": [
+        {
+          "who": "F",
+          "text": "森さん、もう着いているはずなのに、まだ来ませんね。"
+        }
+      ],
+      "questions": [
+        {
+          "q": "最もよい返事を選んでください。",
+          "choices": [
+            "ええ、早く来てくれて助かりました。",
+            "道がこんでいるのかもしれませんね。",
+            "へえ、何時に着いたんですか。"
+          ],
+          "answer": 1,
+          "spokenChoices": true,
+          "why": "Mori is late, and heavy traffic is a possible reason. 「早く来てくれて」 and 「何時に着いたんですか」 treat Mori as having already arrived."
+        }
+      ]
+    },
+    {
+      "id": "n3-h-quick-17",
+      "type": "quick",
+      "lines": [
+        {
+          "who": "M",
+          "text": "すみません、お店の前に車をとめないでいただけますか。"
+        }
+      ],
+      "questions": [
+        {
+          "q": "最もよい返事を選んでください。",
+          "choices": [
+            "はい、では、ここにとめておきます。",
+            "いえ、車はとまっていませんでした。",
+            "あ、すみません。すぐ動かします。"
+          ],
+          "answer": 2,
+          "spokenChoices": true,
+          "why": "He asks the driver not to park there, so apologising and moving the car fits. 「ここにとめておきます」 does exactly what he asked not to do, and 「とまっていませんでした」 answers a question about the past."
+        }
+      ]
+    },
+    {
+      "id": "n3-h-quick-18",
+      "type": "quick",
+      "lines": [
+        {
+          "who": "F",
+          "text": "せっかくケーキを焼いたのに、だれも食べてくれなかったんだ。"
+        }
+      ],
+      "questions": [
+        {
+          "q": "最もよい返事を選んでください。",
+          "choices": [
+            "それは残念だったね。",
+            "みんな喜んでくれたんだね。",
+            "じゃあ、早く焼かないと。"
+          ],
+          "answer": 0,
+          "spokenChoices": true,
+          "why": "She is disappointed that nobody ate her cake, so sympathy fits. 「みんな喜んでくれた」 is the opposite of what happened, and the cake is already baked, so 「早く焼かないと」 makes no sense."
+        }
+      ]
+    },
+    {
+      "id": "n3-h-quick-19",
+      "type": "quick",
+      "lines": [
+        {
+          "who": "M",
+          "text": "この荷物、明日届きますか。"
+        }
+      ],
+      "questions": [
+        {
+          "q": "最もよい返事を選んでください。",
+          "choices": [
+            "はい、きのう受け取りました。",
+            "あさってになってしまいますね。",
+            "ええ、明日、送ってください。"
+          ],
+          "answer": 1,
+          "spokenChoices": true,
+          "why": "He wants to know whether the parcel will arrive tomorrow, and the answer is that it will take until the day after. 「きのう受け取りました」 is about a parcel that has already come, and 「送ってください」 asks him to send something."
+        }
+      ]
+    },
+    {
+      "id": "n3-h-quick-20",
+      "type": "quick",
+      "lines": [
+        {
+          "who": "F",
+          "text": "今度の課長、どんな人？"
+        }
+      ],
+      "questions": [
+        {
+          "q": "最もよい返事を選んでください。",
+          "choices": [
+            "うん、来週から来るらしいよ。",
+            "さっき、課長に電話したところだよ。",
+            "まじめだけど、話すとおもしろいよ。"
+          ],
+          "answer": 2,
+          "spokenChoices": true,
+          "why": "She asks what kind of person the new manager is, so a description of character answers it. 「来週から来る」 says when, and 「電話したところ」 says what the speaker did."
+        }
+      ]
+    },
+    {
+      "id": "n3-h-quick-21",
+      "type": "quick",
+      "lines": [
+        {
+          "who": "M",
+          "text": "あのとき先輩が教えてくれなかったら、間違えるところだったよ。"
+        }
+      ],
+      "questions": [
+        {
+          "q": "最もよい返事を選んでください。",
+          "choices": [
+            "いい先輩がいてよかったね。",
+            "先輩、教えてくれなかったんだ。",
+            "間違えたの？それは大変だったね。"
+          ],
+          "answer": 0,
+          "spokenChoices": true,
+          "why": "The senior did tell him, so he avoided the mistake. 「教えてくれなかったんだ」 and 「間違えたの？」 both misunderstand the sentence, as if he got no help or did make the mistake."
+        }
+      ]
+    },
+    {
+      "id": "n3-h-quick-22",
+      "type": "quick",
+      "lines": [
+        {
+          "who": "F",
+          "text": "お食事の用意ができました。どうぞこちらへ。"
+        }
+      ],
+      "questions": [
+        {
+          "q": "最もよい返事を選んでください。",
+          "choices": [
+            "はい、こちらこそ。",
+            "はい、今行きます。",
+            "はい、用意しておきます。"
+          ],
+          "answer": 1,
+          "spokenChoices": true,
+          "why": "She invites the person to come to the table, so 「今行きます」 fits. 「こちらこそ」 returns thanks or an apology, and the meal is already prepared, so 「用意しておきます」 doesn't work."
+        }
+      ]
+    },
+    {
+      "id": "n3-h-quick-23",
+      "type": "quick",
+      "lines": [
+        {
+          "who": "M",
+          "text": "悪いけど、この箱、棚の上に戻しておいてくれる？"
+        }
+      ],
+      "questions": [
+        {
+          "q": "最もよい返事を選んでください。",
+          "choices": [
+            "うん、戻してもらったよ。",
+            "うん、戻ってきてよかったね。",
+            "うん、この辺でいい？"
+          ],
+          "answer": 2,
+          "spokenChoices": true,
+          "why": "He asks for the box to be put back, and the reply agrees and checks the place. 「戻してもらった」 says someone else already did it for the speaker, and 「戻ってきてよかった」 is about something that was lost."
+        }
+      ]
+    },
+    {
+      "id": "n3-h-quick-24",
+      "type": "quick",
+      "lines": [
+        {
+          "who": "F",
+          "text": "明日の試験、自信ある？"
+        }
+      ],
+      "questions": [
+        {
+          "q": "最もよい返事を選んでください。",
+          "choices": [
+            "いや、もう少し勉強しないと。",
+            "うん、思ったより簡単だったよ。",
+            "うん、合格できてよかったよ。"
+          ],
+          "answer": 0,
+          "spokenChoices": true,
+          "why": "The test is tomorrow, so saying more study is needed fits. 「簡単だった」 and 「合格できて」 talk about a test that is already over."
+        }
+      ]
+    },
+    {
+      "id": "n3-h-quick-25",
+      "type": "quick",
+      "lines": [
+        {
+          "who": "M",
+          "text": "課長、ただいま戻りました。"
+        }
+      ],
+      "questions": [
+        {
+          "q": "最もよい返事を選んでください。",
+          "choices": [
+            "いってらっしゃい。気をつけて。",
+            "お帰りなさい。どうでしたか。",
+            "ようこそいらっしゃいました。"
+          ],
+          "answer": 1,
+          "spokenChoices": true,
+          "why": "He has just come back to the office, so 「お帰りなさい」 fits. 「いってらっしゃい」 is for someone leaving, and 「ようこそいらっしゃいました」 welcomes a visitor."
+        }
+      ]
+    },
+    {
+      "id": "n3-h-quick-26",
+      "type": "quick",
+      "lines": [
+        {
+          "who": "F",
+          "text": "そんなに急がなくても、まだ間に合うよ。"
+        }
+      ],
+      "questions": [
+        {
+          "q": "最もよい返事を選んでください。",
+          "choices": [
+            "うん、間に合わなくて残念だったね。",
+            "うん、もう始まってしまったからね。",
+            "でも、早めに着いておきたいんだ。"
+          ],
+          "answer": 2,
+          "spokenChoices": true,
+          "why": "She says there is still time, and the reply explains why the speaker is hurrying anyway. 「間に合わなくて残念」 and 「もう始まってしまった」 both say they are already too late, which contradicts her."
+        }
+      ]
+    },
+    {
+      "id": "n3-h-quick-27",
+      "type": "quick",
+      "lines": [
+        {
+          "who": "M",
+          "text": "お嬢さん、もう小学生になられたんですか。"
+        }
+      ],
+      "questions": [
+        {
+          "q": "最もよい返事を選んでください。",
+          "choices": [
+            "ええ、この春、入学したんです。",
+            "ええ、小学校の先生なんです。",
+            "いえ、私は大学で働いています。"
+          ],
+          "answer": 0,
+          "spokenChoices": true,
+          "why": "He asks whether her daughter has started primary school already, and 「この春、入学した」 confirms it. 「小学校の先生」 and 「私は大学で働いています」 are about somebody's job, not about the child."
+        }
+      ]
+    },
+    {
+      "id": "n3-h-quick-28",
+      "type": "quick",
+      "lines": [
+        {
+          "who": "F",
+          "text": "台所の電気、つけっぱなしだったよ。"
+        }
+      ],
+      "questions": [
+        {
+          "q": "最もよい返事を選んでください。",
+          "choices": [
+            "あ、暗くて困ったでしょう。",
+            "あ、消すの忘れてた。ごめん。",
+            "じゃあ、今、つけてくるね。"
+          ],
+          "answer": 1,
+          "spokenChoices": true,
+          "why": "「つけっぱなし」 means the light was left on, so the reply admits forgetting to turn it off. 「暗くて困った」 and 「つけてくる」 would only fit if the light had been off."
+        }
+      ]
+    },
+    {
+      "id": "n3-h-quick-29",
+      "type": "quick",
+      "lines": [
+        {
+          "who": "M",
+          "text": "説明書を読んだんだけど、このカメラの使い方がよく分からなくて。"
+        }
+      ],
+      "questions": [
+        {
+          "q": "最もよい返事を選んでください。",
+          "choices": [
+            "使い方が分かってよかったね。",
+            "いや、説明書は読まなかったよ。",
+            "どれ、ちょっと見せて。"
+          ],
+          "answer": 2,
+          "spokenChoices": true,
+          "why": "He can't work out the camera, so offering to take a look fits. 「分かってよかった」 is the opposite of what he said, and 「読まなかったよ」 answers a question about whether the speaker read the manual, which he didn't ask."
+        }
+      ]
+    },
+    {
+      "id": "n3-h-quick-30",
+      "type": "quick",
+      "lines": [
+        {
+          "who": "F",
+          "text": "よかったら、今度うちに遊びに来ませんか。"
+        }
+      ],
+      "questions": [
+        {
+          "q": "最もよい返事を選んでください。",
+          "choices": [
+            "いいんですか。ぜひ。",
+            "ええ、いつでも来てください。",
+            "ええ、とても楽しかったです。"
+          ],
+          "answer": 0,
+          "spokenChoices": true,
+          "why": "She invites the person to her home, and 「ぜひ」 accepts gladly. 「いつでも来てください」 is what the one inviting would say, and 「楽しかった」 is for after the visit."
+        }
+      ]
+    }
+  ]
+}

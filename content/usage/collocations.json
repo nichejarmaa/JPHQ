@@ -1,0 +1,8160 @@
+[
+ {
+  "id": "c-n5-01",
+  "kind": "collocation",
+  "level": 5,
+  "key": "シャワーを浴びる",
+  "en": "take a shower",
+  "words": [
+   {
+    "w": "シャワー",
+    "r": "シャワー",
+    "en": "shower"
+   },
+   {
+    "w": "浴びる",
+    "r": "あびる",
+    "en": "to be showered with, to bathe in"
+   }
+  ],
+  "note": "Water or light that pours over you goes with 浴びる: シャワーを浴びる, 日光を浴びる.",
+  "questions": [
+   {
+    "jp": "彼女[かのじょ]は毎朝[まいあさ]シャワーを{浴[あ]びます}。",
+    "en": "She takes a shower every morning.",
+    "src": 86635,
+    "wrong": [
+     {
+      "t": "入[はい]ります",
+      "note": "to go into: お風呂に入る"
+     },
+     {
+      "t": "洗[あら]います",
+      "note": "to wash with water: 手を洗う"
+     },
+     {
+      "t": "かぶります",
+      "note": "for things on the head: 帽子をかぶる"
+     }
+    ]
+   },
+   {
+    "jp": "暑[あつ]いですから、シャワーを{浴[あ]びたい}です。",
+    "en": "It's hot, so I want to take a shower.",
+    "src": null,
+    "wrong": [
+     {
+      "t": "泳[およ]ぎたい",
+      "note": "to swim: 海で泳ぐ"
+     },
+     {
+      "t": "入[はい]りたい",
+      "note": "to go into: お風呂に入る"
+     },
+     {
+      "t": "洗[あら]いたい",
+      "note": "to wash with water: 手を洗う"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "c-n5-02",
+  "kind": "collocation",
+  "level": 5,
+  "key": "傘をさす",
+  "en": "put up an umbrella, use an umbrella",
+  "words": [
+   {
+    "w": "傘",
+    "r": "かさ",
+    "en": "umbrella"
+   },
+   {
+    "w": "さす",
+    "r": "さす",
+    "en": "to put up (an umbrella)"
+   }
+  ],
+  "note": "Holding an open umbrella over yourself is 傘をさす. It is not a verb for wearing or putting on.",
+  "questions": [
+   {
+    "jp": "傘[かさ]を{さしました}。",
+    "en": "I put up my umbrella.",
+    "src": 169469,
+    "wrong": [
+     {
+      "t": "着[き]ました",
+      "note": "for clothes on the upper body: シャツを着る"
+     },
+     {
+      "t": "かぶりました",
+      "note": "for things on the head: 帽子をかぶる"
+     },
+     {
+      "t": "はきました",
+      "note": "for shoes, trousers and skirts: 靴をはく"
+     }
+    ]
+   },
+   {
+    "jp": "雨[あめ]ですから、傘[かさ]を{さして}ください。",
+    "en": "It's raining, so please put up your umbrella.",
+    "src": null,
+    "wrong": [
+     {
+      "t": "はいて",
+      "note": "for shoes, trousers and skirts: 靴をはく"
+     },
+     {
+      "t": "かぶって",
+      "note": "for things on the head: 帽子をかぶる"
+     },
+     {
+      "t": "つけて",
+      "note": "to turn something on: 電気をつける"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "c-n5-03",
+  "kind": "collocation",
+  "level": 5,
+  "key": "電話をかける",
+  "en": "make a phone call",
+  "words": [
+   {
+    "w": "電話",
+    "r": "でんわ",
+    "en": "telephone, phone call"
+   },
+   {
+    "w": "かける",
+    "r": "かける",
+    "en": "to make (a phone call)"
+   }
+  ],
+  "note": "You make a call with 電話をかける, and the person you call takes に: 母に電話をかける.",
+  "questions": [
+   {
+    "jp": "駅[えき]から母[はは]に電話[でんわ]を{かけた}。",
+    "en": "I called my mother up from the station.",
+    "src": 188957,
+    "wrong": [
+     {
+      "t": "呼[よ]んだ",
+      "note": "to call someone over: 友だちを呼ぶ"
+     },
+     {
+      "t": "言[い]った",
+      "note": "to say words: 名前を言う"
+     },
+     {
+      "t": "話[はな]した",
+      "note": "to speak: 日本語を話す"
+     }
+    ]
+   },
+   {
+    "jp": "七時[しちじ]に電話[でんわ]を{かけます}。",
+    "en": "I'll call you at seven.",
+    "src": 2257715,
+    "wrong": [
+     {
+      "t": "呼[よ]びます",
+      "note": "to call someone over: 友だちを呼ぶ"
+     },
+     {
+      "t": "話[はな]します",
+      "note": "to speak: 日本語を話す"
+     },
+     {
+      "t": "開[あ]けます",
+      "note": "to open a door or window: 窓を開ける"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "c-n5-04",
+  "kind": "collocation",
+  "level": 5,
+  "key": "帽子をかぶる",
+  "en": "wear a hat, put on a hat",
+  "words": [
+   {
+    "w": "帽子",
+    "r": "ぼうし",
+    "en": "hat, cap"
+   },
+   {
+    "w": "かぶる",
+    "r": "かぶる",
+    "en": "to wear on the head"
+   }
+  ],
+  "note": "Japanese picks the verb for \"wear\" by the part of the body. Things on the head take かぶる.",
+  "questions": [
+   {
+    "jp": "帽子[ぼうし]を{かぶって}ください。",
+    "en": "Please put on your hat.",
+    "src": null,
+    "wrong": [
+     {
+      "t": "着[き]て",
+      "note": "for clothes on the upper body: シャツを着る"
+     },
+     {
+      "t": "はいて",
+      "note": "for shoes, trousers and skirts: 靴をはく"
+     },
+     {
+      "t": "さして",
+      "note": "for umbrellas: 傘をさす"
+     }
+    ]
+   },
+   {
+    "jp": "彼女[かのじょ]は帽子[ぼうし]を{かぶっている}。",
+    "en": "She's wearing a hat.",
+    "src": 569675,
+    "wrong": [
+     {
+      "t": "着[き]ている",
+      "note": "for clothes on the upper body: シャツを着る"
+     },
+     {
+      "t": "はいている",
+      "note": "for shoes, trousers and skirts: 靴をはく"
+     },
+     {
+      "t": "浴[あ]びている",
+      "note": "for showers: シャワーを浴びる"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "c-n5-05",
+  "kind": "collocation",
+  "level": 5,
+  "key": "靴をはく",
+  "en": "wear shoes, put on shoes",
+  "words": [
+   {
+    "w": "靴",
+    "r": "くつ",
+    "en": "shoes"
+   },
+   {
+    "w": "はく",
+    "r": "はく",
+    "en": "to wear on the feet or legs"
+   }
+  ],
+  "note": "Anything you put your feet or legs into takes はく: 靴をはく, 靴下をはく.",
+  "questions": [
+   {
+    "jp": "彼女[かのじょ]は白[しろ]い靴[くつ]を{はいていた}。",
+    "en": "She had white shoes on.",
+    "src": 87545,
+    "wrong": [
+     {
+      "t": "着[き]ていた",
+      "note": "for clothes on the upper body: シャツを着る"
+     },
+     {
+      "t": "かぶっていた",
+      "note": "for things on the head: 帽子をかぶる"
+     },
+     {
+      "t": "さしていた",
+      "note": "for umbrellas: 傘をさす"
+     }
+    ]
+   },
+   {
+    "jp": "靴[くつ]を{履[は]いて}ください。",
+    "en": "Please put on your shoes.",
+    "src": 179236,
+    "wrong": [
+     {
+      "t": "着[き]て",
+      "note": "for clothes on the upper body: シャツを着る"
+     },
+     {
+      "t": "かぶって",
+      "note": "for things on the head: 帽子をかぶる"
+     },
+     {
+      "t": "かけて",
+      "note": "for glasses: 眼鏡をかける"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "c-n5-06",
+  "kind": "collocation",
+  "level": 5,
+  "key": "ズボンをはく",
+  "en": "wear trousers, put on trousers",
+  "words": [
+   {
+    "w": "ズボン",
+    "r": "ズボン",
+    "en": "trousers"
+   },
+   {
+    "w": "スカート",
+    "r": "スカート",
+    "en": "skirt"
+   },
+   {
+    "w": "はく",
+    "r": "はく",
+    "en": "to wear on the feet or legs"
+   }
+  ],
+  "note": "Clothes for the lower half of the body, like ズボン and スカート, take はく. 着る is for shirts, coats and dresses.",
+  "questions": [
+   {
+    "jp": "私[わたし]はズボンを{はいた}。",
+    "en": "I put on my trousers.",
+    "src": 160480,
+    "wrong": [
+     {
+      "t": "着[き]た",
+      "note": "for clothes on the upper body: シャツを着る"
+     },
+     {
+      "t": "かぶった",
+      "note": "for things on the head: 帽子をかぶる"
+     },
+     {
+      "t": "さした",
+      "note": "for umbrellas: 傘をさす"
+     }
+    ]
+   },
+   {
+    "jp": "彼女[かのじょ]は赤[あか]いスカートを{はいていた}。",
+    "en": "She was wearing a red skirt.",
+    "src": 88306,
+    "wrong": [
+     {
+      "t": "着[き]ていた",
+      "note": "for clothes on the upper body: シャツを着る"
+     },
+     {
+      "t": "かぶっていた",
+      "note": "for things on the head: 帽子をかぶる"
+     },
+     {
+      "t": "浴[あ]びていた",
+      "note": "for showers: シャワーを浴びる"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "c-n5-07",
+  "kind": "collocation",
+  "level": 5,
+  "key": "シャツを着る",
+  "en": "wear a shirt, put on a shirt",
+  "words": [
+   {
+    "w": "シャツ",
+    "r": "シャツ",
+    "en": "shirt"
+   },
+   {
+    "w": "コート",
+    "r": "コート",
+    "en": "coat"
+   },
+   {
+    "w": "着る",
+    "r": "きる",
+    "en": "to wear on the upper body"
+   }
+  ],
+  "note": "着る is for clothes that go on the upper body or cover all of it: シャツ, コート, 着物.",
+  "questions": [
+   {
+    "jp": "彼[かれ]はコートを{着[き]て}、家[いえ]を出[で]た。",
+    "en": "He put on his coat and left the house.",
+    "src": 113863,
+    "wrong": [
+     {
+      "t": "はいて",
+      "note": "for shoes, trousers and skirts: 靴をはく"
+     },
+     {
+      "t": "かぶって",
+      "note": "for things on the head: 帽子をかぶる"
+     },
+     {
+      "t": "さして",
+      "note": "for umbrellas: 傘をさす"
+     }
+    ]
+   },
+   {
+    "jp": "あの白[しろ]いシャツを{着[き]て}いる人[ひと]はだれですか。",
+    "en": "Who is that person wearing a white shirt?",
+    "src": null,
+    "wrong": [
+     {
+      "t": "はいて",
+      "note": "for shoes, trousers and skirts: 靴をはく"
+     },
+     {
+      "t": "かぶって",
+      "note": "for things on the head: 帽子をかぶる"
+     },
+     {
+      "t": "浴[あ]びて",
+      "note": "for showers: シャワーを浴びる"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "c-n5-08",
+  "kind": "collocation",
+  "level": 5,
+  "key": "靴を脱ぐ",
+  "en": "take off one's shoes",
+  "words": [
+   {
+    "w": "靴",
+    "r": "くつ",
+    "en": "shoes"
+   },
+   {
+    "w": "脱ぐ",
+    "r": "ぬぐ",
+    "en": "to take off (clothes, shoes)"
+   }
+  ],
+  "note": "Putting things on needs several verbs, but taking them off is 脱ぐ for clothes, shoes and hats alike.",
+  "questions": [
+   {
+    "jp": "靴[くつ]を{脱[ぬ]いで}下[くだ]さい。",
+    "en": "Please take off your shoes.",
+    "src": 179239,
+    "wrong": [
+     {
+      "t": "消[け]して",
+      "note": "to turn something off: 電気を消す"
+     },
+     {
+      "t": "降[お]りて",
+      "note": "to get off: バスを降りる"
+     },
+     {
+      "t": "閉[し]めて",
+      "note": "to close a door or window: ドアを閉める"
+     }
+    ]
+   },
+   {
+    "jp": "彼女[かのじょ]は上着[うわぎ]を{脱[ぬ]いだ}。",
+    "en": "She took off her coat.",
+    "src": 88646,
+    "wrong": [
+     {
+      "t": "消[け]した",
+      "note": "to turn something off: 電気を消す"
+     },
+     {
+      "t": "降[お]りた",
+      "note": "to get off: バスを降りる"
+     },
+     {
+      "t": "休[やす]んだ",
+      "note": "to rest or take time off: 学校を休む"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "c-n5-09",
+  "kind": "collocation",
+  "level": 5,
+  "key": "眼鏡をかける",
+  "en": "wear glasses, put on glasses",
+  "words": [
+   {
+    "w": "眼鏡",
+    "r": "めがね",
+    "en": "glasses"
+   },
+   {
+    "w": "かける",
+    "r": "かける",
+    "en": "to put on (glasses)"
+   }
+  ],
+  "note": "Glasses rest on your ears and nose, so they take かける, \"to hang\". A person wearing glasses is 眼鏡をかけている人.",
+  "questions": [
+   {
+    "jp": "彼女[かのじょ]は眼鏡[めがね]を{かけていました}。",
+    "en": "She wore glasses.",
+    "src": 91413,
+    "wrong": [
+     {
+      "t": "着[き]ていました",
+      "note": "for clothes on the upper body: シャツを着る"
+     },
+     {
+      "t": "かぶっていました",
+      "note": "for things on the head: 帽子をかぶる"
+     },
+     {
+      "t": "はいていました",
+      "note": "for shoes, trousers and skirts: 靴をはく"
+     }
+    ]
+   },
+   {
+    "jp": "彼[かれ]は厚[あつ]い眼鏡[めがね]を{かけている}。",
+    "en": "He wears thick glasses.",
+    "src": 107435,
+    "wrong": [
+     {
+      "t": "着[き]ている",
+      "note": "for clothes on the upper body: シャツを着る"
+     },
+     {
+      "t": "さしている",
+      "note": "for umbrellas: 傘をさす"
+     },
+     {
+      "t": "かぶっている",
+      "note": "for things on the head: 帽子をかぶる"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "c-n5-10",
+  "kind": "collocation",
+  "level": 5,
+  "key": "お風呂に入る",
+  "en": "take a bath",
+  "words": [
+   {
+    "w": "お風呂",
+    "r": "おふろ",
+    "en": "bath"
+   },
+   {
+    "w": "入る",
+    "r": "はいる",
+    "en": "to go into"
+   }
+  ],
+  "note": "In Japanese you go into the bath, so it is お風呂に入る. No word for \"take\" is used.",
+  "questions": [
+   {
+    "jp": "私[わたし]はほとんど毎日[まいにち]お風呂[ふろ]に{入[はい]ります}。",
+    "en": "I take a bath almost every day.",
+    "src": 158918,
+    "wrong": [
+     {
+      "t": "取[と]ります",
+      "note": "to take or pick up: 塩を取る"
+     },
+     {
+      "t": "洗[あら]います",
+      "note": "to wash with water: 手を洗う"
+     },
+     {
+      "t": "乗[の]ります",
+      "note": "to get on: 電車に乗る"
+     }
+    ]
+   },
+   {
+    "jp": "お風呂[ふろ]に{入[はい]る}時間[じかん]ですよ。",
+    "en": "It's time to take a bath.",
+    "src": 226698,
+    "wrong": [
+     {
+      "t": "取[と]る",
+      "note": "to take or pick up: 塩を取る"
+     },
+     {
+      "t": "洗[あら]う",
+      "note": "to wash with water: 手を洗う"
+     },
+     {
+      "t": "する",
+      "note": "to do: 宿題をする"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "c-n5-11",
+  "kind": "collocation",
+  "level": 5,
+  "key": "歯を磨く",
+  "en": "brush one's teeth",
+  "words": [
+   {
+    "w": "歯",
+    "r": "は",
+    "en": "tooth, teeth"
+   },
+   {
+    "w": "磨く",
+    "r": "みがく",
+    "en": "to brush, to polish"
+   }
+  ],
+  "note": "磨く means rubbing something until it is clean or shiny, so it is the verb for teeth: 歯を磨く.",
+  "questions": [
+   {
+    "jp": "寝[ね]る前[まえ]に歯[は]を{磨[みが]きます}。",
+    "en": "I brush my teeth before going to bed.",
+    "src": 155772,
+    "wrong": [
+     {
+      "t": "洗[あら]います",
+      "note": "to wash with water: 手を洗う"
+     },
+     {
+      "t": "掃除[そうじ]します",
+      "note": "to clean a place: 部屋を掃除する"
+     },
+     {
+      "t": "切[き]ります",
+      "note": "to cut: 紙を切る"
+     }
+    ]
+   },
+   {
+    "jp": "朝[あさ]ご飯[はん]のあとで、歯[は]を{磨[みが]きます}。",
+    "en": "I brush my teeth after breakfast.",
+    "src": null,
+    "wrong": [
+     {
+      "t": "掃除[そうじ]します",
+      "note": "to clean a place: 部屋を掃除する"
+     },
+     {
+      "t": "引[ひ]きます",
+      "note": "to pull: ドアを引く; also 辞書を引く"
+     },
+     {
+      "t": "浴[あ]びます",
+      "note": "for showers: シャワーを浴びる"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "c-n5-12",
+  "kind": "collocation",
+  "level": 5,
+  "key": "辞書を引く",
+  "en": "look something up in a dictionary",
+  "words": [
+   {
+    "w": "辞書",
+    "r": "じしょ",
+    "en": "dictionary"
+   },
+   {
+    "w": "引く",
+    "r": "ひく",
+    "en": "to pull; to look up"
+   }
+  ],
+  "note": "Looking up a word in a dictionary is 辞書を引く, as if you pull the word out of the book.",
+  "questions": [
+   {
+    "jp": "わたしはよくその辞書[じしょ]を{引[ひ]く}。",
+    "en": "I often refer to the dictionary.",
+    "src": 1194161,
+    "wrong": [
+     {
+      "t": "聞[き]く",
+      "note": "to hear or ask: 音楽を聞く, 先生に聞く"
+     },
+     {
+      "t": "押[お]す",
+      "note": "to push: ボタンを押す"
+     },
+     {
+      "t": "話[はな]す",
+      "note": "to speak: 日本語を話す"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "c-n5-13",
+  "kind": "collocation",
+  "level": 5,
+  "key": "写真を撮る",
+  "en": "take a photo",
+  "words": [
+   {
+    "w": "写真",
+    "r": "しゃしん",
+    "en": "photo"
+   },
+   {
+    "w": "撮る",
+    "r": "とる",
+    "en": "to take (a photo)"
+   }
+  ],
+  "note": "Taking a photo is 写真を撮る. It sounds like 取る \"to take\" but has its own kanji, 撮.",
+  "questions": [
+   {
+    "jp": "旅行[りょこう]でたくさん写真[しゃしん]を{撮[と]りました}。",
+    "en": "I took a lot of pictures on my trip.",
+    "src": 10990484,
+    "wrong": [
+     {
+      "t": "かきました",
+      "note": "to draw or write: 絵をかく"
+     },
+     {
+      "t": "作[つく]りました",
+      "note": "to make something: 料理を作る"
+     },
+     {
+      "t": "持[も]ちました",
+      "note": "to hold or have: かばんを持つ"
+     }
+    ]
+   },
+   {
+    "jp": "写真[しゃしん]を{撮[と]る}のが好[す]きです。",
+    "en": "I like taking pictures.",
+    "src": 156158,
+    "wrong": [
+     {
+      "t": "かく",
+      "note": "to draw or write: 絵をかく"
+     },
+     {
+      "t": "する",
+      "note": "to do: 宿題をする"
+     },
+     {
+      "t": "引[ひ]く",
+      "note": "to pull: ドアを引く; also 辞書を引く"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "c-n5-14",
+  "kind": "collocation",
+  "level": 5,
+  "key": "薬を飲む",
+  "en": "take medicine",
+  "words": [
+   {
+    "w": "薬",
+    "r": "くすり",
+    "en": "medicine"
+   },
+   {
+    "w": "飲む",
+    "r": "のむ",
+    "en": "to drink, to swallow"
+   }
+  ],
+  "note": "Medicine you swallow takes 飲む, even when it is a pill.",
+  "questions": [
+   {
+    "jp": "薬[くすり]を{飲[の]む}時間[じかん]です。",
+    "en": "It's time to take your medication.",
+    "src": 10798052,
+    "wrong": [
+     {
+      "t": "食[た]べる",
+      "note": "for food: ご飯を食べる"
+     },
+     {
+      "t": "する",
+      "note": "to do: 宿題をする"
+     },
+     {
+      "t": "持[も]つ",
+      "note": "to hold or have: かばんを持つ"
+     }
+    ]
+   },
+   {
+    "jp": "薬[くすり]を{飲[の]みました}から、もう大丈夫[だいじょうぶ]です。",
+    "en": "I've taken medicine, so I'm fine now.",
+    "src": 10930381,
+    "wrong": [
+     {
+      "t": "食[た]べました",
+      "note": "for food: ご飯を食べる"
+     },
+     {
+      "t": "しました",
+      "note": "to do: 宿題をする"
+     },
+     {
+      "t": "吸[す]いました",
+      "note": "to breathe in or smoke: たばこを吸う"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "c-n5-15",
+  "kind": "collocation",
+  "level": 5,
+  "key": "風邪をひく",
+  "en": "catch a cold",
+  "words": [
+   {
+    "w": "風邪",
+    "r": "かぜ",
+    "en": "a cold"
+   },
+   {
+    "w": "ひく",
+    "r": "ひく",
+    "en": "to catch (a cold)"
+   }
+  ],
+  "note": "Only a cold goes with ひく: 風邪をひく. For other illnesses say 病気になる.",
+  "questions": [
+   {
+    "jp": "二日前[ふつかまえ]に風邪[かぜ]を{ひきました}。",
+    "en": "I caught a cold two days ago.",
+    "src": 236853,
+    "wrong": [
+     {
+      "t": "なりました",
+      "note": "to become: 元気になる"
+     },
+     {
+      "t": "取[と]りました",
+      "note": "to take or pick up: 塩を取る"
+     },
+     {
+      "t": "しました",
+      "note": "to do: 宿題をする"
+     }
+    ]
+   },
+   {
+    "jp": "私[わたし]は毎年[まいとし]風邪[かぜ]を{ひきます}。",
+    "en": "I catch a cold every year.",
+    "src": 152685,
+    "wrong": [
+     {
+      "t": "取[と]ります",
+      "note": "to take or pick up: 塩を取る"
+     },
+     {
+      "t": "あります",
+      "note": "to exist or have: お金がある"
+     },
+     {
+      "t": "持[も]ちます",
+      "note": "to hold or have: かばんを持つ"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "c-n5-16",
+  "kind": "collocation",
+  "level": 5,
+  "key": "病気になる",
+  "en": "get sick",
+  "words": [
+   {
+    "w": "病気",
+    "r": "びょうき",
+    "en": "illness"
+   },
+   {
+    "w": "なる",
+    "r": "なる",
+    "en": "to become"
+   }
+  ],
+  "note": "Getting ill is a change, so use になる: 病気になる. Being ill is 病気です.",
+  "questions": [
+   {
+    "jp": "彼[かれ]はよく病気[びょうき]に{なる}。",
+    "en": "He often gets sick.",
+    "src": 100559,
+    "wrong": [
+     {
+      "t": "する",
+      "note": "to do: 宿題をする"
+     },
+     {
+      "t": "来[く]る",
+      "note": "to come: 友だちが来る"
+     },
+     {
+      "t": "ある",
+      "note": "to exist or have: お金がある"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "c-n5-17",
+  "kind": "collocation",
+  "level": 5,
+  "key": "頭が痛い",
+  "en": "have a headache",
+  "words": [
+   {
+    "w": "頭",
+    "r": "あたま",
+    "en": "head"
+   },
+   {
+    "w": "痛い",
+    "r": "いたい",
+    "en": "painful, sore"
+   }
+  ],
+  "note": "Say which part hurts with が痛い: 頭が痛い, 歯が痛い, お腹が痛い.",
+  "questions": [
+   {
+    "jp": "頭[あたま]が{痛[いた]い}ので、今晩[こんばん]は早[はや]く寝[ね]ます。",
+    "en": "I have a headache, so I'm going to bed early tonight.",
+    "src": 11013934,
+    "wrong": [
+     {
+      "t": "悪[わる]い",
+      "note": "bad; 頭が悪い means 'not smart'"
+     },
+     {
+      "t": "難[むずか]しい",
+      "note": "difficult: 難しい問題"
+     },
+     {
+      "t": "暗[くら]い",
+      "note": "dark: 暗い部屋"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "c-n5-18",
+  "kind": "collocation",
+  "level": 5,
+  "key": "ピアノを弾く",
+  "en": "play the piano",
+  "words": [
+   {
+    "w": "ピアノ",
+    "r": "ピアノ",
+    "en": "piano"
+   },
+   {
+    "w": "ギター",
+    "r": "ギター",
+    "en": "guitar"
+   },
+   {
+    "w": "弾く",
+    "r": "ひく",
+    "en": "to play (piano, guitar)"
+   }
+  ],
+  "note": "Instruments you play with your fingers on keys or strings take 弾く: ピアノ, ギター, バイオリン.",
+  "questions": [
+   {
+    "jp": "夕食後[ゆうしょくご]にピアノを{弾[ひ]きます}。",
+    "en": "I play the piano after supper.",
+    "src": 152456,
+    "wrong": [
+     {
+      "t": "遊[あそ]びます",
+      "note": "to play for fun, not a game or instrument: 公園で遊ぶ"
+     },
+     {
+      "t": "吹[ふ]きます",
+      "note": "to blow, also into an instrument: 風が吹く, 笛を吹く"
+     },
+     {
+      "t": "歌[うた]います",
+      "note": "to sing: 歌を歌う"
+     }
+    ]
+   },
+   {
+    "jp": "私[わたし]の兄[あに]はギターを{弾[ひ]く}。",
+    "en": "My brother plays the guitar.",
+    "src": 163817,
+    "wrong": [
+     {
+      "t": "遊[あそ]ぶ",
+      "note": "to play for fun, not a game or instrument: 公園で遊ぶ"
+     },
+     {
+      "t": "吹[ふ]く",
+      "note": "to blow, also into an instrument: 風が吹く, 笛を吹く"
+     },
+     {
+      "t": "押[お]す",
+      "note": "to push: ボタンを押す"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "c-n5-19",
+  "kind": "collocation",
+  "level": 5,
+  "key": "テニスをする",
+  "en": "play tennis",
+  "words": [
+   {
+    "w": "テニス",
+    "r": "テニス",
+    "en": "tennis"
+   },
+   {
+    "w": "する",
+    "r": "する",
+    "en": "to do"
+   }
+  ],
+  "note": "Sports and games take する: テニスをする, 野球をする. 遊ぶ is playing in general, never playing a sport.",
+  "questions": [
+   {
+    "jp": "私[わたし]はテニスを{します}。",
+    "en": "I play tennis.",
+    "src": 159429,
+    "wrong": [
+     {
+      "t": "弾[ひ]きます",
+      "note": "for pianos and guitars: ピアノを弾く"
+     },
+     {
+      "t": "遊[あそ]びます",
+      "note": "to play for fun, not a game or instrument: 公園で遊ぶ"
+     },
+     {
+      "t": "行[い]きます",
+      "note": "to go: 学校へ行く"
+     }
+    ]
+   },
+   {
+    "jp": "野球[やきゅう]を{しましょう}。",
+    "en": "Let's play baseball.",
+    "src": 79634,
+    "wrong": [
+     {
+      "t": "弾[ひ]きましょう",
+      "note": "for pianos and guitars: ピアノを弾く"
+     },
+     {
+      "t": "遊[あそ]びましょう",
+      "note": "to play for fun, not a game or instrument: 公園で遊ぶ"
+     },
+     {
+      "t": "吹[ふ]きましょう",
+      "note": "to blow, also into an instrument: 風が吹く, 笛を吹く"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "c-n5-20",
+  "kind": "collocation",
+  "level": 5,
+  "key": "電車に乗る",
+  "en": "get on a train, take a train",
+  "words": [
+   {
+    "w": "電車",
+    "r": "でんしゃ",
+    "en": "train"
+   },
+   {
+    "w": "バス",
+    "r": "バス",
+    "en": "bus"
+   },
+   {
+    "w": "乗る",
+    "r": "のる",
+    "en": "to get on, to ride"
+   }
+  ],
+  "note": "Any vehicle you ride takes に乗る: 電車に乗る, バスに乗る, 自転車に乗る.",
+  "questions": [
+   {
+    "jp": "次[つぎ]のバスに{乗[の]ります}。",
+    "en": "I'll take the next bus.",
+    "src": 150339,
+    "wrong": [
+     {
+      "t": "入[はい]ります",
+      "note": "to go into: お風呂に入る"
+     },
+     {
+      "t": "取[と]ります",
+      "note": "to take or pick up: 塩を取る"
+     },
+     {
+      "t": "登[のぼ]ります",
+      "note": "to climb: 山に登る"
+     }
+    ]
+   },
+   {
+    "jp": "私[わたし]は電車[でんしゃ]に{乗[の]った}。",
+    "en": "I got on the train.",
+    "src": 154920,
+    "wrong": [
+     {
+      "t": "取[と]った",
+      "note": "to take or pick up: 塩を取る"
+     },
+     {
+      "t": "登[のぼ]った",
+      "note": "to climb: 山に登る"
+     },
+     {
+      "t": "はいた",
+      "note": "for shoes, trousers and skirts: 靴をはく"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "c-n5-21",
+  "kind": "collocation",
+  "level": 5,
+  "key": "電車を降りる",
+  "en": "get off a train",
+  "words": [
+   {
+    "w": "電車",
+    "r": "でんしゃ",
+    "en": "train"
+   },
+   {
+    "w": "バス",
+    "r": "バス",
+    "en": "bus"
+   },
+   {
+    "w": "降りる",
+    "r": "おりる",
+    "en": "to get off"
+   }
+  ],
+  "note": "You get on with に乗る but get off with を降りる: バスに乗る, バスを降りる.",
+  "questions": [
+   {
+    "jp": "彼[かれ]はバスを{降[お]りた}。",
+    "en": "He got off the bus.",
+    "src": 111276,
+    "wrong": [
+     {
+      "t": "脱[ぬ]いだ",
+      "note": "to take off clothes or shoes: 靴を脱ぐ"
+     },
+     {
+      "t": "消[け]した",
+      "note": "to turn something off: 電気を消す"
+     },
+     {
+      "t": "落[お]ちた",
+      "note": "to fall down: 木から落ちる"
+     }
+    ]
+   },
+   {
+    "jp": "ここで、バスを{降[お]りましょう}。",
+    "en": "Let's get off the bus here.",
+    "src": 224676,
+    "wrong": [
+     {
+      "t": "脱[ぬ]ぎましょう",
+      "note": "to take off clothes or shoes: 靴を脱ぐ"
+     },
+     {
+      "t": "消[け]しましょう",
+      "note": "to turn something off: 電気を消す"
+     },
+     {
+      "t": "休[やす]みましょう",
+      "note": "to rest or take time off: 学校を休む"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "c-n5-22",
+  "kind": "collocation",
+  "level": 5,
+  "key": "橋を渡る",
+  "en": "cross a bridge",
+  "words": [
+   {
+    "w": "橋",
+    "r": "はし",
+    "en": "bridge"
+   },
+   {
+    "w": "道",
+    "r": "みち",
+    "en": "road"
+   },
+   {
+    "w": "渡る",
+    "r": "わたる",
+    "en": "to cross"
+   }
+  ],
+  "note": "渡る is going from one side to the other: 橋を渡る, 道を渡る.",
+  "questions": [
+   {
+    "jp": "この橋[はし]を{渡[わた]る}の？",
+    "en": "Are we going to cross this bridge?",
+    "src": 12093054,
+    "wrong": [
+     {
+      "t": "乗[の]る",
+      "note": "to get on: 電車に乗る"
+     },
+     {
+      "t": "曲[ま]がる",
+      "note": "to turn a corner: 角を曲がる"
+     },
+     {
+      "t": "泳[およ]ぐ",
+      "note": "to swim: 海で泳ぐ"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "c-n5-23",
+  "kind": "collocation",
+  "level": 5,
+  "key": "角を曲がる",
+  "en": "turn a corner",
+  "words": [
+   {
+    "w": "角",
+    "r": "かど",
+    "en": "corner"
+   },
+   {
+    "w": "曲がる",
+    "r": "まがる",
+    "en": "to turn, to bend"
+   }
+  ],
+  "note": "Changing direction as you walk or drive is 曲がる: 角を曲がる, 右に曲がる.",
+  "questions": [
+   {
+    "jp": "彼[かれ]はその角[かど]を{曲[ま]がった}。",
+    "en": "He turned the corner.",
+    "src": 113035,
+    "wrong": [
+     {
+      "t": "渡[わた]った",
+      "note": "to cross: 橋を渡る"
+     },
+     {
+      "t": "帰[かえ]った",
+      "note": "to go home: 家に帰る"
+     },
+     {
+      "t": "乗[の]った",
+      "note": "to get on: 電車に乗る"
+     }
+    ]
+   },
+   {
+    "jp": "次[つぎ]の角[かど]を右[みぎ]に{曲[ま]がって}ください。",
+    "en": "Please turn right at the next corner.",
+    "src": null,
+    "wrong": [
+     {
+      "t": "つけて",
+      "note": "to turn something on: 電気をつける"
+     },
+     {
+      "t": "帰[かえ]って",
+      "note": "to go home: 家に帰る"
+     },
+     {
+      "t": "消[け]して",
+      "note": "to turn something off: 電気を消す"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "c-n5-24",
+  "kind": "collocation",
+  "level": 5,
+  "key": "山に登る",
+  "en": "climb a mountain",
+  "words": [
+   {
+    "w": "山",
+    "r": "やま",
+    "en": "mountain"
+   },
+   {
+    "w": "登る",
+    "r": "のぼる",
+    "en": "to climb"
+   }
+  ],
+  "note": "Climbing up to a high place on foot is に登る: 山に登る, 木に登る.",
+  "questions": [
+   {
+    "jp": "週末[しゅうまつ]、友達[ともだち]と山[やま]に{登[のぼ]ります}。",
+    "en": "I'm going to climb a mountain with a friend this weekend.",
+    "src": 10918339,
+    "wrong": [
+     {
+      "t": "乗[の]ります",
+      "note": "to get on: 電車に乗る"
+     },
+     {
+      "t": "渡[わた]ります",
+      "note": "to cross: 橋を渡る"
+     },
+     {
+      "t": "座[すわ]ります",
+      "note": "to sit: いすに座る"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "c-n5-25",
+  "kind": "collocation",
+  "level": 5,
+  "key": "家を出る",
+  "en": "leave home",
+  "words": [
+   {
+    "w": "家",
+    "r": "いえ",
+    "en": "house, home"
+   },
+   {
+    "w": "出る",
+    "r": "でる",
+    "en": "to go out, to leave"
+   }
+  ],
+  "note": "The place you leave takes を: 家を出る, 部屋を出る. 出す is for taking a thing out.",
+  "questions": [
+   {
+    "jp": "七時[しちじ]に家[いえ]を{出[で]ます}。",
+    "en": "I leave home at seven o'clock.",
+    "src": 10982398,
+    "wrong": [
+     {
+      "t": "出[だ]します",
+      "note": "to take out or send: 手紙を出す"
+     },
+     {
+      "t": "行[い]きます",
+      "note": "to go: 学校へ行く"
+     },
+     {
+      "t": "帰[かえ]ります",
+      "note": "to go home: 家に帰る"
+     }
+    ]
+   },
+   {
+    "jp": "毎朝[まいあさ]八時前[はちじまえ]に家[いえ]を{出[で]ます}。",
+    "en": "Each morning I leave the house before eight.",
+    "src": 11104468,
+    "wrong": [
+     {
+      "t": "置[お]きます",
+      "note": "to put down: 本を机に置く"
+     },
+     {
+      "t": "行[い]きます",
+      "note": "to go: 学校へ行く"
+     },
+     {
+      "t": "忘[わす]れます",
+      "note": "to forget: 傘を忘れる"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "c-n5-26",
+  "kind": "collocation",
+  "level": 5,
+  "key": "時間がかかる",
+  "en": "take time",
+  "words": [
+   {
+    "w": "時間",
+    "r": "じかん",
+    "en": "time, hour"
+   },
+   {
+    "w": "かかる",
+    "r": "かかる",
+    "en": "to take (time, money)"
+   }
+  ],
+  "note": "The time or money something needs goes with かかる: 1時間かかる, お金がかかる.",
+  "questions": [
+   {
+    "jp": "駅[えき]までは1時間[じかん]{かかります}。",
+    "en": "It takes 1 hour to get to the station.",
+    "src": 188865,
+    "wrong": [
+     {
+      "t": "取[と]ります",
+      "note": "to take or pick up: 塩を取る"
+     },
+     {
+      "t": "持[も]ちます",
+      "note": "to hold or have: かばんを持つ"
+     },
+     {
+      "t": "入[はい]ります",
+      "note": "to go into: お風呂に入る"
+     }
+    ]
+   },
+   {
+    "jp": "昨日[きのう]は、学校[がっこう]まで１時間[じかん]{かかった}。",
+    "en": "Yesterday it took an hour to get to school.",
+    "src": null,
+    "wrong": [
+     {
+      "t": "取[と]った",
+      "note": "to take or pick up: 塩を取る"
+     },
+     {
+      "t": "持[も]った",
+      "note": "to hold or have: かばんを持つ"
+     },
+     {
+      "t": "行[い]った",
+      "note": "to go: 学校へ行く"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "c-n5-27",
+  "kind": "collocation",
+  "level": 5,
+  "key": "背が高い",
+  "en": "be tall",
+  "words": [
+   {
+    "w": "背",
+    "r": "せ",
+    "en": "height, back"
+   },
+   {
+    "w": "高い",
+    "r": "たかい",
+    "en": "high, tall, expensive"
+   }
+  ],
+  "note": "A person's height is 背, and it is \"high\", not \"long\" or \"big\": 背が高い.",
+  "questions": [
+   {
+    "jp": "兄[あに]はとても背[せ]が{高[たか]い}。",
+    "en": "My brother is very tall.",
+    "src": 176604,
+    "wrong": [
+     {
+      "t": "長[なが]い",
+      "note": "long: 髪が長い"
+     },
+     {
+      "t": "多[おお]い",
+      "note": "many, a lot: 人が多い"
+     },
+     {
+      "t": "広[ひろ]い",
+      "note": "wide, spacious: 部屋が広い"
+     }
+    ]
+   },
+   {
+    "jp": "弟[おとうと]は私[わたし]より背[せ]が{高[たか]い}。",
+    "en": "My younger brother is taller than I.",
+    "src": 125430,
+    "wrong": [
+     {
+      "t": "長[なが]い",
+      "note": "long: 髪が長い"
+     },
+     {
+      "t": "多[おお]い",
+      "note": "many, a lot: 人が多い"
+     },
+     {
+      "t": "強[つよ]い",
+      "note": "strong: 風が強い"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "c-n5-28",
+  "kind": "collocation",
+  "level": 5,
+  "key": "背が低い",
+  "en": "be short (of a person)",
+  "words": [
+   {
+    "w": "背",
+    "r": "せ",
+    "en": "height, back"
+   },
+   {
+    "w": "低い",
+    "r": "ひくい",
+    "en": "low, short"
+   }
+  ],
+  "note": "The opposite of 背が高い is 背が低い. 短い is for the length of things, not for people's height.",
+  "questions": [
+   {
+    "jp": "私[わたし]の姉[あね]は君[きみ]より背[せ]が{低[ひく]い}。",
+    "en": "My sister is shorter than you.",
+    "src": 163550,
+    "wrong": [
+     {
+      "t": "短[みじか]い",
+      "note": "short in length: 短いえんぴつ"
+     },
+     {
+      "t": "少[すく]ない",
+      "note": "few, little: 人が少ない"
+     },
+     {
+      "t": "安[やす]い",
+      "note": "cheap: 安い店"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "c-n5-29",
+  "kind": "collocation",
+  "level": 5,
+  "key": "お腹がすく",
+  "en": "get hungry",
+  "words": [
+   {
+    "w": "お腹",
+    "r": "おなか",
+    "en": "stomach"
+   },
+   {
+    "w": "すく",
+    "r": "すく",
+    "en": "to become empty"
+   }
+  ],
+  "note": "Your stomach becomes empty: お腹がすく. \"I'm hungry\" is usually the past form, お腹がすいた.",
+  "questions": [
+   {
+    "jp": "とてもお腹[なか]が{すいていた}。",
+    "en": "I was very hungry.",
+    "src": 10498116,
+    "wrong": [
+     {
+      "t": "食[た]べていた",
+      "note": "for food: ご飯を食べる"
+     },
+     {
+      "t": "渇[かわ]いていた",
+      "note": "to get dry; for thirst: のどが渇く"
+     },
+     {
+      "t": "寝[ね]ていた",
+      "note": "to sleep: 早く寝る"
+     }
+    ]
+   },
+   {
+    "jp": "朝[あさ]ご飯[はん]を食[た]べませんでしたから、お腹[なか]が{すきました}。",
+    "en": "I didn't eat breakfast, so I'm hungry.",
+    "src": null,
+    "wrong": [
+     {
+      "t": "食[た]べました",
+      "note": "for food: ご飯を食べる"
+     },
+     {
+      "t": "渇[かわ]きました",
+      "note": "to get dry; for thirst: のどが渇く"
+     },
+     {
+      "t": "なりました",
+      "note": "to become: 元気になる"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "c-n5-30",
+  "kind": "collocation",
+  "level": 5,
+  "key": "たばこを吸う",
+  "en": "smoke (a cigarette)",
+  "words": [
+   {
+    "w": "たばこ",
+    "r": "たばこ",
+    "en": "cigarette, tobacco"
+   },
+   {
+    "w": "吸う",
+    "r": "すう",
+    "en": "to breathe in, to smoke"
+   }
+  ],
+  "note": "You breathe the smoke in, so smoking is たばこを吸う.",
+  "questions": [
+   {
+    "jp": "私[わたし]はたばこを{吸[す]います}。",
+    "en": "I smoke.",
+    "src": 10903675,
+    "wrong": [
+     {
+      "t": "食[た]べます",
+      "note": "for food: ご飯を食べる"
+     },
+     {
+      "t": "吹[ふ]きます",
+      "note": "to blow, also into an instrument: 風が吹く, 笛を吹く"
+     },
+     {
+      "t": "浴[あ]びます",
+      "note": "for showers: シャワーを浴びる"
+     }
+    ]
+   },
+   {
+    "jp": "この部屋[へや]でたばこを{吸[す]って}はいけません。",
+    "en": "You mustn't smoke in this room.",
+    "src": 10989298,
+    "wrong": [
+     {
+      "t": "食[た]べて",
+      "note": "for food: ご飯を食べる"
+     },
+     {
+      "t": "吹[ふ]いて",
+      "note": "to blow, also into an instrument: 風が吹く, 笛を吹く"
+     },
+     {
+      "t": "弾[ひ]いて",
+      "note": "for pianos and guitars: ピアノを弾く"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "c-n5-31",
+  "kind": "collocation",
+  "level": 5,
+  "key": "雨が降る",
+  "en": "rain falls, it rains",
+  "words": [
+   {
+    "w": "雨",
+    "r": "あめ",
+    "en": "rain"
+   },
+   {
+    "w": "雪",
+    "r": "ゆき",
+    "en": "snow"
+   },
+   {
+    "w": "降る",
+    "r": "ふる",
+    "en": "to fall (rain, snow)"
+   }
+  ],
+  "note": "Rain and snow fall with 降る: 雨が降る, 雪が降る. 落ちる is for things that drop.",
+  "questions": [
+   {
+    "jp": "外[そと]は雨[あめ]が{降[ふ]っていた}。",
+    "en": "It was raining outside.",
+    "src": 10996830,
+    "wrong": [
+     {
+      "t": "降[お]りていた",
+      "note": "to get off: バスを降りる"
+     },
+     {
+      "t": "吹[ふ]いていた",
+      "note": "to blow, also into an instrument: 風が吹く, 笛を吹く"
+     },
+     {
+      "t": "出[で]ていた",
+      "note": "to go out, to leave: 家を出る"
+     }
+    ]
+   },
+   {
+    "jp": "去年[きょねん]はあまり雪[ゆき]が{降[ふ]りませんでした}。",
+    "en": "It didn't snow much last year.",
+    "src": 11005080,
+    "wrong": [
+     {
+      "t": "落[お]ちませんでした",
+      "note": "to fall down: 木から落ちる"
+     },
+     {
+      "t": "吹[ふ]きませんでした",
+      "note": "to blow, also into an instrument: 風が吹く, 笛を吹く"
+     },
+     {
+      "t": "出[で]ませんでした",
+      "note": "to go out, to leave: 家を出る"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "c-n5-32",
+  "kind": "collocation",
+  "level": 5,
+  "key": "風が強い",
+  "en": "be windy, the wind is strong",
+  "words": [
+   {
+    "w": "風",
+    "r": "かぜ",
+    "en": "wind"
+   },
+   {
+    "w": "強い",
+    "r": "つよい",
+    "en": "strong"
+   }
+  ],
+  "note": "A lot of wind is \"strong\" wind: 風が強い, 強い風. It is also the usual way to say \"it's windy\".",
+  "questions": [
+   {
+    "jp": "今日[きょう]は風[かぜ]が{強[つよ]い}ですね。",
+    "en": "It's windy today, isn't it?",
+    "src": 171502,
+    "wrong": [
+     {
+      "t": "高[たか]い",
+      "note": "high, tall, expensive: 高い山"
+     },
+     {
+      "t": "大[おお]きい",
+      "note": "big: 大きい家"
+     },
+     {
+      "t": "重[おも]い",
+      "note": "heavy: 重いかばん"
+     }
+    ]
+   },
+   {
+    "jp": "昨日[きのう]は{強[つよ]い}風[かぜ]が吹[ふ]いた。",
+    "en": "A strong wind blew yesterday.",
+    "src": 169973,
+    "wrong": [
+     {
+      "t": "高[たか]い",
+      "note": "high, tall, expensive: 高い山"
+     },
+     {
+      "t": "重[おも]い",
+      "note": "heavy: 重いかばん"
+     },
+     {
+      "t": "厚[あつ]い",
+      "note": "thick: 厚い本"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "c-n5-33",
+  "kind": "collocation",
+  "level": 5,
+  "key": "風が吹く",
+  "en": "the wind blows",
+  "words": [
+   {
+    "w": "風",
+    "r": "かぜ",
+    "en": "wind"
+   },
+   {
+    "w": "吹く",
+    "r": "ふく",
+    "en": "to blow"
+   }
+  ],
+  "note": "Wind blows with 吹く: 風が吹く. 降る is for rain and snow.",
+  "questions": [
+   {
+    "jp": "風[かぜ]が{吹[ふ]いて}いて、寒[さむ]いです。",
+    "en": "It's windy and cold.",
+    "src": 10901851,
+    "wrong": [
+     {
+      "t": "降[ふ]って",
+      "note": "for rain and snow: 雨が降る"
+     },
+     {
+      "t": "走[はし]って",
+      "note": "to run: 車が走る"
+     },
+     {
+      "t": "弾[ひ]いて",
+      "note": "for pianos and guitars: ピアノを弾く"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "c-n5-34",
+  "kind": "collocation",
+  "level": 5,
+  "key": "花が咲く",
+  "en": "flowers bloom",
+  "words": [
+   {
+    "w": "花",
+    "r": "はな",
+    "en": "flower"
+   },
+   {
+    "w": "咲く",
+    "r": "さく",
+    "en": "to bloom"
+   }
+  ],
+  "note": "Flowers have their own verb, 咲く. Flowers in bloom now are 咲いている.",
+  "questions": [
+   {
+    "jp": "庭[にわ]には美[うつく]しい花[はな]が{咲[さ]いている}。",
+    "en": "There are pretty flowers in the garden.",
+    "src": 125518,
+    "wrong": [
+     {
+      "t": "降[ふ]っている",
+      "note": "for rain and snow: 雨が降る"
+     },
+     {
+      "t": "起[お]きている",
+      "note": "to get up; to happen: 朝早く起きる"
+     },
+     {
+      "t": "始[はじ]まっている",
+      "note": "to begin: 授業が始まる"
+     }
+    ]
+   },
+   {
+    "jp": "四月[しがつ]に、桜[さくら]の花[はな]が{咲[さ]きます}。",
+    "en": "The cherry blossoms bloom in April.",
+    "src": null,
+    "wrong": [
+     {
+      "t": "起[お]きます",
+      "note": "to get up; to happen: 朝早く起きる"
+     },
+     {
+      "t": "生[う]まれます",
+      "note": "to be born: 子どもが生まれる"
+     },
+     {
+      "t": "始[はじ]まります",
+      "note": "to begin: 授業が始まる"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "c-n5-35",
+  "kind": "collocation",
+  "level": 5,
+  "key": "電気をつける",
+  "en": "turn on the light",
+  "words": [
+   {
+    "w": "電気",
+    "r": "でんき",
+    "en": "electricity, light"
+   },
+   {
+    "w": "つける",
+    "r": "つける",
+    "en": "to turn on"
+   }
+  ],
+  "note": "Lights, TVs and other machines are switched on with つける. 開ける only opens things.",
+  "questions": [
+   {
+    "jp": "電気[でんき]を{つけて}ください。",
+    "en": "Please turn on the light.",
+    "src": 2858288,
+    "wrong": [
+     {
+      "t": "開[あ]けて",
+      "note": "to open a door or window: 窓を開ける"
+     },
+     {
+      "t": "出[だ]して",
+      "note": "to take out or send: 手紙を出す"
+     },
+     {
+      "t": "押[お]して",
+      "note": "to push: ボタンを押す"
+     }
+    ]
+   },
+   {
+    "jp": "テレビを{つけて}。",
+    "en": "Please turn on the television.",
+    "src": 201970,
+    "wrong": [
+     {
+      "t": "開[あ]けて",
+      "note": "to open a door or window: 窓を開ける"
+     },
+     {
+      "t": "始[はじ]めて",
+      "note": "to start doing something: 仕事を始める"
+     },
+     {
+      "t": "押[お]して",
+      "note": "to push: ボタンを押す"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "c-n5-36",
+  "kind": "collocation",
+  "level": 5,
+  "key": "電気を消す",
+  "en": "turn off the light",
+  "words": [
+   {
+    "w": "電気",
+    "r": "でんき",
+    "en": "electricity, light"
+   },
+   {
+    "w": "消す",
+    "r": "けす",
+    "en": "to turn off, to erase"
+   }
+  ],
+  "note": "The opposite of つける is 消す: 電気を消す, テレビを消す. 閉める only closes things.",
+  "questions": [
+   {
+    "jp": "電気[でんき]を{消[け]して}ください。",
+    "en": "Please turn off the light.",
+    "src": 1171972,
+    "wrong": [
+     {
+      "t": "閉[し]めて",
+      "note": "to close a door or window: ドアを閉める"
+     },
+     {
+      "t": "脱[ぬ]いで",
+      "note": "to take off clothes or shoes: 靴を脱ぐ"
+     },
+     {
+      "t": "降[お]りて",
+      "note": "to get off: バスを降りる"
+     }
+    ]
+   },
+   {
+    "jp": "私[わたし]はラジオを{消[け]した}。",
+    "en": "I turned off the radio.",
+    "src": 158616,
+    "wrong": [
+     {
+      "t": "閉[し]めた",
+      "note": "to close a door or window: ドアを閉める"
+     },
+     {
+      "t": "脱[ぬ]いだ",
+      "note": "to take off clothes or shoes: 靴を脱ぐ"
+     },
+     {
+      "t": "休[やす]んだ",
+      "note": "to rest or take time off: 学校を休む"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "c-n5-37",
+  "kind": "collocation",
+  "level": 5,
+  "key": "鍵をかける",
+  "en": "lock (a door)",
+  "words": [
+   {
+    "w": "鍵",
+    "r": "かぎ",
+    "en": "key, lock"
+   },
+   {
+    "w": "かける",
+    "r": "かける",
+    "en": "to fasten (a lock)"
+   }
+  ],
+  "note": "Locking is 鍵をかける, and the thing you lock takes に: ドアに鍵をかける.",
+  "questions": [
+   {
+    "jp": "ドアに鍵[かぎ]を{かけて}。",
+    "en": "Lock the door.",
+    "src": 3496838,
+    "wrong": [
+     {
+      "t": "押[お]して",
+      "note": "to push: ボタンを押す"
+     },
+     {
+      "t": "引[ひ]いて",
+      "note": "to pull: ドアを引く; also 辞書を引く"
+     },
+     {
+      "t": "消[け]して",
+      "note": "to turn something off: 電気を消す"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "c-n5-38",
+  "kind": "collocation",
+  "level": 5,
+  "key": "手紙を出す",
+  "en": "send a letter, mail a letter",
+  "words": [
+   {
+    "w": "手紙",
+    "r": "てがみ",
+    "en": "letter"
+   },
+   {
+    "w": "出す",
+    "r": "だす",
+    "en": "to take out, to send"
+   }
+  ],
+  "note": "Mailing a letter is 手紙を出す, and the person who gets it takes に: 母に手紙を出す.",
+  "questions": [
+   {
+    "jp": "きのう母[はは]に手紙[てがみ]を{出[だ]しました}。",
+    "en": "I sent my mother a letter yesterday.",
+    "src": 10899652,
+    "wrong": [
+     {
+      "t": "置[お]きました",
+      "note": "to put down: 本を机に置く"
+     },
+     {
+      "t": "行[い]きました",
+      "note": "to go: 学校へ行く"
+     },
+     {
+      "t": "呼[よ]びました",
+      "note": "to call someone over: 友だちを呼ぶ"
+     }
+    ]
+   },
+   {
+    "jp": "母[はは]に手紙[てがみ]を{出[だ]します}。",
+    "en": "I send a letter to my mother.",
+    "src": 2197706,
+    "wrong": [
+     {
+      "t": "出[で]ます",
+      "note": "to go out, to leave: 家を出る"
+     },
+     {
+      "t": "行[い]きます",
+      "note": "to go: 学校へ行く"
+     },
+     {
+      "t": "かけます",
+      "note": "for phone calls: 電話をかける"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "c-n5-39",
+  "kind": "collocation",
+  "level": 5,
+  "key": "学校を休む",
+  "en": "be absent from school, take a day off",
+  "words": [
+   {
+    "w": "学校",
+    "r": "がっこう",
+    "en": "school"
+   },
+   {
+    "w": "仕事",
+    "r": "しごと",
+    "en": "work"
+   },
+   {
+    "w": "休む",
+    "r": "やすむ",
+    "en": "to rest, to be absent"
+   }
+  ],
+  "note": "Not going to school or work for a day is を休む: 学校を休む, 仕事を休む.",
+  "questions": [
+   {
+    "jp": "昨日[きのう]、風邪[かぜ]で学校[がっこう]を{休[やす]みました}。",
+    "en": "I had a cold, so I didn't go to school yesterday.",
+    "src": null,
+    "wrong": [
+     {
+      "t": "帰[かえ]りました",
+      "note": "to go home: 家に帰る"
+     },
+     {
+      "t": "忘[わす]れました",
+      "note": "to forget: 傘を忘れる"
+     },
+     {
+      "t": "消[け]しました",
+      "note": "to turn something off: 電気を消す"
+     }
+    ]
+   },
+   {
+    "jp": "父[ちち]は昨日[きのう]仕事[しごと]を{休[やす]んだ}。",
+    "en": "My father didn't go to work yesterday.",
+    "src": 84568,
+    "wrong": [
+     {
+      "t": "寝[ね]た",
+      "note": "to sleep: 早く寝る"
+     },
+     {
+      "t": "帰[かえ]った",
+      "note": "to go home: 家に帰る"
+     },
+     {
+      "t": "止[と]まった",
+      "note": "to stop moving: 車が止まる"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "c-n5-40",
+  "kind": "collocation",
+  "level": 5,
+  "key": "お茶を入れる",
+  "en": "make tea",
+  "words": [
+   {
+    "w": "お茶",
+    "r": "おちゃ",
+    "en": "tea"
+   },
+   {
+    "w": "コーヒー",
+    "r": "コーヒー",
+    "en": "coffee"
+   },
+   {
+    "w": "入れる",
+    "r": "いれる",
+    "en": "to put in; to make (tea, coffee)"
+   }
+  ],
+  "note": "Making tea or coffee is 入れる, because you pour in hot water: お茶を入れる, コーヒーを入れる.",
+  "questions": [
+   {
+    "jp": "お茶[ちゃ]を{入[い]れます}よ。",
+    "en": "I'll make tea for you.",
+    "src": 226834,
+    "wrong": [
+     {
+      "t": "料理[りょうり]します",
+      "note": "to cook food: 魚を料理する"
+     },
+     {
+      "t": "入[はい]ります",
+      "note": "to go into: お風呂に入る"
+     },
+     {
+      "t": "洗[あら]います",
+      "note": "to wash with water: 手を洗う"
+     }
+    ]
+   },
+   {
+    "jp": "コーヒーを{入[い]れましょう}。",
+    "en": "I'll make some coffee.",
+    "src": 224851,
+    "wrong": [
+     {
+      "t": "料理[りょうり]しましょう",
+      "note": "to cook food: 魚を料理する"
+     },
+     {
+      "t": "入[はい]りましょう",
+      "note": "to go into: お風呂に入る"
+     },
+     {
+      "t": "つけましょう",
+      "note": "to turn something on: 電気をつける"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "c-n5-41",
+  "kind": "collocation",
+  "level": 5,
+  "key": "質問をする",
+  "en": "ask a question",
+  "words": [
+   {
+    "w": "質問",
+    "r": "しつもん",
+    "en": "question"
+   },
+   {
+    "w": "する",
+    "r": "する",
+    "en": "to do"
+   }
+  ],
+  "note": "You \"do\" a question in Japanese: 質問をする. The person you ask takes に.",
+  "questions": [
+   {
+    "jp": "彼女[かのじょ]は私[わたし]に質問[しつもん]を{した}。",
+    "en": "She asked me a question.",
+    "src": 89497,
+    "wrong": [
+     {
+      "t": "言[い]った",
+      "note": "to say words: 名前を言う"
+     },
+     {
+      "t": "話[はな]した",
+      "note": "to speak: 日本語を話す"
+     },
+     {
+      "t": "作[つく]った",
+      "note": "to make something: 料理を作る"
+     }
+    ]
+   },
+   {
+    "jp": "質問[しつもん]を{して}もいいですか。",
+    "en": "Can I ask something?",
+    "src": 149509,
+    "wrong": [
+     {
+      "t": "言[い]って",
+      "note": "to say words: 名前を言う"
+     },
+     {
+      "t": "話[はな]して",
+      "note": "to speak: 日本語を話す"
+     },
+     {
+      "t": "呼[よ]んで",
+      "note": "to call someone over: 友だちを呼ぶ"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "c-n5-42",
+  "kind": "collocation",
+  "level": 5,
+  "key": "タクシーを呼ぶ",
+  "en": "call a taxi",
+  "words": [
+   {
+    "w": "タクシー",
+    "r": "タクシー",
+    "en": "taxi"
+   },
+   {
+    "w": "医者",
+    "r": "いしゃ",
+    "en": "doctor"
+   },
+   {
+    "w": "呼ぶ",
+    "r": "よぶ",
+    "en": "to call, to send for"
+   }
+  ],
+  "note": "Asking someone to come to you is を呼ぶ: タクシーを呼ぶ, 医者を呼ぶ. 電話する needs に and only means phoning.",
+  "questions": [
+   {
+    "jp": "タクシーを{呼[よ]んで}下[くだ]さい。",
+    "en": "Please call a taxi for me.",
+    "src": 203703,
+    "wrong": [
+     {
+      "t": "電話[でんわ]して",
+      "note": "to phone, with に: 友だちに電話する"
+     },
+     {
+      "t": "言[い]って",
+      "note": "to say words: 名前を言う"
+     },
+     {
+      "t": "かけて",
+      "note": "for phone calls: 電話をかける"
+     }
+    ]
+   },
+   {
+    "jp": "医者[いしゃ]を{呼[よ]んで}下[くだ]さい。",
+    "en": "Please call me a doctor.",
+    "src": 190738,
+    "wrong": [
+     {
+      "t": "電話[でんわ]して",
+      "note": "to phone, with に: 友だちに電話する"
+     },
+     {
+      "t": "話[はな]して",
+      "note": "to speak: 日本語を話す"
+     },
+     {
+      "t": "つけて",
+      "note": "to turn something on: 電気をつける"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "c-n5-43",
+  "kind": "collocation",
+  "level": 5,
+  "key": "冷たい水",
+  "en": "cold water",
+  "words": [
+   {
+    "w": "冷たい",
+    "r": "つめたい",
+    "en": "cold (to touch)"
+   },
+   {
+    "w": "水",
+    "r": "みず",
+    "en": "water"
+   }
+  ],
+  "note": "Things that are cold to touch or drink are 冷たい. 寒い is only for how cold the air makes you feel.",
+  "questions": [
+   {
+    "jp": "{冷[つめ]たい}水[みず]をください。",
+    "en": "Cold water, please.",
+    "src": 351854,
+    "wrong": [
+     {
+      "t": "寒[さむ]い",
+      "note": "for cold weather and rooms: 今日は寒い"
+     },
+     {
+      "t": "涼[すず]しい",
+      "note": "for pleasantly cool air: 涼しい風"
+     },
+     {
+      "t": "低[ひく]い",
+      "note": "low: 低い山"
+     }
+    ]
+   },
+   {
+    "jp": "プールの水[みず]は{冷[つめ]たい}です。",
+    "en": "The water in the pool is cold.",
+    "src": 10901803,
+    "wrong": [
+     {
+      "t": "寒[さむ]い",
+      "note": "for cold weather and rooms: 今日は寒い"
+     },
+     {
+      "t": "涼[すず]しい",
+      "note": "for pleasantly cool air: 涼しい風"
+     },
+     {
+      "t": "弱[よわ]い",
+      "note": "weak: 体が弱い"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "c-n5-44",
+  "kind": "collocation",
+  "level": 5,
+  "key": "人が多い",
+  "en": "there are a lot of people",
+  "words": [
+   {
+    "w": "人",
+    "r": "ひと",
+    "en": "person, people"
+   },
+   {
+    "w": "多い",
+    "r": "おおい",
+    "en": "many, a lot"
+   }
+  ],
+  "note": "To say there are many of something, use が多い: 人が多い, 車が多い. 大きい is only about size.",
+  "questions": [
+   {
+    "jp": "東京[とうきょう]は人[ひと]が{多[おお]い}です。",
+    "en": "There are a lot of people in Tokyo.",
+    "src": null,
+    "wrong": [
+     {
+      "t": "大[おお]きい",
+      "note": "big: 大きい家"
+     },
+     {
+      "t": "高[たか]い",
+      "note": "high, tall, expensive: 高い山"
+     },
+     {
+      "t": "重[おも]い",
+      "note": "heavy: 重いかばん"
+     }
+    ]
+   },
+   {
+    "jp": "日曜日[にちようび]のデパートは人[ひと]が{多[おお]い}です。",
+    "en": "There are a lot of people in department stores on Sundays.",
+    "src": null,
+    "wrong": [
+     {
+      "t": "大[おお]きい",
+      "note": "big: 大きい家"
+     },
+     {
+      "t": "高[たか]い",
+      "note": "high, tall, expensive: 高い山"
+     },
+     {
+      "t": "長[なが]い",
+      "note": "long: 髪が長い"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "c-n5-45",
+  "kind": "collocation",
+  "level": 5,
+  "key": "友だちに会う",
+  "en": "meet a friend, see a friend",
+  "words": [
+   {
+    "w": "友だち",
+    "r": "ともだち",
+    "en": "friend"
+   },
+   {
+    "w": "会う",
+    "r": "あう",
+    "en": "to meet, to see"
+   }
+  ],
+  "note": "Seeing someone to spend time together is に会う. 見る only means looking, and it takes を.",
+  "questions": [
+   {
+    "jp": "昨日[きのう]友[とも]だちに{会[あ]った}。",
+    "en": "I met my friends yesterday.",
+    "src": 993623,
+    "wrong": [
+     {
+      "t": "見[み]た",
+      "note": "to look at, with を: 映画を見る"
+     },
+     {
+      "t": "知[し]った",
+      "note": "to know, with を: 名前を知る"
+     },
+     {
+      "t": "呼[よ]んだ",
+      "note": "to call someone over: 友だちを呼ぶ"
+     }
+    ]
+   },
+   {
+    "jp": "日曜日[にちようび]、駅[えき]で友[とも]だちに{会[あ]います}。",
+    "en": "I'm meeting a friend at the station on Sunday.",
+    "src": null,
+    "wrong": [
+     {
+      "t": "見[み]ます",
+      "note": "to look at, with を: 映画を見る"
+     },
+     {
+      "t": "知[し]ります",
+      "note": "to know, with を: 名前を知る"
+     },
+     {
+      "t": "遊[あそ]びます",
+      "note": "to play for fun, not a game or instrument: 公園で遊ぶ"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "c-n4-01",
+  "kind": "collocation",
+  "level": 4,
+  "key": "のどが渇く",
+  "en": "get thirsty",
+  "words": [
+   {
+    "w": "のど",
+    "r": "のど",
+    "en": "throat"
+   },
+   {
+    "w": "渇く",
+    "r": "かわく",
+    "en": "to become dry"
+   }
+  ],
+  "note": "Your throat gets dry: のどが渇く. \"I'm thirsty\" is usually the past form, のどが渇いた.",
+  "questions": [
+   {
+    "jp": "毎晩[まいばん]のどが{渇[かわ]きます}。",
+    "en": "I get thirsty every night.",
+    "src": 2633452,
+    "wrong": [
+     {
+      "t": "すきます",
+      "note": "for an empty stomach: お腹がすく"
+     },
+     {
+      "t": "飲[の]みます",
+      "note": "to drink: 水を飲む"
+     },
+     {
+      "t": "なくなります",
+      "note": "to run out, to disappear: お金がなくなる"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "c-n4-02",
+  "kind": "collocation",
+  "level": 4,
+  "key": "年を取る",
+  "en": "grow old",
+  "words": [
+   {
+    "w": "年",
+    "r": "とし",
+    "en": "year, age"
+   },
+   {
+    "w": "取る",
+    "r": "とる",
+    "en": "to take"
+   }
+  ],
+  "note": "Years are something you \"take\" on: 年を取る. Someone who is old is 年を取っている.",
+  "questions": [
+   {
+    "jp": "彼[かれ]は年[とし]を{取[と]った}。",
+    "en": "He grew old.",
+    "src": 101353,
+    "wrong": [
+     {
+      "t": "なった",
+      "note": "to become: 元気になる"
+     },
+     {
+      "t": "もらった",
+      "note": "to receive: プレゼントをもらう"
+     },
+     {
+      "t": "上[あ]がった",
+      "note": "to go up: 熱が上がる"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "c-n4-03",
+  "kind": "collocation",
+  "level": 4,
+  "key": "夢を見る",
+  "en": "have a dream",
+  "words": [
+   {
+    "w": "夢",
+    "r": "ゆめ",
+    "en": "dream"
+   },
+   {
+    "w": "見る",
+    "r": "みる",
+    "en": "to see"
+   }
+  ],
+  "note": "A dream during sleep is something you see: 夢を見る. 夢を持つ is having a dream for your future.",
+  "questions": [
+   {
+    "jp": "昨夜[さくや]、変[へん]な夢[ゆめ]を{見[み]ました}。",
+    "en": "Last night I had a strange dream.",
+    "src": 12160580,
+    "wrong": [
+     {
+      "t": "しました",
+      "note": "to do: 宿題をする"
+     },
+     {
+      "t": "持[も]ちました",
+      "note": "to hold or have: かばんを持つ"
+     },
+     {
+      "t": "寝[ね]ました",
+      "note": "to sleep: 早く寝る"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "c-n4-04",
+  "kind": "collocation",
+  "level": 4,
+  "key": "熱がある",
+  "en": "have a fever",
+  "words": [
+   {
+    "w": "熱",
+    "r": "ねつ",
+    "en": "fever, heat"
+   },
+   {
+    "w": "ある",
+    "r": "ある",
+    "en": "to exist, to have"
+   }
+  ],
+  "note": "Having a fever is 熱がある, the same ある as in 時間がある.",
+  "questions": [
+   {
+    "jp": "熱[ねつ]が{ある}ので、今日[きょう]は学校[がっこう]を休[やす]みます。",
+    "en": "I have a fever, so I'll be absent from school today.",
+    "src": 11021419,
+    "wrong": [
+     {
+      "t": "する",
+      "note": "to do: 宿題をする"
+     },
+     {
+      "t": "なる",
+      "note": "to become: 元気になる"
+     },
+     {
+      "t": "持[も]つ",
+      "note": "to hold or have: かばんを持つ"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "c-n4-05",
+  "kind": "collocation",
+  "level": 4,
+  "key": "熱が下がる",
+  "en": "a fever goes down",
+  "words": [
+   {
+    "w": "熱",
+    "r": "ねつ",
+    "en": "fever, heat"
+   },
+   {
+    "w": "下がる",
+    "r": "さがる",
+    "en": "to go down"
+   }
+  ],
+  "note": "Temperatures and prices go down with 下がる. The opposite is 熱が上がる.",
+  "questions": [
+   {
+    "jp": "熱[ねつ]は{下[さ]がりました}か。",
+    "en": "Has the fever gone down?",
+    "src": 121888,
+    "wrong": [
+     {
+      "t": "降[お]りました",
+      "note": "to get off: バスを降りる"
+     },
+     {
+      "t": "倒[たお]れました",
+      "note": "to fall over: 木が倒れる"
+     },
+     {
+      "t": "やみました",
+      "note": "for rain and snow stopping: 雨がやむ"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "c-n4-06",
+  "kind": "collocation",
+  "level": 4,
+  "key": "予約をする",
+  "en": "make a reservation",
+  "words": [
+   {
+    "w": "予約",
+    "r": "よやく",
+    "en": "reservation"
+   },
+   {
+    "w": "する",
+    "r": "する",
+    "en": "to do"
+   }
+  ],
+  "note": "\"Make\" a reservation is する in Japanese: 予約をする, or just 予約する.",
+  "questions": [
+   {
+    "jp": "今晩[こんばん]の予約[よやく]を{したい}のですが。",
+    "en": "I'd like to make a reservation for tonight.",
+    "src": 171257,
+    "wrong": [
+     {
+      "t": "作[つく]りたい",
+      "note": "to make something: 料理を作る"
+     },
+     {
+      "t": "立[た]てたい",
+      "note": "to make a plan: 計画を立てる"
+     },
+     {
+      "t": "守[まも]りたい",
+      "note": "to keep a promise or rule: 約束を守る"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "c-n4-07",
+  "kind": "collocation",
+  "level": 4,
+  "key": "道に迷う",
+  "en": "get lost, lose one's way",
+  "words": [
+   {
+    "w": "道",
+    "r": "みち",
+    "en": "road, way"
+   },
+   {
+    "w": "迷う",
+    "r": "まよう",
+    "en": "to get lost, to hesitate"
+   }
+  ],
+  "note": "Losing your way is 道に迷う, with に. The verbs for losing a thing or a game do not fit here.",
+  "questions": [
+   {
+    "jp": "彼[かれ]は森[もり]で道[みち]に{迷[まよ]った}。",
+    "en": "He lost his way in the woods.",
+    "src": 103741,
+    "wrong": [
+     {
+      "t": "なくした",
+      "note": "to lose a thing: 財布をなくす"
+     },
+     {
+      "t": "負[ま]けた",
+      "note": "to lose a game: 試合に負ける"
+     },
+     {
+      "t": "忘[わす]れた",
+      "note": "to forget: 傘を忘れる"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "c-n4-08",
+  "kind": "collocation",
+  "level": 4,
+  "key": "約束を守る",
+  "en": "keep a promise",
+  "words": [
+   {
+    "w": "約束",
+    "r": "やくそく",
+    "en": "promise"
+   },
+   {
+    "w": "守る",
+    "r": "まもる",
+    "en": "to protect, to keep"
+   }
+  ],
+  "note": "You \"protect\" a promise: 約束を守る. Rules work the same way: 規則を守る.",
+  "questions": [
+   {
+    "jp": "彼[かれ]は約束[やくそく]を{守[まも]った}。",
+    "en": "He kept his promise.",
+    "src": 1683157,
+    "wrong": [
+     {
+      "t": "持[も]った",
+      "note": "to hold or have: かばんを持つ"
+     },
+     {
+      "t": "続[つづ]けた",
+      "note": "to continue: 練習を続ける"
+     },
+     {
+      "t": "置[お]いた",
+      "note": "to put down: 本を机に置く"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "c-n4-09",
+  "kind": "collocation",
+  "level": 4,
+  "key": "席を譲る",
+  "en": "give up one's seat",
+  "words": [
+   {
+    "w": "席",
+    "r": "せき",
+    "en": "seat"
+   },
+   {
+    "w": "譲る",
+    "r": "ゆずる",
+    "en": "to give up, to let someone have"
+   }
+  ],
+  "note": "Letting someone else have your seat is 席を譲る. The person who gets it takes に.",
+  "questions": [
+   {
+    "jp": "私[わたし]はおばあさんに席[せき]を{譲[ゆず]った}。",
+    "en": "I gave my seat to the old lady.",
+    "src": 1166902,
+    "wrong": [
+     {
+      "t": "送[おく]った",
+      "note": "to send: 荷物を送る"
+     },
+     {
+      "t": "払[はら]った",
+      "note": "to pay: お金を払う"
+     },
+     {
+      "t": "捨[す]てた",
+      "note": "to throw away: ごみを捨てる"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "c-n4-10",
+  "kind": "collocation",
+  "level": 4,
+  "key": "電車に間に合う",
+  "en": "be in time for the train",
+  "words": [
+   {
+    "w": "電車",
+    "r": "でんしゃ",
+    "en": "train"
+   },
+   {
+    "w": "間に合う",
+    "r": "まにあう",
+    "en": "to be in time"
+   }
+  ],
+  "note": "Being in time for something is に間に合う: 電車に間に合う, 授業に間に合う.",
+  "questions": [
+   {
+    "jp": "電車[でんしゃ]に{間[ま]に合[あ]った}よ。",
+    "en": "I made the train.",
+    "src": 9415340,
+    "wrong": [
+     {
+      "t": "合[あ]った",
+      "note": "to match, to fit: サイズが合う"
+     },
+     {
+      "t": "作[つく]った",
+      "note": "to make something: 料理を作る"
+     },
+     {
+      "t": "届[とど]いた",
+      "note": "to arrive, of things sent: 手紙が届く"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "c-n4-11",
+  "kind": "collocation",
+  "level": 4,
+  "key": "味がする",
+  "en": "taste (like something)",
+  "words": [
+   {
+    "w": "味",
+    "r": "あじ",
+    "en": "taste, flavor"
+   },
+   {
+    "w": "する",
+    "r": "する",
+    "en": "to do; to be sensed"
+   }
+  ],
+  "note": "What your senses pick up takes がする: 味がする, においがする, 音がする.",
+  "questions": [
+   {
+    "jp": "このヨーグルトは変[へん]な味[あじ]が{する}。",
+    "en": "This yogurt tastes strange.",
+    "src": 223043,
+    "wrong": [
+     {
+      "t": "なる",
+      "note": "to become: 元気になる"
+     },
+     {
+      "t": "来[く]る",
+      "note": "to come: 友だちが来る"
+     },
+     {
+      "t": "食[た]べる",
+      "note": "for food: ご飯を食べる"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "c-n4-12",
+  "kind": "collocation",
+  "level": 4,
+  "key": "いいにおいがする",
+  "en": "smell good",
+  "words": [
+   {
+    "w": "におい",
+    "r": "におい",
+    "en": "smell"
+   },
+   {
+    "w": "する",
+    "r": "する",
+    "en": "to do; to be sensed"
+   }
+  ],
+  "note": "Smells take がする, like tastes and sounds: いいにおいがする.",
+  "questions": [
+   {
+    "jp": "いい匂[にお]いが{する}ね？",
+    "en": "It smells good, doesn't it?",
+    "src": 9431908,
+    "wrong": [
+     {
+      "t": "聞[き]こえる",
+      "note": "for sounds: 声が聞こえる"
+     },
+     {
+      "t": "見[み]える",
+      "note": "for things you can see: 海が見える"
+     },
+     {
+      "t": "なる",
+      "note": "to become: 元気になる"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "c-n4-13",
+  "kind": "collocation",
+  "level": 4,
+  "key": "気をつける",
+  "en": "be careful, watch out",
+  "words": [
+   {
+    "w": "気",
+    "r": "き",
+    "en": "mind, attention"
+   },
+   {
+    "w": "つける",
+    "r": "つける",
+    "en": "to attach, to turn on"
+   }
+  ],
+  "note": "Being careful is 気をつける, and what you watch out for takes に: 車に気をつける.",
+  "questions": [
+   {
+    "jp": "頭[あたま]に気[き]を{つけて}。",
+    "en": "Watch your head!",
+    "src": 3357738,
+    "wrong": [
+     {
+      "t": "見[み]て",
+      "note": "to look at, with を: 映画を見る"
+     },
+     {
+      "t": "持[も]って",
+      "note": "to hold or have: かばんを持つ"
+     },
+     {
+      "t": "置[お]いて",
+      "note": "to put down: 本を机に置く"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "c-n4-14",
+  "kind": "collocation",
+  "level": 4,
+  "key": "用事がある",
+  "en": "have something to do",
+  "words": [
+   {
+    "w": "用事",
+    "r": "ようじ",
+    "en": "errand, something to do"
+   },
+   {
+    "w": "ある",
+    "r": "ある",
+    "en": "to exist, to have"
+   }
+  ],
+  "note": "用事がある says you have something you must do. It is also a polite reason to turn down an invitation.",
+  "questions": [
+   {
+    "jp": "明日[あした]は用事[ようじ]が{あります}。",
+    "en": "I have things to do tomorrow.",
+    "src": 2666765,
+    "wrong": [
+     {
+      "t": "なります",
+      "note": "to become: 元気になる"
+     },
+     {
+      "t": "します",
+      "note": "to do: 宿題をする"
+     },
+     {
+      "t": "います",
+      "note": "to need, or to be somewhere: お金がいる, 犬がいる"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "c-n4-15",
+  "kind": "collocation",
+  "level": 4,
+  "key": "お腹を壊す",
+  "en": "get an upset stomach",
+  "words": [
+   {
+    "w": "お腹",
+    "r": "おなか",
+    "en": "stomach"
+   },
+   {
+    "w": "壊す",
+    "r": "こわす",
+    "en": "to break, to damage"
+   }
+  ],
+  "note": "An upset stomach from bad or cold food is お腹を壊す. Of the verbs for \"break\", only 壊す works.",
+  "questions": [
+   {
+    "jp": "冷[つめ]たい物[もの]を飲[の]みすぎて、お腹[なか]を{壊[こわ]しました}。",
+    "en": "I drank too many cold drinks and got an upset stomach.",
+    "src": null,
+    "wrong": [
+     {
+      "t": "割[わ]りました",
+      "note": "to break glass or plates: コップを割る"
+     },
+     {
+      "t": "折[お]りました",
+      "note": "to break something long: 木の枝を折る"
+     },
+     {
+      "t": "倒[たお]しました",
+      "note": "to knock over: 花瓶を倒す"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "c-n4-16",
+  "kind": "collocation",
+  "level": 4,
+  "key": "けがをする",
+  "en": "get hurt, be injured",
+  "words": [
+   {
+    "w": "けが",
+    "r": "けが",
+    "en": "injury"
+   },
+   {
+    "w": "する",
+    "r": "する",
+    "en": "to do"
+   }
+  ],
+  "note": "Getting hurt is けがをする, even though you don't do it on purpose. The hurt part takes に: 足にけがをする.",
+  "questions": [
+   {
+    "jp": "彼[かれ]は転[ころ]んで怪我[けが]を{した}。",
+    "en": "He got hurt when he fell down.",
+    "src": 101911,
+    "wrong": [
+     {
+      "t": "なった",
+      "note": "to become: 元気になる"
+     },
+     {
+      "t": "取[と]った",
+      "note": "to take or pick up: 塩を取る"
+     },
+     {
+      "t": "起[お]きた",
+      "note": "to get up; to happen: 朝早く起きる"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "c-n4-17",
+  "kind": "collocation",
+  "level": 4,
+  "key": "試験を受ける",
+  "en": "take an exam",
+  "words": [
+   {
+    "w": "試験",
+    "r": "しけん",
+    "en": "exam"
+   },
+   {
+    "w": "受ける",
+    "r": "うける",
+    "en": "to receive, to take (an exam)"
+   }
+  ],
+  "note": "A student \"receives\" an exam: 試験を受ける. The teacher who gives it says 試験をする.",
+  "questions": [
+   {
+    "jp": "彼[かれ]は来週[らいしゅう]試験[しけん]を{受[う]けます}。",
+    "en": "He has a test next week.",
+    "src": 99115,
+    "wrong": [
+     {
+      "t": "取[と]ります",
+      "note": "to take or pick up: 塩を取る"
+     },
+     {
+      "t": "持[も]ちます",
+      "note": "to hold or have: かばんを持つ"
+     },
+     {
+      "t": "もらいます",
+      "note": "to receive: プレゼントをもらう"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "c-n4-18",
+  "kind": "collocation",
+  "level": 4,
+  "key": "試験に落ちる",
+  "en": "fail an exam",
+  "words": [
+   {
+    "w": "試験",
+    "r": "しけん",
+    "en": "exam"
+   },
+   {
+    "w": "落ちる",
+    "r": "おちる",
+    "en": "to fall, to fail"
+   }
+  ],
+  "note": "Failing an exam is \"falling\": 試験に落ちる. Passing is 試験に受かる or 合格する.",
+  "questions": [
+   {
+    "jp": "私[わたし]は試験[しけん]に{落[お]ちた}。",
+    "en": "I failed the exam.",
+    "src": 156455,
+    "wrong": [
+     {
+      "t": "倒[たお]れた",
+      "note": "to fall over: 木が倒れる"
+     },
+     {
+      "t": "降[お]りた",
+      "note": "to get off: バスを降りる"
+     },
+     {
+      "t": "壊[こわ]れた",
+      "note": "for things that break: 時計が壊れる"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "c-n4-19",
+  "kind": "collocation",
+  "level": 4,
+  "key": "いい点を取る",
+  "en": "get a good score",
+  "words": [
+   {
+    "w": "点",
+    "r": "てん",
+    "en": "point, score"
+   },
+   {
+    "w": "取る",
+    "r": "とる",
+    "en": "to take, to get"
+   }
+  ],
+  "note": "Scores and grades you earn take 取る: いい点を取る, 百点を取る.",
+  "questions": [
+   {
+    "jp": "彼[かれ]は数学[すうがく]でよい点[てん]を{取[と]った}。",
+    "en": "He got good marks in math.",
+    "src": 103456,
+    "wrong": [
+     {
+      "t": "した",
+      "note": "to do: 宿題をする"
+     },
+     {
+      "t": "作[つく]った",
+      "note": "to make something: 料理を作る"
+     },
+     {
+      "t": "呼[よ]んだ",
+      "note": "to call someone over: 友だちを呼ぶ"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "c-n4-20",
+  "kind": "collocation",
+  "level": 4,
+  "key": "休みを取る",
+  "en": "take time off",
+  "words": [
+   {
+    "w": "休み",
+    "r": "やすみ",
+    "en": "rest, day off"
+   },
+   {
+    "w": "取る",
+    "r": "とる",
+    "en": "to take"
+   }
+  ],
+  "note": "Taking days off is 休みを取る, close to the English. Say the length first: 一日休みを取る.",
+  "questions": [
+   {
+    "jp": "先週[せんしゅう]一日[いちにち]休[やす]みを{取[と]った}。",
+    "en": "I took a day off last week.",
+    "src": 141821,
+    "wrong": [
+     {
+      "t": "持[も]った",
+      "note": "to hold or have: かばんを持つ"
+     },
+     {
+      "t": "脱[ぬ]いだ",
+      "note": "to take off clothes or shoes: 靴を脱ぐ"
+     },
+     {
+      "t": "受[う]けた",
+      "note": "for tests: 試験を受ける"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "c-n4-21",
+  "kind": "collocation",
+  "level": 4,
+  "key": "お金を下ろす",
+  "en": "withdraw money",
+  "words": [
+   {
+    "w": "お金",
+    "r": "おかね",
+    "en": "money"
+   },
+   {
+    "w": "下ろす",
+    "r": "おろす",
+    "en": "to take down, to withdraw"
+   }
+  ],
+  "note": "Taking money out of your bank account is お金を下ろす.",
+  "questions": [
+   {
+    "jp": "彼女[かのじょ]は銀行[ぎんこう]からお金[かね]を{おろした}。",
+    "en": "She drew out the money from the bank.",
+    "src": 90383,
+    "wrong": [
+     {
+      "t": "落[お]とした",
+      "note": "to drop, to lose: 財布を落とす"
+     },
+     {
+      "t": "降[お]りた",
+      "note": "to get off: バスを降りる"
+     },
+     {
+      "t": "下[さ]げた",
+      "note": "to lower: 音を下げる"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "c-n4-22",
+  "kind": "collocation",
+  "level": 4,
+  "key": "風邪が治る",
+  "en": "get over a cold",
+  "words": [
+   {
+    "w": "風邪",
+    "r": "かぜ",
+    "en": "a cold"
+   },
+   {
+    "w": "治る",
+    "r": "なおる",
+    "en": "to get better, to heal"
+   }
+  ],
+  "note": "Illnesses and injuries get better with 治る: 風邪が治る, けがが治る. For machines the kanji is 直る.",
+  "questions": [
+   {
+    "jp": "風邪[かぜ]は{治[なお]った}の？",
+    "en": "Have you gotten over your cold?",
+    "src": 9145755,
+    "wrong": [
+     {
+      "t": "帰[かえ]った",
+      "note": "to go home: 家に帰る"
+     },
+     {
+      "t": "止[と]まった",
+      "note": "to stop moving: 車が止まる"
+     },
+     {
+      "t": "やんだ",
+      "note": "for rain and snow stopping: 雨がやむ"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "c-n4-23",
+  "kind": "collocation",
+  "level": 4,
+  "key": "事故が起こる",
+  "en": "an accident happens",
+  "words": [
+   {
+    "w": "事故",
+    "r": "じこ",
+    "en": "accident"
+   },
+   {
+    "w": "起こる",
+    "r": "おこる",
+    "en": "to happen"
+   }
+  ],
+  "note": "Accidents, fires and earthquakes happen with 起こる: 事故が起こる. 起きる is used the same way.",
+  "questions": [
+   {
+    "jp": "今朝[けさ]、交通事故[こうつうじこ]が{起[お]こった}。",
+    "en": "A traffic accident took place this morning.",
+    "src": 172325,
+    "wrong": [
+     {
+      "t": "なった",
+      "note": "to become: 元気になる"
+     },
+     {
+      "t": "落[お]ちた",
+      "note": "to fall down: 木から落ちる"
+     },
+     {
+      "t": "生[う]まれた",
+      "note": "to be born: 子どもが生まれる"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "c-n4-24",
+  "kind": "collocation",
+  "level": 4,
+  "key": "電話に出る",
+  "en": "answer the phone",
+  "words": [
+   {
+    "w": "電話",
+    "r": "でんわ",
+    "en": "telephone, phone call"
+   },
+   {
+    "w": "出る",
+    "r": "でる",
+    "en": "to go out, to appear"
+   }
+  ],
+  "note": "Answering a ringing phone is 電話に出る, as if you come out to meet the caller.",
+  "questions": [
+   {
+    "jp": "誰[だれ]も電話[でんわ]に{出[で]なかった}。",
+    "en": "Nobody answered the telephone.",
+    "src": 135995,
+    "wrong": [
+     {
+      "t": "話[はな]さなかった",
+      "note": "to speak: 日本語を話す"
+     },
+     {
+      "t": "聞[き]かなかった",
+      "note": "to hear or ask: 音楽を聞く, 先生に聞く"
+     },
+     {
+      "t": "着[つ]かなかった",
+      "note": "to arrive: 駅に着く"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "c-n4-25",
+  "kind": "collocation",
+  "level": 4,
+  "key": "電話を切る",
+  "en": "hang up the phone",
+  "words": [
+   {
+    "w": "電話",
+    "r": "でんわ",
+    "en": "telephone, phone call"
+   },
+   {
+    "w": "切る",
+    "r": "きる",
+    "en": "to cut"
+   }
+  ],
+  "note": "You \"cut\" a call to end it: 電話を切る. 閉める and 消す do not work for calls.",
+  "questions": [
+   {
+    "jp": "電話[でんわ]を{切[き]らない}でよ。",
+    "en": "Don't hang up.",
+    "src": 9921926,
+    "wrong": [
+     {
+      "t": "閉[し]めない",
+      "note": "to close a door or window: ドアを閉める"
+     },
+     {
+      "t": "消[け]さない",
+      "note": "to turn something off: 電気を消す"
+     },
+     {
+      "t": "割[わ]らない",
+      "note": "to break glass or plates: コップを割る"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "c-n4-26",
+  "kind": "collocation",
+  "level": 4,
+  "key": "ネクタイを締める",
+  "en": "wear a tie, put on a tie",
+  "words": [
+   {
+    "w": "ネクタイ",
+    "r": "ネクタイ",
+    "en": "necktie"
+   },
+   {
+    "w": "締める",
+    "r": "しめる",
+    "en": "to tie, to fasten"
+   }
+  ],
+  "note": "Things you tighten around your body take 締める: ネクタイを締める, ベルトを締める. ネクタイをする is fine too.",
+  "questions": [
+   {
+    "jp": "父[ちち]は毎朝[まいあさ]ネクタイを{締[し]めて}会社[かいしゃ]へ行[い]きます。",
+    "en": "My father puts on a tie and goes to work every morning.",
+    "src": null,
+    "wrong": [
+     {
+      "t": "着[き]て",
+      "note": "for clothes on the upper body: シャツを着る"
+     },
+     {
+      "t": "はいて",
+      "note": "for shoes, trousers and skirts: 靴をはく"
+     },
+     {
+      "t": "かぶって",
+      "note": "for things on the head: 帽子をかぶる"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "c-n4-27",
+  "kind": "collocation",
+  "level": 4,
+  "key": "腕時計をする",
+  "en": "wear a watch",
+  "words": [
+   {
+    "w": "腕時計",
+    "r": "うでどけい",
+    "en": "wristwatch"
+   },
+   {
+    "w": "指輪",
+    "r": "ゆびわ",
+    "en": "ring"
+   },
+   {
+    "w": "する",
+    "r": "する",
+    "en": "to do; to wear (accessories)"
+   }
+  ],
+  "note": "Small things you wear, like a watch, ring or tie, take する: 腕時計をしている, 指輪をしている.",
+  "questions": [
+   {
+    "jp": "彼女[かのじょ]は素敵[すてき]な腕時計[うでどけい]を{している}。",
+    "en": "She is wearing a nice watch.",
+    "src": 88198,
+    "wrong": [
+     {
+      "t": "着[き]ている",
+      "note": "for clothes on the upper body: シャツを着る"
+     },
+     {
+      "t": "はいている",
+      "note": "for shoes, trousers and skirts: 靴をはく"
+     },
+     {
+      "t": "かぶっている",
+      "note": "for things on the head: 帽子をかぶる"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "c-n4-28",
+  "kind": "collocation",
+  "level": 4,
+  "key": "目が覚める",
+  "en": "wake up",
+  "words": [
+   {
+    "w": "目",
+    "r": "め",
+    "en": "eye"
+   },
+   {
+    "w": "覚める",
+    "r": "さめる",
+    "en": "to wake"
+   }
+  ],
+  "note": "Sleep ending is 目が覚める. 起きる, getting up, is used without 目.",
+  "questions": [
+   {
+    "jp": "11時[じ]に目[め]が{覚[さ]めた}。",
+    "en": "I woke up at eleven.",
+    "src": 8785881,
+    "wrong": [
+     {
+      "t": "起[お]きた",
+      "note": "to get up; to happen: 朝早く起きる"
+     },
+     {
+      "t": "立[た]った",
+      "note": "to stand up: いすから立つ"
+     },
+     {
+      "t": "始[はじ]まった",
+      "note": "to begin: 授業が始まる"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "c-n4-29",
+  "kind": "collocation",
+  "level": 4,
+  "key": "嘘をつく",
+  "en": "tell a lie",
+  "words": [
+   {
+    "w": "嘘",
+    "r": "うそ",
+    "en": "lie"
+   },
+   {
+    "w": "つく",
+    "r": "つく",
+    "en": "to tell (a lie)"
+   }
+  ],
+  "note": "Telling a lie is 嘘をつく. The person you lie to takes に.",
+  "questions": [
+   {
+    "jp": "なぜ嘘[うそ]を{ついた}の？",
+    "en": "Why did you lie?",
+    "src": 3468466,
+    "wrong": [
+     {
+      "t": "話[はな]した",
+      "note": "to speak: 日本語を話す"
+     },
+     {
+      "t": "した",
+      "note": "to do: 宿題をする"
+     },
+     {
+      "t": "出[だ]した",
+      "note": "to take out or send: 手紙を出す"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "c-n4-30",
+  "kind": "collocation",
+  "level": 4,
+  "key": "ごみを出す",
+  "en": "take out the trash",
+  "words": [
+   {
+    "w": "ごみ",
+    "r": "ごみ",
+    "en": "trash, garbage"
+   },
+   {
+    "w": "出す",
+    "r": "だす",
+    "en": "to take out"
+   }
+  ],
+  "note": "Putting the trash out for collection is ごみを出す. 出る would mean going out yourself.",
+  "questions": [
+   {
+    "jp": "ゴミを{出[だ]して}くれる？",
+    "en": "Can you take out the garbage?",
+    "src": 12759991,
+    "wrong": [
+     {
+      "t": "出[で]て",
+      "note": "to go out, to leave: 家を出る"
+     },
+     {
+      "t": "送[おく]って",
+      "note": "to send: 荷物を送る"
+     },
+     {
+      "t": "出[で]かけて",
+      "note": "to go out somewhere: 買い物に出かける"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "c-n4-31",
+  "kind": "collocation",
+  "level": 4,
+  "key": "アイロンをかける",
+  "en": "iron (clothes)",
+  "words": [
+   {
+    "w": "アイロン",
+    "r": "アイロン",
+    "en": "iron (for clothes)"
+   },
+   {
+    "w": "かける",
+    "r": "かける",
+    "en": "to run (an iron, a vacuum cleaner) over"
+   }
+  ],
+  "note": "Passing a tool over a surface is かける, and the surface takes に: シャツにアイロンをかける, 部屋に掃除機をかける.",
+  "questions": [
+   {
+    "jp": "私[わたし]はハンカチにアイロンを{かけた}。",
+    "en": "I ironed my handkerchiefs.",
+    "src": 161866,
+    "wrong": [
+     {
+      "t": "押[お]した",
+      "note": "to push: ボタンを押す"
+     },
+     {
+      "t": "引[ひ]いた",
+      "note": "to pull: ドアを引く; also 辞書を引く"
+     },
+     {
+      "t": "洗[あら]った",
+      "note": "to wash with water: 手を洗う"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "c-n4-32",
+  "kind": "collocation",
+  "level": 4,
+  "key": "電車が混む",
+  "en": "the train is crowded",
+  "words": [
+   {
+    "w": "電車",
+    "r": "でんしゃ",
+    "en": "train"
+   },
+   {
+    "w": "混む",
+    "r": "こむ",
+    "en": "to be crowded"
+   }
+  ],
+  "note": "Crowded trains, shops and roads are 混んでいる. The people themselves are 多い.",
+  "questions": [
+   {
+    "jp": "その電車[でんしゃ]は{混[こ]んでいた}。",
+    "en": "The train was crowded.",
+    "src": 207575,
+    "wrong": [
+     {
+      "t": "集[あつ]まっていた",
+      "note": "for people gathering: 学生が集まる"
+     },
+     {
+      "t": "太[ふと]っていた",
+      "note": "to gain weight: 猫が太る"
+     },
+     {
+      "t": "騒[さわ]いでいた",
+      "note": "to make noise: 子どもが騒ぐ"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "c-n4-33",
+  "kind": "collocation",
+  "level": 4,
+  "key": "お湯を沸かす",
+  "en": "boil water",
+  "words": [
+   {
+    "w": "お湯",
+    "r": "おゆ",
+    "en": "hot water"
+   },
+   {
+    "w": "沸かす",
+    "r": "わかす",
+    "en": "to bring to the boil"
+   }
+  ],
+  "note": "Heating water until it boils is お湯を沸かす. Japanese says お湯, hot water, and not 水.",
+  "questions": [
+   {
+    "jp": "お茶[ちゃ]を飲[の]みたいので、お湯[ゆ]を{沸[わ]かします}。",
+    "en": "I want some tea, so I'm going to boil some water.",
+    "src": null,
+    "wrong": [
+     {
+      "t": "焼[や]きます",
+      "note": "to bake or grill: パンを焼く"
+     },
+     {
+      "t": "炊[た]きます",
+      "note": "for cooking rice: ご飯を炊く"
+     },
+     {
+      "t": "料理[りょうり]します",
+      "note": "to cook food: 魚を料理する"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "c-n4-34",
+  "kind": "collocation",
+  "level": 4,
+  "key": "ご飯を炊く",
+  "en": "cook rice",
+  "words": [
+   {
+    "w": "ご飯",
+    "r": "ごはん",
+    "en": "cooked rice, meal"
+   },
+   {
+    "w": "炊く",
+    "r": "たく",
+    "en": "to cook (rice)"
+   }
+  ],
+  "note": "Rice has its own cooking verb, 炊く. A rice cooker is 炊飯器, with the same kanji.",
+  "questions": [
+   {
+    "jp": "母[はは]は毎朝[まいあさ]ご飯[はん]を{炊[た]きます}。",
+    "en": "My mother cooks rice every morning.",
+    "src": null,
+    "wrong": [
+     {
+      "t": "焼[や]きます",
+      "note": "to bake or grill: パンを焼く"
+     },
+     {
+      "t": "沸[わ]かします",
+      "note": "for boiling water: お湯を沸かす"
+     },
+     {
+      "t": "冷[ひ]やします",
+      "note": "to chill: ビールを冷やす"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "c-n4-35",
+  "kind": "collocation",
+  "level": 4,
+  "key": "計画を立てる",
+  "en": "make a plan",
+  "words": [
+   {
+    "w": "計画",
+    "r": "けいかく",
+    "en": "plan"
+   },
+   {
+    "w": "立てる",
+    "r": "たてる",
+    "en": "to stand up, to set up"
+   }
+  ],
+  "note": "You \"set up\" a plan: 計画を立てる. 予定を立てる works the same way.",
+  "questions": [
+   {
+    "jp": "計画[けいかく]を{立[た]てました}。",
+    "en": "I made plans.",
+    "src": 12164667,
+    "wrong": [
+     {
+      "t": "置[お]きました",
+      "note": "to put down: 本を机に置く"
+     },
+     {
+      "t": "取[と]りました",
+      "note": "to take or pick up: 塩を取る"
+     },
+     {
+      "t": "開[ひら]きました",
+      "note": "to open: 本を開く"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "c-n4-36",
+  "kind": "collocation",
+  "level": 4,
+  "key": "お世話になる",
+  "en": "be helped, be looked after",
+  "words": [
+   {
+    "w": "世話",
+    "r": "せわ",
+    "en": "care, help"
+   },
+   {
+    "w": "なる",
+    "r": "なる",
+    "en": "to become"
+   }
+  ],
+  "note": "お世話になりました thanks someone who has helped or looked after you. お世話をする is looking after someone yourself.",
+  "questions": [
+   {
+    "jp": "いろいろお世話[せわ]に{なりました}。",
+    "en": "Thank you for all your help.",
+    "src": 228450,
+    "wrong": [
+     {
+      "t": "しました",
+      "note": "to do: 宿題をする"
+     },
+     {
+      "t": "もらいました",
+      "note": "to receive: プレゼントをもらう"
+     },
+     {
+      "t": "あげました",
+      "note": "to give: 花をあげる"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "c-n4-37",
+  "kind": "collocation",
+  "level": 4,
+  "key": "役に立つ",
+  "en": "be useful",
+  "words": [
+   {
+    "w": "役",
+    "r": "やく",
+    "en": "role, use"
+   },
+   {
+    "w": "立つ",
+    "r": "たつ",
+    "en": "to stand"
+   }
+  ],
+  "note": "Something useful \"stands in a role\": 役に立つ. The opposite is 役に立たない.",
+  "questions": [
+   {
+    "jp": "パソコンはとても役[やく]に{立[た]つ}。",
+    "en": "Personal computers are very useful.",
+    "src": 198029,
+    "wrong": [
+     {
+      "t": "なる",
+      "note": "to become: 元気になる"
+     },
+     {
+      "t": "出[で]る",
+      "note": "to go out, to leave: 家を出る"
+     },
+     {
+      "t": "起[お]きる",
+      "note": "to get up; to happen: 朝早く起きる"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "c-n4-38",
+  "kind": "collocation",
+  "level": 4,
+  "key": "興味がある",
+  "en": "be interested in",
+  "words": [
+   {
+    "w": "興味",
+    "r": "きょうみ",
+    "en": "interest"
+   },
+   {
+    "w": "ある",
+    "r": "ある",
+    "en": "to exist, to have"
+   }
+  ],
+  "note": "Being interested in something is に興味がある: 歴史に興味がある.",
+  "questions": [
+   {
+    "jp": "私[わたし]は歴史[れきし]に興味[きょうみ]が{ある}。",
+    "en": "I'm interested in history.",
+    "src": 152288,
+    "wrong": [
+     {
+      "t": "する",
+      "note": "to do: 宿題をする"
+     },
+     {
+      "t": "なる",
+      "note": "to become: 元気になる"
+     },
+     {
+      "t": "いる",
+      "note": "to need, or to be somewhere: お金がいる, 犬がいる"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "c-n4-39",
+  "kind": "collocation",
+  "level": 4,
+  "key": "友だちができる",
+  "en": "make a friend",
+  "words": [
+   {
+    "w": "友だち",
+    "r": "ともだち",
+    "en": "friend"
+   },
+   {
+    "w": "できる",
+    "r": "できる",
+    "en": "to be made, to come into being"
+   }
+  ],
+  "note": "A new friend \"comes into being\": 友だちができる. With 作る the friend takes を: 友だちを作る.",
+  "questions": [
+   {
+    "jp": "今日[きょう]ね、新[あたら]しい友達[ともだち]が{できた}んだ。",
+    "en": "I made a new friend today.",
+    "src": 10802295,
+    "wrong": [
+     {
+      "t": "作[つく]った",
+      "note": "to make something: 料理を作る"
+     },
+     {
+      "t": "なった",
+      "note": "to become: 元気になる"
+     },
+     {
+      "t": "始[はじ]まった",
+      "note": "to begin: 授業が始まる"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "c-n4-40",
+  "kind": "collocation",
+  "level": 4,
+  "key": "コーヒーが薄い",
+  "en": "the coffee is weak",
+  "words": [
+   {
+    "w": "コーヒー",
+    "r": "コーヒー",
+    "en": "coffee"
+   },
+   {
+    "w": "薄い",
+    "r": "うすい",
+    "en": "thin, weak (of drinks)"
+   }
+  ],
+  "note": "Drinks and soup with little taste are 薄い, \"thin\", and strong ones are 濃い.",
+  "questions": [
+   {
+    "jp": "濃[こ]いコーヒーより、{薄[うす]い}コーヒーの方[ほう]が好[す]きです。",
+    "en": "I like weak coffee better than strong.",
+    "src": 121756,
+    "wrong": [
+     {
+      "t": "弱[よわ]い",
+      "note": "weak: 体が弱い"
+     },
+     {
+      "t": "細[ほそ]い",
+      "note": "thin, slim: 細い道"
+     },
+     {
+      "t": "低[ひく]い",
+      "note": "low: 低い山"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "c-n4-41",
+  "kind": "collocation",
+  "level": 4,
+  "key": "お礼を言う",
+  "en": "say thank you",
+  "words": [
+   {
+    "w": "お礼",
+    "r": "おれい",
+    "en": "thanks"
+   },
+   {
+    "w": "言う",
+    "r": "いう",
+    "en": "to say"
+   }
+  ],
+  "note": "Thanking someone in words is お礼を言う. お礼をする usually means giving something in return.",
+  "questions": [
+   {
+    "jp": "お礼[れい]を{言[い]いたかった}です。",
+    "en": "I wanted to say thank you.",
+    "src": 10369216,
+    "wrong": [
+     {
+      "t": "話[はな]したかった",
+      "note": "to speak: 日本語を話す"
+     },
+     {
+      "t": "答[こた]えたかった",
+      "note": "to answer a question: 質問に答える"
+     },
+     {
+      "t": "呼[よ]びたかった",
+      "note": "to call someone over: 友だちを呼ぶ"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "c-n4-42",
+  "kind": "collocation",
+  "level": 4,
+  "key": "雨がやむ",
+  "en": "the rain stops",
+  "words": [
+   {
+    "w": "雨",
+    "r": "あめ",
+    "en": "rain"
+   },
+   {
+    "w": "やむ",
+    "r": "やむ",
+    "en": "to stop (rain, snow, wind)"
+   }
+  ],
+  "note": "Rain, snow and wind stop with やむ. 止まる is for things that move, like cars.",
+  "questions": [
+   {
+    "jp": "やっと雨[あめ]が{やんだ}。",
+    "en": "The rain stopped at last.",
+    "src": 193076,
+    "wrong": [
+     {
+      "t": "消[き]えた",
+      "note": "to go out, to disappear: 電気が消える"
+     },
+     {
+      "t": "閉[し]まった",
+      "note": "to close by itself: ドアが閉まる"
+     },
+     {
+      "t": "治[なお]った",
+      "note": "for illness getting better: 風邪が治る"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "c-n4-43",
+  "kind": "collocation",
+  "level": 4,
+  "key": "日が暮れる",
+  "en": "get dark, the sun sets",
+  "words": [
+   {
+    "w": "日",
+    "r": "ひ",
+    "en": "sun, day"
+   },
+   {
+    "w": "暮れる",
+    "r": "くれる",
+    "en": "to get dark, to end (of a day)"
+   }
+  ],
+  "note": "The day ending and the sky getting dark is 日が暮れる.",
+  "questions": [
+   {
+    "jp": "もうすぐ日[ひ]が{暮[く]れる}よ。",
+    "en": "The sun will set soon.",
+    "src": 11056030,
+    "wrong": [
+     {
+      "t": "閉[し]まる",
+      "note": "to close by itself: ドアが閉まる"
+     },
+     {
+      "t": "消[き]える",
+      "note": "to go out, to disappear: 電気が消える"
+     },
+     {
+      "t": "降[お]りる",
+      "note": "to get off: バスを降りる"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "c-n4-44",
+  "kind": "collocation",
+  "level": 4,
+  "key": "都合が悪い",
+  "en": "not be convenient, not be free",
+  "words": [
+   {
+    "w": "都合",
+    "r": "つごう",
+    "en": "circumstances, convenience"
+   },
+   {
+    "w": "悪い",
+    "r": "わるい",
+    "en": "bad"
+   }
+  ],
+  "note": "When a day or time doesn't suit you, say 都合が悪い. If it suits you, 都合がいい.",
+  "questions": [
+   {
+    "jp": "月曜日[げつようび]は都合[つごう]が{悪[わる]い}んです。",
+    "en": "Monday's not good.",
+    "src": 175593,
+    "wrong": [
+     {
+      "t": "忙[いそが]しい",
+      "note": "for busy people: 父は忙しい"
+     },
+     {
+      "t": "低[ひく]い",
+      "note": "low: 低い山"
+     },
+     {
+      "t": "弱[よわ]い",
+      "note": "weak: 体が弱い"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "c-n4-45",
+  "kind": "collocation",
+  "level": 4,
+  "key": "仲がいい",
+  "en": "get along well, be close",
+  "words": [
+   {
+    "w": "仲",
+    "r": "なか",
+    "en": "relationship"
+   },
+   {
+    "w": "いい",
+    "r": "いい",
+    "en": "good"
+   }
+  ],
+  "note": "仲 is the relationship between people, and a good one is 仲がいい. The other person takes と.",
+  "questions": [
+   {
+    "jp": "私[わたし]は弟[おとうと]と仲[なか]が{いい}。",
+    "en": "I get along with my younger brother.",
+    "src": 2236414,
+    "wrong": [
+     {
+      "t": "やさしい",
+      "note": "kind: やさしい人"
+     },
+     {
+      "t": "強[つよ]い",
+      "note": "strong: 風が強い"
+     },
+     {
+      "t": "高[たか]い",
+      "note": "high, tall, expensive: 高い山"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "c-n3-01",
+  "kind": "collocation",
+  "level": 3,
+  "key": "影響を与える・受ける",
+  "en": "have an influence on / be influenced by",
+  "words": [
+   {
+    "w": "影響",
+    "r": "えいきょう",
+    "en": "influence, effect"
+   },
+   {
+    "w": "与える",
+    "r": "あたえる",
+    "en": "to give"
+   },
+   {
+    "w": "受ける",
+    "r": "うける",
+    "en": "to receive"
+   }
+  ],
+  "note": "An influence is something you 与える to someone (人に影響を与える) and 受ける from someone (人の影響を受ける). The everyday あげる is only for presents and favors.",
+  "questions": [
+   {
+    "jp": "彼[かれ]の父親[ちちおや]は彼[かれ]によい影響[えいきょう]を{与[あた]えた}。",
+    "en": "His father had a good influence on him.",
+    "src": 116230,
+    "wrong": [
+     {
+      "t": "あげた",
+      "note": "for presents: 花をあげる"
+     },
+     {
+      "t": "取[と]った",
+      "note": "to take or get: 休みを取る"
+     },
+     {
+      "t": "作[つく]った",
+      "note": "to make: 料理を作る"
+     }
+    ]
+   },
+   {
+    "jp": "兄[あに]の影響[えいきょう]を{受[う]けて}、私[わたし]もギターを始[はじ]めた。",
+    "en": "Influenced by my older brother, I took up the guitar too.",
+    "src": null,
+    "wrong": [
+     {
+      "t": "取[と]って",
+      "note": "to take or get: 休みを取る"
+     },
+     {
+      "t": "聞[き]いて",
+      "note": "for sounds and advice: 話を聞く"
+     },
+     {
+      "t": "持[も]って",
+      "note": "to hold or have: 興味を持つ"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "c-n3-02",
+  "kind": "collocation",
+  "level": 3,
+  "key": "機会を逃す",
+  "en": "miss an opportunity",
+  "words": [
+   {
+    "w": "機会",
+    "r": "きかい",
+    "en": "opportunity, chance"
+   },
+   {
+    "w": "逃す",
+    "r": "のがす",
+    "en": "to miss, to let slip"
+   }
+  ],
+  "note": "A chance that gets away is 逃す: 機会を逃す, チャンスを逃す. English \"miss\" has many translations, and this is the one for chances.",
+  "questions": [
+   {
+    "jp": "彼女[かのじょ]に会[あ]えるチャンスを{逃[のが]して}残念[ざんねん]だ。",
+    "en": "I regret missing the chance to meet her.",
+    "src": 94858,
+    "wrong": [
+     {
+      "t": "忘[わす]れて",
+      "note": "to forget: 約束を忘れる"
+     },
+     {
+      "t": "落[お]として",
+      "note": "to drop: 財布を落とす"
+     },
+     {
+      "t": "間違[まちが]えて",
+      "note": "to get wrong: 答えを間違える"
+     }
+    ]
+   },
+   {
+    "jp": "忙[いそが]しくて、留学[りゅうがく]する機会[きかい]を{逃[のが]した}。",
+    "en": "I was so busy that I missed my chance to study abroad.",
+    "src": null,
+    "wrong": [
+     {
+      "t": "遅[おく]れた",
+      "note": "to be late: 授業に遅れる"
+     },
+     {
+      "t": "忘[わす]れた",
+      "note": "to forget: 宿題を忘れる"
+     },
+     {
+      "t": "落[お]とした",
+      "note": "to drop: 財布を落とす"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "c-n3-03",
+  "kind": "collocation",
+  "level": 3,
+  "key": "列に並ぶ",
+  "en": "stand in line",
+  "words": [
+   {
+    "w": "列",
+    "r": "れつ",
+    "en": "line, row"
+   },
+   {
+    "w": "並ぶ",
+    "r": "ならぶ",
+    "en": "to line up"
+   }
+  ],
+  "note": "Waiting in line is 列に並ぶ, literally to line up in a row: 列に並んで待つ.",
+  "questions": [
+   {
+    "jp": "列[れつ]に{並[なら]び}たくなかったの。",
+    "en": "I didn't want to stand in line.",
+    "src": 9943230,
+    "wrong": [
+     {
+      "t": "乗[の]り",
+      "note": "to get on: 電車に乗る"
+     },
+     {
+      "t": "待[ま]ち",
+      "note": "takes を or で: バスを待つ, 列で待つ"
+     },
+     {
+      "t": "集[あつ]まり",
+      "note": "to gather: 駅に集まる"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "c-n3-04",
+  "kind": "collocation",
+  "level": 3,
+  "key": "話題になる",
+  "en": "be much talked about",
+  "words": [
+   {
+    "w": "話題",
+    "r": "わだい",
+    "en": "topic"
+   },
+   {
+    "w": "なる",
+    "r": "なる",
+    "en": "to become"
+   }
+  ],
+  "note": "話題になる means that people are talking about something: it has become a topic. 話題のレストラン is a restaurant everyone is talking about.",
+  "questions": [
+   {
+    "jp": "その映画[えいが]は、今[いま]学生[がくせい]の間[あいだ]で話題[わだい]に{なって}いる。",
+    "en": "Students are all talking about that movie right now.",
+    "src": null,
+    "wrong": [
+     {
+      "t": "立[た]って",
+      "note": "with 役: 役に立つ"
+     },
+     {
+      "t": "入[はい]って",
+      "note": "with 気: 気に入る"
+     },
+     {
+      "t": "来[き]て",
+      "note": "to come: 遊びに来る"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "c-n3-05",
+  "kind": "collocation",
+  "level": 3,
+  "key": "腹が立つ",
+  "en": "get angry",
+  "words": [
+   {
+    "w": "腹",
+    "r": "はら",
+    "en": "belly"
+   },
+   {
+    "w": "立つ",
+    "r": "たつ",
+    "en": "to stand, to rise"
+   }
+  ],
+  "note": "腹が立つ is a set phrase for getting angry. What makes you angry takes に: 態度に腹が立つ.",
+  "questions": [
+   {
+    "jp": "彼[かれ]の失礼[しつれい]な態度[たいど]には腹[はら]が{立[た]つ}。",
+    "en": "I resent his rude attitude.",
+    "src": 1153377,
+    "wrong": [
+     {
+      "t": "怒[おこ]る",
+      "note": "a person gets angry: 先生が怒る"
+     },
+     {
+      "t": "起[お]きる",
+      "note": "to happen, to get up: 事件が起きる"
+     },
+     {
+      "t": "上[あ]がる",
+      "note": "to go up: 熱が上がる"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "c-n3-06",
+  "kind": "collocation",
+  "level": 3,
+  "key": "気が合う",
+  "en": "get along well",
+  "words": [
+   {
+    "w": "気",
+    "r": "き",
+    "en": "feelings, spirit"
+   },
+   {
+    "w": "合う",
+    "r": "あう",
+    "en": "to match, to fit"
+   }
+  ],
+  "note": "People whose feelings match 気が合う: they get along naturally. The other person takes と: 彼と気が合う.",
+  "questions": [
+   {
+    "jp": "トムと会[あ]った瞬間[しゅんかん]、この人[ひと]とは気[き]が{合[あ]う}と思[おも]った。",
+    "en": "The moment that I met Tom, I just knew that we'd get along.",
+    "src": 11267779,
+    "wrong": [
+     {
+      "t": "つく",
+      "note": "to notice: 間違いに気がつく"
+     },
+     {
+      "t": "向[む]く",
+      "note": "to feel like it: 気が向いたら行く"
+     },
+     {
+      "t": "する",
+      "note": "to have a feeling: 雨が降る気がする"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "c-n3-07",
+  "kind": "collocation",
+  "level": 3,
+  "key": "手間がかかる",
+  "en": "take time and effort",
+  "words": [
+   {
+    "w": "手間",
+    "r": "てま",
+    "en": "time and effort"
+   },
+   {
+    "w": "かかる",
+    "r": "かかる",
+    "en": "to take (time, money)"
+   }
+  ],
+  "note": "Like time and money, effort かかる: 時間がかかる, お金がかかる, 手間がかかる. Making someone go to that trouble is 手間をかける.",
+  "questions": [
+   {
+    "jp": "手間[てま]が{かかる}作業[さぎょう]です。",
+    "en": "It's a time-consuming task.",
+    "src": 11390339,
+    "wrong": [
+     {
+      "t": "過[す]ぎる",
+      "note": "time goes by: 時間が過ぎる"
+     },
+     {
+      "t": "起[お]きる",
+      "note": "to happen: 問題が起きる"
+     },
+     {
+      "t": "続[つづ]く",
+      "note": "to continue: 雨が続く"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "c-n3-08",
+  "kind": "collocation",
+  "level": 3,
+  "key": "濃いコーヒー",
+  "en": "strong coffee",
+  "words": [
+   {
+    "w": "濃い",
+    "r": "こい",
+    "en": "strong, thick, dark"
+   },
+   {
+    "w": "コーヒー",
+    "r": "コーヒー",
+    "en": "coffee"
+   }
+  ],
+  "note": "Strong coffee or tea is 濃い, and weak is 薄い. 濃い also covers dark colors and thick fog, while 強い is for power.",
+  "questions": [
+   {
+    "jp": "父[ちち]は{濃[こ]い}コーヒーが好[す]きです。",
+    "en": "My father likes strong coffee.",
+    "src": 84397,
+    "wrong": [
+     {
+      "t": "強[つよ]い",
+      "note": "for power: 強いチーム, 強い風"
+     },
+     {
+      "t": "厚[あつ]い",
+      "note": "for flat, thick things: 厚い本"
+     },
+     {
+      "t": "太[ふと]い",
+      "note": "for long, round things: 太い線"
+     }
+    ]
+   },
+   {
+    "jp": "お茶[ちゃ]が{濃[こ]すぎる}ので水[みず]を少[すこ]し加[くわ]えて下[くだ]さい。",
+    "en": "The tea is too strong. Add some water.",
+    "src": 226875,
+    "wrong": [
+     {
+      "t": "強[つよ]すぎる",
+      "note": "for power: 風が強すぎる"
+     },
+     {
+      "t": "厚[あつ]すぎる",
+      "note": "for flat, thick things: 本が厚すぎる"
+     },
+     {
+      "t": "太[ふと]すぎる",
+      "note": "for long, round things: ズボンが太すぎる"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "c-n3-09",
+  "kind": "collocation",
+  "level": 3,
+  "key": "味が薄い",
+  "en": "have a weak taste",
+  "words": [
+   {
+    "w": "味",
+    "r": "あじ",
+    "en": "taste"
+   },
+   {
+    "w": "薄い",
+    "r": "うすい",
+    "en": "thin, weak, light"
+   }
+  ],
+  "note": "Food without enough salt or flavor is 味が薄い, and the opposite is 味が濃い. The same pair works for coffee and colors.",
+  "questions": [
+   {
+    "jp": "このスープは味[あじ]が{薄[うす]い}から、塩[しお]を少[すこ]し入[い]れよう。",
+    "en": "This soup doesn't have much taste, so let's add a little salt.",
+    "src": null,
+    "wrong": [
+     {
+      "t": "低[ひく]い",
+      "note": "for height and levels: 背が低い, 温度が低い"
+     },
+     {
+      "t": "細[ほそ]い",
+      "note": "for long, round things: 細いひも"
+     },
+     {
+      "t": "少[すく]ない",
+      "note": "for numbers and amounts: 人が少ない"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "c-n3-10",
+  "kind": "collocation",
+  "level": 3,
+  "key": "激しい雨",
+  "en": "heavy rain",
+  "words": [
+   {
+    "w": "激しい",
+    "r": "はげしい",
+    "en": "violent, intense"
+   },
+   {
+    "w": "雨",
+    "r": "あめ",
+    "en": "rain"
+   }
+  ],
+  "note": "Heavy rain is not 重い in Japanese but 激しい: 激しい雨, 雨が激しく降る. One word for it is 大雨.",
+  "questions": [
+   {
+    "jp": "昨夜[さくや]は{激[はげ]しい}雨[あめ]が降[ふ]った。",
+    "en": "We had heavy rainfall last night.",
+    "src": 169643,
+    "wrong": [
+     {
+      "t": "重[おも]い",
+      "note": "for weight: 重い荷物"
+     },
+     {
+      "t": "厚[あつ]い",
+      "note": "for flat, thick things: 厚い本"
+     },
+     {
+      "t": "深[ふか]い",
+      "note": "for depth: 深い海"
+     }
+    ]
+   },
+   {
+    "jp": "雨[あめ]が{激[はげ]しく}降[ふ]り始[はじ]めた。",
+    "en": "A heavy rain began to fall.",
+    "src": 189803,
+    "wrong": [
+     {
+      "t": "重[おも]く",
+      "note": "for weight: かばんが重くなる"
+     },
+     {
+      "t": "深[ふか]く",
+      "note": "for depth: 深く掘る"
+     },
+     {
+      "t": "高[たか]く",
+      "note": "for height: 高く飛ぶ"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "c-n3-11",
+  "kind": "collocation",
+  "level": 3,
+  "key": "すっかり忘れる",
+  "en": "completely forget",
+  "words": [
+   {
+    "w": "すっかり",
+    "r": "すっかり",
+    "en": "completely"
+   },
+   {
+    "w": "忘れる",
+    "r": "わすれる",
+    "en": "to forget"
+   }
+  ],
+  "note": "すっかり says that something has happened completely, so nothing is left: すっかり忘れる, すっかり治る. Similar-sounding adverbs go with other verbs.",
+  "questions": [
+   {
+    "jp": "私[わたし]は彼[かれ]の名前[なまえ]を{すっかり}忘[わす]れてしまった。",
+    "en": "I've completely forgotten his name.",
+    "src": 191862,
+    "wrong": [
+     {
+      "t": "ぐっすり",
+      "note": "for deep sleep: ぐっすり眠る"
+     },
+     {
+      "t": "しっかり",
+      "note": "firmly, properly: しっかり覚える"
+     },
+     {
+      "t": "はっきり",
+      "note": "clearly: はっきり見える"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "c-n3-12",
+  "kind": "collocation",
+  "level": 3,
+  "key": "ため息をつく",
+  "en": "sigh",
+  "words": [
+   {
+    "w": "ため息",
+    "r": "ためいき",
+    "en": "sigh"
+   },
+   {
+    "w": "つく",
+    "r": "つく",
+    "en": "to breathe out, to tell (a lie)"
+   }
+  ],
+  "note": "A sigh is something you つく. The same verb is used for lies: うそをつく.",
+  "questions": [
+   {
+    "jp": "彼[かれ]は深[ふか]いため息[いき]を{ついた}。",
+    "en": "He gave a deep sigh.",
+    "src": 103734,
+    "wrong": [
+     {
+      "t": "言[い]った",
+      "note": "for words: 文句を言う"
+     },
+     {
+      "t": "かいた",
+      "note": "for sweat and snoring: 汗をかく, いびきをかく"
+     },
+     {
+      "t": "吸[す]った",
+      "note": "to breathe in: 息を吸う"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "c-n3-13",
+  "kind": "collocation",
+  "level": 3,
+  "key": "迷惑をかける",
+  "en": "cause trouble for someone",
+  "words": [
+   {
+    "w": "迷惑",
+    "r": "めいわく",
+    "en": "trouble, bother"
+   },
+   {
+    "w": "かける",
+    "r": "かける",
+    "en": "to put on, to cause"
+   }
+  ],
+  "note": "Trouble is put on someone: 人に迷惑をかける. かける is also the verb for 心配をかける and 負担をかける.",
+  "questions": [
+   {
+    "jp": "彼[かれ]はいつも人[ひと]に迷惑[めいわく]を{かけて}いる。",
+    "en": "He is always giving people a lot of trouble.",
+    "src": 114504,
+    "wrong": [
+     {
+      "t": "あげて",
+      "note": "for presents: プレゼントをあげる"
+     },
+     {
+      "t": "作[つく]って",
+      "note": "to make things: 友達を作る"
+     },
+     {
+      "t": "出[だ]して",
+      "note": "to take or hand out: 宿題を出す"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "c-n3-15",
+  "kind": "collocation",
+  "level": 3,
+  "key": "口に合う",
+  "en": "suit one's taste",
+  "words": [
+   {
+    "w": "口",
+    "r": "くち",
+    "en": "mouth"
+   },
+   {
+    "w": "合う",
+    "r": "あう",
+    "en": "to match, to fit"
+   }
+  ],
+  "note": "Food that you like 口に合う, literally fits your mouth. Hosts and cooks ask politely: お口に合いますか.",
+  "questions": [
+   {
+    "jp": "「料理[りょうり]はお口[くち]に{合[あ]いました}か？」「ええ、とても美味[おい]しかったです」",
+    "en": "\"Was the food to your liking?\" \"Yes, it was very good.\"",
+    "src": 11270013,
+    "wrong": [
+     {
+      "t": "似合[にあ]いました",
+      "note": "for clothes and looks: 帽子が似合う"
+     },
+     {
+      "t": "当[あ]たりました",
+      "note": "to hit, to win: 宝くじに当たる"
+     },
+     {
+      "t": "付[つ]きました",
+      "note": "to stick: 服に泥が付く"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "c-n3-16",
+  "kind": "collocation",
+  "level": 3,
+  "key": "手を振る",
+  "en": "wave one's hand",
+  "words": [
+   {
+    "w": "手",
+    "r": "て",
+    "en": "hand"
+   },
+   {
+    "w": "振る",
+    "r": "ふる",
+    "en": "to wave, to shake, to swing"
+   }
+  ],
+  "note": "振る is to move something back and forth: 手を振る, 旗を振る, しっぽを振る. The person you wave to takes に.",
+  "questions": [
+   {
+    "jp": "私[わたし]は彼[かれ]らに向[む]かって手[て]を{振[ふ]った}。",
+    "en": "I waved my hand to them.",
+    "src": 153704,
+    "wrong": [
+     {
+      "t": "打[う]った",
+      "note": "手を打つ is to take action"
+     },
+     {
+      "t": "回[まわ]した",
+      "note": "to turn: ハンドルを回す"
+     },
+     {
+      "t": "引[ひ]いた",
+      "note": "to pull or lead: 子供の手を引く"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "c-n3-17",
+  "kind": "collocation",
+  "level": 3,
+  "key": "いびきをかく",
+  "en": "snore",
+  "words": [
+   {
+    "w": "いびき",
+    "r": "いびき",
+    "en": "snoring"
+   },
+   {
+    "w": "かく",
+    "r": "かく",
+    "en": "to give off (sweat, snoring)"
+   }
+  ],
+  "note": "A few things that come from your own body take かく: いびきをかく, 汗をかく.",
+  "questions": [
+   {
+    "jp": "彼[かれ]は眠[ねむ]っている間[あいだ]大[おお]きないびきを{かいて}いた。",
+    "en": "While sleeping, he snored loudly.",
+    "src": 99734,
+    "wrong": [
+     {
+      "t": "ついて",
+      "note": "for sighs and lies: ため息をつく"
+     },
+     {
+      "t": "吹[ふ]いて",
+      "note": "to blow: 笛を吹く"
+     },
+     {
+      "t": "言[い]って",
+      "note": "for words: 冗談を言う"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "c-n3-19",
+  "kind": "collocation",
+  "level": 3,
+  "key": "ひげをそる",
+  "en": "shave (one's beard)",
+  "words": [
+   {
+    "w": "ひげ",
+    "r": "ひげ",
+    "en": "beard, mustache"
+   },
+   {
+    "w": "剃る",
+    "r": "そる",
+    "en": "to shave"
+   }
+  ],
+  "note": "Shaving is 剃る, usually said with what comes off: ひげを剃る. Cutting hair or nails is 切る.",
+  "questions": [
+   {
+    "jp": "お父[とう]さんがバスルームでひげを{剃[そ]って}いる。",
+    "en": "Dad is shaving in the bathroom.",
+    "src": 226759,
+    "wrong": [
+     {
+      "t": "切[き]って",
+      "note": "to cut: 髪を切る, つめを切る"
+     },
+     {
+      "t": "洗[あら]って",
+      "note": "to wash: 顔を洗う"
+     },
+     {
+      "t": "磨[みが]いて",
+      "note": "to brush or polish: 歯を磨く"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "c-n3-20",
+  "kind": "collocation",
+  "level": 3,
+  "key": "シートベルトを締める",
+  "en": "fasten one's seat belt",
+  "words": [
+   {
+    "w": "シートベルト",
+    "r": "シートベルト",
+    "en": "seat belt"
+   },
+   {
+    "w": "締める",
+    "r": "しめる",
+    "en": "to tighten, to fasten"
+   }
+  ],
+  "note": "Things you tighten around yourself take 締める: シートベルトを締める, ベルトを締める, ネクタイを締める.",
+  "questions": [
+   {
+    "jp": "運転中[うんてんちゅう]はシートベルトを{締[し]めなさい}。",
+    "en": "Fasten your seat belt while driving.",
+    "src": 189427,
+    "wrong": [
+     {
+      "t": "着[き]なさい",
+      "note": "for clothes on the upper body: シャツを着る"
+     },
+     {
+      "t": "はきなさい",
+      "note": "for the feet and legs: 靴をはく"
+     },
+     {
+      "t": "かぶりなさい",
+      "note": "for the head: 帽子をかぶる"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "c-n3-23",
+  "kind": "collocation",
+  "level": 3,
+  "key": "時間をつぶす",
+  "en": "kill time",
+  "words": [
+   {
+    "w": "時間",
+    "r": "じかん",
+    "en": "time"
+   },
+   {
+    "w": "つぶす",
+    "r": "つぶす",
+    "en": "to crush, to kill (time)"
+   }
+  ],
+  "note": "Where English kills time, Japanese crushes it: 時間をつぶす. It means doing something just to fill a wait.",
+  "questions": [
+   {
+    "jp": "彼[かれ]らはトランプをして時間[じかん]を{つぶした}。",
+    "en": "They killed time playing cards.",
+    "src": 97749,
+    "wrong": [
+     {
+      "t": "殺[ころ]した",
+      "note": "to kill a living thing: 虫を殺す"
+     },
+     {
+      "t": "壊[こわ]した",
+      "note": "to break: 時計を壊す"
+     },
+     {
+      "t": "消[け]した",
+      "note": "to put out, to erase: 電気を消す"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "c-n3-25",
+  "kind": "collocation",
+  "level": 3,
+  "key": "連絡を取る",
+  "en": "get in touch",
+  "words": [
+   {
+    "w": "連絡",
+    "r": "れんらく",
+    "en": "contact"
+   },
+   {
+    "w": "取る",
+    "r": "とる",
+    "en": "to take, to get"
+   }
+  ],
+  "note": "連絡を取る is to get in touch, with the other person marked by と. 連絡を取り合う is to keep in touch with each other.",
+  "questions": [
+   {
+    "jp": "私[わたし]は彼女[かのじょ]と連絡[れんらく]を{とりたい}。",
+    "en": "I want to get in touch with her.",
+    "src": 153420,
+    "wrong": [
+     {
+      "t": "作[つく]りたい",
+      "note": "to make: 友達を作る"
+     },
+     {
+      "t": "当[あ]てたい",
+      "note": "to hit or guess: 答えを当てる"
+     },
+     {
+      "t": "受[う]けたい",
+      "note": "to get contact from someone: 彼女から連絡を受ける"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "c-n3-26",
+  "kind": "collocation",
+  "level": 3,
+  "key": "スピードを出す・落とす",
+  "en": "speed up / slow down",
+  "words": [
+   {
+    "w": "スピード",
+    "r": "スピード",
+    "en": "speed"
+   },
+   {
+    "w": "出す",
+    "r": "だす",
+    "en": "to put out"
+   },
+   {
+    "w": "落とす",
+    "r": "おとす",
+    "en": "to drop"
+   }
+  ],
+  "note": "Driving fast is スピードを出す, and slowing down is スピードを落とす, literally to drop speed.",
+  "questions": [
+   {
+    "jp": "スピードを{出[だ]し}すぎよ。",
+    "en": "You're driving too fast.",
+    "src": 9819159,
+    "wrong": [
+     {
+      "t": "作[つく]り",
+      "note": "to make: 料理を作りすぎる"
+     },
+     {
+      "t": "走[はし]り",
+      "note": "to run, without スピードを: 走りすぎる"
+     },
+     {
+      "t": "入[い]れ",
+      "note": "to put in: 塩を入れすぎる"
+     }
+    ]
+   },
+   {
+    "jp": "学校[がっこう]の近[ちか]くでは、車[くるま]のスピードを{落[お]として}ください。",
+    "en": "Please slow your car down near the school.",
+    "src": null,
+    "wrong": [
+     {
+      "t": "切[き]って",
+      "note": "to switch off: 電源を切る"
+     },
+     {
+      "t": "降[お]ろして",
+      "note": "to let someone off: 駅で客を降ろす"
+     },
+     {
+      "t": "小[ちい]さくして",
+      "note": "for sound: テレビの音を小さくする"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "c-n3-27",
+  "kind": "collocation",
+  "level": 3,
+  "key": "文句を言う",
+  "en": "complain",
+  "words": [
+   {
+    "w": "文句",
+    "r": "もんく",
+    "en": "complaint"
+   },
+   {
+    "w": "言う",
+    "r": "いう",
+    "en": "to say"
+   }
+  ],
+  "note": "A complaint is said: 文句を言う. 冗談 (joke) and お礼 (thanks) also take 言う.",
+  "questions": [
+   {
+    "jp": "彼[かれ]は私[わたし]のしたことにいちいち文句[もんく]を{言[い]う}。",
+    "en": "He finds fault with everything I do.",
+    "src": 105936,
+    "wrong": [
+     {
+      "t": "する",
+      "note": "for actions: 質問をする"
+     },
+     {
+      "t": "話[はな]す",
+      "note": "for languages and stories: 英語を話す"
+     },
+     {
+      "t": "かける",
+      "note": "for trouble and calls: 迷惑をかける"
+     }
+    ],
+    "reworded": true
+   }
+  ]
+ },
+ {
+  "id": "c-n3-28",
+  "kind": "collocation",
+  "level": 3,
+  "key": "可能性が高い",
+  "en": "be likely",
+  "words": [
+   {
+    "w": "可能性",
+    "r": "かのうせい",
+    "en": "possibility"
+   },
+   {
+    "w": "高い",
+    "r": "たかい",
+    "en": "high"
+   }
+  ],
+  "note": "How likely something is goes by height: 可能性が高い (likely), 可能性が低い (unlikely).",
+  "questions": [
+   {
+    "jp": "あの子[こ]が来[く]る可能性[かのうせい]は{高[たか]い}よ。",
+    "en": "She is likely to come.",
+    "src": 10178539,
+    "wrong": [
+     {
+      "t": "重[おも]い",
+      "note": "for weight: 荷物が重い"
+     },
+     {
+      "t": "深[ふか]い",
+      "note": "for depth: 海が深い"
+     },
+     {
+      "t": "長[なが]い",
+      "note": "for length: 話が長い"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "c-n3-29",
+  "kind": "collocation",
+  "level": 3,
+  "key": "重い病気",
+  "en": "serious illness",
+  "words": [
+   {
+    "w": "重い",
+    "r": "おもい",
+    "en": "heavy, serious"
+   },
+   {
+    "w": "病気",
+    "r": "びょうき",
+    "en": "illness"
+   }
+  ],
+  "note": "A serious illness is heavy: 重い病気, 病気が重い. A mild one is light: 軽い病気.",
+  "questions": [
+   {
+    "jp": "彼女[かのじょ]は{重[おも]い}病気[びょうき]にかかっている。",
+    "en": "She's suffering from a serious disease.",
+    "src": 88772,
+    "wrong": [
+     {
+      "t": "強[つよ]い",
+      "note": "for power: 強い体, 強い風"
+     },
+     {
+      "t": "高[たか]い",
+      "note": "for height and fever: 高い熱"
+     },
+     {
+      "t": "厚[あつ]い",
+      "note": "for flat, thick things: 厚い本"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "c-n3-31",
+  "kind": "collocation",
+  "level": 3,
+  "key": "雷が鳴る・落ちる",
+  "en": "thunder / lightning strikes",
+  "words": [
+   {
+    "w": "雷",
+    "r": "かみなり",
+    "en": "thunder, lightning"
+   },
+   {
+    "w": "鳴る",
+    "r": "なる",
+    "en": "to sound, to ring"
+   },
+   {
+    "w": "落ちる",
+    "r": "おちる",
+    "en": "to fall"
+   }
+  ],
+  "note": "雷 is both thunder and lightning. The sound is 雷が鳴る, and a strike is 雷が落ちる: it falls on something.",
+  "questions": [
+   {
+    "jp": "空[そら]が急[きゅう]に暗[くら]くなって、雷[かみなり]が{鳴[な]り}始[はじ]めた。",
+    "en": "The sky suddenly went dark and it began to thunder.",
+    "src": null,
+    "wrong": [
+     {
+      "t": "降[ふ]り",
+      "note": "for rain and snow: 雨が降る"
+     },
+     {
+      "t": "吹[ふ]き",
+      "note": "for wind: 風が吹く"
+     },
+     {
+      "t": "叫[さけ]び",
+      "note": "for people shouting: 大声で叫ぶ"
+     }
+    ]
+   },
+   {
+    "jp": "彼[かれ]の家[いえ]に雷[かみなり]が{落[お]ちた}。",
+    "en": "His house was struck by lightning.",
+    "src": 118001,
+    "wrong": [
+     {
+      "t": "降[ふ]った",
+      "note": "for rain and snow: 雪が降る"
+     },
+     {
+      "t": "倒[たお]れた",
+      "note": "to fall over: 木が倒れる"
+     },
+     {
+      "t": "下[お]りた",
+      "note": "to go down on foot: 階段を下りる"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "c-n3-32",
+  "kind": "collocation",
+  "level": 3,
+  "key": "涙を流す",
+  "en": "shed tears",
+  "words": [
+   {
+    "w": "涙",
+    "r": "なみだ",
+    "en": "tears"
+   },
+   {
+    "w": "流す",
+    "r": "ながす",
+    "en": "to let flow"
+   }
+  ],
+  "note": "Tears are let flow: 涙を流す. 泣く already means to cry and is not used with 涙を.",
+  "questions": [
+   {
+    "jp": "彼女[かのじょ]はその話[はなし]を聞[き]いて涙[なみだ]を{流[なが]した}。",
+    "en": "She cried when she heard the story.",
+    "src": 92262,
+    "wrong": [
+     {
+      "t": "泣[な]いた",
+      "note": "to cry, without 涙を: 大声で泣く"
+     },
+     {
+      "t": "投[な]げた",
+      "note": "to throw: ボールを投げる"
+     },
+     {
+      "t": "捨[す]てた",
+      "note": "to throw away: ごみを捨てる"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "c-n3-33",
+  "kind": "collocation",
+  "level": 3,
+  "key": "薬が効く",
+  "en": "medicine works",
+  "words": [
+   {
+    "w": "薬",
+    "r": "くすり",
+    "en": "medicine"
+   },
+   {
+    "w": "効く",
+    "r": "きく",
+    "en": "to be effective"
+   }
+  ],
+  "note": "Medicine that does its job 効く, not 働く. What it helps with takes に: 頭痛に効く.",
+  "questions": [
+   {
+    "jp": "その薬[くすり]はよく{効[き]いた}。",
+    "en": "That medicine worked well for me.",
+    "src": 206306,
+    "wrong": [
+     {
+      "t": "働[はたら]いた",
+      "note": "for people working: 銀行で働く"
+     },
+     {
+      "t": "動[うご]いた",
+      "note": "for machines and movement: 時計が動く"
+     },
+     {
+      "t": "治[なお]った",
+      "note": "for the illness: 風邪が治る"
+     }
+    ]
+   },
+   {
+    "jp": "この薬[くすり]は頭痛[ずつう]に{効[き]く}。",
+    "en": "This medicine works for headaches.",
+    "src": 219277,
+    "wrong": [
+     {
+      "t": "働[はたら]く",
+      "note": "for people working: 工場で働く"
+     },
+     {
+      "t": "治[なお]る",
+      "note": "for the illness: 頭痛が治る"
+     },
+     {
+      "t": "動[うご]く",
+      "note": "for machines and movement: 機械が動く"
+     }
+    ],
+    "reworded": true
+   }
+  ]
+ },
+ {
+  "id": "c-n3-34",
+  "kind": "collocation",
+  "level": 3,
+  "key": "問題を解く",
+  "en": "solve a problem",
+  "words": [
+   {
+    "w": "問題",
+    "r": "もんだい",
+    "en": "problem, question"
+   },
+   {
+    "w": "解く",
+    "r": "とく",
+    "en": "to solve, to untie"
+   }
+  ],
+  "note": "Math problems, puzzles and mysteries are untied: 問題を解く, なぞを解く. For trouble in real life 解決する is more common.",
+  "questions": [
+   {
+    "jp": "ついに彼[かれ]はその問題[もんだい]を{解[と]いた}。",
+    "en": "At last, he solved the problem.",
+    "src": 202642,
+    "wrong": [
+     {
+      "t": "溶[と]かした",
+      "note": "to melt: 氷を溶かす"
+     },
+     {
+      "t": "開[あ]けた",
+      "note": "to open: 窓を開ける"
+     },
+     {
+      "t": "割[わ]った",
+      "note": "to break or divide: 皿を割る"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "c-n3-35",
+  "kind": "collocation",
+  "level": 3,
+  "key": "夢がかなう",
+  "en": "a dream comes true",
+  "words": [
+   {
+    "w": "夢",
+    "r": "ゆめ",
+    "en": "dream"
+   },
+   {
+    "w": "叶う",
+    "r": "かなう",
+    "en": "to come true"
+   }
+  ],
+  "note": "Dreams and wishes かなう: 夢がかなう, 願いがかなう. Making one come true yourself is 夢をかなえる.",
+  "questions": [
+   {
+    "jp": "夢[ゆめ]が{かなう}といいですね。",
+    "en": "I hope your dreams come true.",
+    "src": 11633688,
+    "wrong": [
+     {
+      "t": "来[く]る",
+      "note": "to come: 春が来る"
+     },
+     {
+      "t": "できる",
+      "note": "to be made or finished: 友達ができる"
+     },
+     {
+      "t": "届[とど]く",
+      "note": "to arrive, to reach: 荷物が届く"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "c-n3-36",
+  "kind": "collocation",
+  "level": 3,
+  "key": "記録を破る",
+  "en": "break a record",
+  "words": [
+   {
+    "w": "記録",
+    "r": "きろく",
+    "en": "record"
+   },
+   {
+    "w": "破る",
+    "r": "やぶる",
+    "en": "to tear, to break"
+   }
+  ],
+  "note": "Records, promises and rules are broken with 破る, the verb for tearing paper: 記録を破る, 約束を破る.",
+  "questions": [
+   {
+    "jp": "彼[かれ]は世界記録[せかいきろく]を{破[やぶ]った}。",
+    "en": "He broke the world record.",
+    "src": 103420,
+    "wrong": [
+     {
+      "t": "壊[こわ]した",
+      "note": "for machines and buildings: 時計を壊す"
+     },
+     {
+      "t": "折[お]った",
+      "note": "for long, stiff things: 枝を折る"
+     },
+     {
+      "t": "倒[たお]した",
+      "note": "to knock over: いすを倒す"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "c-n3-37",
+  "kind": "collocation",
+  "level": 3,
+  "key": "ストレスがたまる",
+  "en": "get stressed, stress builds up",
+  "words": [
+   {
+    "w": "ストレス",
+    "r": "ストレス",
+    "en": "stress"
+   },
+   {
+    "w": "たまる",
+    "r": "たまる",
+    "en": "to build up, to collect"
+   }
+  ],
+  "note": "Things that pile up little by little たまる: ストレスがたまる, 疲れがたまる, お金がたまる. 集まる is for people and things coming together.",
+  "questions": [
+   {
+    "jp": "ストレスが{たまって}きたよ。",
+    "en": "I'm feeling stressed.",
+    "src": 214587,
+    "wrong": [
+     {
+      "t": "集[あつ]まって",
+      "note": "for people and things: 人が集まる"
+     },
+     {
+      "t": "入[はい]って",
+      "note": "to go in: 砂が入る"
+     },
+     {
+      "t": "混[こ]んで",
+      "note": "for crowds: 電車が混む"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "c-n3-38",
+  "kind": "collocation",
+  "level": 3,
+  "key": "電池が切れる",
+  "en": "a battery runs out",
+  "words": [
+   {
+    "w": "電池",
+    "r": "でんち",
+    "en": "battery"
+   },
+   {
+    "w": "切れる",
+    "r": "きれる",
+    "en": "to be cut, to run out"
+   }
+  ],
+  "note": "切れる also means that something is used up or no longer valid: 電池が切れる, 期限が切れる.",
+  "questions": [
+   {
+    "jp": "携帯[けいたい]の電池[でんち]が{切[き]れて}しまった。",
+    "en": "My phone died.",
+    "src": 1508729,
+    "wrong": [
+     {
+      "t": "消[き]えて",
+      "note": "for lights and fire: 電気が消える"
+     },
+     {
+      "t": "止[と]まって",
+      "note": "for things that move: 時計が止まる"
+     },
+     {
+      "t": "閉[し]まって",
+      "note": "for doors and shops: 店が閉まる"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "c-n3-41",
+  "kind": "collocation",
+  "level": 3,
+  "key": "骨を折る",
+  "en": "break a bone",
+  "words": [
+   {
+    "w": "骨",
+    "r": "ほね",
+    "en": "bone"
+   },
+   {
+    "w": "折る",
+    "r": "おる",
+    "en": "to break, to fold"
+   }
+  ],
+  "note": "Long, stiff things that snap take 折る: 骨を折る, 枝を折る. As an idiom 骨を折る can also mean to take great trouble.",
+  "questions": [
+   {
+    "jp": "ジョーンはその事故[じこ]で左腕[ひだりうで]の骨[ほね]を{折[お]った}。",
+    "en": "Joan broke her left arm in the accident.",
+    "src": 215573,
+    "wrong": [
+     {
+      "t": "壊[こわ]した",
+      "note": "for machines and buildings: カメラを壊す"
+     },
+     {
+      "t": "破[やぶ]った",
+      "note": "for paper and promises: 紙を破る"
+     },
+     {
+      "t": "切[き]った",
+      "note": "for cuts: 指を切る"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "c-n3-42",
+  "kind": "collocation",
+  "level": 3,
+  "key": "興味を持つ",
+  "en": "be interested in",
+  "words": [
+   {
+    "w": "興味",
+    "r": "きょうみ",
+    "en": "interest"
+   },
+   {
+    "w": "持つ",
+    "r": "もつ",
+    "en": "to hold, to have"
+   }
+  ],
+  "note": "興味を持つ is to take an interest in something, which is marked with に. 興味がある says the same as a state.",
+  "questions": [
+   {
+    "jp": "弟[おとうと]は英語[えいご]と音楽[おんがく]に興味[きょうみ]を{持[も]って}いる。",
+    "en": "My brother is interested in English and music.",
+    "src": 125441,
+    "wrong": [
+     {
+      "t": "入[い]れて",
+      "note": "with 力: 勉強に力を入れる"
+     },
+     {
+      "t": "取[と]って",
+      "note": "to take: メモを取る"
+     },
+     {
+      "t": "作[つく]って",
+      "note": "to make: 曲を作る"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "c-n3-43",
+  "kind": "collocation",
+  "level": 3,
+  "key": "恋に落ちる",
+  "en": "fall in love",
+  "words": [
+   {
+    "w": "恋",
+    "r": "こい",
+    "en": "(romantic) love"
+   },
+   {
+    "w": "落ちる",
+    "r": "おちる",
+    "en": "to fall"
+   }
+  ],
+  "note": "Japanese falls in love too, with 落ちる, to drop from above. 倒れる and 転ぶ are for falling over.",
+  "questions": [
+   {
+    "jp": "彼女[かのじょ]は友人[ゆうじん]の兄[あに]と恋[こい]に{落[お]ちた}。",
+    "en": "She fell in love with her friend's brother.",
+    "src": 86446,
+    "wrong": [
+     {
+      "t": "倒[たお]れた",
+      "note": "to collapse, to fall over: 木が倒れる"
+     },
+     {
+      "t": "転[ころ]んだ",
+      "note": "to trip and fall: 雪道で転ぶ"
+     },
+     {
+      "t": "入[はい]った",
+      "note": "to go in: 大学に入る"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "c-n3-44",
+  "kind": "collocation",
+  "level": 3,
+  "key": "手を貸す",
+  "en": "lend a hand",
+  "words": [
+   {
+    "w": "手",
+    "r": "て",
+    "en": "hand"
+   },
+   {
+    "w": "貸す",
+    "r": "かす",
+    "en": "to lend"
+   }
+  ],
+  "note": "As in English, you lend a hand: 手を貸す. The person who gets the help 手を借りる.",
+  "questions": [
+   {
+    "jp": "この荷物[にもつ]を運[はこ]ぶのにちょっと手[て]を{貸[か]して}ください。",
+    "en": "Just help me with this baggage.",
+    "src": 222708,
+    "wrong": [
+     {
+      "t": "借[か]りて",
+      "note": "to get help from someone: 友達の手を借りる"
+     },
+     {
+      "t": "上[あ]げて",
+      "note": "to raise your hand: 質問のとき手を上げる"
+     },
+     {
+      "t": "助[たす]けて",
+      "note": "takes the person: 友達を助ける"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "c-n3-45",
+  "kind": "collocation",
+  "level": 3,
+  "key": "病気にかかる",
+  "en": "catch a disease",
+  "words": [
+   {
+    "w": "病気",
+    "r": "びょうき",
+    "en": "illness"
+   },
+   {
+    "w": "かかる",
+    "r": "かかる",
+    "en": "to catch (an illness)"
+   }
+  ],
+  "note": "You catch a disease with かかる, and the disease takes に: 病気にかかる, インフルエンザにかかる. 病気になる is the everyday way to say you get ill.",
+  "questions": [
+   {
+    "jp": "幼児[ようじ]は病気[びょうき]に{かかりやすい}。",
+    "en": "Infants are subject to diseases.",
+    "src": 78913,
+    "wrong": [
+     {
+      "t": "入[はい]りやすい",
+      "note": "to go in: 店に入りやすい"
+     },
+     {
+      "t": "落[お]ちやすい",
+      "note": "to fall, to fail: 穴に落ちる"
+     },
+     {
+      "t": "遭[あ]いやすい",
+      "note": "for accidents: 事故に遭う"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "c-n2-01",
+  "kind": "collocation",
+  "level": 2,
+  "key": "責任を負う",
+  "en": "bear responsibility",
+  "words": [
+   {
+    "w": "責任",
+    "r": "せきにん",
+    "en": "responsibility"
+   },
+   {
+    "w": "負う",
+    "r": "おう",
+    "en": "to carry on one's back, to bear"
+   }
+  ],
+  "note": "Responsibility is carried on your back: 責任を負う. 負う is also used for debts and injuries: 借金を負う, けがを負う.",
+  "questions": [
+   {
+    "jp": "彼[かれ]に代[か]わって私[わたし]が責任[せきにん]を{負[お]った}。",
+    "en": "I took responsibility in his place.",
+    "src": 118540,
+    "wrong": [
+     {
+      "t": "払[はら]った",
+      "note": "for money and attention: 料金を払う"
+     },
+     {
+      "t": "運[はこ]んだ",
+      "note": "to carry things: 荷物を運ぶ"
+     },
+     {
+      "t": "守[まも]った",
+      "note": "to keep or protect: 約束を守る"
+     }
+    ],
+    "reworded": true
+   }
+  ]
+ },
+ {
+  "id": "c-n2-02",
+  "kind": "collocation",
+  "level": 2,
+  "key": "努力を重ねる",
+  "en": "keep making efforts",
+  "words": [
+   {
+    "w": "努力",
+    "r": "どりょく",
+    "en": "effort"
+   },
+   {
+    "w": "重ねる",
+    "r": "かさねる",
+    "en": "to pile up, to repeat"
+   }
+  ],
+  "note": "重ねる is to stack layers, so 努力を重ねる is effort after effort over a long time. 失敗を重ねる and 練習を重ねる work the same way.",
+  "questions": [
+   {
+    "jp": "彼女[かのじょ]は努力[どりょく]を{重[かさ]ねて}、ついに医者[いしゃ]になった。",
+    "en": "She put in years of steady effort and finally became a doctor.",
+    "src": null,
+    "wrong": [
+     {
+      "t": "並[なら]べて",
+      "note": "to line things up: 皿を並べる"
+     },
+     {
+      "t": "乗[の]せて",
+      "note": "to put on top or give a ride: 子供を車に乗せる"
+     },
+     {
+      "t": "集[あつ]めて",
+      "note": "to collect: 切手を集める"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "c-n2-03",
+  "kind": "collocation",
+  "level": 2,
+  "key": "目を通す",
+  "en": "look through",
+  "words": [
+   {
+    "w": "目",
+    "r": "め",
+    "en": "eye"
+   },
+   {
+    "w": "通す",
+    "r": "とおす",
+    "en": "to pass through"
+   }
+  ],
+  "note": "目を通す is to run your eyes over a text from start to end, usually quickly. The text takes に: 資料に目を通す.",
+  "questions": [
+   {
+    "jp": "彼[かれ]は夕刊[ゆうかん]にさっと目[め]を{通[とお]した}。",
+    "en": "He looked through the evening paper.",
+    "src": 99223,
+    "wrong": [
+     {
+      "t": "入[い]れた",
+      "note": "with 力: 仕事に力を入れる"
+     },
+     {
+      "t": "渡[わた]した",
+      "note": "to hand over: 書類を渡す"
+     },
+     {
+      "t": "開[あ]けた",
+      "note": "to open your eyes: 目を開ける"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "c-n2-04",
+  "kind": "collocation",
+  "level": 2,
+  "key": "結論を出す・結論に達する",
+  "en": "reach a conclusion",
+  "words": [
+   {
+    "w": "結論",
+    "r": "けつろん",
+    "en": "conclusion"
+   },
+   {
+    "w": "出す",
+    "r": "だす",
+    "en": "to put out"
+   },
+   {
+    "w": "達する",
+    "r": "たっする",
+    "en": "to reach"
+   }
+  ],
+  "note": "A conclusion is put out (結論を出す) or reached (結論に達する). English draws one, but 引く and 描く don't work in Japanese.",
+  "questions": [
+   {
+    "jp": "急[いそ]いで結論[けつろん]を{出[だ]す}必要[ひつよう]はない。",
+    "en": "There is no need to draw a hasty conclusion.",
+    "src": 182578,
+    "wrong": [
+     {
+      "t": "引[ひ]く",
+      "note": "to pull, or draw a line: 線を引く"
+     },
+     {
+      "t": "描[か]く",
+      "note": "to draw a picture: 絵を描く"
+     },
+     {
+      "t": "起[お]こす",
+      "note": "to cause or wake: 事故を起こす"
+     }
+    ]
+   },
+   {
+    "jp": "私[わたし]は君[きみ]と同[おな]じ結論[けつろん]に{達[たっ]した}。",
+    "en": "I came to the same conclusion as you.",
+    "src": 157475,
+    "wrong": [
+     {
+      "t": "来[き]た",
+      "note": "to come: 日本に来る"
+     },
+     {
+      "t": "届[とど]いた",
+      "note": "to be delivered, to be within reach: 手が届く"
+     },
+     {
+      "t": "上[あ]がった",
+      "note": "to go up: 二階に上がる"
+     }
+    ],
+    "reworded": true
+   }
+  ]
+ },
+ {
+  "id": "c-n2-05",
+  "kind": "collocation",
+  "level": 2,
+  "key": "疑問を抱く",
+  "en": "have doubts",
+  "words": [
+   {
+    "w": "疑問",
+    "r": "ぎもん",
+    "en": "doubt, question"
+   },
+   {
+    "w": "抱く",
+    "r": "いだく",
+    "en": "to hold (a feeling)"
+   }
+  ],
+  "note": "Feelings and thoughts are held with 抱く, read いだく: 疑問を抱く, 不安を抱く. What the doubt is about takes に.",
+  "questions": [
+   {
+    "jp": "多[おお]くの社員[しゃいん]が社長[しゃちょう]の説明[せつめい]に疑問[ぎもん]を{抱[いだ]いた}。",
+    "en": "Many employees had doubts about the president's explanation.",
+    "src": null,
+    "wrong": [
+     {
+      "t": "疑[うたが]った",
+      "note": "to doubt, takes the thing itself: 話を疑う"
+     },
+     {
+      "t": "入[い]れた",
+      "note": "with 力: 仕事に力を入れる"
+     },
+     {
+      "t": "作[つく]った",
+      "note": "to make: 資料を作る"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "c-n2-06",
+  "kind": "collocation",
+  "level": 2,
+  "key": "需要が高まる",
+  "en": "demand rises",
+  "words": [
+   {
+    "w": "需要",
+    "r": "じゅよう",
+    "en": "demand"
+   },
+   {
+    "w": "高まる",
+    "r": "たかまる",
+    "en": "to rise, to grow"
+   }
+  ],
+  "note": "高まる is for levels and feelings that rise: 需要が高まる, 関心が高まる, 期待が高まる. 登る is only for climbing.",
+  "questions": [
+   {
+    "jp": "夏[なつ]になると、電気[でんき]の需要[じゅよう]が{高[たか]まる}。",
+    "en": "In summer, the demand for electricity rises.",
+    "src": null,
+    "wrong": [
+     {
+      "t": "登[のぼ]る",
+      "note": "to climb: 山に登る"
+     },
+     {
+      "t": "深[ふか]まる",
+      "note": "for understanding and ties: 理解が深まる"
+     },
+     {
+      "t": "進[すす]む",
+      "note": "for work and progress: 工事が進む"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "c-n2-07",
+  "kind": "collocation",
+  "level": 2,
+  "key": "期待に応える・期待を裏切る",
+  "en": "live up to expectations / let someone down",
+  "words": [
+   {
+    "w": "期待",
+    "r": "きたい",
+    "en": "expectation, hope"
+   },
+   {
+    "w": "応える",
+    "r": "こたえる",
+    "en": "to respond to, to meet"
+   },
+   {
+    "w": "裏切る",
+    "r": "うらぎる",
+    "en": "to betray"
+   }
+  ],
+  "note": "Expectations are answered (期待に応える) or betrayed (期待を裏切る). This こたえる is written 応える, not 答える.",
+  "questions": [
+   {
+    "jp": "彼[かれ]は両親[りょうしん]の期待[きたい]に{応[こた]えよう}と懸命[けんめい]に努力[どりょく]した。",
+    "en": "He tried very hard to live up to his parents' expectations.",
+    "src": 98971,
+    "wrong": [
+     {
+      "t": "生[い]きよう",
+      "note": "to live: 百歳まで生きる"
+     },
+     {
+      "t": "上[あ]がろう",
+      "note": "to go up: 二階に上がる"
+     },
+     {
+      "t": "着[つ]こう",
+      "note": "to arrive: 駅に着く"
+     }
+    ],
+    "reworded": true
+   },
+   {
+    "jp": "私[わたし]は両親[りょうしん]の期待[きたい]を{裏切[うらぎ]って}きた。",
+    "en": "I've been a disappointment to my parents.",
+    "src": 152323,
+    "wrong": [
+     {
+      "t": "落[お]として",
+      "note": "to drop or lose: 信用を落とす"
+     },
+     {
+      "t": "断[ことわ]って",
+      "note": "to turn down: 誘いを断る"
+     },
+     {
+      "t": "倒[たお]して",
+      "note": "to knock down: 花瓶を倒す"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "c-n2-08",
+  "kind": "collocation",
+  "level": 2,
+  "key": "誤解を招く",
+  "en": "cause a misunderstanding",
+  "words": [
+   {
+    "w": "誤解",
+    "r": "ごかい",
+    "en": "misunderstanding"
+   },
+   {
+    "w": "招く",
+    "r": "まねく",
+    "en": "to invite, to bring about"
+   }
+  ],
+  "note": "招く is to invite guests, but it also means to bring about something bad: 誤解を招く, 事故を招く.",
+  "questions": [
+   {
+    "jp": "彼[かれ]の発言[はつげん]は誤解[ごかい]を{招[まね]く}可能性[かのうせい]がある。",
+    "en": "His remark is open to misunderstanding.",
+    "src": 116350,
+    "wrong": [
+     {
+      "t": "迎[むか]える",
+      "note": "to welcome: 客を迎える"
+     },
+     {
+      "t": "出[だ]す",
+      "note": "to put out: 結果を出す"
+     },
+     {
+      "t": "届[とど]ける",
+      "note": "to deliver: 荷物を届ける"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "c-n2-09",
+  "kind": "collocation",
+  "level": 2,
+  "key": "深い関係",
+  "en": "close connection",
+  "words": [
+   {
+    "w": "深い",
+    "r": "ふかい",
+    "en": "deep"
+   },
+   {
+    "w": "関係",
+    "r": "かんけい",
+    "en": "relationship, connection"
+   }
+  ],
+  "note": "A close connection is deep: 深い関係がある, 関係が深い. Ties between people can also grow deeper: 関係が深まる.",
+  "questions": [
+   {
+    "jp": "食事[しょくじ]と健康[けんこう]には{深[ふか]い}関係[かんけい]がある。",
+    "en": "Diet and health are closely connected.",
+    "src": null,
+    "wrong": [
+     {
+      "t": "重[おも]い",
+      "note": "for weight and duty: 重い責任"
+     },
+     {
+      "t": "厚[あつ]い",
+      "note": "for flat, thick things: 厚い本"
+     },
+     {
+      "t": "高[たか]い",
+      "note": "for height and levels: 高い技術"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "c-n2-10",
+  "kind": "collocation",
+  "level": 2,
+  "key": "固く断る・固く信じる",
+  "en": "firmly refuse / firmly believe",
+  "words": [
+   {
+    "w": "固い",
+    "r": "かたい",
+    "en": "hard, firm"
+   },
+   {
+    "w": "断る",
+    "r": "ことわる",
+    "en": "to refuse"
+   },
+   {
+    "w": "信じる",
+    "r": "しんじる",
+    "en": "to believe"
+   }
+  ],
+  "note": "固く, literally hard, is firmly for refusals, beliefs and promises: 固く断る, 固く信じる, 固く約束する. It is also written 堅く.",
+  "questions": [
+   {
+    "jp": "彼[かれ]は何度[なんど]頼[たの]まれても、{固[かた]く}断[ことわ]り続[つづ]けた。",
+    "en": "No matter how often he was asked, he kept firmly refusing.",
+    "src": null,
+    "wrong": [
+     {
+      "t": "重[おも]く",
+      "note": "for weight, or seriously: 事態を重く見る"
+     },
+     {
+      "t": "厚[あつ]く",
+      "note": "for thickness: パンを厚く切る"
+     },
+     {
+      "t": "濃[こ]く",
+      "note": "for color and taste: 味を濃くする"
+     }
+    ]
+   },
+   {
+    "jp": "わたしは彼[かれ]の無実[むじつ]を{固[かた]く}信[しん]じている。",
+    "en": "I have a firm belief in his innocence.",
+    "src": 191777,
+    "wrong": [
+     {
+      "t": "重[おも]く",
+      "note": "for weight, or seriously: 事態を重く見る"
+     },
+     {
+      "t": "太[ふと]く",
+      "note": "for long, round things: 線を太くする"
+     },
+     {
+      "t": "高[たか]く",
+      "note": "for height and value: 高く評価する"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "c-n2-11",
+  "kind": "collocation",
+  "level": 2,
+  "key": "注意を払う",
+  "en": "pay attention",
+  "words": [
+   {
+    "w": "注意",
+    "r": "ちゅうい",
+    "en": "attention, care"
+   },
+   {
+    "w": "払う",
+    "r": "はらう",
+    "en": "to pay"
+   }
+  ],
+  "note": "Japanese pays attention too: 注意を払う. What you pay attention to takes に: 健康に注意を払う.",
+  "questions": [
+   {
+    "jp": "仕事[しごと]にもっと注意[ちゅうい]を{払[はら]いなさい}。",
+    "en": "Pay more attention to your work.",
+    "src": 169158,
+    "wrong": [
+     {
+      "t": "置[お]きなさい",
+      "note": "to put down: 荷物を置く"
+     },
+     {
+      "t": "出[だ]しなさい",
+      "note": "to hand in or take out: 宿題を出す"
+     },
+     {
+      "t": "使[つか]いなさい",
+      "note": "with 気 or 頭: 気を使う, 頭を使う"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "c-n2-12",
+  "kind": "collocation",
+  "level": 2,
+  "key": "恥をかく",
+  "en": "be embarrassed, lose face",
+  "words": [
+   {
+    "w": "恥",
+    "r": "はじ",
+    "en": "shame"
+   },
+   {
+    "w": "かく",
+    "r": "かく",
+    "en": "to bring on oneself"
+   }
+  ],
+  "note": "Losing face in front of others is 恥をかく, with the same かく as 汗をかく. Making someone lose face is 恥をかかせる.",
+  "questions": [
+   {
+    "jp": "彼[かれ]はうそをついて恥[はじ]を{かいた}。",
+    "en": "He disgraced himself by telling a lie.",
+    "src": 114323,
+    "wrong": [
+     {
+      "t": "した",
+      "note": "for actions: 失敗をする"
+     },
+     {
+      "t": "ついた",
+      "note": "for lies and sighs: うそをつく"
+     },
+     {
+      "t": "出[だ]した",
+      "note": "to put out: 元気を出す"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "c-n2-13",
+  "kind": "collocation",
+  "level": 2,
+  "key": "顔が広い",
+  "en": "know a lot of people",
+  "words": [
+   {
+    "w": "顔",
+    "r": "かお",
+    "en": "face"
+   },
+   {
+    "w": "広い",
+    "r": "ひろい",
+    "en": "wide"
+   }
+  ],
+  "note": "A person with a wide face has many contacts: 顔が広い. It says nothing about how the face looks.",
+  "questions": [
+   {
+    "jp": "彼[かれ]は顔[かお]が{広[ひろ]い}。",
+    "en": "He knows a lot of people.",
+    "src": 108696,
+    "wrong": [
+     {
+      "t": "大[おお]きい",
+      "note": "only about the size of the face"
+     },
+     {
+      "t": "多[おお]い",
+      "note": "for numbers: 友達が多い"
+     },
+     {
+      "t": "長[なが]い",
+      "note": "for length: 髪が長い"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "c-n2-14",
+  "kind": "collocation",
+  "level": 2,
+  "key": "口が堅い・軽い",
+  "en": "be able / unable to keep a secret",
+  "words": [
+   {
+    "w": "口",
+    "r": "くち",
+    "en": "mouth"
+   },
+   {
+    "w": "堅い",
+    "r": "かたい",
+    "en": "hard, firm"
+   },
+   {
+    "w": "軽い",
+    "r": "かるい",
+    "en": "light"
+   }
+  ],
+  "note": "Someone who keeps secrets has a hard mouth: 口が堅い, also written 固い. Someone who lets them out has a light one: 口が軽い.",
+  "questions": [
+   {
+    "jp": "トムは口[くち]が{固[かた]い}ので信用[しんよう]できます。",
+    "en": "I can trust Tom. He's tight-lipped.",
+    "src": 8557819,
+    "wrong": [
+     {
+      "t": "軽[かる]い",
+      "note": "the opposite: 口が軽い人 can't keep a secret"
+     },
+     {
+      "t": "強[つよ]い",
+      "note": "for power: 力が強い"
+     },
+     {
+      "t": "厚[あつ]い",
+      "note": "for thickness: 唇が厚い"
+     }
+    ]
+   },
+   {
+    "jp": "あいつは口[くち]が{軽[かる]い}からこのことは言[い]わない方[ほう]がいい。",
+    "en": "Don't tell him. He's got a loose tongue.",
+    "src": 234621,
+    "wrong": [
+     {
+      "t": "弱[よわ]い",
+      "note": "for weakness: 体が弱い, お酒に弱い"
+     },
+     {
+      "t": "薄[うす]い",
+      "note": "for thinness and weak taste: 味が薄い"
+     },
+     {
+      "t": "堅[かた]い",
+      "note": "the opposite: 口が堅い人 keeps secrets"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "c-n2-15",
+  "kind": "collocation",
+  "level": 2,
+  "key": "肩がこる",
+  "en": "have stiff shoulders",
+  "words": [
+   {
+    "w": "肩",
+    "r": "かた",
+    "en": "shoulder"
+   },
+   {
+    "w": "凝る",
+    "r": "こる",
+    "en": "to get stiff"
+   }
+  ],
+  "note": "Muscles that get stiff and tight 凝る: 肩が凝る, 首が凝る. The noun is 肩こり.",
+  "questions": [
+   {
+    "jp": "一日中[いちにちじゅう]パソコンに向[む]かってると、肩[かた]が{凝[こ]って}しょうがない。",
+    "en": "I've been on the computer all day, and my shoulders are really stiff.",
+    "src": 894625,
+    "wrong": [
+     {
+      "t": "折[お]れて",
+      "note": "to snap: 骨が折れる"
+     },
+     {
+      "t": "渇[かわ]いて",
+      "note": "for thirst: のどが渇く"
+     },
+     {
+      "t": "曲[ま]がって",
+      "note": "to bend: 腰が曲がる"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "c-n2-16",
+  "kind": "collocation",
+  "level": 2,
+  "key": "気を失う",
+  "en": "faint, lose consciousness",
+  "words": [
+   {
+    "w": "気",
+    "r": "き",
+    "en": "spirit, consciousness"
+   },
+   {
+    "w": "失う",
+    "r": "うしなう",
+    "en": "to lose"
+   }
+  ],
+  "note": "気を失う is to faint. 気 has many set phrases, and each verb gives it a different meaning.",
+  "questions": [
+   {
+    "jp": "彼女[かのじょ]は気[き]を{失[うしな]って}床[ゆか]に倒[たお]れた。",
+    "en": "She fell down senseless on the floor.",
+    "src": 90574,
+    "wrong": [
+     {
+      "t": "落[お]として",
+      "note": "気を落とす is to be discouraged"
+     },
+     {
+      "t": "抜[ぬ]いて",
+      "note": "気を抜く is to relax too much"
+     },
+     {
+      "t": "忘[わす]れて",
+      "note": "to forget: 名前を忘れる"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "c-n2-17",
+  "kind": "collocation",
+  "level": 2,
+  "key": "医者にかかる",
+  "en": "see a doctor",
+  "words": [
+   {
+    "w": "医者",
+    "r": "いしゃ",
+    "en": "doctor"
+   },
+   {
+    "w": "かかる",
+    "r": "かかる",
+    "en": "to be under (a doctor's) care"
+   }
+  ],
+  "note": "Being treated by a doctor is 医者にかかる. The doctor is the one who 診る, so the patient says 医者に診てもらう.",
+  "questions": [
+   {
+    "jp": "うちのおじいさんは生[う]まれてから医者[いしゃ]に{かかった}ことがない。",
+    "en": "My grandfather has never consulted a doctor in his life.",
+    "src": 228242,
+    "wrong": [
+     {
+      "t": "入[はい]った",
+      "note": "to go in: お風呂に入る"
+     },
+     {
+      "t": "受[う]けた",
+      "note": "takes を: 診察を受ける"
+     },
+     {
+      "t": "診[み]た",
+      "note": "what the doctor does: 医者が患者を診る"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "c-n2-18",
+  "kind": "collocation",
+  "level": 2,
+  "key": "仕事に就く",
+  "en": "take a job",
+  "words": [
+   {
+    "w": "仕事",
+    "r": "しごと",
+    "en": "work, job"
+   },
+   {
+    "w": "就く",
+    "r": "つく",
+    "en": "to take up (a post)"
+   }
+  ],
+  "note": "就く is to take up a job or position, which is marked with に: 仕事に就く, 職に就く.",
+  "questions": [
+   {
+    "jp": "まともな仕事[しごと]に{つかなければ}いけませんよ。",
+    "en": "You've got to get a steady job.",
+    "src": 195337,
+    "wrong": [
+     {
+      "t": "乗[の]らなければ",
+      "note": "to get on: 電車に乗る"
+     },
+     {
+      "t": "届[とど]かなければ",
+      "note": "to reach: 棚に手が届く"
+     },
+     {
+      "t": "立[た]たなければ",
+      "note": "with 役: 役に立つ"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "c-n2-19",
+  "kind": "collocation",
+  "level": 2,
+  "key": "差をつける",
+  "en": "open up a lead",
+  "words": [
+   {
+    "w": "差",
+    "r": "さ",
+    "en": "difference, gap"
+   },
+   {
+    "w": "つける",
+    "r": "つける",
+    "en": "to put on, to attach"
+   }
+  ],
+  "note": "差をつける is to get well ahead of someone, who is marked with に. Seen from the result, it is 差がつく.",
+  "questions": [
+   {
+    "jp": "彼[かれ]は最後[さいご]の一周[いっしゅう]で、二位[にい]の選手[せんしゅ]に大[おお]きな差[さ]を{つけた}。",
+    "en": "On the last lap he opened up a big lead over the runner in second place.",
+    "src": null,
+    "wrong": [
+     {
+      "t": "入[い]れた",
+      "note": "with 力: 練習に力を入れる"
+     },
+     {
+      "t": "勝[か]った",
+      "note": "takes に: 相手に勝つ"
+     },
+     {
+      "t": "置[お]いた",
+      "note": "to put down: かばんを置く"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "c-n2-20",
+  "kind": "collocation",
+  "level": 2,
+  "key": "経験を積む",
+  "en": "gain experience",
+  "words": [
+   {
+    "w": "経験",
+    "r": "けいけん",
+    "en": "experience"
+   },
+   {
+    "w": "積む",
+    "r": "つむ",
+    "en": "to pile up"
+   }
+  ],
+  "note": "Experience is piled up over time: 経験を積む. Practice works the same way: 練習を積む.",
+  "questions": [
+   {
+    "jp": "彼[かれ]は幅広[はばひろ]い経験[けいけん]を{積[つ]んで}いる人[ひと]だ。",
+    "en": "He is a man of wide experience.",
+    "src": 100250,
+    "wrong": [
+     {
+      "t": "並[なら]べて",
+      "note": "to line things up: 本を並べる"
+     },
+     {
+      "t": "乗[の]せて",
+      "note": "to put on top or give a ride: 人を車に乗せる"
+     },
+     {
+      "t": "取[と]って",
+      "note": "to take: 休みを取る"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "c-n2-21",
+  "kind": "collocation",
+  "level": 2,
+  "key": "疲れが取れる",
+  "en": "recover from tiredness",
+  "words": [
+   {
+    "w": "疲れ",
+    "r": "つかれ",
+    "en": "tiredness"
+   },
+   {
+    "w": "取れる",
+    "r": "とれる",
+    "en": "to come off, to go away"
+   }
+  ],
+  "note": "Tiredness and pain come off: 疲れが取れる, 痛みが取れる. Resting to get rid of it is 疲れを取る.",
+  "questions": [
+   {
+    "jp": "ゆっくりお風呂[ふろ]に入[はい]ったら、疲[つか]れが{取[と]れた}。",
+    "en": "After a long soak in the bath, my tiredness was gone.",
+    "src": null,
+    "wrong": [
+     {
+      "t": "下[さ]がった",
+      "note": "for fever and prices: 熱が下がる"
+     },
+     {
+      "t": "切[き]れた",
+      "note": "to run out: 電池が切れる"
+     },
+     {
+      "t": "終[お]わった",
+      "note": "to end: 授業が終わる"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "c-n2-22",
+  "kind": "collocation",
+  "level": 2,
+  "key": "口を出す",
+  "en": "interfere, butt in",
+  "words": [
+   {
+    "w": "口",
+    "r": "くち",
+    "en": "mouth"
+   },
+   {
+    "w": "出す",
+    "r": "だす",
+    "en": "to put out"
+   }
+  ],
+  "note": "Putting your mouth into other people's business is 口を出す, and the business takes に. Breaking into a conversation is 口をはさむ.",
+  "questions": [
+   {
+    "jp": "人[ひと]のことに口[くち]を{出[だ]すな}。",
+    "en": "Mind your own business!",
+    "src": 144640,
+    "wrong": [
+     {
+      "t": "言[い]うな",
+      "note": "takes words, not 口: 文句を言う"
+     },
+     {
+      "t": "つけるな",
+      "note": "to put your lips to: グラスに口をつける"
+     },
+     {
+      "t": "貸[か]すな",
+      "note": "with 手 or 耳: 耳を貸す"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "c-n2-23",
+  "kind": "collocation",
+  "level": 2,
+  "key": "音を立てる",
+  "en": "make a noise",
+  "words": [
+   {
+    "w": "音",
+    "r": "おと",
+    "en": "sound"
+   },
+   {
+    "w": "立てる",
+    "r": "たてる",
+    "en": "to raise, to set up"
+   }
+  ],
+  "note": "Making a noise is 音を立てる, with the sound rising up. When you simply hear one, it is 音がする.",
+  "questions": [
+   {
+    "jp": "音[おと]を{立[た]てないで}。勉強中[べんきょうちゅう]だから。",
+    "en": "Don't make any noise, I'm studying.",
+    "src": 188308,
+    "wrong": [
+     {
+      "t": "作[つく]らないで",
+      "note": "to make things: 料理を作る"
+     },
+     {
+      "t": "しないで",
+      "note": "with が: 変な音がする"
+     },
+     {
+      "t": "言[い]わないで",
+      "note": "for words: 悪口を言う"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "c-n2-24",
+  "kind": "collocation",
+  "level": 2,
+  "key": "危険を冒す",
+  "en": "take a risk",
+  "words": [
+   {
+    "w": "危険",
+    "r": "きけん",
+    "en": "danger, risk"
+   },
+   {
+    "w": "冒す",
+    "r": "おかす",
+    "en": "to brave, to risk"
+   }
+  ],
+  "note": "危険を冒す is to go ahead in spite of danger. The other おかす, 犯す, is for crimes and mistakes: 罪を犯す.",
+  "questions": [
+   {
+    "jp": "あなたは危険[きけん]を{冒[おか]す}必要[ひつよう]はありません。",
+    "en": "You need not run the risk.",
+    "src": 232141,
+    "wrong": [
+     {
+      "t": "取[と]る",
+      "note": "only with the loanword: リスクを取る"
+     },
+     {
+      "t": "渡[わた]る",
+      "note": "to cross: 危ない橋を渡る"
+     },
+     {
+      "t": "する",
+      "note": "for actions: 冒険をする"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "c-n2-25",
+  "kind": "collocation",
+  "level": 2,
+  "key": "態度を取る",
+  "en": "take an attitude",
+  "words": [
+   {
+    "w": "態度",
+    "r": "たいど",
+    "en": "attitude, manner"
+   },
+   {
+    "w": "取る",
+    "r": "とる",
+    "en": "to take"
+   }
+  ],
+  "note": "How you act toward someone is an attitude you take: 冷たい態度を取る. It always comes with a word that says what kind.",
+  "questions": [
+   {
+    "jp": "彼[かれ]はあいまいな態度[たいど]を{とった}。",
+    "en": "He took an uncertain stance.",
+    "src": 114985,
+    "wrong": [
+     {
+      "t": "立[た]てた",
+      "note": "for plans: 計画を立てる"
+     },
+     {
+      "t": "置[お]いた",
+      "note": "to put down: 荷物を置く"
+     },
+     {
+      "t": "入[い]れた",
+      "note": "with 力: 仕事に力を入れる"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "c-n2-26",
+  "kind": "collocation",
+  "level": 2,
+  "key": "手を抜く",
+  "en": "cut corners",
+  "words": [
+   {
+    "w": "手",
+    "r": "て",
+    "en": "hand"
+   },
+   {
+    "w": "抜く",
+    "r": "ぬく",
+    "en": "to pull out, to leave out"
+   }
+  ],
+  "note": "Leaving out effort you should have made is 手を抜く. Careless work of that kind is 手抜き.",
+  "questions": [
+   {
+    "jp": "肝心[かんじん]なところで手[て]を{抜[ぬ]かない}。",
+    "en": "I don't cut corners when it comes to things that matter.",
+    "src": 11054291,
+    "wrong": [
+     {
+      "t": "切[き]らない",
+      "note": "手を切る is to end ties with someone"
+     },
+     {
+      "t": "引[ひ]かない",
+      "note": "手を引く is to pull out of something"
+     },
+     {
+      "t": "出[だ]さない",
+      "note": "手を出す is to get involved or grab"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "c-n2-27",
+  "kind": "collocation",
+  "level": 2,
+  "key": "耳を澄ます・傾ける",
+  "en": "listen carefully / lend an ear",
+  "words": [
+   {
+    "w": "耳",
+    "r": "みみ",
+    "en": "ear"
+   },
+   {
+    "w": "澄ます",
+    "r": "すます",
+    "en": "to clear"
+   },
+   {
+    "w": "傾ける",
+    "r": "かたむける",
+    "en": "to tilt"
+   }
+  ],
+  "note": "耳を澄ます is to listen hard for a faint sound. 耳を傾ける, literally to tilt your ear, is to listen closely to what someone says.",
+  "questions": [
+   {
+    "jp": "彼[かれ]は耳[みみ]を{すました}が、何[なに]も聞[き]こえなかった。",
+    "en": "He listened, but heard nothing.",
+    "src": 105246,
+    "wrong": [
+     {
+      "t": "聞[き]いた",
+      "note": "takes the sound: 音を聞く"
+     },
+     {
+      "t": "開[あ]けた",
+      "note": "for eyes and mouths: 目を開ける"
+     },
+     {
+      "t": "通[とお]した",
+      "note": "with 目: 書類に目を通す"
+     }
+    ]
+   },
+   {
+    "jp": "彼[かれ]の言[い]うことに耳[みみ]を{傾[かたむ]けた}。",
+    "en": "I listened closely to what he said.",
+    "src": 117635,
+    "wrong": [
+     {
+      "t": "曲[ま]げた",
+      "note": "to bend: ひざを曲げる"
+     },
+     {
+      "t": "倒[たお]した",
+      "note": "to knock down: いすを倒す"
+     },
+     {
+      "t": "下[さ]げた",
+      "note": "with 頭: 頭を下げる"
+     }
+    ],
+    "reworded": true
+   }
+  ]
+ },
+ {
+  "id": "c-n2-28",
+  "kind": "collocation",
+  "level": 2,
+  "key": "首をかしげる",
+  "en": "tilt one's head in doubt",
+  "words": [
+   {
+    "w": "首",
+    "r": "くび",
+    "en": "neck, head"
+   },
+   {
+    "w": "かしげる",
+    "r": "かしげる",
+    "en": "to tilt, to lean"
+   }
+  ],
+  "note": "Tilting your head to one side shows that you are puzzled or doubtful: 首をかしげる. Saying no is 首を横に振る.",
+  "questions": [
+   {
+    "jp": "彼女[かのじょ]は私[わたし]の説明[せつめい]を聞[き]いて、不思議[ふしぎ]そうに首[くび]を{かしげた}。",
+    "en": "She listened to my explanation and tilted her head with a puzzled look.",
+    "src": null,
+    "wrong": [
+     {
+      "t": "回[まわ]した",
+      "note": "to turn in a circle: 肩を回す"
+     },
+     {
+      "t": "下[さ]げた",
+      "note": "with 頭, to bow: 頭を下げる"
+     },
+     {
+      "t": "折[お]った",
+      "note": "to snap or fold: 紙を折る"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "c-n2-29",
+  "kind": "collocation",
+  "level": 2,
+  "key": "被害を受ける・与える",
+  "en": "suffer damage / cause damage",
+  "words": [
+   {
+    "w": "被害",
+    "r": "ひがい",
+    "en": "damage, harm"
+   },
+   {
+    "w": "受ける",
+    "r": "うける",
+    "en": "to receive"
+   },
+   {
+    "w": "与える",
+    "r": "あたえる",
+    "en": "to give"
+   }
+  ],
+  "note": "The one who is harmed 被害を受ける, and what does the harm 被害を与える. もらう and あげる don't work here.",
+  "questions": [
+   {
+    "jp": "屋根[やね]は嵐[あらし]の被害[ひがい]を{受[う]けました}。",
+    "en": "The roof was damaged by the storm.",
+    "src": 188428,
+    "wrong": [
+     {
+      "t": "もらいました",
+      "note": "for things given to you: お土産をもらう"
+     },
+     {
+      "t": "取[と]りました",
+      "note": "to take: 休みを取る"
+     },
+     {
+      "t": "与[あた]えました",
+      "note": "for what causes the harm: 嵐が被害を与える"
+     }
+    ]
+   },
+   {
+    "jp": "台風[たいふう]は多大[ただい]の被害[ひがい]を{与[あた]えた}。",
+    "en": "The typhoon has done much harm.",
+    "src": 137777,
+    "wrong": [
+     {
+      "t": "あげた",
+      "note": "for presents: 本をあげる"
+     },
+     {
+      "t": "した",
+      "note": "for actions: 仕事をする"
+     },
+     {
+      "t": "受[う]けた",
+      "note": "for the one harmed: 町が被害を受ける"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "c-n2-30",
+  "kind": "collocation",
+  "level": 2,
+  "key": "条件を満たす",
+  "en": "meet the conditions",
+  "words": [
+   {
+    "w": "条件",
+    "r": "じょうけん",
+    "en": "condition, requirement"
+   },
+   {
+    "w": "満たす",
+    "r": "みたす",
+    "en": "to fill, to satisfy"
+   }
+  ],
+  "note": "Requirements are filled: 条件を満たす, 要求を満たす, 基準を満たす.",
+  "questions": [
+   {
+    "jp": "彼[かれ]らはその条件[じょうけん]を{満[み]たす}ことが出来[でき]なかった。",
+    "en": "They failed to fulfill the conditions.",
+    "src": 97898,
+    "wrong": [
+     {
+      "t": "埋[う]める",
+      "note": "for holes and blanks: 穴を埋める"
+     },
+     {
+      "t": "足[た]す",
+      "note": "to add: 塩を足す"
+     },
+     {
+      "t": "注[そそ]ぐ",
+      "note": "to pour: お湯を注ぐ"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "c-n2-31",
+  "kind": "collocation",
+  "level": 2,
+  "key": "役割を果たす",
+  "en": "play a role",
+  "words": [
+   {
+    "w": "役割",
+    "r": "やくわり",
+    "en": "role, part"
+   },
+   {
+    "w": "果たす",
+    "r": "はたす",
+    "en": "to carry out, to fulfill"
+   }
+  ],
+  "note": "果たす is to carry out what is expected of you: 役割を果たす, 責任を果たす. The \"play\" in playing a role has nothing to do with 遊ぶ.",
+  "questions": [
+   {
+    "jp": "人生[じんせい]において運[うん]は重要[じゅうよう]な役割[やくわり]を{果[は]たす}。",
+    "en": "Luck plays an important part in your life.",
+    "src": 144032,
+    "wrong": [
+     {
+      "t": "遊[あそ]ぶ",
+      "note": "to play for fun: 公園で遊ぶ"
+     },
+     {
+      "t": "弾[ひ]く",
+      "note": "to play an instrument: ピアノを弾く"
+     },
+     {
+      "t": "送[おく]る",
+      "note": "to send, to lead a life: 楽しい人生を送る"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "c-n2-32",
+  "kind": "collocation",
+  "level": 2,
+  "key": "体調を崩す",
+  "en": "fall ill",
+  "words": [
+   {
+    "w": "体調",
+    "r": "たいちょう",
+    "en": "physical condition"
+   },
+   {
+    "w": "崩す",
+    "r": "くずす",
+    "en": "to break down, to upset"
+   }
+  ],
+  "note": "崩す is to upset something that was in balance: 体調を崩す, バランスを崩す. It covers any time you become unwell.",
+  "questions": [
+   {
+    "jp": "たまには休[やす]まないと、体調[たいちょう]を{崩[くず]す}よ。",
+    "en": "If you don't rest once in a while, you'll get sick.",
+    "src": 10771188,
+    "wrong": [
+     {
+      "t": "倒[たお]す",
+      "note": "to knock down: 木を倒す"
+     },
+     {
+      "t": "割[わ]る",
+      "note": "for glass and dishes: 皿を割る"
+     },
+     {
+      "t": "破[やぶ]る",
+      "note": "for paper and promises: 約束を破る"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "c-n2-33",
+  "kind": "collocation",
+  "level": 2,
+  "key": "考えが浮かぶ",
+  "en": "an idea comes to mind",
+  "words": [
+   {
+    "w": "考え",
+    "r": "かんがえ",
+    "en": "idea, thought"
+   },
+   {
+    "w": "浮かぶ",
+    "r": "うかぶ",
+    "en": "to float, to come to mind"
+   }
+  ],
+  "note": "Ideas float up: 考えが浮かぶ, アイデアが浮かぶ. With a place it is 頭に浮かぶ or 心に浮かぶ.",
+  "questions": [
+   {
+    "jp": "いい考[かんが]えが{浮[う]かんだ}よ。",
+    "en": "I hit on a good idea.",
+    "src": 1163632,
+    "wrong": [
+     {
+      "t": "立[た]った",
+      "note": "with 腹 or うわさ: 腹が立つ"
+     },
+     {
+      "t": "着[つ]いた",
+      "note": "to arrive: 電車が着く"
+     },
+     {
+      "t": "乗[の]った",
+      "note": "to get on: バスに乗る"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "c-n2-34",
+  "kind": "collocation",
+  "level": 2,
+  "key": "話が弾む",
+  "en": "have a lively conversation",
+  "words": [
+   {
+    "w": "話",
+    "r": "はなし",
+    "en": "talk, conversation"
+   },
+   {
+    "w": "弾む",
+    "r": "はずむ",
+    "en": "to bounce, to be lively"
+   }
+  ],
+  "note": "A conversation that goes well bounces like a ball: 話が弾む, 会話が弾む.",
+  "questions": [
+   {
+    "jp": "久[ひさ]しぶりに会[あ]った友達[ともだち]と、話[はなし]が{弾[はず]んだ}。",
+    "en": "I met a friend I hadn't seen for a long time, and we had a lively chat.",
+    "src": null,
+    "wrong": [
+     {
+      "t": "跳[は]ねた",
+      "note": "for jumping and splashing: 魚が跳ねる"
+     },
+     {
+      "t": "飛[と]んだ",
+      "note": "話が飛ぶ is to jump to another topic"
+     },
+     {
+      "t": "踊[おど]った",
+      "note": "for dancing: 音楽に合わせて踊る"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "c-n2-35",
+  "kind": "collocation",
+  "level": 2,
+  "key": "うわさが広まる",
+  "en": "a rumor spreads",
+  "words": [
+   {
+    "w": "うわさ",
+    "r": "うわさ",
+    "en": "rumor"
+   },
+   {
+    "w": "広まる",
+    "r": "ひろまる",
+    "en": "to spread, to become known"
+   }
+  ],
+  "note": "広まる is for news, customs and knowledge that reach more and more people: うわさが広まる, 名前が広まる.",
+  "questions": [
+   {
+    "jp": "うわさは町中[まちじゅう]に{広[ひろ]まった}。",
+    "en": "The rumor's all over town.",
+    "src": 228073,
+    "wrong": [
+     {
+      "t": "開[ひら]いた",
+      "note": "to open: 花が開く"
+     },
+     {
+      "t": "伸[の]びた",
+      "note": "to get longer: 髪が伸びる"
+     },
+     {
+      "t": "増[ふ]えた",
+      "note": "to grow in number: 人口が増える"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "c-n2-36",
+  "kind": "collocation",
+  "level": 2,
+  "key": "意見が分かれる",
+  "en": "opinions are divided",
+  "words": [
+   {
+    "w": "意見",
+    "r": "いけん",
+    "en": "opinion"
+   },
+   {
+    "w": "分かれる",
+    "r": "わかれる",
+    "en": "to split, to be divided"
+   }
+  ],
+  "note": "When people don't agree, opinions split: 意見が分かれる. 別れる, with the same sound, is for people parting.",
+  "questions": [
+   {
+    "jp": "クラスの生徒[せいと]はこの問題[もんだい]で意見[いけん]が{分[わ]かれた}。",
+    "en": "The class divided on this question.",
+    "src": 225579,
+    "wrong": [
+     {
+      "t": "切[き]れた",
+      "note": "to be cut or run out: 糸が切れる"
+     },
+     {
+      "t": "折[お]れた",
+      "note": "to snap: 枝が折れる"
+     },
+     {
+      "t": "外[はず]れた",
+      "note": "to come off or miss: ボタンが外れる"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "c-n2-37",
+  "kind": "collocation",
+  "level": 2,
+  "key": "腕を磨く",
+  "en": "improve one's skills",
+  "words": [
+   {
+    "w": "腕",
+    "r": "うで",
+    "en": "arm, skill"
+   },
+   {
+    "w": "磨く",
+    "r": "みがく",
+    "en": "to polish"
+   }
+  ],
+  "note": "腕 also means skill, and you polish it by practicing: 腕を磨く. 腕がいい describes someone skilled.",
+  "questions": [
+   {
+    "jp": "トムは腕[うで]を{磨[みが]かないと}なぁ。",
+    "en": "Tom needs to improve his skills.",
+    "src": 10759989,
+    "wrong": [
+     {
+      "t": "洗[あら]わないと",
+      "note": "to wash: 手を洗う"
+     },
+     {
+      "t": "拭[ふ]かないと",
+      "note": "to wipe: 机を拭く"
+     },
+     {
+      "t": "進[すす]めないと",
+      "note": "to move work forward: 計画を進める"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "c-n2-38",
+  "kind": "collocation",
+  "level": 2,
+  "key": "足を運ぶ",
+  "en": "go to a place in person",
+  "words": [
+   {
+    "w": "足",
+    "r": "あし",
+    "en": "foot, leg"
+   },
+   {
+    "w": "運ぶ",
+    "r": "はこぶ",
+    "en": "to carry"
+   }
+  ],
+  "note": "Carrying your feet somewhere is to make the effort to go there yourself: 足を運ぶ. It often comes with 何度も.",
+  "questions": [
+   {
+    "jp": "彼女[かのじょ]はその家[いえ]に何回[なんかい]か足[あし]を{運[はこ]んだ}。",
+    "en": "She went to the house several times.",
+    "src": 92552,
+    "wrong": [
+     {
+      "t": "歩[ある]いた",
+      "note": "takes the way: 道を歩く"
+     },
+     {
+      "t": "送[おく]った",
+      "note": "to send: 手紙を送る"
+     },
+     {
+      "t": "動[うご]かした",
+      "note": "to move a body part: 足を動かす"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "c-n2-39",
+  "kind": "collocation",
+  "level": 2,
+  "key": "見当がつく",
+  "en": "have an idea, be able to guess",
+  "words": [
+   {
+    "w": "見当",
+    "r": "けんとう",
+    "en": "guess, estimate"
+   },
+   {
+    "w": "つく",
+    "r": "つく",
+    "en": "to be settled, to attach"
+   }
+  ],
+  "note": "見当がつく means you can roughly guess something, and it is mostly used in the negative. 想像がつく and 区別がつく are built the same way.",
+  "questions": [
+   {
+    "jp": "彼[かれ]がどこへ行[い]ったのかまったく見当[けんとう]が{つかない}。",
+    "en": "I have no idea where he went.",
+    "src": 120784,
+    "wrong": [
+     {
+      "t": "来[こ]ない",
+      "note": "to come: 返事が来ない"
+     },
+     {
+      "t": "しない",
+      "note": "for sounds and smells: 音がしない"
+     },
+     {
+      "t": "入[はい]らない",
+      "note": "to go in: 力が入らない"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "c-n2-40",
+  "kind": "collocation",
+  "level": 2,
+  "key": "沈黙を破る・守る",
+  "en": "break / keep one's silence",
+  "words": [
+   {
+    "w": "沈黙",
+    "r": "ちんもく",
+    "en": "silence"
+   },
+   {
+    "w": "破る",
+    "r": "やぶる",
+    "en": "to tear, to break"
+   },
+   {
+    "w": "守る",
+    "r": "まもる",
+    "en": "to protect, to keep"
+   }
+  ],
+  "note": "Silence is handled like a promise: you keep it with 守る and break it with 破る.",
+  "questions": [
+   {
+    "jp": "彼[かれ]らは沈黙[ちんもく]を{破[やぶ]った}。",
+    "en": "They broke the silence.",
+    "src": 96526,
+    "wrong": [
+     {
+      "t": "割[わ]った",
+      "note": "for glass and dishes: 窓ガラスを割る"
+     },
+     {
+      "t": "折[お]った",
+      "note": "for long, stiff things: 枝を折る"
+     },
+     {
+      "t": "倒[たお]した",
+      "note": "to knock down: 花瓶を倒す"
+     }
+    ]
+   },
+   {
+    "jp": "彼女[かのじょ]は沈黙[ちんもく]を{守[まも]る}必要[ひつよう]はなかったのに。",
+    "en": "She needn't have kept silent.",
+    "src": 87830,
+    "wrong": [
+     {
+      "t": "持[も]つ",
+      "note": "to hold or have: 荷物を持つ"
+     },
+     {
+      "t": "取[と]る",
+      "note": "to take: 休みを取る"
+     },
+     {
+      "t": "置[お]く",
+      "note": "to put down: かばんを置く"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "c-n2-41",
+  "kind": "collocation",
+  "level": 2,
+  "key": "席を外す",
+  "en": "be away from one's desk",
+  "words": [
+   {
+    "w": "席",
+    "r": "せき",
+    "en": "seat"
+   },
+   {
+    "w": "外す",
+    "r": "はずす",
+    "en": "to take off, to be away from"
+   }
+  ],
+  "note": "席を外す is to step away from your seat for a short time. It is the standard phrase on the phone at work: ただ今席を外しております.",
+  "questions": [
+   {
+    "jp": "田中[たなか]は今[いま]、席[せき]を{外[はず]して}おります。",
+    "en": "Mr Tanaka is not at his desk right now.",
+    "src": 124875,
+    "wrong": [
+     {
+      "t": "抜[ぬ]いて",
+      "note": "to pull out: 歯を抜く"
+     },
+     {
+      "t": "消[け]して",
+      "note": "to turn off, to erase: 電気を消す"
+     },
+     {
+      "t": "出[で]て",
+      "note": "to leave a place: 部屋を出る"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "c-n2-42",
+  "kind": "collocation",
+  "level": 2,
+  "key": "相談に乗る",
+  "en": "give advice, listen to someone's problem",
+  "words": [
+   {
+    "w": "相談",
+    "r": "そうだん",
+    "en": "consultation, advice"
+   },
+   {
+    "w": "乗る",
+    "r": "のる",
+    "en": "to get on, to join in"
+   }
+  ],
+  "note": "The one who helps with a problem 相談に乗る. The one with the problem 相談する.",
+  "questions": [
+   {
+    "jp": "何[なに]かあったらいつでも相談[そうだん]に{乗[の]る}からね。",
+    "en": "I'm always available to give advice if anything happens.",
+    "src": 3393816,
+    "wrong": [
+     {
+      "t": "立[た]つ",
+      "note": "with 役: 役に立つ"
+     },
+     {
+      "t": "聞[き]く",
+      "note": "takes を: 話を聞く"
+     },
+     {
+      "t": "座[すわ]る",
+      "note": "to sit: いすに座る"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "c-n2-43",
+  "kind": "collocation",
+  "level": 2,
+  "key": "予想が当たる・外れる",
+  "en": "a prediction is right / wrong",
+  "words": [
+   {
+    "w": "予想",
+    "r": "よそう",
+    "en": "expectation, prediction"
+   },
+   {
+    "w": "当たる",
+    "r": "あたる",
+    "en": "to hit, to be right"
+   },
+   {
+    "w": "外れる",
+    "r": "はずれる",
+    "en": "to miss, to be wrong"
+   }
+  ],
+  "note": "A prediction is like a shot at a target: it hits (当たる) or misses (外れる). Weather forecasts and lottery tickets work the same way.",
+  "questions": [
+   {
+    "jp": "残念[ざんねん]ながらその予想[よそう]は{外[はず]れて}しまった。",
+    "en": "Unfortunately, that prediction turned out to be wrong.",
+    "src": 169231,
+    "wrong": [
+     {
+      "t": "落[お]ちて",
+      "note": "to fall, to fail: 試験に落ちる"
+     },
+     {
+      "t": "離[はな]れて",
+      "note": "to move away: 駅から離れる"
+     },
+     {
+      "t": "抜[ぬ]けて",
+      "note": "to come out: 歯が抜ける"
+     }
+    ],
+    "reworded": true
+   },
+   {
+    "jp": "私[わたし]の予想[よそう]が{当[あ]たって}、そのチームが優勝[ゆうしょう]した。",
+    "en": "My prediction was right, and that team won the championship.",
+    "src": null,
+    "wrong": [
+     {
+      "t": "届[とど]いて",
+      "note": "to arrive: 荷物が届く"
+     },
+     {
+      "t": "勝[か]って",
+      "note": "for the team: チームが勝つ"
+     },
+     {
+      "t": "打[う]って",
+      "note": "to hit something: ボールを打つ"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "c-n2-44",
+  "kind": "collocation",
+  "level": 2,
+  "key": "高く評価する",
+  "en": "think highly of",
+  "words": [
+   {
+    "w": "高い",
+    "r": "たかい",
+    "en": "high"
+   },
+   {
+    "w": "評価",
+    "r": "ひょうか",
+    "en": "evaluation, rating"
+   }
+  ],
+  "note": "A good evaluation is a high one: 高く評価する, 評価が高い.",
+  "questions": [
+   {
+    "jp": "誰[だれ]もが彼女[かのじょ]の仕事[しごと]を{高[たか]く}評価[ひょうか]している。",
+    "en": "Everyone thinks highly of her work.",
+    "src": 136620,
+    "wrong": [
+     {
+      "t": "強[つよ]く",
+      "note": "for force: 強く押す"
+     },
+     {
+      "t": "厚[あつ]く",
+      "note": "for thickness: パンを厚く切る"
+     },
+     {
+      "t": "多[おお]く",
+      "note": "for numbers: 本を多く読む"
+     }
+    ],
+    "reworded": true
+   }
+  ]
+ },
+ {
+  "id": "c-n2-45",
+  "kind": "collocation",
+  "level": 2,
+  "key": "結婚式を挙げる",
+  "en": "hold a wedding",
+  "words": [
+   {
+    "w": "結婚式",
+    "r": "けっこんしき",
+    "en": "wedding"
+   },
+   {
+    "w": "挙げる",
+    "r": "あげる",
+    "en": "to hold (a ceremony), to raise"
+   }
+  ],
+  "note": "A wedding is held with 挙げる: 結婚式を挙げる. The same kanji is used for giving an example: 例を挙げる.",
+  "questions": [
+   {
+    "jp": "私[わたし]は先月[せんげつ]結婚式[けっこんしき]を{挙[あ]げました}。",
+    "en": "I held a wedding ceremony last month.",
+    "src": 74166,
+    "wrong": [
+     {
+      "t": "立[た]てました",
+      "note": "for plans: 計画を立てる"
+     },
+     {
+      "t": "開[あ]けました",
+      "note": "to open: ドアを開ける"
+     },
+     {
+      "t": "作[つく]りました",
+      "note": "to make things: ケーキを作る"
+     }
+    ]
+   }
+  ]
+ }
+]

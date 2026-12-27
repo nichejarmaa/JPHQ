@@ -21,6 +21,7 @@ import { dashboard } from "./stats.ts";
 import { listTemplates, studyStats, type Block, type SessionBlock } from "./study.ts";
 import type { GrammarData } from "./grammar.ts";
 import { DIMENSIONS, type Dimension, type ItemKind, type JmdictWord, type KanjiData, type Mastery } from "../shared/model.ts";
+import { commonWord } from "./pathWords.ts";
 
 export const VAULT_DIR = process.env.JHQ_VAULT_DIR ?? join(DATA_DIR, "vault");
 const MANIFEST = ".jhq-vault.json";
@@ -116,7 +117,7 @@ function renderVocab(ctx: Ctx, item: ItemRow) {
   const head = headword(w);
   const reading = w.kana[0]?.text ?? "";
   const out = [`${fm}# ${head}${reading && reading !== head ? ` (${reading})` : ""}`, ""];
-  out.push(`${jlpt ? `JLPT ${jlpt} (Waller list, unofficial) · ` : ""}${masteryLine(m)} · [JMdict ${item.ref}](https://www.edrdg.org/jmwsgi/entr.py?svc=jmdict&q=${item.ref})`, "");
+  out.push(`${jlpt ? `JLPT ${jlpt} (Waller list, unofficial) · ` : commonWord(Number(item.ref)) ? "Common, on no list · " : ""}${masteryLine(m)} · [JMdict ${item.ref}](https://www.edrdg.org/jmwsgi/entr.py?svc=jmdict&q=${item.ref})`, "");
   out.push("## Definition", "");
   w.sense.forEach((s, i) => out.push(`${i + 1}. ${s.partOfSpeech.length ? `*${s.partOfSpeech.join(", ")}* ` : ""}${s.gloss.map((g) => g.text).join("; ")}`));
   out.push("", "## Readings", "", `- ${w.kana.map((k) => k.text).join("、")}`);

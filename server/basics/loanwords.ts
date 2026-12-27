@@ -2,13 +2,14 @@
 // Reading katakana is drilled on the Kana page; this is about recognising the word behind it
 // (コンピューター → computer), which is most of what makes katakana slow to read. Easiest first:
 // Waller JLPT level, then Wikipedia frequency; words you got right lately come round less.
+import { ON_NO_LIST, commonWord, levelSql, pathLevel } from "../pathWords.ts";
 import type { DB } from "../core/db.ts";
 import { HttpError } from "../srs.ts";
 import { wordAudioFor } from "../audio.ts";
 import { logPractice, rng, shuffle } from "./log.ts";
 
 interface Sense { partOfSpeech: string[]; misc: string[]; gloss: { text: string }[] }
-interface Loan { id: number; text: string; glosses: string[]; jlpt: number | null }
+interface Loan { id: number; text: string; glosses: string[]; jlpt: number | null; level: number | null }
 
 const cache = new WeakMap<DB, Loan[]>();
 
@@ -22,7 +23,7 @@ export function loanwords(db: DB): Loan[] {
     `SELECT e.id, f.text, e.jlpt, e.data FROM dict_entries e JOIN dict_forms f ON f.entry_id = e.id AND f.kind = 'kana' AND f.position = 0
      WHERE e.common = 1 AND f.text NOT GLOB '*[^ァ-ヺー・]*' AND length(f.text) >= 2
        AND NOT EXISTS (SELECT 1 FROM dict_forms k WHERE k.entry_id = e.id AND k.kind = 'kanji')
-     ORDER BY e.jlpt IS NULL, e.jlpt DESC, e.freq_rank IS NULL, e.freq_rank, e.id LIMIT 3000`,
+     ORDER BY ${levelSql()} DESC NULLS LAST, e.freq_rank IS NULL, e.freq_rank, e.id LIMIT 3000`,
   ).all() as { id: number; text: string; jlpt: number | null; data: string }[];
   const out: Loan[] = [];
   for (const r of rows) {
@@ -31,7 +32,7 @@ export function loanwords(db: DB): Loan[] {
     if (!sense || sense.misc.some((m) => ["on-mim", "abbr", "surname", "place", "given", "company", "product"].includes(m))) continue;
     if (sense.partOfSpeech.some((p) => p === "int" || p === "exp")) continue;
     const glosses = sense.gloss.map((g) => tidy(g.text)).filter((g) => g && g.length <= 24);
-    if (glosses.length) out.push({ id: r.id, text: r.text, glosses, jlpt: r.jlpt });
+    if (glosses.length) out.push({ id: r.id, text: r.text, glosses, jlpt: r.jlpt, level: pathLevel(r.id, r.jlpt) });
   }
   cache.set(db, out);
   return out;
@@ -68,7 +69,7 @@ export function loanQuestion(db: DB, o: { seed?: number; level?: number; mode?: 
   const rand = rng(seed);
   const now = o.now ?? Date.now();
   const all = loanwords(db);
-  const pool = o.level ? all.filter((w) => w.jlpt === o.level) : all;
+  const pool = o.level ? all.filter((w) => w.level === o.level) : all;
   if (!pool.length) throw new HttpError(404, "No loanwords at that level");
   // Right twice in the last 30 days: sent to the back.
   const solved = new Set((db.prepare(
@@ -81,7 +82,7 @@ export function loanQuestion(db: DB, o: { seed?: number; level?: number; mode?: 
   // Wrong answers from the easier words too, so they're words you might also know.
   const others = shuffle(all.slice(0, 500).filter((w) => w.id !== word.id && !w.glosses.some((g) => word.glosses.includes(g))), rand).slice(0, 3);
   return {
-    seed, id: word.id, text: word.text, jlpt: word.jlpt, mode: o.mode ?? "choose",
+    seed, id: word.id, text: word.text, jlpt: word.jlpt, note: word.jlpt === null && commonWord(word.id) ? ON_NO_LIST : null, mode: o.mode ?? "choose",
     choices: o.mode === "type" ? [] : shuffle([word, ...others], rand).map((w) => ({ id: w.id, gloss: w.glosses[0] })),
   };
 }

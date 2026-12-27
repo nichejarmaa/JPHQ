@@ -1,117 +1,651 @@
-{ "level": 5, "part": "language", "items": [
-  { "id": "n5-l-paraphrase-01", "type": "paraphrase",
-    "questions": [{ "q": "__この　へやは　くらいです。__",
-      "choices": ["この　へやは　あかるいです。", "この　へやは　あかるくないです。", "この　へやは　せまいです。", "この　へやは　せまくないです。"],
-      "answer": 1,
-      "why": "くらい (dark) means the room is not bright: あかるくないです. あかるいです says the opposite, and せまい / せまくない are about size, not light." }] },
-
-  { "id": "n5-l-paraphrase-02", "type": "paraphrase",
-    "questions": [{ "q": "__きのうは　どこへも　行きませんでした。__",
-      "choices": ["きのうは　そとに　いました。", "きのうは　学校へ　行きました。", "きのうは　うちに　いました。", "きのうは　友だちの　うちへ　行きました。"],
-      "answer": 2,
-      "why": "どこへも 行きませんでした means 'didn't go anywhere', so the person stayed at home: うちに いました. The other three all say the person was out or went somewhere." }] },
-
-  { "id": "n5-l-paraphrase-03", "type": "paraphrase",
-    "questions": [{ "q": "__おとといは　ははの　たんじょうびでした。__",
-      "choices": ["きのうは　ははの　たんじょうびでした。", "２日　まえは　ははの　たんじょうびでした。", "３日　まえは　ははの　たんじょうびでした。", "先週は　ははの　たんじょうびでした。"],
-      "answer": 1,
-      "why": "おととい is the day before yesterday, i.e. two days ago (２日まえ). きのう is one day ago, and ３日まえ and 先週 are further back." }] },
-
-  { "id": "n5-l-paraphrase-04", "type": "paraphrase",
-    "questions": [{ "q": "__この　えいがは　つまらなかったです。__",
-      "choices": ["この　えいがは　たのしかったです。", "この　えいがは　よかったです。", "この　えいがは　ながくなかったです。", "この　えいがは　おもしろくなかったです。"],
-      "answer": 3,
-      "why": "つまらない means boring, i.e. not interesting: おもしろくなかったです. たのしかった and よかった say the opposite, and ながくなかった is about length." }] },
-
-  { "id": "n5-l-paraphrase-05", "type": "paraphrase",
-    "questions": [{ "q": "__わたしは　りょうしんと　すんで　います。__",
-      "choices": ["わたしは　ちちと　ははと　すんで　います。", "わたしは　あにと　あねと　すんで　います。", "わたしは　ちちと　あにと　すんで　います。", "わたしは　ははと　あねと　すんで　います。"],
-      "answer": 0,
-      "why": "りょうしん means one's parents, father and mother: ちちと はは. The other choices each include a brother or sister." }] },
-
-  { "id": "n5-l-paraphrase-06", "type": "paraphrase",
-    "questions": [{ "q": "__中山さんは　ぎんこうに　つとめて　います。__",
-      "choices": ["中山さんは　ぎんこうの　ちかくに　すんで　います。", "中山さんは　ぎんこうで　はたらいて　います。", "中山さんは　ぎんこうで　まって　います。", "中山さんは　ぎんこうへ　行って　います。"],
-      "answer": 1,
-      "why": "〜に つとめて いる means to work for a company or bank: ぎんこうで はたらいて います. Living near the bank, waiting there or having gone there doesn't say it is Nakayama's job." }] },
-
-  { "id": "n5-l-paraphrase-07", "type": "paraphrase",
-    "questions": [{ "q": "__山下さんは　りょうりが　へたです。__",
-      "choices": ["山下さんは　りょうりが　じょうずです。", "山下さんは　りょうりが　すきです。", "山下さんは　りょうりが　じょうずじゃ　ありません。", "山下さんは　りょうりが　すきじゃ　ありません。"],
-      "answer": 2,
-      "why": "へた means bad at something, i.e. not skilful: じょうずじゃ ありません. じょうずです is the opposite, and すき / すきじゃない are about liking, not skill." }] },
-
-  { "id": "n5-l-ordering-01", "type": "ordering",
-    "questions": [{ "q": "Ａ「あの　＿＿＿　＿＿＿　★　＿＿＿　だれですか。」\nＢ「わたしの　あにです。」",
-      "choices": ["人は", "いる", "めがねを", "かけて"],
-      "answer": 1,
-      "why": "あの　めがねを　かけて　いる　人は　だれですか。 (Who is that person wearing glasses?) めがねを かける is 'wear glasses', かけて いる modifies 人, and 人は is the topic before だれですか. ★ is いる." }] },
-
-  { "id": "n5-l-ordering-02", "type": "ordering",
-    "questions": [{ "q": "Ａ「ドアの　＿＿＿　＿＿＿　★　＿＿＿　ですか。」\nＢ「先生のです。」",
-      "choices": ["だれの", "前に", "かさは", "ある"],
-      "answer": 2,
-      "why": "ドアの　前に　ある　かさは　だれのですか。 (Whose is the umbrella in front of the door?) ドアの 前に ある describes かさ, and だれの comes right before ですか. ★ is かさは." }] },
-
-  { "id": "n5-l-ordering-03", "type": "ordering",
-    "questions": [{ "q": "Ａ「きょうだいは　いますか。」\nＢ「はい、あにが　＿＿＿　＿＿＿　★　＿＿＿　います。」",
-      "choices": ["あね", "ひとり", "ふたりと", "が"],
-      "answer": 3,
-      "why": "はい、あにが　ふたりと　あね　が　ひとり　います。 (Two older brothers and one older sister.) ふたりと follows あにが, then あね が ひとり. ★ is が." }] },
-
-  { "id": "n5-l-ordering-04", "type": "ordering",
-    "questions": [{ "q": "きのうは　＿＿＿　＿＿＿　★　＿＿＿　ねました。",
-      "choices": ["して", "から", "しゅくだい", "を"],
-      "answer": 0,
-      "why": "きのうは　しゅくだい　を　して　から　ねました。 (Yesterday I went to bed after doing my homework.) 〜てから means 'after doing'. ★ is して." }] },
-
-  { "id": "n5-l-ordering-05", "type": "ordering",
-    "questions": [{ "q": "わたしの　へやは　＿＿＿　＿＿＿　★　＿＿＿　です。",
-      "choices": ["ひろい", "へや", "あにの", "より"],
-      "answer": 3,
-      "why": "わたしの　へやは　あにの　へや　より　ひろいです。 (My room is bigger than my brother's room.) A は B より ひろい compares two things. ★ is より." }] },
-
-  { "id": "n5-l-ordering-06", "type": "ordering",
-    "questions": [{ "q": "Ａ「いっしょに　＿＿＿　＿＿＿　★　＿＿＿　か。」\nＢ「ええ、いいですね。」",
-      "choices": ["に", "ひるごはんを", "行きません", "たべ"],
-      "answer": 0,
-      "why": "いっしょに　ひるごはんを　たべ　に　行きませんか。 (Shall we go and eat lunch together?) The verb stem + に + 行く shows the purpose of going. ★ is に." }] },
-
-  { "id": "n5-l-ordering-07", "type": "ordering",
-    "questions": [{ "q": "わたしは　＿＿＿　＿＿＿　★　＿＿＿　ほしいです。",
-      "choices": ["かばん", "あかくて", "が", "かわいい"],
-      "answer": 0,
-      "why": "わたしは　あかくて　かわいい　かばん　が　ほしいです。 (I want a red, cute bag.) あかくて links to かわいい, both describe かばん, and が marks what is wanted before ほしい. ★ is かばん." }] },
-
-  { "id": "n5-l-ordering-08", "type": "ordering",
-    "questions": [{ "q": "Ａ「ここから　えきまで　＿＿＿　＿＿＿　★　＿＿＿」\nＢ「１５分ぐらいです。」",
-      "choices": ["か", "かかります", "あるいて", "どのぐらい"],
-      "answer": 1,
-      "why": "ここから　えきまで　あるいて　どのぐらい　かかりますか。 (How long does it take to walk from here to the station?) The verb かかります comes just before the question particle か. ★ is かかります." }] },
-
-  { "id": "n5-l-textgrammar-01", "type": "textgrammar",
-    "texts": [{ "body": "リーさんは　「わたしの　休みの　日」の　さくぶんを　書いて、クラスの　みんなの　前で　読みました。\n\nわたしは　休みの　日に、よく　うちの　ちかくの　こうえんへ　行きます。こうえんには　大きい　いけが　あります。いけ（　1　）　きれいな　魚が　たくさん　います。\n先週の　土よう日は　いい　天気でしたから、こうえんへ　行って、いけの　ちかくを　さんぽしました。（　2　）、日よう日は　あさから　雨でした。わたしは　どこへも　（　3　）。うちで　本を　読んだり、おんがくを　聞いたり　しました。\n（　4　）、友だちと　いっしょに　こうえんへ　行きたいです。" }],
-    "questions": [
-      { "q": "（　1　）", "choices": ["で", "を", "に", "へ"], "answer": 2,
-        "why": "Existence of living things uses に + います: いけに 魚が います (there are fish in the pond). で marks where an action happens, and を / へ don't fit います." },
-      { "q": "（　2　）", "choices": ["それから", "でも", "そして", "では"], "answer": 1,
-        "why": "Saturday was fine weather, but Sunday was rainy: the second sentence contrasts with the first, so でも. それから (and then) and そして (and) only add, they don't show a contrast, and では (well then) doesn't connect them." },
-      { "q": "（　3　）", "choices": ["行きます", "行きました", "行きません", "行きませんでした"], "answer": 3,
-        "why": "It rained on Sunday (past) and the writer stayed home reading, so どこへも 行きませんでした (didn't go anywhere). どこへも needs a negative verb, and the past tense matches last Sunday." },
-      { "q": "（　4　）", "choices": ["きのう", "先週", "来週", "けさ"], "answer": 2,
-        "why": "行きたいです is a wish about the future, so the time word must be in the future: 来週. きのう, 先週 and けさ are all in the past." }
-    ] },
-
-  { "id": "n5-l-textgrammar-02", "type": "textgrammar",
-    "texts": [{ "body": "ハンさんと　マリアさんは　「わたしの　すきな　ところ」の　さくぶんを　書きました。\n\n（１）ハンさんの　さくぶん\nわたしの　うちの　ちかくに　小さい　パンやが　あります。その　店の　パンは　とても　おいしいです。わたしは　毎あさ　その　店で　パンを　（　1　）　学校へ　行きます。\nきのうは　パンやが　休みでした（　2　）、あさごはんを　たべませんでした。\n\n（２）マリアさんの　さくぶん\nわたしは　学校の　としょかんが　すきです。としょかんは　ひろくて、しずかです。日本語の　本も　えいごの　本も　あります。わたしは　毎日　ひるごはんを　（　3　）、としょかんで　本を　読みます。\nとしょかんは　土よう日も　（　4　）から、休みの　日も　よく　行きます。" }],
-    "questions": [
-      { "q": "（　1　）", "choices": ["かいに", "かって", "かいたい", "かいます"], "answer": 1,
-        "why": "パンを かって 学校へ 行きます: the て-form joins two actions in order (buy bread, then go to school). かいに 学校へ would mean going to school to buy bread, and かいたい / かいます can't link to the next verb." },
-      { "q": "（　2　）", "choices": ["から", "が", "まで", "より"], "answer": 0,
-        "why": "The bakery was closed, and that is why Han ate no breakfast: 〜から gives the reason. が (but) would need a contrast, and まで / より can't join two sentences like this." },
-      { "q": "（　3　）", "choices": ["たべてから", "たべに", "たべたい", "たべて　ください"], "answer": 0,
-        "why": "ひるごはんを たべてから、としょかんで 本を 読みます: 〜てから gives the order (after eating lunch, read in the library). The other forms can't be followed by 、and another action here." },
-      { "q": "（　4　）", "choices": ["あいて　います", "しまって　います", "休みです", "休みでした"], "answer": 0,
-        "why": "Maria goes on her days off too because the library is open on Saturdays: あいて います. しまって います and 休みです say it is closed, which contradicts going there, and 休みでした is past." }
-    ] }
-] }
+{
+  "level": 5,
+  "part": "language",
+  "items": [
+    {
+      "id": "n5-l-paraphrase-01",
+      "type": "paraphrase",
+      "questions": [
+        {
+          "q": "__この　へやは　くらいです。__",
+          "choices": [
+            "この　へやは　あかるいです。",
+            "この　へやは　あかるくないです。",
+            "この　へやは　せまいです。",
+            "この　へやは　せまくないです。"
+          ],
+          "answer": 1,
+          "why": "くらい (dark) means the room is not bright: あかるくないです. あかるいです says the opposite, and せまい / せまくない are about size, not light."
+        }
+      ]
+    },
+    {
+      "id": "n5-l-paraphrase-02",
+      "type": "paraphrase",
+      "questions": [
+        {
+          "q": "__きのうは　どこへも　行きませんでした。__",
+          "choices": [
+            "きのうは　うちに　いました。",
+            "きのうは　学校へ　行きました。",
+            "きのうは　そとに　いました。",
+            "きのうは　友だちの　うちへ　行きました。"
+          ],
+          "answer": 0,
+          "why": "どこへも 行きませんでした means 'didn't go anywhere', so the person stayed at home: うちに いました. The other three all say the person was out or went somewhere."
+        }
+      ]
+    },
+    {
+      "id": "n5-l-paraphrase-03",
+      "type": "paraphrase",
+      "questions": [
+        {
+          "q": "__おとといは　ははの　たんじょうびでした。__",
+          "choices": [
+            "きのうは　ははの　たんじょうびでした。",
+            "２日　まえは　ははの　たんじょうびでした。",
+            "３日　まえは　ははの　たんじょうびでした。",
+            "先週は　ははの　たんじょうびでした。"
+          ],
+          "answer": 1,
+          "why": "おととい is the day before yesterday, i.e. two days ago (２日まえ). きのう is one day ago, and ３日まえ and 先週 are further back."
+        }
+      ]
+    },
+    {
+      "id": "n5-l-paraphrase-04",
+      "type": "paraphrase",
+      "questions": [
+        {
+          "q": "__この　えいがは　つまらなかったです。__",
+          "choices": [
+            "この　えいがは　たのしかったです。",
+            "この　えいがは　よかったです。",
+            "この　えいがは　ながくなかったです。",
+            "この　えいがは　おもしろくなかったです。"
+          ],
+          "answer": 3,
+          "why": "つまらない means boring, i.e. not interesting: おもしろくなかったです. たのしかった and よかった say the opposite, and ながくなかった is about length."
+        }
+      ]
+    },
+    {
+      "id": "n5-l-paraphrase-05",
+      "type": "paraphrase",
+      "questions": [
+        {
+          "q": "__わたしは　りょうしんと　すんで　います。__",
+          "choices": [
+            "わたしは　ちちと　ははと　すんで　います。",
+            "わたしは　あにと　あねと　すんで　います。",
+            "わたしは　ちちと　あにと　すんで　います。",
+            "わたしは　ははと　あねと　すんで　います。"
+          ],
+          "answer": 0,
+          "why": "りょうしん means one's parents, father and mother: ちちと はは. The other choices each include a brother or sister."
+        }
+      ]
+    },
+    {
+      "id": "n5-l-paraphrase-06",
+      "type": "paraphrase",
+      "questions": [
+        {
+          "q": "__中山さんは　ぎんこうに　つとめて　います。__",
+          "choices": [
+            "中山さんは　ぎんこうの　ちかくに　すんで　います。",
+            "中山さんは　ぎんこうで　まって　います。",
+            "中山さんは　ぎんこうで　はたらいて　います。",
+            "中山さんは　ぎんこうへ　行って　います。"
+          ],
+          "answer": 2,
+          "why": "〜に つとめて いる means to work for a company or bank: ぎんこうで はたらいて います. Living near the bank, waiting there or having gone there doesn't say it is Nakayama's job."
+        }
+      ]
+    },
+    {
+      "id": "n5-l-paraphrase-07",
+      "type": "paraphrase",
+      "questions": [
+        {
+          "q": "__山下さんは　りょうりが　へたです。__",
+          "choices": [
+            "山下さんは　りょうりが　じょうずです。",
+            "山下さんは　りょうりが　すきです。",
+            "山下さんは　りょうりが　じょうずじゃ　ありません。",
+            "山下さんは　りょうりが　すきじゃ　ありません。"
+          ],
+          "answer": 2,
+          "why": "へた means bad at something, i.e. not skilful: じょうずじゃ ありません. じょうずです is the opposite, and すき / すきじゃない are about liking, not skill."
+        }
+      ]
+    },
+    {
+      "id": "n5-l-paraphrase-08",
+      "type": "paraphrase",
+      "questions": [
+        {
+          "q": "__まどは　ぜんぶ　あいて　います。__",
+          "choices": [
+            "しまって　いる　まどは　ありません。",
+            "しまって　いる　まどは　おおいです。",
+            "あいて　いる　まどは　ありません。",
+            "あいて　いる　まどは　すくないです。"
+          ],
+          "answer": 0,
+          "why": "ぜんぶ あいて います means every window is open, so there is no closed window: しまって いる まどは ありません. The other sentences all say that some or all of the windows are closed."
+        }
+      ]
+    },
+    {
+      "id": "n5-l-paraphrase-09",
+      "type": "paraphrase",
+      "questions": [
+        {
+          "q": "__きょうは　六日で、テストは　あさってです。__",
+          "choices": [
+            "テストは　四日です。",
+            "テストは　七日です。",
+            "テストは　八日です。",
+            "テストは　九日です。"
+          ],
+          "answer": 2,
+          "why": "あさって is the day after tomorrow, two days from today. Two days after 六日 is 八日 (ようか). 七日 is tomorrow, 四日 (よっか) sounds similar but is already past, and 九日 is three days away."
+        }
+      ]
+    },
+    {
+      "id": "n5-l-paraphrase-10",
+      "type": "paraphrase",
+      "questions": [
+        {
+          "q": "__しごとは　９時に　はじまって、５時に　おわります。__",
+          "choices": [
+            "しごとは　９時までです。",
+            "しごとは　５時からです。",
+            "しごとは　５時から　９時までです。",
+            "しごとは　９時から　５時までです。"
+          ],
+          "answer": 3,
+          "why": "The work starts at 9 and ends at 5, which is ９時から ５時まで. The other sentences mix up the starting time (から) and the finishing time (まで)."
+        }
+      ]
+    },
+    {
+      "id": "n5-l-paraphrase-11",
+      "type": "paraphrase",
+      "questions": [
+        {
+          "q": "__きっさてんは　本やの　上に　あります。__",
+          "choices": [
+            "本やは　きっさてんの　上に　あります。",
+            "本やは　きっさてんの　下に　あります。",
+            "本やは　きっさてんの　前に　あります。",
+            "本やは　きっさてんの　中に　あります。"
+          ],
+          "answer": 1,
+          "why": "If the coffee shop is above the bookshop, the bookshop is below the coffee shop: きっさてんの 下. きっさてんの 上 turns the two places around, and 前 and 中 are different positions."
+        }
+      ]
+    },
+    {
+      "id": "n5-l-ordering-01",
+      "type": "ordering",
+      "questions": [
+        {
+          "q": "Ａ「あの　＿＿＿　＿＿＿　★　＿＿＿　だれですか。」\nＢ「わたしの　あにです。」",
+          "choices": [
+            "人は",
+            "いる",
+            "めがねを",
+            "かけて"
+          ],
+          "answer": 1,
+          "why": "あの　めがねを　かけて　いる　人は　だれですか。 (Who is that person wearing glasses?) めがねを かける is 'wear glasses', かけて いる modifies 人, and 人は is the topic before だれですか. ★ is いる."
+        }
+      ]
+    },
+    {
+      "id": "n5-l-ordering-02",
+      "type": "ordering",
+      "questions": [
+        {
+          "q": "Ａ「ドアの　＿＿＿　＿＿＿　★　＿＿＿　ですか。」\nＢ「先生のです。」",
+          "choices": [
+            "だれの",
+            "前に",
+            "かさは",
+            "ある"
+          ],
+          "answer": 2,
+          "why": "ドアの　前に　ある　かさは　だれのですか。 (Whose is the umbrella in front of the door?) ドアの 前に ある describes かさ, and だれの comes right before ですか. ★ is かさは."
+        }
+      ]
+    },
+    {
+      "id": "n5-l-ordering-03",
+      "type": "ordering",
+      "questions": [
+        {
+          "q": "Ａ「きょうだいは　いますか。」\nＢ「はい、あにが　＿＿＿　＿＿＿　★　＿＿＿　います。」",
+          "choices": [
+            "あね",
+            "ひとり",
+            "ふたりと",
+            "が"
+          ],
+          "answer": 3,
+          "why": "はい、あにが　ふたりと　あね　が　ひとり　います。 (Two older brothers and one older sister.) ふたりと follows あにが, then あね が ひとり. ★ is が."
+        }
+      ]
+    },
+    {
+      "id": "n5-l-ordering-04",
+      "type": "ordering",
+      "questions": [
+        {
+          "q": "きのうは　＿＿＿　＿＿＿　★　＿＿＿　ねました。",
+          "choices": [
+            "して",
+            "から",
+            "しゅくだい",
+            "を"
+          ],
+          "answer": 0,
+          "why": "きのうは　しゅくだい　を　して　から　ねました。 (Yesterday I went to bed after doing my homework.) 〜てから means 'after doing'. ★ is して."
+        }
+      ]
+    },
+    {
+      "id": "n5-l-ordering-05",
+      "type": "ordering",
+      "questions": [
+        {
+          "q": "わたしの　へやは　＿＿＿　＿＿＿　★　＿＿＿　です。",
+          "choices": [
+            "ひろい",
+            "へや",
+            "あにの",
+            "より"
+          ],
+          "answer": 3,
+          "why": "わたしの　へやは　あにの　へや　より　ひろいです。 (My room is bigger than my brother's room.) A は B より ひろい compares two things. ★ is より."
+        }
+      ]
+    },
+    {
+      "id": "n5-l-ordering-06",
+      "type": "ordering",
+      "questions": [
+        {
+          "q": "Ａ「いっしょに　＿＿＿　＿＿＿　★　＿＿＿　か。」\nＢ「ええ、いいですね。」",
+          "choices": [
+            "に",
+            "ひるごはんを",
+            "行きません",
+            "たべ"
+          ],
+          "answer": 0,
+          "why": "いっしょに　ひるごはんを　たべ　に　行きませんか。 (Shall we go and eat lunch together?) The verb stem + に + 行く shows the purpose of going. ★ is に."
+        }
+      ]
+    },
+    {
+      "id": "n5-l-ordering-07",
+      "type": "ordering",
+      "questions": [
+        {
+          "q": "わたしは　＿＿＿　＿＿＿　★　＿＿＿　ほしいです。",
+          "choices": [
+            "あかくて",
+            "かばん",
+            "が",
+            "かわいい"
+          ],
+          "answer": 1,
+          "why": "わたしは　あかくて　かわいい　かばん　が　ほしいです。 (I want a red, cute bag.) あかくて links to かわいい, both describe かばん, and が marks what is wanted before ほしい. ★ is かばん."
+        }
+      ]
+    },
+    {
+      "id": "n5-l-ordering-08",
+      "type": "ordering",
+      "questions": [
+        {
+          "q": "Ａ「ここから　えきまで　＿＿＿　＿＿＿　★　＿＿＿」\nＢ「１５分ぐらいです。」",
+          "choices": [
+            "か",
+            "あるいて",
+            "かかります",
+            "どのぐらい"
+          ],
+          "answer": 2,
+          "why": "ここから　えきまで　あるいて　どのぐらい　かかりますか。 (How long does it take to walk from here to the station?) The verb かかります comes just before the question particle か. ★ is かかります."
+        }
+      ]
+    },
+    {
+      "id": "n5-l-ordering-09",
+      "type": "ordering",
+      "questions": [
+        {
+          "q": "Ａ「きれいな　はなの　えですね。」\nＢ「ええ。これは　＿＿＿　＿＿＿　★　＿＿＿　です。」",
+          "choices": [
+            "え",
+            "かいた",
+            "おとうと",
+            "が"
+          ],
+          "answer": 1,
+          "why": "これは　おとうと　が　かいた　え　です。 (This is a picture my younger brother drew.) おとうとが かいた describes え, so the verb comes right before the noun. ★ is かいた."
+        }
+      ]
+    },
+    {
+      "id": "n5-l-ordering-10",
+      "type": "ordering",
+      "questions": [
+        {
+          "q": "Ａ「となりの　＿＿＿　＿＿＿　★　＿＿＿　よ。」\nＢ「そうですか。じゃあ、そこで　話しましょう。」",
+          "choices": [
+            "だれも",
+            "へや",
+            "いません",
+            "には"
+          ],
+          "answer": 0,
+          "why": "となりの　へや　には　だれも　いません　よ。 (There is nobody in the next room.) となりの needs the noun へや after it, には marks the place, and だれも goes with the negative いません. ★ is だれも."
+        }
+      ]
+    },
+    {
+      "id": "n5-l-ordering-11",
+      "type": "ordering",
+      "questions": [
+        {
+          "q": "わたしは　いつも　ごはんを　＿＿＿　＿＿＿　★　＿＿＿　あらいます。",
+          "choices": [
+            "手を",
+            "前",
+            "たべる",
+            "に"
+          ],
+          "answer": 3,
+          "why": "わたしは　いつも　ごはんを　たべる　前　に　手を　あらいます。 (I always wash my hands before eating.) The dictionary form + 前に means 'before doing', and 手を belongs to あらいます. ★ is に."
+        }
+      ]
+    },
+    {
+      "id": "n5-l-ordering-12",
+      "type": "ordering",
+      "questions": [
+        {
+          "q": "Ａ「すみません、ここに　＿＿＿　＿＿＿　★　＿＿＿　いいですか。」\nＢ「はい、どうぞ。」",
+          "choices": [
+            "も",
+            "じてんしゃ",
+            "おいて",
+            "を"
+          ],
+          "answer": 2,
+          "why": "すみません、ここに　じてんしゃ　を　おいて　も　いいですか。 (May I leave my bicycle here?) 〜ても いいですか asks for permission, and を marks what is put there. ★ is おいて."
+        }
+      ]
+    },
+    {
+      "id": "n5-l-ordering-13",
+      "type": "ordering",
+      "questions": [
+        {
+          "q": "この　カメラは　＿＿＿　＿＿＿　★　＿＿＿　、かいたいです。",
+          "choices": [
+            "から",
+            "ない",
+            "あまり",
+            "高く"
+          ],
+          "answer": 1,
+          "why": "この　カメラは　あまり　高く　ない　から、かいたいです。 (This camera isn't very expensive, so I want to buy it.) あまり goes with a negative, 高く ない is the negative of 高い, and から gives the reason at the end of the clause. ★ is ない."
+        }
+      ]
+    },
+    {
+      "id": "n5-l-ordering-14",
+      "type": "ordering",
+      "questions": [
+        {
+          "q": "Ａ「ここから　くうこうまで、バスと　＿＿＿　＿＿＿　★　＿＿＿　はやいですか。」\nＢ「バスです。」",
+          "choices": [
+            "どちら",
+            "と",
+            "が",
+            "でんしゃ"
+          ],
+          "answer": 0,
+          "why": "バスと　でんしゃ　と　どちら　が　はやいですか。 (Which is faster, the bus or the train?) Two things are compared with A と B と どちらが. ★ is どちら."
+        }
+      ]
+    },
+    {
+      "id": "n5-l-textgrammar-01",
+      "type": "textgrammar",
+      "texts": [
+        {
+          "body": "リーさんは　「わたしの　休みの　日」の　さくぶんを　書いて、クラスの　みんなの　前で　読みました。\n\nわたしは　休みの　日に、よく　うちの　ちかくの　こうえんへ　行きます。こうえんには　大きい　いけが　あります。いけ（　1　）　きれいな　魚が　たくさん　います。\n先週の　土よう日は　いい　天気でしたから、こうえんへ　行って、いけの　ちかくを　さんぽしました。（　2　）、日よう日は　あさから　雨でした。わたしは　どこへも　（　3　）。うちで　本を　読んだり、おんがくを　聞いたり　しました。\n（　4　）、友だちと　いっしょに　こうえんへ　行きたいです。"
+        }
+      ],
+      "questions": [
+        {
+          "q": "（　1　）",
+          "choices": [
+            "で",
+            "を",
+            "に",
+            "へ"
+          ],
+          "answer": 2,
+          "why": "Existence of living things uses に + います: いけに 魚が います (there are fish in the pond). で marks where an action happens, and を / へ don't fit います."
+        },
+        {
+          "q": "（　2　）",
+          "choices": [
+            "それから",
+            "でも",
+            "そして",
+            "では"
+          ],
+          "answer": 1,
+          "why": "Saturday was fine weather, but Sunday was rainy: the second sentence contrasts with the first, so でも. それから (and then) and そして (and) only add, they don't show a contrast, and では (well then) doesn't connect them."
+        },
+        {
+          "q": "（　3　）",
+          "choices": [
+            "行きます",
+            "行きました",
+            "行きません",
+            "行きませんでした"
+          ],
+          "answer": 3,
+          "why": "It rained on Sunday (past) and the writer stayed home reading, so どこへも 行きませんでした (didn't go anywhere). どこへも needs a negative verb, and the past tense matches last Sunday."
+        },
+        {
+          "q": "（　4　）",
+          "choices": [
+            "来週",
+            "先週",
+            "きのう",
+            "けさ"
+          ],
+          "answer": 0,
+          "why": "行きたいです is a wish about the future, so the time word must be in the future: 来週. きのう, 先週 and けさ are all in the past."
+        }
+      ]
+    },
+    {
+      "id": "n5-l-textgrammar-02",
+      "type": "textgrammar",
+      "texts": [
+        {
+          "body": "ハンさんと　マリアさんは　「わたしの　すきな　ところ」の　さくぶんを　書きました。\n\n（１）ハンさんの　さくぶん\nわたしの　うちの　ちかくに　小さい　パンやが　あります。その　店の　パンは　とても　おいしいです。わたしは　毎あさ　その　店で　パンを　（　1　）　学校へ　行きます。\nきのうは　パンやが　休みでした（　2　）、あさごはんを　たべませんでした。\n\n（２）マリアさんの　さくぶん\nわたしは　学校の　としょかんが　すきです。としょかんは　ひろくて、しずかです。日本語の　本も　えいごの　本も　あります。わたしは　毎日　ひるごはんを　（　3　）、としょかんで　本を　読みます。\nとしょかんは　土よう日も　（　4　）から、休みの　日も　よく　行きます。"
+        }
+      ],
+      "questions": [
+        {
+          "q": "（　1　）",
+          "choices": [
+            "かいに",
+            "かって",
+            "かいたい",
+            "かいます"
+          ],
+          "answer": 1,
+          "why": "パンを かって 学校へ 行きます: the て-form joins two actions in order (buy bread, then go to school). かいに 学校へ would mean going to school to buy bread, and かいたい / かいます can't link to the next verb."
+        },
+        {
+          "q": "（　2　）",
+          "choices": [
+            "から",
+            "が",
+            "まで",
+            "より"
+          ],
+          "answer": 0,
+          "why": "The bakery was closed, and that is why Han ate no breakfast: 〜から gives the reason. が (but) would need a contrast, and まで / より can't join two sentences like this."
+        },
+        {
+          "q": "（　3　）",
+          "choices": [
+            "たべたい",
+            "たべに",
+            "たべてから",
+            "たべて　ください"
+          ],
+          "answer": 2,
+          "why": "ひるごはんを たべてから、としょかんで 本を 読みます: 〜てから gives the order (after eating lunch, read in the library). The other forms can't be followed by 、and another action here."
+        },
+        {
+          "q": "（　4　）",
+          "choices": [
+            "休みでした",
+            "しまって　います",
+            "休みです",
+            "あいて　います"
+          ],
+          "answer": 3,
+          "why": "Maria goes on her days off too because the library is open on Saturdays: あいて います. しまって います and 休みです say it is closed, which contradicts going there, and 休みでした is past."
+        }
+      ]
+    },
+    {
+      "id": "n5-l-textgrammar-03",
+      "type": "textgrammar",
+      "texts": [
+        {
+          "body": "チャンさんは　「はじめての　ゆき」の　さくぶんを　書いて、クラスの　みんなの　前で　読みました。\n\nわたしの　国は　いつも　あついですから、ゆきは　（　1　）。\n先週の　土よう日の　あさ、まどの　そとが　とても　しろかったです。ゆきでした。わたしは　はじめて　ゆきを　見ましたから、とても　うれしかったです。すぐに　友だちに　電話を　かけて、「いっしょに　こうえんへ　（　2　）。」と　言いました。\n友だちは　「いいですね。」と　言いました。わたしたちは　こうえんへ　行って、ゆき（　3　）　大きい　ねこを　つくりました。\n日よう日は　あたたかかったです。こうえんへ　行きましたが、ゆきの　ねこは　（　4　）　ありませんでした。"
+        }
+      ],
+      "questions": [
+        {
+          "q": "（　1　）",
+          "choices": [
+            "ふります",
+            "ふりました",
+            "ふりません",
+            "ふって　います"
+          ],
+          "answer": 2,
+          "why": "The writer's country is always hot, so it does not snow there: ふりません. The other forms all say that it snows or snowed, which doesn't fit あついですから or はじめて ゆきを 見ました."
+        },
+        {
+          "q": "（　2　）",
+          "choices": [
+            "行きました",
+            "行きませんか",
+            "行って　いますか",
+            "行きませんでしたか"
+          ],
+          "answer": 1,
+          "why": "The friend answers いいですね, so this is an invitation: いっしょに 行きませんか. The other forms talk about something that already happened or is happening now."
+        },
+        {
+          "q": "（　3　）",
+          "choices": [
+            "で",
+            "に",
+            "を",
+            "は"
+          ],
+          "answer": 0,
+          "why": "で marks what something is made of: ゆきで ねこを つくりました (made a cat out of snow). ねこを is already the object, so を doesn't fit, and に and は would not show the material."
+        },
+        {
+          "q": "（　4　）",
+          "choices": [
+            "まだ",
+            "いつも",
+            "とても",
+            "もう"
+          ],
+          "answer": 3,
+          "why": "The cat was there on Saturday, but Sunday was warm and it was gone: もう ありませんでした (was no longer there). まだ would mean it had not come yet, いつも doesn't fit one visit, and とても can't go with ありませんでした."
+        }
+      ]
+    },
+    {
+      "id": "n5-l-textgrammar-04",
+      "type": "textgrammar",
+      "texts": [
+        {
+          "body": "エマさんと　オマルさんは　「わたしの　たいせつな　もの」の　さくぶんを　書きました。\n\n（１）エマさんの　さくぶん\nわたしの　たいせつな　ものは　とけいです。わたしは　２０さいの　たんじょうびに、あね（　1　）　この　とけいを　もらいました。小さくて、とても　（　2　）　とけいです。わたしは　毎日　この　とけいを　して、しごとに　行きます。\n\n（２）オマルさんの　さくぶん\nわたしの　たいせつな　ものは　カメラです。\n先月、わたしは　でんしゃの　中に　カメラを　わすれました。すぐに　えきの　人に　聞きました。（　3　）、カメラは　ありませんでした。つぎの　日、えきから　電話が　ありました。えきの　人は　「カメラが　ありましたよ。」と　言いました。とても　うれしかったです。\nこれからは　もう　でんしゃに　カメラを　（　4　）。"
+        }
+      ],
+      "questions": [
+        {
+          "q": "（　1　）",
+          "choices": [
+            "を",
+            "へ",
+            "で",
+            "に"
+          ],
+          "answer": 3,
+          "why": "With もらいます, the person who gives is marked with に: あねに とけいを もらいました. を already marks the watch, and へ and で can't mark the giver."
+        },
+        {
+          "q": "（　2　）",
+          "choices": [
+            "きれい",
+            "きれいな",
+            "きれいに",
+            "きれいだ"
+          ],
+          "answer": 1,
+          "why": "きれい is a な-adjective, so before the noun とけい it becomes きれいな. The other forms can't come directly before a noun."
+        },
+        {
+          "q": "（　3　）",
+          "choices": [
+            "でも",
+            "では",
+            "ですから",
+            "それから"
+          ],
+          "answer": 0,
+          "why": "Omar asked the station staff, but the camera wasn't there: the second sentence goes against what he hoped for, so でも. ですから would make his asking the reason it wasn't there, それから adds a next event, and では starts a new topic."
+        },
+        {
+          "q": "（　4　）",
+          "choices": [
+            "わすれました",
+            "わすれて　ください",
+            "わすれません",
+            "わすれませんでした"
+          ],
+          "answer": 2,
+          "why": "これからは もう talks about the future, and he is happy to have the camera back, so わすれません (I won't forget it any more). わすれました and わすれませんでした are past, and わすれて ください asks someone else to forget it."
+        }
+      ]
+    }
+  ]
+}

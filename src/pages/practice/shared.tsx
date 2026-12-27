@@ -1,4 +1,5 @@
 // Types and small pieces shared by the JLPT practice screens.
+import { passageBlocks } from "../../../shared/passageBlocks.ts";
 import { useEffect, useRef, useState } from "react";
 import { cx } from "../../components/ui.tsx";
 import { VoiceCredit } from "../../components/VoiceNote.tsx";
@@ -45,6 +46,7 @@ export interface TestView {
   timeLimit: number | null; deadline: number | null; notes: string[]; disclaimer: string;
   mock?: { sections: { key: string; jp: string; label: string; minutes: number; ids: string[]; startedAt: number | null; deadline: number | null; state: "waiting" | "running" | "done" }[] };
   mockScore?: MockScore;
+  repeats?: { seen: number; total: number }; // questions already seen in earlier tests, on any synced device
   questions: ClientQuestion[] | ReviewQuestion[];
   score?: number | null; scores?: SectionScore[];
 }
@@ -61,6 +63,18 @@ export interface Readiness {
   level: number; band: "not enough data" | "building" | "approaching" | "likely ready"; reasons: string[];
   signals: { key: string; label: string; status: Status; value: number | null; evidence: string }[];
   disclaimer: string; officialSamples: string;
+}
+
+// Repeats make a score look better than it is, so both the start and the results say how many there are.
+export function RepeatsNote({ r, done, className }: { r: { seen: number; total: number } | undefined; done?: boolean; className?: string }) {
+  if (!r) return null;
+  return r.seen === 0
+    ? <p className={cx("text-sm text-m-mature", className)}>{done ? `All ${r.total} questions were new to you.` : `All ${r.total} questions are new to you.`}</p>
+    : (
+      <p className={cx("rounded-md bg-m-learning/15 px-3 py-2 text-sm", className)}>
+        <b className="font-medium">{r.seen} of {r.total} questions {done ? "were" : "are"} ones you've seen before.</b> {done ? "Remembered answers raise the score, so your real level may be lower than this result." : "Remembering them can make your score higher than your real level."}
+      </p>
+    );
 }
 
 // Shown on every practice screen.
@@ -114,8 +128,13 @@ export function PassageView({ p, className }: { p: Passage; className?: string }
         <div key={i} className="rounded-md border border-line bg-paper p-3 md:p-4">
           {t.label && <p className="text-[12px] font-semibold text-ink-soft mb-1">{t.label}</p>}
           {t.title && <p lang="ja" className="jp font-medium mb-1 text-center">{t.title}</p>}
-          <div lang="ja" className="jp text-[16px] md:text-[17px] leading-[1.9] whitespace-pre-wrap">
-            {t.body.split(/__(.+?)__/).map((x, j) => (j % 2 ? <span key={j} className="underline decoration-2 underline-offset-[6px]">{x}</span> : x))}
+          <div lang="ja" className="jp text-[16px] md:text-[17px] leading-[1.9]">
+            {passageBlocks(t.body).map((b, k) => (
+              <div key={k} tabIndex={b.kind === "table" ? 0 : undefined} className={b.kind === "table" ? "whitespace-pre overflow-x-auto text-[14px] md:text-[15px]" : b.kind === "right" ? "whitespace-pre-wrap text-right" : "whitespace-pre-wrap"}>
+                {b.lines.join("\n").split(/__(.+?)__/).map((x, j) => (j % 2 ? <span key={j} className="underline decoration-2 underline-offset-[6px]">{x}</span> : x))}
+                {b.kind === "text" && !b.lines.at(-1)?.trim() && "\n"}
+              </div>
+            ))}
           </div>
         </div>
       ))}

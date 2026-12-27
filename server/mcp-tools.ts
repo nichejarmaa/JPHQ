@@ -180,7 +180,7 @@ export function tools(db: DB) {
 
     get_learning_path: tool({
       title: "Get learning path",
-      description: "The next words on the learner's word-first path: JLPT-listed words (Waller lists, unofficial; N5 first) not yet studied, ordered by frequency in Japanese Wikipedia, with the kanji each would newly introduce.",
+      description: "The next words on the learner's word-first path, not yet studied: JLPT-listed words (Waller lists, unofficial; N5 first), most frequent first, with common words the lists miss mixed in. Those have onNoList: true and jlpt: null: call them 'common, on no list', never JLPT words; `level` only says which level's words they come with. Includes the kanji each word would newly introduce.",
       input: { limit: z.number().int().min(1).max(100).default(20), level: z.number().int().min(1).max(5).optional() },
       handler: ({ limit, level }) => nextWords(db, { limit, level }),
     }),

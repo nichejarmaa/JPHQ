@@ -1,0 +1,499 @@
+[
+  {
+    "id": "n5-my-cat",
+    "title": "猫[ねこ]のくろ",
+    "en": "Kuro the cat",
+    "about": "Someone introduces their cat, whose name is a little strange.",
+    "kind": "Profile",
+    "topic": "Daily life",
+    "body": "家[いえ]に猫[ねこ]がいます。名前[なまえ]はくろです。でも、くろは白[しろ]いです。とても大[おお]きいです。\nくろは魚[さかな]が好[す]きです。水[みず]は嫌[きら]いです。\n今[いま]、くろはいすの上[うえ]にいます。それは私[わたし]のいすです。",
+    "tr": [
+      "There is a cat at my house. Its name is Kuro (\"Black\"). But Kuro is white. It is very big.",
+      "Kuro likes fish. It hates water.",
+      "Right now, Kuro is on the chair. That is my chair."
+    ]
+  },
+  {
+    "id": "n5-my-room",
+    "title": "私[わたし]の部屋[へや]",
+    "en": "My room",
+    "about": "A small room, a big window and a noisy neighbor.",
+    "kind": "Description",
+    "topic": "Daily life",
+    "body": "ここは私[わたし]の部屋[へや]です。小[ちい]さい部屋[へや]です。机[つくえ]が一[ひと]つあります。いすも一[ひと]つあります。窓[まど]は大[おお]きいです。\n窓[まど]の外[そと]に木[き]があります。木[き]の上[うえ]に鳥[とり]がいます。\n鳥[とり]は毎朝[まいあさ]五時[ごじ]に歌[うた]います。とても上手[じょうず]です。でも、私[わたし]は眠[ねむ]いです。",
+    "tr": [
+      "This is my room. It is a small room. There is one desk. There is one chair, too. The window is big.",
+      "There is a tree outside the window. There is a bird in the tree.",
+      "The bird sings at five o'clock every morning. It is very good at it. But I am sleepy."
+    ]
+  },
+  {
+    "id": "n5-hello-im-mia",
+    "title": "はじめまして",
+    "en": "Nice to meet you",
+    "about": "A new international student introduces herself to the class.",
+    "kind": "Profile",
+    "topic": "People",
+    "body": "ミアです。留学生[りゅうがくせい]です。今年[ことし]から大学[だいがく]の一年生[いちねんせい]です。\n犬[いぬ]とパンが好[す]きです。国[くに]の家[いえ]に犬[いぬ]が二匹[にひき]います。パンは毎朝[まいあさ]食[た]べます。\n学校[がっこう]はとても楽[たの]しいです。漢字[かんじ]は難[むずか]しいです。でも、私[わたし]の名前[なまえ]はやさしいです。漢字[かんじ]ではありません。\nどうぞよろしくお願[ねが]いします。",
+    "tr": [
+      "I'm Mia. I'm an international student. I'm a first-year university student as of this year.",
+      "I like dogs and bread. There are two dogs at my home back in my country. I eat bread every morning.",
+      "School is a lot of fun. Kanji are difficult. But my name is easy. It isn't in kanji.",
+      "Nice to meet you all."
+    ]
+  },
+  {
+    "id": "n5-family-photo",
+    "title": "家族[かぞく]の写真[しゃしん]",
+    "en": "A family photo",
+    "about": "Someone shows a family photo and explains who is where.",
+    "kind": "Description",
+    "topic": "People",
+    "body": "これは家族[かぞく]の写真[しゃしん]です。左[ひだり]に両親[りょうしん]がいます。右[みぎ]に兄[あに]と姉[あね]がいます。\n兄[あに]は背[せ]が高[たか]いです。姉[あね]の服[ふく]は赤[あか]いです。\n私[わたし]もいます。私[わたし]は兄[あに]の後[うし]ろにいます。\nここに小[ちい]さい手[て]がありますね。これが私[わたし]です。",
+    "tr": [
+      "This is a photo of my family. On the left are my parents. On the right are my older brother and older sister.",
+      "My brother is tall. My sister's clothes are red.",
+      "I'm there, too. I'm behind my brother.",
+      "There's a small hand here, see? This is me."
+    ]
+  },
+  {
+    "id": "n5-fridge-note",
+    "title": "冷蔵庫[れいぞうこ]のメモ",
+    "en": "The note on the fridge",
+    "about": "A mother leaves her daughter a very exact note about cake.",
+    "kind": "Note",
+    "topic": "Food",
+    "body": "ゆいへ\n冷蔵庫[れいぞうこ]の中[なか]にケーキが二[ふた]つあります。\n大[おお]きいケーキはお父[とう]さんのです。小[ちい]さいケーキはゆいのです。\nゆいのケーキは一[ひと]つです。二[ふた]つではありません。\n牛乳[ぎゅうにゅう]もあります。晩[ばん]ご飯[はん]は七時[しちじ]です。\nお母[かあ]さんより",
+    "tr": [
+      "To Yui",
+      "There are two cakes in the fridge.",
+      "The big cake is Dad's. The small cake is yours, Yui.",
+      "You get one cake, Yui. Not two.",
+      "There's milk, too. Dinner is at seven o'clock.",
+      "From Mom"
+    ]
+  },
+  {
+    "id": "n5-shopping-list",
+    "title": "買[か]い物[もの]のメモ",
+    "en": "A shopping list",
+    "about": "A list for the supermarket, and a rule that doesn't last long.",
+    "kind": "Note",
+    "topic": "Food",
+    "body": "今日[きょう]の買[か]い物[もの]\n・卵[たまご]　十個[じゅっこ]\n・牛乳[ぎゅうにゅう]　一本[いっぽん]\n・バター　一[ひと]つ\n・パン　二[ふた]つ\n・猫[ねこ]のご飯[はん]　五[いつ]つ\nお菓子[かし]は買[か]いません。家[いえ]にたくさんあります。\nアイスも買[か]いません。今日[きょう]は寒[さむ]いです。\n・アイス　一[ひと]つ（小[ちい]さいアイスです）",
+    "tr": [
+      "Today's shopping",
+      "・Eggs: ten",
+      "・Milk: one carton",
+      "・Butter: one",
+      "・Bread: two",
+      "・Cat food: five",
+      "I won't buy sweets. There are lots at home.",
+      "I won't buy ice cream, either. It's cold today.",
+      "・Ice cream: one (it's a small ice cream)"
+    ]
+  },
+  {
+    "id": "n5-park-sign",
+    "title": "池[いけ]のタロウ",
+    "en": "Taro in the pond",
+    "about": "A sign beside a park pond, about the fish who lives there.",
+    "kind": "Notice",
+    "topic": "Town",
+    "body": "この池[いけ]に大[おお]きい魚[さかな]がいます。名前[なまえ]はタロウです。\nタロウのご飯[はん]は朝[あさ]と夕方[ゆうがた]です。公園[こうえん]の人[ひと]がいつもあげます。\nタロウはパンが嫌[きら]いです。お菓子[かし]も嫌[きら]いです。\nでも、タロウは人[ひと]が大好[だいす]きです。\nみどり公園[こうえん]",
+    "tr": [
+      "There is a big fish in this pond. Its name is Taro.",
+      "Taro's meals are in the morning and the early evening. The park staff always feed him.",
+      "Taro hates bread. He hates sweets, too.",
+      "But Taro loves people.",
+      "Midori Park"
+    ]
+  },
+  {
+    "id": "n5-monday-classes",
+    "title": "月曜日[げつようび]の授業[じゅぎょう]",
+    "en": "Monday's classes",
+    "about": "A student's Monday schedule, with one problem.",
+    "kind": "Schedule",
+    "topic": "School",
+    "body": "九時[くじ]　日本語[にほんご]（五階[ごかい]）\n十時[じゅうじ]半[はん]　英語[えいご]（一階[いっかい]）\n十二時[じゅうにじ]　昼[ひる]ご飯[はん]（四階[よんかい]の食堂[しょくどう]）\n二時[にじ]　音楽[おんがく]（一階[いっかい]）\n三時[さんじ]半[はん]　日本語[にほんご]（五階[ごかい]）\nこの学校[がっこう]にエレベーターはありません。月曜日[げつようび]は足[あし]が痛[いた]いです。\n火曜日[かようび]は休[やす]みです。私[わたし]の足[あし]も休[やす]みです。",
+    "tr": [
+      "9:00  Japanese (5th floor)",
+      "10:30  English (1st floor)",
+      "12:00  Lunch (cafeteria on the 4th floor)",
+      "2:00  Music (1st floor)",
+      "3:30  Japanese (5th floor)",
+      "There is no elevator at this school. On Mondays, my legs hurt.",
+      "Tuesday is a day off. My legs have the day off, too."
+    ]
+  },
+  {
+    "id": "n5-curry-shop",
+    "title": "少[すこ]し辛[から]いカレー",
+    "en": "A slightly spicy curry",
+    "about": "Someone tries a famous curry and asks how spicy it is.",
+    "kind": "Story",
+    "topic": "Food",
+    "body": "駅[えき]の近[ちか]くに、カレーの店[みせ]があります。小[ちい]さいですが、有名[ゆうめい]な店[みせ]です。\n「このカレーは辛[から]いですか」と聞[き]きました。店[みせ]の人[ひと]は「少[すこ]し辛[から]いです」と言[い]いました。\n私[わたし]はカレーを食[た]べました。口[くち]が痛[いた]くなって、水[みず]を三杯[さんばい]飲[の]みました。\n隣[となり]の子[こ]どもは「とても辛[から]いカレー」を食[た]べていました。水[みず]は飲[の]んでいませんでした。",
+    "tr": [
+      "Near the station, there is a curry shop. It is small, but it is a famous shop.",
+      "\"Is this curry spicy?\" I asked. \"It's a little spicy,\" said the person at the shop.",
+      "I ate the curry. My mouth started to hurt, and I drank three glasses of water.",
+      "The child next to me was eating the \"very spicy curry.\" The child wasn't drinking any water."
+    ]
+  },
+  {
+    "id": "n5-weather-week",
+    "title": "傘[かさ]と天気[てんき]",
+    "en": "My umbrella and the weather",
+    "about": "One week of rain, sun and bad guesses.",
+    "kind": "Diary",
+    "topic": "Daily life",
+    "body": "月曜日[げつようび]は雨[あめ]でした。私[わたし]は傘[かさ]を忘[わす]れました。\n火曜日[かようび]は傘[かさ]を持[も]って出[で]かけました。雨[あめ]は降[ふ]りませんでした。\n水曜日[すいようび]も傘[かさ]を持[も]って出[で]かけました。とてもいい天気[てんき]でした。\n木曜日[もくようび]は傘[かさ]を持[も]って行[い]きませんでした。夕方[ゆうがた]、雨[あめ]がたくさん降[ふ]りました。\n今日[きょう]は金曜日[きんようび]です。傘[かさ]を二本[にほん]持[も]って出[で]かけました。今[いま]、空[そら]はとても青[あお]いです。",
+    "tr": [
+      "On Monday, it rained. I forgot my umbrella.",
+      "On Tuesday, I went out with an umbrella. It didn't rain.",
+      "On Wednesday, I went out with an umbrella again. The weather was very nice.",
+      "On Thursday, I didn't take an umbrella. In the early evening, it rained a lot.",
+      "Today is Friday. I went out with two umbrellas. Right now, the sky is very blue."
+    ]
+  },
+  {
+    "id": "n5-birthday-invitation",
+    "title": "弟[おとうと]の誕生日[たんじょうび]",
+    "en": "My little brother's birthday",
+    "about": "An invitation to a party, with a small warning.",
+    "kind": "Message",
+    "topic": "People",
+    "body": "ゆいさんへ\n日曜日[にちようび]は弟[おとうと]の誕生日[たんじょうび]です。私[わたし]の家[いえ]でパーティーをします。ゆいさんも来[き]てください。\n時間[じかん]は二時[にじ]から五時[ごじ]までです。私[わたし]がケーキを作[つく]ります。みんなで食[た]べましょう。\n弟[おとうと]は六歳[ろくさい]になります。みんなの前[まえ]で歌[うた]いたいと言[い]っています。\n歌[うた]は一[ひと]つだけです。でも、弟[おとうと]はその歌[うた]が大好[だいす]きですから、いつも十回[じゅっかい]歌[うた]います。\nはる",
+    "tr": [
+      "To Yui",
+      "Sunday is my little brother's birthday. We're having a party at my house. Please come, too, Yui.",
+      "The time is from two o'clock to five o'clock. I'm going to make a cake. Let's all eat it together.",
+      "My brother is turning six. He says he wants to sing in front of everyone.",
+      "It's only one song. But my brother loves that song, so he always sings it ten times.",
+      "Haru"
+    ]
+  },
+  {
+    "id": "n5-running-late",
+    "title": "すみません、遅[おそ]くなります",
+    "en": "Sorry, I'll be late",
+    "about": "Someone writes to a friend from a station they have never seen before.",
+    "kind": "Message",
+    "topic": "Travel",
+    "body": "ゆいさん、すみません。今日[きょう]は少[すこ]し遅[おそ]くなります。違[ちが]う電車[でんしゃ]に乗[の]りました。\n今[いま]、知[し]らない駅[えき]にいます。小[ちい]さい駅[えき]です。だれもいません。駅[えき]の前[まえ]に海[うみ]があります。とてもきれいですから、写真[しゃしん]をたくさん撮[と]りました。\n次[つぎ]の電車[でんしゃ]は一時間[いちじかん]後[ご]です。\nゆいさんもここに来[き]ませんか。お弁当[べんとう]は二[ふた]つあります。一緒[いっしょ]に食[た]べましょう。",
+    "tr": [
+      "Yui, I'm sorry. I'm going to be a little late today. I got on the wrong train.",
+      "Right now, I'm at a station I don't know. It's a small station. There's nobody here. The sea is in front of the station. It's very beautiful, so I took lots of photos.",
+      "The next train is in one hour.",
+      "Why don't you come here, too, Yui? I have two boxed lunches. Let's eat together."
+    ]
+  },
+  {
+    "id": "n5-day-at-the-zoo",
+    "title": "動物園[どうぶつえん]へ行[い]った日[ひ]",
+    "en": "A day at the zoo",
+    "about": "A trip to see the animals with a little sister.",
+    "kind": "Diary",
+    "topic": "Nature",
+    "body": "昨日[きのう]、妹[いもうと]と動物園[どうぶつえん]へ行[い]きました。暖[あたた]かい日[ひ]で、人[ひと]がたくさんいました。\n妹[いもうと]はライオンを見[み]たいと言[い]いました。ライオンは寝[ね]ていました。それから、パンダを見[み]ました。パンダも寝[ね]ていました。大[おお]きい動物[どうぶつ]も小[ちい]さい動物[どうぶつ]も、みんな寝[ね]ていました。\n妹[いもうと]も疲[つか]れて、いすで寝[ね]ました。\n今日[きょう]、妹[いもうと]は家[いえ]で動物園[どうぶつえん]の絵[え]をかきました。絵[え]の中[なか]で、起[お]きている人[ひと]は私[わたし]だけです。",
+    "tr": [
+      "Yesterday, I went to the zoo with my little sister. It was a warm day, and there were a lot of people.",
+      "My sister said she wanted to see the lions. The lions were sleeping. Then we saw the pandas. The pandas were sleeping, too. The big animals and the small animals were all sleeping.",
+      "My sister got tired, too, and fell asleep on a chair.",
+      "Today, my sister drew a picture of the zoo at home. In the picture, the only person awake is me."
+    ]
+  },
+  {
+    "id": "n5-kyoto-postcard",
+    "title": "京都[きょうと]からのはがき",
+    "en": "A postcard from Kyoto",
+    "about": "A rainy day in a cafe, and a person drawing at the next table.",
+    "kind": "Letter",
+    "topic": "Travel",
+    "body": "おばあちゃん、元気[げんき]ですか。\n私[わたし]は今[いま]、京都[きょうと]にいます。昨日[きのう]は川[かわ]の近[ちか]くを散歩[さんぽ]して、古[ふる]い町[まち]を見[み]ました。\n今日[きょう]は雨[あめ]ですから、喫茶店[きっさてん]でこのはがきを書[か]いています。隣[となり]の人[ひと]は絵[え]をかいています。私[わたし]は「かわいい猫[ねこ]ですね」と言[い]いました。\n犬[いぬ]でした。\nおばあちゃんにお菓子[かし]を買[か]って帰[かえ]ります。\nゆいより",
+    "tr": [
+      "Grandma, how are you?",
+      "I'm in Kyoto now. Yesterday I took a walk near the river and saw the old part of town.",
+      "Today it's raining, so I'm writing this postcard in a coffee shop. The person next to me is drawing a picture. I said, \"That's a cute cat.\"",
+      "It was a dog.",
+      "I'll buy some sweets for you, Grandma, and bring them home.",
+      "From Yui"
+    ]
+  },
+  {
+    "id": "n5-moving-into-the-dorm",
+    "title": "八[やっ]つの箱[はこ]",
+    "en": "Eight boxes",
+    "about": "A student moves into a dorm and needs one small thing.",
+    "kind": "Diary",
+    "topic": "School",
+    "body": "今日[きょう]から大学[だいがく]の寮[りょう]に住[す]みます。部屋[へや]に箱[はこ]が八[やっ]つあります。\n箱[はこ]を開[あ]けたいです。でも、はさみがありません。はさみは箱[はこ]の中[なか]です。どの箱[はこ]でしょうか。わかりません。\n隣[となり]の部屋[へや]へ行[い]って、はさみを借[か]りました。隣[となり]の人[ひと]はゆいさんです。それから、二人[ふたり]で箱[はこ]を開[あ]けました。\n夜[よる]、一番[いちばん]小[ちい]さい箱[はこ]を開[あ]けました。はさみが三[みっ]つありました。",
+    "tr": [
+      "Starting today, I live in the university dorm. There are eight boxes in my room.",
+      "I want to open the boxes. But I don't have any scissors. The scissors are in a box. Which box is it? I don't know.",
+      "I went to the room next door and borrowed some scissors. The person next door is Yui. Then the two of us opened the boxes.",
+      "At night, I opened the smallest box. There were three pairs of scissors in it."
+    ]
+  },
+  {
+    "id": "n5-train-to-osaka",
+    "title": "大阪[おおさか]へ行[い]く電車[でんしゃ]",
+    "en": "The train to Osaka",
+    "about": "A passenger hopes to see Mount Fuji from the window.",
+    "kind": "Story",
+    "topic": "Travel",
+    "body": "朝[あさ]早[はや]く、大阪[おおさか]へ行[い]く電車[でんしゃ]に乗[の]りました。富士山[ふじさん]が見[み]たかったので、窓[まど]の近[ちか]くに座[すわ]りました。\n隣[となり]におじいさんが座[すわ]りました。少[すこ]し話[はな]して、一緒[いっしょ]にお茶[ちゃ]を飲[の]みました。\n「富士山[ふじさん]はあそこですよ」とおじいさんが言[い]いました。私[わたし]は外[そと]を見[み]ました。空[そら]は白[しろ]くて、山[やま]はありませんでした。\n「どこですか」\n「あの白[しろ]い所[ところ]の後[うし]ろです。今日[きょう]もきれいですね」\n私[わたし]は白[しろ]い写真[しゃしん]を一枚[いちまい]撮[と]りました。",
+    "tr": [
+      "Early in the morning, I got on a train to Osaka. I wanted to see Mount Fuji, so I sat near the window.",
+      "An old man sat down next to me. We talked a little and drank tea together.",
+      "\"Mount Fuji is over there,\" said the old man. I looked outside. The sky was white, and there was no mountain.",
+      "\"Where is it?\"",
+      "\"Behind that white part. It's beautiful again today, isn't it?\"",
+      "I took one white photo."
+    ]
+  },
+  {
+    "id": "n5-wrong-number",
+    "title": "花屋[はなや]の電話[でんわ]",
+    "en": "A call to the flower shop",
+    "about": "A flower shop gets a phone call from a hungry man.",
+    "kind": "Story",
+    "topic": "Town",
+    "body": "花屋[はなや]に電話[でんわ]がありました。元気[げんき]な声[こえ]の男[おとこ]の人[ひと]でした。\n「ピザを二枚[にまい]、頼[たの]みたいんですが」\n「こちらは花屋[はなや]です。番号[ばんごう]が違[ちが]いますよ」\n「花屋[はなや]さんですか。じゃあ、赤[あか]い花[はな]を十本[じゅっぽん]買[か]いたいです。今日[きょう]は大切[たいせつ]な日[ひ]なんです。十年[じゅうねん]前[まえ]の今日[きょう]、結婚[けっこん]しました」\n「わかりました。十本[じゅっぽん]ですね。何時[なんじ]がいいですか」\n「六時[ろくじ]に行[い]きます。それから、ピザ屋[や]さんの電話[でんわ]番号[ばんごう]を知[し]っていますか」",
+    "tr": [
+      "There was a phone call to a flower shop. It was a man with a cheerful voice.",
+      "\"I'd like to order two pizzas, please.\"",
+      "\"This is a flower shop. You have the wrong number.\"",
+      "\"A flower shop? Well then, I'd like to buy ten red flowers. Today is an important day. Ten years ago today, I got married.\"",
+      "\"All right. Ten flowers. What time would you like them?\"",
+      "\"I'll come at six. Also, do you know the pizza shop's phone number?\""
+    ]
+  },
+  {
+    "id": "n5-how-to-make-onigiri",
+    "title": "おにぎりを作[つく]りましょう",
+    "en": "Let's make rice balls",
+    "about": "How to make a simple rice ball at home.",
+    "kind": "How-to",
+    "topic": "Food",
+    "body": "おにぎりは難[むずか]しくないです。一緒[いっしょ]に作[つく]りましょう。\n初[はじ]めに、手[て]をきれいに洗[あら]います。手[て]に水[みず]と塩[しお]を少[すこ]しつけます。\n温[あたた]かいご飯[はん]を手[て]に取[と]って、中[なか]に好[す]きな物[もの]を入[い]れます。私[わたし]は魚[さかな]が好[す]きです。それから、ご飯[はん]を三角[さんかく]にします。\n私[わたし]のおにぎりはいつも丸[まる]いです。でも、友[とも]だちは「おいしい」と言[い]って、三[みっ]つ食[た]べました。丸[まる]いおにぎりも、いいですよ。",
+    "tr": [
+      "Onigiri are not difficult. Let's make some together.",
+      "First, wash your hands well. Put a little water and salt on your hands.",
+      "Take some warm rice in your hands and put something you like inside. I like fish. Then shape the rice into a triangle.",
+      "My onigiri are always round. But my friend said \"These are good\" and ate three. Round onigiri are nice, too."
+    ]
+  },
+  {
+    "id": "n5-lost-hat",
+    "title": "帽子[ぼうし]をなくしました",
+    "en": "Lost: one hat",
+    "about": "A notice in the park about a missing hat, and the news a week later.",
+    "kind": "Notice",
+    "topic": "Town",
+    "body": "土曜日[どようび]\n今日[きょう]、この公園[こうえん]で帽子[ぼうし]をなくしました。茶色[ちゃいろ]の丸[まる]い帽子[ぼうし]です。池[いけ]の近[ちか]くで本[ほん]を読[よ]んでいるとき、強[つよ]い風[かぜ]が吹[ふ]きました。古[ふる]いですが、大切[たいせつ]な帽子[ぼうし]です。見[み]た人[ひと]は、公園[こうえん]の人[ひと]に話[はな]してください。\n次[つぎ]の土曜日[どようび]\n帽子[ぼうし]は高[たか]い木[き]の上[うえ]にありました。中[なか]に鳥[とり]がいました。小[ちい]さい卵[たまご]も三[みっ]つありました。\n今[いま]は鳥[とり]の家[いえ]ですから、取[と]らないでください。私[わたし]は明日[あした]、新[あたら]しい帽子[ぼうし]を買[か]いに行[い]きます。",
+    "tr": [
+      "Saturday",
+      "Today, I lost my hat in this park. It is a round brown hat. When I was reading a book near the pond, a strong wind blew. It is old, but it is a hat that is important to me. If you have seen it, please tell the park staff.",
+      "The next Saturday",
+      "The hat was up in a tall tree. There was a bird in it. There were three small eggs, too.",
+      "It is the bird's home now, so please don't take it. Tomorrow, I'm going to go and buy a new hat."
+    ]
+  },
+  {
+    "id": "n5-where-are-you",
+    "title": "今[いま]どこ？",
+    "en": "Where are you?",
+    "about": "Two friends text each other while trying to meet at a station.",
+    "kind": "Message",
+    "topic": "Town",
+    "body": "ゆい：今[いま]どこ？\nはる：駅[えき]。大[おお]きい時計[とけい]の下[した]にいるよ。\nゆい：私[わたし]も時計[とけい]の下[した]だよ。でも、はるがいない。\nはる：青[あお]いシャツを着[き]て、黒[くろ]いかばんを持[も]っているよ。\nゆい：青[あお]いシャツの人[ひと]はいないよ。そこは北[きた]の出口[でぐち]？\nはる：うん、北[きた]。\nゆい：私[わたし]は南[みなみ]の出口[でぐち]にいる。時計[とけい]が二[ふた]つあるんだね。\nはる：わかった。今[いま]からそっちに行[い]くね。\n（五分[ごふん]後[ご]）\nはる：南[みなみ]に着[つ]いたよ。どこ？\nゆい：北[きた]の時計[とけい]の下[した]。",
+    "tr": [
+      "Yui: Where are you now?",
+      "Haru: At the station. I'm under the big clock.",
+      "Yui: I'm under the clock, too. But you're not here, Haru.",
+      "Haru: I'm wearing a blue shirt and carrying a black bag.",
+      "Yui: There's nobody in a blue shirt. Is that the north exit?",
+      "Haru: Yeah, north.",
+      "Yui: I'm at the south exit. So there are two clocks.",
+      "Haru: Got it. I'll go over there now.",
+      "(Five minutes later)",
+      "Haru: I'm at the south exit. Where are you?",
+      "Yui: Under the north clock."
+    ]
+  },
+  {
+    "id": "n5-missing-pudding",
+    "title": "プリンを食[た]べた人[ひと]",
+    "en": "Who ate the pudding?",
+    "about": "One pudding is gone, and everyone in the family says it wasn't them.",
+    "kind": "Story",
+    "topic": "Daily life",
+    "body": "昨日[きのう]の夜[よる]、私[わたし]はプリンを一[ひと]つ買[か]って、冷蔵庫[れいぞうこ]に入[い]れました。今朝[けさ]、冷蔵庫[れいぞうこ]を開[あ]けました。プリンがありません。\n「私[わたし]のプリンを食[た]べた人[ひと]はだれ？」と聞[き]きました。\n兄[あに]は「知[し]らないよ。昨日[きのう]は早[はや]く寝[ね]たから」と言[い]いました。\n弟[おとうと]は「食[た]べていないよ。甘[あま]い物[もの]は嫌[きら]いだから」と言[い]いました。\n姉[あね]は「私[わたし]じゃないよ。いちごのプリンは好[す]きじゃないから」と言[い]いました。\n私[わたし]は姉[あね]の目[め]を見[み]ました。\n「どうして、いちごのプリンだと知[し]っているの？」",
+    "tr": [
+      "Last night, I bought a pudding and put it in the fridge. This morning, I opened the fridge. The pudding is gone.",
+      "\"Who ate my pudding?\" I asked.",
+      "\"I don't know. I went to bed early yesterday,\" said my older brother.",
+      "\"I didn't eat it. I hate sweet things,\" said my little brother.",
+      "\"It wasn't me. I don't like strawberry pudding,\" said my older sister.",
+      "I looked my sister in the eye.",
+      "\"How do you know it was strawberry pudding?\""
+    ]
+  },
+  {
+    "id": "n5-dorm-kitchen-rules",
+    "title": "台所[だいどころ]を使[つか]う人[ひと]へ",
+    "en": "To everyone who uses the kitchen",
+    "about": "The rules on the wall of a student dorm's kitchen.",
+    "kind": "Notice",
+    "topic": "School",
+    "body": "・台所[だいどころ]は、朝[あさ]六時[ろくじ]から夜[よる]十一時[じゅういちじ]まで使[つか]ってもいいです。\n・使[つか]ったカップやスプーンは、自分[じぶん]で洗[あら]ってください。\n・冷蔵庫[れいぞうこ]に入[い]れる物[もの]には、名前[なまえ]を書[か]いてください。\n・ほかの人[ひと]の名前[なまえ]がある物[もの]は、食[た]べないでください。自分[じぶん]の名前[なまえ]がある物[もの]は、食[た]べてもいいです。\n・夜[よる]遅[おそ]く、大[おお]きい声[こえ]で歌[うた]わないでください。\n・ほかの人[ひと]のケーキに、自分[じぶん]の名前[なまえ]を書[か]かないでください。はるさん、あなたです。",
+    "tr": [
+      "・You may use the kitchen from 6 a.m. to 11 p.m.",
+      "・After you use cups, spoons and so on, please wash them yourself.",
+      "・Please write your name on things you put in the fridge.",
+      "・Please do not eat things that have another person's name on them. You may eat things that have your own name on them.",
+      "・Please do not sing in a loud voice late at night.",
+      "・Please do not write your own name on another person's cake. Haru, that means you."
+    ]
+  },
+  {
+    "id": "n5-first-day-at-the-bakery",
+    "title": "初[はじ]めてのアルバイト",
+    "en": "My first day at work",
+    "about": "A student's first day at a bakery, and what happened on the way home.",
+    "kind": "Diary",
+    "topic": "Work",
+    "body": "今日[きょう]は初[はじ]めてのアルバイトでした。駅[えき]の近[ちか]くにあるパン屋[や]です。\n昨日[きのう]の夜[よる]、私[わたし]はパンの名前[なまえ]を三十個[さんじゅっこ]覚[おぼ]えました。でも、店[みせ]に来[く]る人[ひと]はパンの名前[なまえ]を言[い]いません。「これと、あれ」と言[い]います。\n「いらっしゃいませ」は二百回[にひゃっかい]くらい言[い]いました。初[はじ]めは声[こえ]が小[ちい]さかったですが、だんだん大[おお]きくなりました。\n帰[かえ]るとき、隣[となり]の店[みせ]に入[はい]りました。店[みせ]の人[ひと]が「いらっしゃいませ」と言[い]いました。\n私[わたし]も大[おお]きい声[こえ]で「いらっしゃいませ！」と言[い]いました。",
+    "tr": [
+      "Today was my first day at a part-time job. It's a bakery near the station.",
+      "Last night, I memorized the names of thirty kinds of bread. But the people who come to the shop don't say the names of the bread. They say, \"This one and that one.\"",
+      "I said \"Welcome!\" about two hundred times. At first my voice was quiet, but it gradually got louder.",
+      "On my way home, I went into the shop next door. The person at the shop said, \"Welcome!\"",
+      "I said \"Welcome!\" in a loud voice, too."
+    ]
+  },
+  {
+    "id": "n5-cafe-review",
+    "title": "猫[ねこ]がいる喫茶店[きっさてん]",
+    "en": "The cafe with a cat",
+    "about": "A customer reviews a quiet cafe and its best seat.",
+    "kind": "Review",
+    "topic": "Food",
+    "body": "駅[えき]から歩[ある]いて五分[ごふん]の、小[ちい]さい喫茶店[きっさてん]です。\nコーヒーは少[すこ]し高[たか]いですが、とてもおいしいです。ケーキもありますが、私[わたし]は卵[たまご]のサンドイッチのほうが好[す]きです。静[しず]かですから、本[ほん]を読[よ]んだり、勉強[べんきょう]したりする人[ひと]が多[おお]いです。\n一番[いちばん]いい席[せき]は、窓[まど]の近[ちか]くの大[おお]きいいすです。でも、そこにはいつも店[みせ]の猫[ねこ]が寝[ね]ています。\n先週[せんしゅう]、私[わたし]はそのいすに座[すわ]りたかったので、店[みせ]が開[あ]く前[まえ]に行[い]きました。猫[ねこ]も店[みせ]の前[まえ]で待[ま]っていました。",
+    "tr": [
+      "It's a small coffee shop, five minutes on foot from the station.",
+      "The coffee is a little expensive, but it's very good. They have cake, too, but I like the egg sandwiches better. It's quiet, so a lot of people read books or study there.",
+      "The best seat is the big chair near the window. But the shop's cat is always sleeping there.",
+      "Last week, I wanted to sit in that chair, so I went before the shop opened. The cat was waiting in front of the shop, too."
+    ]
+  },
+  {
+    "id": "n5-bakers-secret",
+    "title": "パン屋[や]さんに聞[き]きました",
+    "en": "Talking to a baker",
+    "about": "A school newspaper talks to a man who has baked bread for forty years.",
+    "kind": "Interview",
+    "topic": "Work",
+    "body": "――毎朝[まいあさ]、何時[なんじ]に起[お]きますか。\n三時[さんじ]です。外[そと]はまだ暗[くら]いですよ。\n――早[はや]いですね。眠[ねむ]くないですか。\nもう四十年[よんじゅうねん]ですから、大丈夫[だいじょうぶ]です。店[みせ]が休[やす]みの日[ひ]も、三時[さんじ]に起[お]きるんです。\n――休[やす]みの日[ひ]は何[なに]をしますか。\n散歩[さんぽ]をしたり、新聞[しんぶん]を読[よ]んだりします。それから、朝[あさ]ご飯[はん]のパンを買[か]いに行[い]きます。\n――ほかの店[みせ]のパンですか。\nはい。自分[じぶん]のパンは毎日[まいにち]見[み]ていますから、あまり食[た]べたくないんです。今[いま]の話[はなし]は書[か]かないでください。",
+    "tr": [
+      "—What time do you get up every morning?",
+      "At three o'clock. It's still dark outside.",
+      "—That's early. Aren't you sleepy?",
+      "It's been forty years now, so I'm fine. Even on days when the shop is closed, I get up at three.",
+      "—What do you do on your days off?",
+      "I take a walk, read the newspaper and so on. Then I go and buy bread for breakfast.",
+      "—Bread from another shop?",
+      "Yes. I see my own bread every day, so I don't really want to eat it. Please don't write down what I just said."
+    ]
+  },
+  {
+    "id": "n5-piano-upstairs",
+    "title": "上[うえ]の部屋[へや]の方[かた]へ",
+    "en": "To the person upstairs",
+    "about": "A letter from the apartment below, about a piano.",
+    "kind": "Letter",
+    "topic": "People",
+    "body": "下[した]の部屋[へや]に住[す]んでいる学生[がくせい]です。\nいつも夜[よる]八時[はちじ]にピアノを弾[ひ]いていますね。私[わたし]も自分[じぶん]の部屋[へや]で毎晩[まいばん]聞[き]いています。\n初[はじ]めはゆっくりでしたが、だんだん上手[じょうず]になりましたね。私[わたし]もその歌[うた]を覚[おぼ]えて、部屋[へや]を掃除[そうじ]するとき、いつも歌[うた]っています。\nでも、先週[せんしゅう]から夜[よる]がとても静[しず]かです。病気[びょうき]ですか。旅行[りょこう]ですか。\n私[わたし]はまだ、その歌[うた]の終[お]わりを知[し]りません。また弾[ひ]いてください。待[ま]っています。",
+    "tr": [
+      "I'm the student who lives in the room below you.",
+      "You always play the piano at eight in the evening, don't you? I listen every night in my room, too.",
+      "At first you played slowly, but you've gradually gotten better. I've learned that song, too, and I always sing it when I clean my room.",
+      "But since last week, the evenings have been very quiet. Are you sick? Are you on a trip?",
+      "I still don't know the end of that song. Please play it again. I'll be waiting."
+    ]
+  },
+  {
+    "id": "n5-sea-or-mountains",
+    "title": "海[うみ]と山[やま]",
+    "en": "The sea or the mountains",
+    "about": "Three friends can't agree on where to go on Sunday.",
+    "kind": "Story",
+    "topic": "Hobbies",
+    "body": "ミア「日曜日[にちようび]、海[うみ]と山[やま]、どっちに行[い]きたい？」\nはる「海[うみ]がいい。山[やま]は疲[つか]れるから」\nゆい「私[わたし]は山[やま]のほうが好[す]き。海[うみ]は人[ひと]が多[おお]いよ」\nミア「じゃあ、神戸[こうべ]は？　海[うみ]も山[やま]もあるよ」\nはる「いいね。朝[あさ]は海[うみ]で泳[およ]いで、おいしい物[もの]を食[た]べて……」\nゆい「それから山[やま]に登[のぼ]って、写真[しゃしん]を撮[と]る！」\n日曜日[にちようび]は、朝[あさ]から雨[あめ]でした。\n三人[さんにん]はミアの部屋[へや]で、海[うみ]の映画[えいが]と山[やま]の映画[えいが]を見[み]ました。山[やま]の映画[えいが]のとき、はるは寝[ね]ていました。映画[えいが]でも、山[やま]は疲[つか]れるんです。",
+    "tr": [
+      "Mia: \"On Sunday, which do you want to go to, the sea or the mountains?\"",
+      "Haru: \"The sea. Mountains are tiring.\"",
+      "Yui: \"I like the mountains better. There are a lot of people at the sea.\"",
+      "Mia: \"Then how about Kobe? It has both the sea and mountains.\"",
+      "Haru: \"Sounds good. In the morning we swim in the sea, eat something delicious...\"",
+      "Yui: \"And then we climb a mountain and take photos!\"",
+      "On Sunday, it rained from the morning on.",
+      "The three of them watched a movie about the sea and a movie about mountains in Mia's room. During the mountain movie, Haru was asleep. Even in a movie, mountains are tiring."
+    ]
+  },
+  {
+    "id": "n5-left-or-right",
+    "title": "右[みぎ]に立[た]つ？　左[ひだり]に立[た]つ？",
+    "en": "Stand on the right or the left?",
+    "about": "Which side of the escalator people stand on in Tokyo and in Osaka.",
+    "kind": "Explainer",
+    "topic": "Culture",
+    "body": "東京[とうきょう]では、エスカレーターに乗[の]るとき、左[ひだり]に立[た]つ人[ひと]が多[おお]いです。でも、大阪[おおさか]では、右[みぎ]に立[た]つ人[ひと]のほうが多[おお]いです。\n私[わたし]は去年[きょねん]の春[はる]、初[はじ]めて大阪[おおさか]に来[き]ました。駅[えき]で一人[ひとり]だけ左[ひだり]に立[た]っていて、少[すこ]し困[こま]りました。\nどちらかわからないときは、前[まえ]の人[ひと]を見[み]て、同[おな]じほうに立[た]ってください。\nエスカレーターを歩[ある]く人[ひと]もいますが、危[あぶ]ないです。早[はや]く行[い]きたいときは、隣[となり]の階段[かいだん]を使[つか]ってください。でも、朝[あさ]の駅[えき]では、階段[かいだん]も人[ひと]が多[おお]いです。",
+    "tr": [
+      "In Tokyo, many people stand on the left when they ride an escalator. But in Osaka, more people stand on the right.",
+      "I came to Osaka for the first time in the spring of last year. At the station, I was the only one standing on the left, and I didn't quite know what to do.",
+      "When you don't know which side it is, look at the person in front of you and stand on the same side.",
+      "Some people walk on the escalator, but it's dangerous. When you want to go quickly, please use the stairs next to it. But at the station in the morning, the stairs are crowded, too."
+    ]
+  },
+  {
+    "id": "n5-the-dog-at-the-bus-stop",
+    "title": "バスを待[ま]つ犬[いぬ]",
+    "en": "The dog at the bus stop",
+    "about": "Every morning the same dog waits for the same bus, until one day it doesn't.",
+    "kind": "Story",
+    "topic": "Town",
+    "body": "私[わたし]が毎朝[まいあさ]バスを待[ま]つ所[ところ]に、いつも茶色[ちゃいろ]の犬[いぬ]がいます。\nバスが来[き]て、ドアが開[あ]きます。犬[いぬ]は乗[の]りません。運転手[うんてんしゅ]さんに「ワン」と言[い]って、家[いえ]に帰[かえ]ります。毎日[まいにち]同[おな]じです。\n今朝[けさ]、犬[いぬ]はいませんでした。みんなバスに乗[の]りましたが、運転手[うんてんしゅ]さんはドアを閉[し]めませんでした。何[なに]も言[い]わないで、外[そと]を見[み]ていました。乗[の]っている人[ひと]も、外[そと]を見[み]て待[ま]っていました。\nそして、犬[いぬ]が走[はし]って来[き]ました。\n「ワン！」\n「今日[きょう]は遅[おそ]かったね」と運転手[うんてんしゅ]さんが言[い]いました。\nドアが閉[し]まって、バスは出[で]ました。",
+    "tr": [
+      "At the place where I wait for the bus every morning, there is always a brown dog.",
+      "The bus comes, and the door opens. The dog doesn't get on. It says \"Woof\" to the driver and goes home. It's the same every day.",
+      "This morning, the dog wasn't there. Everyone got on the bus, but the driver didn't close the door. The driver looked outside without saying anything. The people on the bus looked outside and waited, too.",
+      "And then the dog came running.",
+      "\"Woof!\"",
+      "\"You're late today,\" said the driver.",
+      "The door closed, and the bus left."
+    ]
+  },
+  {
+    "id": "n5-ame",
+    "title": "あめ",
+    "en": "Ame",
+    "about": "Mia meets a friendly lady outside an Osaka station and misunderstands one word.",
+    "kind": "Story",
+    "topic": "Culture",
+    "body": "ミアが大阪[おおさか]に来[き]て、一[いっ]か月[げつ]になりました。\nある日[ひ]、駅[えき]の前[まえ]で休[やす]んでいるとき、知[し]らないおばさんが来[き]て、「あめ、いる？」と聞[き]きました。\nミアは空[そら]を見[み]ました。とてもいい天気[てんき]です。\n「いいえ、雨[あめ]はいりません。朝[あさ]、洗濯[せんたく]をしましたから」\nおばさんは大[おお]きい声[こえ]で笑[わら]いました。そして、かばんから小[ちい]さくて丸[まる]い物[もの]を出[だ]しました。赤[あか]くて、きれいなお菓子[かし]でした。\n「これも、あめ。甘[あま]いよ」\nミアは一[ひと]つ食[た]べました。帰[かえ]るとき、雨[あめ]が降[ふ]りました。今日[きょう]は、あめが多[おお]い日[ひ]でした。",
+    "tr": [
+      "It had been one month since Mia came to Osaka.",
+      "One day, when she was taking a rest in front of the station, a woman she didn't know came up and asked, \"Do you want some ame?\"",
+      "Mia looked at the sky. The weather was very nice.",
+      "\"No, I don't need any rain. I did my laundry this morning.\"",
+      "The woman laughed in a loud voice. Then she took something small and round out of her bag. It was a pretty red candy.",
+      "\"This is ame, too. It's sweet.\"",
+      "Mia ate one. When she was going home, it rained. Today was a day with a lot of ame."
+    ]
+  }
+]

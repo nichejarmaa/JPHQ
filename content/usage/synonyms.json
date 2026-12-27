@@ -1,0 +1,5131 @@
+[
+ {
+  "id": "s-n5-01",
+  "kind": "synonym",
+  "level": 5,
+  "key": "知る・分かる",
+  "en": "know / understand",
+  "words": [
+   {
+    "w": "知る",
+    "r": "しる",
+    "en": "to know, to learn of",
+    "ex": {
+     "jp": "彼[かれ]の名前[なまえ]を知[し]っています。",
+     "en": "I know his name.",
+     "src": 116009
+    }
+   },
+   {
+    "w": "分かる",
+    "r": "わかる",
+    "en": "to understand, to be clear",
+    "ex": {
+     "jp": "気持[きも]ちは分[わ]かる。",
+     "en": "I understand the feeling.",
+     "src": 10913712
+    }
+   }
+  ],
+  "note": "知る is having a fact or a person in your knowledge, and takes を: 名前を知っている. 分かる is something being clear to you, and takes が: 意味が分かる.",
+  "questions": [
+   {
+    "jp": "あの人[ひと]を{知[し]って}いますか？",
+    "en": "Do you know that person?",
+    "src": 13174417,
+    "wrong": [
+     {
+      "t": "分[わ]かって",
+      "note": "for what is clear to you, with が: 意味が分かる"
+     }
+    ]
+   },
+   {
+    "jp": "この単語[たんご]が{分[わ]かりません}。",
+    "en": "I don't understand this word.",
+    "src": 2179159,
+    "wrong": [
+     {
+      "t": "知[し]りません",
+      "note": "takes を or は, not が: その人を知りません"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "s-n5-02",
+  "kind": "synonym",
+  "level": 5,
+  "key": "ある・いる",
+  "en": "there is, to have",
+  "words": [
+   {
+    "w": "ある",
+    "r": "ある",
+    "en": "to be, to exist (things, plants)",
+    "ex": {
+     "jp": "机[つくえ]の上[うえ]に本[ほん]があります。",
+     "en": "There is a book on the desk.",
+     "src": 2351690
+    }
+   },
+   {
+    "w": "いる",
+    "r": "いる",
+    "en": "to be, to exist (people, animals)",
+    "ex": {
+     "jp": "家[いえ]の門[もん]の前[まえ]に猫[ねこ]がいます。",
+     "en": "There's a cat in front of the gate.",
+     "src": 11003497
+    }
+   }
+  ],
+  "note": "いる is for people and animals, which move by themselves. ある is for things, plants, places and events.",
+  "questions": [
+   {
+    "jp": "公園[こうえん]に木[き]が{あります}。",
+    "en": "There's a tree in the park.",
+    "src": 10953987,
+    "wrong": [
+     {
+      "t": "います",
+      "note": "for people and animals: 公園に犬がいます"
+     }
+    ]
+   },
+   {
+    "jp": "あそこに犬[いぬ]が二匹[にひき]{います}。",
+    "en": "There are two dogs over there.",
+    "src": 10962242,
+    "wrong": [
+     {
+      "t": "あります",
+      "note": "for things and plants: あそこに木があります"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "s-n5-03",
+  "kind": "synonym",
+  "level": 5,
+  "key": "着る・はく・かぶる",
+  "en": "wear, put on",
+  "words": [
+   {
+    "w": "着る",
+    "r": "きる",
+    "en": "to wear (shirt, coat, dress)",
+    "ex": {
+     "jp": "私[わたし]たちの学校[がっこう]では制服[せいふく]を着[き]る。",
+     "en": "We wear uniforms at our school.",
+     "src": 167047
+    }
+   },
+   {
+    "w": "はく",
+    "r": "はく",
+    "en": "to wear (shoes, trousers, skirt)",
+    "ex": {
+     "jp": "彼女[かのじょ]は赤[あか]いスカートをはいていた。",
+     "en": "She was wearing a red skirt.",
+     "src": 88306
+    }
+   },
+   {
+    "w": "かぶる",
+    "r": "かぶる",
+    "en": "to wear on the head",
+    "ex": {
+     "jp": "彼[かれ]は帽子[ぼうし]をかぶっている。",
+     "en": "He has a hat on.",
+     "src": 100024
+    }
+   }
+  ],
+  "note": "Japanese picks the verb by where the clothing goes: 着る for the upper or whole body, はく for the legs and feet, かぶる for the head.",
+  "questions": [
+   {
+    "jp": "今日[きょう]は寒[さむ]いですから、コートを{着[き]て}ください。",
+    "en": "It's cold today, so please put on a coat.",
+    "src": null,
+    "wrong": [
+     {
+      "t": "はいて",
+      "note": "for shoes, trousers and skirts: 靴をはく"
+     },
+     {
+      "t": "かぶって",
+      "note": "for hats: 帽子をかぶる"
+     }
+    ]
+   },
+   {
+    "jp": "靴[くつ]を{履[は]いて}ください。",
+    "en": "Please put on your shoes.",
+    "src": 179236,
+    "wrong": [
+     {
+      "t": "着[き]て",
+      "note": "for shirts and coats: シャツを着る"
+     },
+     {
+      "t": "かぶって",
+      "note": "for hats: 帽子をかぶる"
+     }
+    ]
+   },
+   {
+    "jp": "彼女[かのじょ]は帽子[ぼうし]を{かぶって}いる。",
+    "en": "She's wearing a hat.",
+    "src": 569675,
+    "wrong": [
+     {
+      "t": "着[き]て",
+      "note": "for shirts and coats: コートを着る"
+     },
+     {
+      "t": "はいて",
+      "note": "for shoes, trousers and skirts: ズボンをはく"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "s-n5-04",
+  "kind": "synonym",
+  "level": 5,
+  "key": "言う・話す",
+  "en": "say / speak",
+  "words": [
+   {
+    "w": "言う",
+    "r": "いう",
+    "en": "to say, to call",
+    "ex": {
+     "jp": "もっと大[おお]きい声[こえ]で言[い]ってください。",
+     "en": "Louder, please.",
+     "src": 193234
+    }
+   },
+   {
+    "w": "話す",
+    "r": "はなす",
+    "en": "to speak, to talk",
+    "ex": {
+     "jp": "アメリカでは英語[えいご]を話[はな]します。",
+     "en": "They speak English in America.",
+     "src": 230259
+    }
+   }
+  ],
+  "note": "言う is saying certain words, or what something is called: 何と言う. 話す is talking with someone or speaking a language: 英語を話す.",
+  "questions": [
+   {
+    "jp": "この花[はな]は英語[えいご]で何[なん]と{言[い]います}か。",
+    "en": "What do you call this flower in English?",
+    "src": 222734,
+    "wrong": [
+     {
+      "t": "話[はな]します",
+      "note": "for speaking a language or talking: 友だちと話します"
+     }
+    ]
+   },
+   {
+    "jp": "日本語[にほんご]を{話[はな]します}。",
+    "en": "I speak Japanese.",
+    "src": 8555401,
+    "wrong": [
+     {
+      "t": "言[い]います",
+      "note": "for saying certain words: 「はい」と言います"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "s-n5-05",
+  "kind": "synonym",
+  "level": 5,
+  "key": "大きい・広い・多い",
+  "en": "big / wide / many",
+  "words": [
+   {
+    "w": "大きい",
+    "r": "おおきい",
+    "en": "big, loud",
+    "ex": {
+     "jp": "わたしの家[いえ]の犬[いぬ]は大[おお]きいです。",
+     "en": "My family dog is large.",
+     "src": 10901882
+    }
+   },
+   {
+    "w": "広い",
+    "r": "ひろい",
+    "en": "wide, spacious",
+    "ex": {
+     "jp": "その川[かわ]は広[ひろ]い。",
+     "en": "The river is wide.",
+     "src": 208499
+    }
+   },
+   {
+    "w": "多い",
+    "r": "おおい",
+    "en": "many, a lot of",
+    "ex": {
+     "jp": "六月[ろくがつ]には雨[あめ]が多[おお]い。",
+     "en": "It rains a lot in June.",
+     "src": 77241
+    }
+   }
+  ],
+  "note": "大きい is about size or loudness, 広い about open space or width, and 多い about number or amount. 多い usually comes after its noun: 人が多い.",
+  "questions": [
+   {
+    "jp": "あの犬[いぬ]は耳[みみ]が{大[おお]きい}です。",
+    "en": "That dog has big ears.",
+    "src": 10901773,
+    "wrong": [
+     {
+      "t": "広[ひろ]い",
+      "note": "for space and width: 部屋が広い"
+     },
+     {
+      "t": "多[おお]い",
+      "note": "for number or amount: 人が多い"
+     }
+    ]
+   },
+   {
+    "jp": "昔[むかし]、この道[みち]は狭[せま]かったですが、今[いま]は{広[ひろ]い}です。",
+    "en": "This road used to be narrow, but now it is wide.",
+    "src": null,
+    "wrong": [
+     {
+      "t": "大[おお]きい",
+      "note": "for size, the opposite of 小さい: 大きい犬"
+     },
+     {
+      "t": "多[おお]い",
+      "note": "for number or amount: 車が多い"
+     }
+    ]
+   },
+   {
+    "jp": "今年[ことし]は雨[あめ]が{多[おお]い}。",
+    "en": "It's rained a lot this year.",
+    "src": 1171014,
+    "wrong": [
+     {
+      "t": "大[おお]きい",
+      "note": "for size: 大きい木"
+     },
+     {
+      "t": "広[ひろ]い",
+      "note": "for space and width: 広い公園"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "s-n5-06",
+  "kind": "synonym",
+  "level": 5,
+  "key": "小さい・狭い・少ない",
+  "en": "small / narrow / few",
+  "words": [
+   {
+    "w": "小さい",
+    "r": "ちいさい",
+    "en": "small, quiet",
+    "ex": {
+     "jp": "文字[もじ]が小[ちい]さすぎる。",
+     "en": "The font is too small.",
+     "src": 11853813
+    }
+   },
+   {
+    "w": "狭い",
+    "r": "せまい",
+    "en": "narrow, cramped",
+    "ex": {
+     "jp": "狭[せま]い部屋[へや]だね。",
+     "en": "It's a small room.",
+     "src": 9183332
+    }
+   },
+   {
+    "w": "少ない",
+    "r": "すくない",
+    "en": "few, little",
+    "ex": {
+     "jp": "僕[ぼく]は友達[ともだち]が少[すく]ない。",
+     "en": "I don't have many friends.",
+     "src": 2378178
+    }
+   }
+  ],
+  "note": "小さい is about size or a quiet sound, 狭い about too little space or width, and 少ない about a small number or amount.",
+  "questions": [
+   {
+    "jp": "この帽子[ぼうし]は私[わたし]には{小[ちい]さすぎる}。",
+    "en": "This hat is too small for me.",
+    "src": 219804,
+    "wrong": [
+     {
+      "t": "狭[せま]すぎる",
+      "note": "for rooms and roads: 部屋が狭すぎる"
+     },
+     {
+      "t": "少[すく]なすぎる",
+      "note": "for number or amount: お金が少なすぎる"
+     }
+    ]
+   },
+   {
+    "jp": "この町[まち]は道[みち]が{狭[せま]い}です。",
+    "en": "Roads are narrow in this town.",
+    "src": 10901765,
+    "wrong": [
+     {
+      "t": "小[ちい]さい",
+      "note": "for size: 小さい町"
+     },
+     {
+      "t": "少[すく]ない",
+      "note": "for number or amount: 人が少ない"
+     }
+    ]
+   },
+   {
+    "jp": "この国[くに]は雨[あめ]が{少[すく]ない}です。",
+    "en": "Rain is scarce in this country.",
+    "src": 10177319,
+    "wrong": [
+     {
+      "t": "小[ちい]さい",
+      "note": "for size: 小さい国"
+     },
+     {
+      "t": "狭[せま]い",
+      "note": "for space and width: 狭い道"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "s-n5-07",
+  "kind": "synonym",
+  "level": 5,
+  "key": "低い・短い・安い",
+  "en": "low, short / cheap",
+  "words": [
+   {
+    "w": "低い",
+    "r": "ひくい",
+    "en": "low, short (height)",
+    "ex": {
+     "jp": "この山[やま]は低[ひく]いです。",
+     "en": "This is a low mountain.",
+     "src": 10901733
+    }
+   },
+   {
+    "w": "短い",
+    "r": "みじかい",
+    "en": "short (length, time)",
+    "ex": {
+     "jp": "あの犬[いぬ]はしっぽが短[みじか]い。",
+     "en": "That dog has a short tail.",
+     "src": 231055
+    }
+   },
+   {
+    "w": "安い",
+    "r": "やすい",
+    "en": "cheap",
+    "ex": {
+     "jp": "この季節[きせつ]は卵[たまご]が安[やす]い。",
+     "en": "Eggs are cheap this season.",
+     "src": 222446
+    }
+   }
+  ],
+  "note": "低い is low in height, so a short person is 背が低い. 短い is short from end to end, like hair or time. 安い is low in price.",
+  "questions": [
+   {
+    "jp": "私[わたし]は彼[かれ]より背[せ]が{低[ひく]い}。",
+    "en": "I'm shorter than him.",
+    "src": 153727,
+    "wrong": [
+     {
+      "t": "短[みじか]い",
+      "note": "for length: 足が短い, 短い時間"
+     },
+     {
+      "t": "安[やす]い",
+      "note": "for price: 安い店"
+     }
+    ],
+    "reworded": true
+   },
+   {
+    "jp": "彼女[かのじょ]の髪[かみ]は{短[みじか]い}。",
+    "en": "She has short hair.",
+    "src": 94068,
+    "wrong": [
+     {
+      "t": "低[ひく]い",
+      "note": "for height: 背が低い"
+     },
+     {
+      "t": "安[やす]い",
+      "note": "for price: 安い服"
+     }
+    ]
+   },
+   {
+    "jp": "あの店[みせ]は{安[やす]い}ですが、まずいです。",
+    "en": "That restaurant is cheap, but the food isn't very good.",
+    "src": 10899495,
+    "wrong": [
+     {
+      "t": "低[ひく]い",
+      "note": "for height: 低い山"
+     },
+     {
+      "t": "短[みじか]い",
+      "note": "for length: 短い髪"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "s-n5-08",
+  "kind": "synonym",
+  "level": 5,
+  "key": "寒い・冷たい・涼しい",
+  "en": "cold / cool",
+  "words": [
+   {
+    "w": "寒い",
+    "r": "さむい",
+    "en": "cold (weather, places)",
+    "ex": {
+     "jp": "北[きた]の方[ほう]では冬[ふゆ]が寒[さむ]いです。",
+     "en": "In the north, it's cold in winter.",
+     "src": 82456
+    }
+   },
+   {
+    "w": "冷たい",
+    "r": "つめたい",
+    "en": "cold (to the touch)",
+    "ex": {
+     "jp": "床[ゆか]は冷[つめ]たい。",
+     "en": "The floor is cold.",
+     "src": 8615894
+    }
+   },
+   {
+    "w": "涼しい",
+    "r": "すずしい",
+    "en": "cool, refreshing",
+    "ex": {
+     "jp": "秋[あき]は涼[すず]しいです。",
+     "en": "Autumn is cool.",
+     "src": 10901732
+    }
+   }
+  ],
+  "note": "寒い is cold weather or a cold place that your whole body feels. 冷たい is something cold to touch or drink. 涼しい is pleasantly cool.",
+  "questions": [
+   {
+    "jp": "外[そと]は{寒[さむ]い}ですか。",
+    "en": "Is it cold outside?",
+    "src": 10910329,
+    "wrong": [
+     {
+      "t": "冷[つめ]たい",
+      "note": "for things you touch or drink: 冷たいお茶"
+     },
+     {
+      "t": "涼[すず]しい",
+      "note": "pleasantly cool, not cold: 涼しい朝"
+     }
+    ]
+   },
+   {
+    "jp": "プールの水[みず]は{冷[つめ]たい}です。",
+    "en": "The water in the pool is cold.",
+    "src": 10901803,
+    "wrong": [
+     {
+      "t": "寒[さむ]い",
+      "note": "for weather and places: 寒い日"
+     },
+     {
+      "t": "涼[すず]しい",
+      "note": "for cool air or places: 涼しい部屋"
+     }
+    ]
+   },
+   {
+    "jp": "ここは{涼[すず]しくて}いい。",
+    "en": "It's nice and cool here.",
+    "src": 224273,
+    "wrong": [
+     {
+      "t": "寒[さむ]くて",
+      "note": "unpleasantly cold: 寒くて眠れない"
+     },
+     {
+      "t": "冷[つめ]たくて",
+      "note": "for things you touch or drink: 水が冷たくて気持ちいい"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "s-n5-09",
+  "kind": "synonym",
+  "level": 5,
+  "key": "とても・たくさん・よく",
+  "en": "very / a lot / often, well",
+  "words": [
+   {
+    "w": "とても",
+    "r": "とても",
+    "en": "very",
+    "ex": {
+     "jp": "日本[にほん]の夏[なつ]はとても暑[あつ]いです。",
+     "en": "In Japan it's very hot in summer.",
+     "src": 10901844
+    }
+   },
+   {
+    "w": "たくさん",
+    "r": "たくさん",
+    "en": "a lot, many",
+    "ex": {
+     "jp": "水[みず]をたくさん飲[の]んでね。",
+     "en": "Drink lots of water.",
+     "src": 12003630
+    }
+   },
+   {
+    "w": "よく",
+    "r": "よく",
+    "en": "often; well",
+    "ex": {
+     "jp": "私[わたし]はよく映画[えいが]を見[み]に行[い]く。",
+     "en": "I often go to the movies.",
+     "src": 158658
+    }
+   }
+  ],
+  "note": "とても makes adjectives stronger: とても重い. たくさん is a large number or amount: たくさん買う. よく with a verb means often, or well: よく行く, よく分かる.",
+  "questions": [
+   {
+    "jp": "この箱[はこ]は{とても}重[おも]いです。",
+    "en": "This box is very heavy.",
+    "src": 10901789,
+    "wrong": [
+     {
+      "t": "たくさん",
+      "note": "for number or amount: 箱がたくさんある"
+     },
+     {
+      "t": "よく",
+      "note": "goes with verbs: よく使う"
+     }
+    ]
+   },
+   {
+    "jp": "本[ほん]を{たくさん}買[か]ったんだ。",
+    "en": "I bought many books.",
+    "src": 81631,
+    "wrong": [
+     {
+      "t": "とても",
+      "note": "goes with adjectives: とても高い本"
+     },
+     {
+      "t": "よく",
+      "note": "often: よく本を読む"
+     }
+    ]
+   },
+   {
+    "jp": "それは{よく}分[わ]かってるよ。",
+    "en": "I know it very well.",
+    "src": 9011101,
+    "wrong": [
+     {
+      "t": "とても",
+      "note": "goes with adjectives: とても難しい"
+     },
+     {
+      "t": "たくさん",
+      "note": "for number or amount: たくさん食べる"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "s-n5-10",
+  "kind": "synonym",
+  "level": 5,
+  "key": "あまり・全然",
+  "en": "not very / not at all",
+  "words": [
+   {
+    "w": "あまり",
+    "r": "あまり",
+    "en": "not very, not much",
+    "ex": {
+     "jp": "あまり疲[つか]れませんでした。",
+     "en": "I wasn't very tired.",
+     "src": 11005182
+    }
+   },
+   {
+    "w": "全然",
+    "r": "ぜんぜん",
+    "en": "not at all",
+    "ex": {
+     "jp": "全然[ぜんぜん]痛[いた]くないよ。",
+     "en": "It doesn't hurt at all.",
+     "src": 3357760
+    }
+   }
+  ],
+  "note": "Both need a negative after them. あまり〜ない is \"not very, not much\", and ぜんぜん〜ない is \"not at all\". とても does not go with a plain negative like these.",
+  "questions": [
+   {
+    "jp": "この家[いえ]は{あまり}大[おお]きくないです。",
+    "en": "This house isn't very big.",
+    "src": 1513300,
+    "wrong": [
+     {
+      "t": "全然[ぜんぜん]",
+      "note": "not at all, much stronger: 全然大きくない"
+     },
+     {
+      "t": "とても",
+      "note": "for a positive \"very\": とても大きいです"
+     }
+    ]
+   },
+   {
+    "jp": "彼[かれ]は{全然[ぜんぜん]}勉強[べんきょう]しなかった。",
+    "en": "He didn't study at all.",
+    "src": 102914,
+    "wrong": [
+     {
+      "t": "あまり",
+      "note": "not much, but a little: あまり勉強しない"
+     },
+     {
+      "t": "とても",
+      "note": "goes with adjectives: とても忙しい"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "s-n5-11",
+  "kind": "synonym",
+  "level": 5,
+  "key": "もう・まだ",
+  "en": "already / still, yet",
+  "words": [
+   {
+    "w": "もう",
+    "r": "もう",
+    "en": "already",
+    "ex": {
+     "jp": "もう食[た]べました。",
+     "en": "I already ate.",
+     "src": 2969830
+    }
+   },
+   {
+    "w": "まだ",
+    "r": "まだ",
+    "en": "still, not yet",
+    "ex": {
+     "jp": "弟[おとうと]はまだ寝[ね]ている。",
+     "en": "My brother is still sleeping.",
+     "src": 125444
+    }
+   }
+  ],
+  "note": "もう means the situation has changed: もう寝ました, \"already\". まだ means it has not changed: まだ寝ています, \"still\", or まだ食べていません, \"not yet\". また, which looks similar, is \"again\".",
+  "questions": [
+   {
+    "jp": "妹[いもうと]は{もう}寝[ね]ました。",
+    "en": "My sister has already gone to bed.",
+    "src": 10899868,
+    "wrong": [
+     {
+      "t": "まだ",
+      "note": "still, not yet: まだ寝ていません"
+     },
+     {
+      "t": "また",
+      "note": "again: また明日来ます"
+     }
+    ]
+   },
+   {
+    "jp": "私[わたし]は{まだ}朝食[ちょうしょく]を食[た]べていません。",
+    "en": "I haven't eaten breakfast yet.",
+    "src": 158871,
+    "wrong": [
+     {
+      "t": "もう",
+      "note": "already: もう食べました"
+     },
+     {
+      "t": "また",
+      "note": "again: また同じ店で食べました"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "s-n5-12",
+  "kind": "synonym",
+  "level": 5,
+  "key": "初めて・初めに",
+  "en": "for the first time / first, at the start",
+  "words": [
+   {
+    "w": "初めて",
+    "r": "はじめて",
+    "en": "for the first time",
+    "ex": {
+     "jp": "初[はじ]めてドリアンを食[た]べました。",
+     "en": "I ate durian for the first time.",
+     "src": 147562
+    }
+   },
+   {
+    "w": "初めに",
+    "r": "はじめに",
+    "en": "first, to begin with",
+    "ex": {
+     "jp": "誰[だれ]が初[はじ]めに来[き]たの？",
+     "en": "Which of you was here first?",
+     "src": 10735526
+    }
+   }
+  ],
+  "note": "初めて is doing something for the first time in your life. 初めに is the first step in an order: this first, other things after it.",
+  "questions": [
+   {
+    "jp": "海外旅行[かいがいりょこう]は{初[はじ]めて}ですか？",
+    "en": "Is this your first trip abroad?",
+    "src": 2984091,
+    "wrong": [
+     {
+      "t": "初[はじ]めに",
+      "note": "for the first step: 初めに名前を書きます"
+     }
+    ]
+   },
+   {
+    "jp": "{初[はじ]めに}名前[なまえ]を書[か]いてください。",
+    "en": "First, please write your name.",
+    "src": null,
+    "wrong": [
+     {
+      "t": "初[はじ]めて",
+      "note": "for a first experience: 初めて日本へ行きました"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "s-n5-13",
+  "kind": "synonym",
+  "level": 5,
+  "key": "行く・来る・帰る",
+  "en": "go / come / go home",
+  "words": [
+   {
+    "w": "行く",
+    "r": "いく",
+    "en": "to go",
+    "ex": {
+     "jp": "今日[きょう]歯医者[はいしゃ]へ行[い]きました。",
+     "en": "Today I went to the dentist's.",
+     "src": 171440
+    }
+   },
+   {
+    "w": "来る",
+    "r": "くる",
+    "en": "to come",
+    "ex": {
+     "jp": "土曜日[どようび]に家[いえ]に来[き]ませんか。",
+     "en": "Would you care to come and see me on Saturday?",
+     "src": 124468
+    }
+   },
+   {
+    "w": "帰る",
+    "r": "かえる",
+    "en": "to go home, to return",
+    "ex": {
+     "jp": "うちへ帰[かえ]ります。",
+     "en": "I'm going home.",
+     "src": 10911425
+    }
+   }
+  ],
+  "note": "行く moves away from where the speaker is now, 来る moves toward the speaker. So \"I'm coming\" is 行きます in Japanese. 帰る is going back to your home or where you belong.",
+  "questions": [
+   {
+    "jp": "「早[はや]く来[き]てください。」「はい、今[いま]{行[い]きます}。」",
+    "en": "\"Please come quickly.\" \"Yes, I'm coming now.\"",
+    "src": null,
+    "wrong": [
+     {
+      "t": "来[き]ます",
+      "note": "toward the speaker: 友だちがうちに来ます"
+     },
+     {
+      "t": "帰[かえ]ります",
+      "note": "back home: 六時に家へ帰ります"
+     }
+    ]
+   },
+   {
+    "jp": "私[わたし]の家[いえ]に{来[き]て}ください。",
+    "en": "Come over!",
+    "src": 1222643,
+    "wrong": [
+     {
+      "t": "行[い]って",
+      "note": "away from the speaker: 病院に行ってください"
+     },
+     {
+      "t": "帰[かえ]って",
+      "note": "back to your own home: もう家に帰ってください"
+     }
+    ]
+   },
+   {
+    "jp": "もう遅[おそ]いので、家[いえ]へ{帰[かえ]ります}。",
+    "en": "It's late, so I'm going home.",
+    "src": 10984930,
+    "wrong": [
+     {
+      "t": "行[い]きます",
+      "note": "to somewhere that isn't your home: 友だちの家へ行きます"
+     },
+     {
+      "t": "来[き]ます",
+      "note": "toward the speaker: 友だちが家へ来ます"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "s-n5-14",
+  "kind": "synonym",
+  "level": 5,
+  "key": "乗る・入る",
+  "en": "get on / get in, enter",
+  "words": [
+   {
+    "w": "乗る",
+    "r": "のる",
+    "en": "to get on, to ride",
+    "ex": {
+     "jp": "飛行機[ひこうき]に乗[の]ります。",
+     "en": "I'll ride a plane.",
+     "src": 6828226
+    }
+   },
+   {
+    "w": "入る",
+    "r": "はいる",
+    "en": "to enter, to go in",
+    "ex": {
+     "jp": "私[わたし]はほとんど毎日[まいにち]お風呂[ふろ]に入[はい]ります。",
+     "en": "I take a bath almost every day.",
+     "src": 158918
+    }
+   }
+  ],
+  "note": "乗る is getting on or riding something that carries you: 電車に乗る, and also 車に乗る. 入る is going into a place, or into the bath: 部屋に入る, お風呂に入る.",
+  "questions": [
+   {
+    "jp": "バスに{乗[の]ります}。",
+    "en": "I take a bus.",
+    "src": 6828232,
+    "wrong": [
+     {
+      "t": "入[はい]ります",
+      "note": "for rooms, buildings and baths: 店に入ります"
+     }
+    ]
+   },
+   {
+    "jp": "この部屋[へや]に{入[はい]って}はだめです。",
+    "en": "You can't enter this room.",
+    "src": 10901874,
+    "wrong": [
+     {
+      "t": "乗[の]って",
+      "note": "for vehicles: 自転車に乗って"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "s-n5-15",
+  "kind": "synonym",
+  "level": 5,
+  "key": "会う・見る",
+  "en": "meet / see, watch",
+  "words": [
+   {
+    "w": "会う",
+    "r": "あう",
+    "en": "to meet, to see (a person)",
+    "ex": {
+     "jp": "学校[がっこう]へ行[い]く途中[とちゅう]でトムに会[あ]った。",
+     "en": "I met Tom on my way to school.",
+     "src": 184373
+    }
+   },
+   {
+    "w": "見る",
+    "r": "みる",
+    "en": "to look at, to watch",
+    "ex": {
+     "jp": "あなたはどこでテレビを見[み]ますか。",
+     "en": "Where do you watch television?",
+     "src": 232489
+    }
+   }
+  ],
+  "note": "In English you \"see\" a friend and \"see\" a movie. In Japanese a person you meet is 人に会う, with に, and something you look at or watch is 〜を見る.",
+  "questions": [
+   {
+    "jp": "友達[ともだち]に{会[あ]った}。",
+    "en": "I saw a friend.",
+    "src": 3552041,
+    "wrong": [
+     {
+      "t": "見[み]た",
+      "note": "takes を, for looking or watching: テレビを見た"
+     }
+    ]
+   },
+   {
+    "jp": "明日[あした]友達[ともだち]と映画[えいが]を{見[み]}に行[い]きます。",
+    "en": "I'm going to see a movie tomorrow with friends.",
+    "src": 10918580,
+    "wrong": [
+     {
+      "t": "会[あ]い",
+      "note": "for people, with に: 先生に会いに行きます"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "s-n5-16",
+  "kind": "synonym",
+  "level": 5,
+  "key": "楽しい・面白い",
+  "en": "fun, enjoyable / interesting, funny",
+  "words": [
+   {
+    "w": "楽しい",
+    "r": "たのしい",
+    "en": "fun, enjoyable",
+    "ex": {
+     "jp": "日本語[にほんご]の勉強[べんきょう]は楽[たの]しいです。",
+     "en": "Studying Japanese is fun.",
+     "src": 10901847
+    }
+   },
+   {
+    "w": "面白い",
+    "r": "おもしろい",
+    "en": "interesting, funny",
+    "ex": {
+     "jp": "これは面白[おもしろ]い本[ほん]だよ。",
+     "en": "This is an interesting book.",
+     "src": 218077
+    }
+   }
+  ],
+  "note": "楽しい is the good time you are having: 楽しいパーティー. 面白い is a thing that catches your interest or makes you laugh: 面白い本.",
+  "questions": [
+   {
+    "jp": "昨日[きのう]は友[とも]だちと{楽[たの]しく}ご飯[はん]を食[た]べました。",
+    "en": "I had a nice time eating with my friends yesterday.",
+    "src": null,
+    "wrong": [
+     {
+      "t": "面白[おもしろ]く",
+      "note": "in an interesting or funny way: 話を面白くする"
+     }
+    ]
+   },
+   {
+    "jp": "弟[おとうと]は{面白[おもしろ]い}顔[かお]をします。",
+    "en": "My little brother makes funny faces.",
+    "src": null,
+    "wrong": [
+     {
+      "t": "楽[たの]しい",
+      "note": "for a good time: 楽しい旅行"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "s-n5-17",
+  "kind": "synonym",
+  "level": 5,
+  "key": "あげる・くれる・もらう",
+  "en": "give / give me / receive",
+  "words": [
+   {
+    "w": "あげる",
+    "r": "あげる",
+    "en": "to give (to others)",
+    "ex": {
+     "jp": "私[わたし]は妹[いもうと]に辞書[じしょ]をあげた。",
+     "en": "I gave my sister a dictionary.",
+     "src": 152773
+    }
+   },
+   {
+    "w": "くれる",
+    "r": "くれる",
+    "en": "to give (to me)",
+    "ex": {
+     "jp": "兄[あに]は私[わたし]にジーパンをくれた。",
+     "en": "My brother gave me a pair of jeans.",
+     "src": 176590
+    }
+   },
+   {
+    "w": "もらう",
+    "r": "もらう",
+    "en": "to receive, to get",
+    "ex": {
+     "jp": "これ誰[だれ]にもらったの？",
+     "en": "Who gave you this?",
+     "src": 2419798
+    }
+   }
+  ],
+  "note": "あげる is giving from me or someone else to another person. くれる is someone giving to me or my family. もらう is receiving, and the giver takes に or から.",
+  "questions": [
+   {
+    "jp": "わたしは父[ちち]に花[はな]を{あげました}。",
+    "en": "I gave my father some flowers.",
+    "src": 10899794,
+    "wrong": [
+     {
+      "t": "くれました",
+      "note": "someone gives to me: 父は私に花をくれました"
+     },
+     {
+      "t": "もらいました",
+      "note": "I get it from someone: 父に花をもらいました"
+     }
+    ]
+   },
+   {
+    "jp": "彼女[かのじょ]は私[わたし]に時計[とけい]を{くれた}。",
+    "en": "She gave me a watch.",
+    "src": 89502,
+    "wrong": [
+     {
+      "t": "あげた",
+      "note": "giving to others: 私は彼女に時計をあげた"
+     },
+     {
+      "t": "もらった",
+      "note": "the receiver is the subject: 私は彼女に時計をもらった"
+     }
+    ]
+   },
+   {
+    "jp": "私[わたし]は父[ちち]に本[ほん]を{もらいました}。",
+    "en": "I got a book from my father.",
+    "src": 10899791,
+    "wrong": [
+     {
+      "t": "あげました",
+      "note": "I give to someone: 父に本をあげました"
+     },
+     {
+      "t": "くれました",
+      "note": "the giver is the subject: 父が本をくれました"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "s-n5-18",
+  "kind": "synonym",
+  "level": 5,
+  "key": "もう・もっと",
+  "en": "one more / more",
+  "words": [
+   {
+    "w": "もう",
+    "r": "もう",
+    "en": "another, one more",
+    "ex": {
+     "jp": "お茶[ちゃ]をもう少[すこ]し下[くだ]さい。",
+     "en": "Give me some more tea.",
+     "src": 226855
+    }
+   },
+   {
+    "w": "もっと",
+    "r": "もっと",
+    "en": "more",
+    "ex": {
+     "jp": "もっと大[おお]きい家[いえ]が欲[ほ]しいな。",
+     "en": "I want a bigger house.",
+     "src": 10466989
+    }
+   }
+  ],
+  "note": "もう goes before a number or 少し and adds that much again: もう一つ, もう一度. もっと goes before adjectives, adverbs and verbs, and raises the degree: もっと大きい.",
+  "questions": [
+   {
+    "jp": "{もう}一度[いちど]やってみて。",
+    "en": "Try it once more.",
+    "src": 1034968,
+    "wrong": [
+     {
+      "t": "もっと",
+      "note": "not before numbers: もっと練習して"
+     }
+    ]
+   },
+   {
+    "jp": "{もっと}ゆっくり話[はな]してください。",
+    "en": "Speak more slowly.",
+    "src": 10044332,
+    "wrong": [
+     {
+      "t": "もう",
+      "note": "\"more\" only before an amount: もう少しゆっくり"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "s-n4-01",
+  "kind": "synonym",
+  "level": 4,
+  "key": "思う・考える",
+  "en": "think / think about",
+  "words": [
+   {
+    "w": "思う",
+    "r": "おもう",
+    "en": "to think, to feel",
+    "ex": {
+     "jp": "どっちが正[ただ]しいと思[おも]う？",
+     "en": "Which do you think is right?",
+     "src": 2250597
+    }
+   },
+   {
+    "w": "考える",
+    "r": "かんがえる",
+    "en": "to think about, to consider",
+    "ex": {
+     "jp": "何[なに]考[かんが]えてるの？",
+     "en": "What are you thinking about?",
+     "src": 2430004
+    }
+   }
+  ],
+  "note": "思う is a feeling or opinion that simply comes to you: きれいだと思う. 考える is using your head on something for a while: 問題を考える.",
+  "questions": [
+   {
+    "jp": "綺麗[きれい]だと{思[おも]います}。",
+    "en": "I think they're pretty.",
+    "src": 10952563,
+    "wrong": [
+     {
+      "t": "考[かんが]えます",
+      "note": "for working something out: 答えを考えます"
+     }
+    ]
+   },
+   {
+    "jp": "もう少[すこ]し{考[かんが]えさせて}ください。",
+    "en": "Please give me a little more time to think about it.",
+    "src": 3312291,
+    "wrong": [
+     {
+      "t": "思[おも]わせて",
+      "note": "for a feeling or opinion: いいと思う"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "s-n4-02",
+  "kind": "synonym",
+  "level": 4,
+  "key": "習う・勉強する",
+  "en": "learn from someone / study",
+  "words": [
+   {
+    "w": "習う",
+    "r": "ならう",
+    "en": "to learn, to take lessons",
+    "ex": {
+     "jp": "車[くるま]の運転[うんてん]を習[なら]っています。",
+     "en": "I've been learning to drive.",
+     "src": 149053
+    }
+   },
+   {
+    "w": "勉強する",
+    "r": "べんきょうする",
+    "en": "to study",
+    "ex": {
+     "jp": "いつもひとりで勉強[べんきょう]しています。",
+     "en": "I always study alone.",
+     "src": 10982730
+    }
+   }
+  ],
+  "note": "習う is learning from a teacher, who takes に or から: 先生に習う. 勉強する is your own work of studying, with or without a teacher. The teacher's side is 教える.",
+  "questions": [
+   {
+    "jp": "「英語[えいご]は誰[だれ]に{習[なら]って}いるの？」「山田先生[やまだせんせい]です」",
+    "en": "\"Who teaches you English?\" \"Miss Yamada does.\"",
+    "src": 1178790,
+    "wrong": [
+     {
+      "t": "勉強[べんきょう]して",
+      "note": "no 〜に for the teacher: 一人で勉強している"
+     },
+     {
+      "t": "教[おし]えて",
+      "note": "to teach: 子供に英語を教えている"
+     }
+    ]
+   },
+   {
+    "jp": "{勉強[べんきょう]しない}と試験[しけん]に落[お]ちるよ。",
+    "en": "If you don't study, you will fail the exam.",
+    "src": 83323,
+    "wrong": [
+     {
+      "t": "習[なら]わない",
+      "note": "for lessons from someone: ピアノを習う"
+     },
+     {
+      "t": "教[おし]えない",
+      "note": "to teach: 弟に数学を教える"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "s-n4-03",
+  "kind": "synonym",
+  "level": 4,
+  "key": "必ず・きっと・ぜひ",
+  "en": "without fail / surely / by all means",
+  "words": [
+   {
+    "w": "必ず",
+    "r": "かならず",
+    "en": "without fail, always",
+    "ex": {
+     "jp": "彼[かれ]は口[くち]に出[だ]すことは必[かなら]ずする。",
+     "en": "He never fails to do what he says.",
+     "src": 107424
+    }
+   },
+   {
+    "w": "きっと",
+    "r": "きっと",
+    "en": "surely, I'm sure",
+    "ex": {
+     "jp": "この方法[ほうほう]ならきっとうまくいきます。",
+     "en": "This method is sure to work.",
+     "src": 2948351
+    }
+   },
+   {
+    "w": "ぜひ",
+    "r": "ぜひ",
+    "en": "by all means, really (want)",
+    "ex": {
+     "jp": "ぜひ来[き]てください。",
+     "en": "Do come by all means.",
+     "src": 214003
+    }
+   }
+  ],
+  "note": "必ず is \"always, without exception\". きっと is a strong guess, often with でしょう or だろう. ぜひ makes a wish or an invitation stronger, with 〜たい or 〜てください.",
+  "questions": [
+   {
+    "jp": "父[ちち]は毎朝[まいあさ]、{必[かなら]ず}新聞[しんぶん]を読[よ]みます。",
+    "en": "My father reads the newspaper every morning without fail.",
+    "src": null,
+    "wrong": [
+     {
+      "t": "きっと",
+      "note": "for a guess: きっと読むでしょう"
+     },
+     {
+      "t": "ぜひ",
+      "note": "for wishes and invitations: ぜひ読んでください"
+     }
+    ]
+   },
+   {
+    "jp": "あなたの家族[かぞく]は{きっと}親切[しんせつ]でしょう。",
+    "en": "Your family must be very nice.",
+    "src": 233420,
+    "wrong": [
+     {
+      "t": "必[かなら]ず",
+      "note": "for what always happens: 毎日必ず電話する"
+     },
+     {
+      "t": "ぜひ",
+      "note": "for wishes and invitations: ぜひ会いたい"
+     }
+    ]
+   },
+   {
+    "jp": "{ぜひ}、行[い]きたいのですが。",
+    "en": "I'd very much like to go.",
+    "src": 214028,
+    "wrong": [
+     {
+      "t": "必[かなら]ず",
+      "note": "for a promise or a rule: 必ず行きます"
+     },
+     {
+      "t": "きっと",
+      "note": "for a guess: 彼はきっと行くだろう"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "s-n4-04",
+  "kind": "synonym",
+  "level": 4,
+  "key": "急に・すぐに・もうすぐ",
+  "en": "suddenly / at once / soon",
+  "words": [
+   {
+    "w": "急に",
+    "r": "きゅうに",
+    "en": "suddenly",
+    "ex": {
+     "jp": "急[きゅう]に寒[さむ]くなったね。",
+     "en": "It suddenly got cold.",
+     "src": 12316600
+    }
+   },
+   {
+    "w": "すぐに",
+    "r": "すぐに",
+    "en": "at once, right away",
+    "ex": {
+     "jp": "すぐに戻[もど]ります。",
+     "en": "I'll be back soon.",
+     "src": 4709
+    }
+   },
+   {
+    "w": "もうすぐ",
+    "r": "もうすぐ",
+    "en": "soon, before long",
+    "ex": {
+     "jp": "もうすぐバスが来[き]ます。",
+     "en": "The bus will come soon.",
+     "src": 10982406
+    }
+   }
+  ],
+  "note": "急に is a sudden change nobody expected. すぐに is right away, with no waiting. もうすぐ is that a time or event is near.",
+  "questions": [
+   {
+    "jp": "{急[きゅう]に}雨[あめ]が降[ふ]り始[はじ]めた。",
+    "en": "Suddenly it began to rain.",
+    "src": 182466,
+    "wrong": [
+     {
+      "t": "すぐに",
+      "note": "at once: すぐに出かけた"
+     },
+     {
+      "t": "もうすぐ",
+      "note": "soon, about the future: もうすぐ雨が降る"
+     }
+    ]
+   },
+   {
+    "jp": "もし何[なに]か起[お]こったら、{すぐに}電話[でんわ]をください。",
+    "en": "In case anything happens, call me immediately.",
+    "src": 2117568,
+    "wrong": [
+     {
+      "t": "急[きゅう]に",
+      "note": "for an unexpected change: 急に泣き出した"
+     },
+     {
+      "t": "もうすぐ",
+      "note": "for a time that is near: もうすぐ夏休みだ"
+     }
+    ]
+   },
+   {
+    "jp": "{もうすぐ}春[はる]です。",
+    "en": "It'll be spring soon.",
+    "src": 685960,
+    "wrong": [
+     {
+      "t": "急[きゅう]に",
+      "note": "goes with a change: 急に暖かくなった"
+     },
+     {
+      "t": "すぐに",
+      "note": "goes with an action: すぐに行きます"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "s-n4-05",
+  "kind": "synonym",
+  "level": 4,
+  "key": "貸す・借りる・返す",
+  "en": "lend / borrow / give back",
+  "words": [
+   {
+    "w": "貸す",
+    "r": "かす",
+    "en": "to lend",
+    "ex": {
+     "jp": "わたしは弟[おとうと]にお金[かね]を貸[か]してあげました。",
+     "en": "I lent my younger brother some money.",
+     "src": 10899787
+    }
+   },
+   {
+    "w": "借りる",
+    "r": "かりる",
+    "en": "to borrow",
+    "ex": {
+     "jp": "ごめん、ペン借[か]りてもいい？",
+     "en": "Excuse me, may I borrow a pen?",
+     "src": 3096812
+    }
+   },
+   {
+    "w": "返す",
+    "r": "かえす",
+    "en": "to return, to give back",
+    "ex": {
+     "jp": "お金[かね]は明日[あした]返[かえ]すよ。",
+     "en": "I'll give you back the money tomorrow.",
+     "src": 227236
+    }
+   }
+  ],
+  "note": "貸す is letting someone use your thing, 借りる is using someone else's, and 返す is giving it back. \"Can I borrow it?\" is often 貸してくれますか, \"will you lend it to me?\"",
+  "questions": [
+   {
+    "jp": "傘[かさ]を{貸[か]して}くれますか。",
+    "en": "Can I borrow your umbrella?",
+    "src": 169460,
+    "wrong": [
+     {
+      "t": "借[か]りて",
+      "note": "the one who uses it does this: 傘を借りてもいいですか"
+     },
+     {
+      "t": "返[かえ]して",
+      "note": "for giving it back: 私の傘を返してください"
+     }
+    ]
+   },
+   {
+    "jp": "図書館[としょかん]で本[ほん]を三冊[さんさつ]{借[か]りました}。",
+    "en": "I borrowed three books from the library.",
+    "src": 10899854,
+    "wrong": [
+     {
+      "t": "貸[か]しました",
+      "note": "for giving to use: 友達に本を貸しました"
+     },
+     {
+      "t": "返[かえ]しました",
+      "note": "for giving back: 図書館に本を返しました"
+     }
+    ]
+   },
+   {
+    "jp": "借[か]りたものは{返[かえ]して}ください。",
+    "en": "Please return what you have borrowed.",
+    "src": 1879943,
+    "wrong": [
+     {
+      "t": "貸[か]して",
+      "note": "to lend: ペンを貸してください"
+     },
+     {
+      "t": "借[か]りて",
+      "note": "to borrow: 図書館で借りてください"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "s-n4-06",
+  "kind": "synonym",
+  "level": 4,
+  "key": "楽しい・嬉しい",
+  "en": "fun / glad",
+  "words": [
+   {
+    "w": "楽しい",
+    "r": "たのしい",
+    "en": "fun, enjoyable",
+    "ex": {
+     "jp": "旅行[りょこう]は楽[たの]しかったですか。",
+     "en": "Did you enjoy your trip?",
+     "src": 78157
+    }
+   },
+   {
+    "w": "嬉しい",
+    "r": "うれしい",
+    "en": "glad, happy",
+    "ex": {
+     "jp": "お役[やく]に立[た]ててうれしいです。",
+     "en": "I'm glad I could be of service.",
+     "src": 2967648
+    }
+   }
+  ],
+  "note": "楽しい is about an activity or time you enjoy: 旅行は楽しい. 嬉しい is your own happy feeling because something good happened: 会えて嬉しい.",
+  "questions": [
+   {
+    "jp": "オートバイに乗[の]るのは{楽[たの]しい}。",
+    "en": "It's fun to ride a motorcycle.",
+    "src": 227779,
+    "wrong": [
+     {
+      "t": "嬉[うれ]しい",
+      "note": "for good news or luck: 合格して嬉しい"
+     }
+    ]
+   },
+   {
+    "jp": "またお会[あ]いできて{嬉[うれ]しい}です。",
+    "en": "I'm glad to see you again.",
+    "src": 2962367,
+    "wrong": [
+     {
+      "t": "楽[たの]しい",
+      "note": "for an enjoyable activity: 話すのは楽しい"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "s-n4-07",
+  "kind": "synonym",
+  "level": 4,
+  "key": "最近・この間",
+  "en": "lately / the other day",
+  "words": [
+   {
+    "w": "最近",
+    "r": "さいきん",
+    "en": "lately, recently",
+    "ex": {
+     "jp": "最近[さいきん]食欲[しょくよく]がないんです。",
+     "en": "Recently I have had no appetite.",
+     "src": 170622
+    }
+   },
+   {
+    "w": "この間",
+    "r": "このあいだ",
+    "en": "the other day",
+    "ex": {
+     "jp": "この間[あいだ]、先生[せんせい]と道[みち]で会[あ]いました。",
+     "en": "I met my teacher on the street the other day.",
+     "src": 1106364
+    }
+   }
+  ],
+  "note": "最近 is a stretch of time up to now: 最近忙しい. この間 is one day not long ago, so it goes with something that happened then: この間会った.",
+  "questions": [
+   {
+    "jp": "{最近[さいきん]}とても忙[いそが]しいんだ。",
+    "en": "I've been very busy lately.",
+    "src": 156875,
+    "wrong": [
+     {
+      "t": "この間[あいだ]",
+      "note": "for one past day: この間、映画を見た"
+     }
+    ]
+   },
+   {
+    "jp": "{この間[あいだ]}はありがとう。",
+    "en": "Thanks for the other day.",
+    "src": 9518005,
+    "wrong": [
+     {
+      "t": "最近[さいきん]",
+      "note": "for a time that goes on until now: 最近は寒い"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "s-n4-08",
+  "kind": "synonym",
+  "level": 4,
+  "key": "ほとんど・だいたい",
+  "en": "hardly, almost / about, mostly",
+  "words": [
+   {
+    "w": "ほとんど",
+    "r": "ほとんど",
+    "en": "hardly (with a negative); almost all",
+    "ex": {
+     "jp": "ケイトは中国語[ちゅうごくご]をほとんど話[はな]せない。",
+     "en": "Kate can hardly speak Chinese.",
+     "src": 225344
+    }
+   },
+   {
+    "w": "だいたい",
+    "r": "だいたい",
+    "en": "about, roughly, mostly",
+    "ex": {
+     "jp": "だいたい５マイルです。",
+     "en": "It's about five miles.",
+     "src": 203978
+    }
+   }
+  ],
+  "note": "ほとんど with a negative is \"hardly any\": ほとんどない. だいたい is a rough figure or \"in general\": だいたい十分.",
+  "questions": [
+   {
+    "jp": "水[みず]は{ほとんど}残[のこ]っていない。",
+    "en": "There is little water left.",
+    "src": 143774,
+    "wrong": [
+     {
+      "t": "だいたい",
+      "note": "for a rough figure: だいたい三時間かかる"
+     }
+    ]
+   },
+   {
+    "jp": "{だいたい}どのくらいの時間[じかん]がかかりますか。",
+    "en": "About how long will it take?",
+    "src": 203976,
+    "wrong": [
+     {
+      "t": "ほとんど",
+      "note": "for hardly any or nearly all: ほとんど食べなかった"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "s-n4-09",
+  "kind": "synonym",
+  "level": 4,
+  "key": "見る・見える・見せる",
+  "en": "look at / be visible / show",
+  "words": [
+   {
+    "w": "見る",
+    "r": "みる",
+    "en": "to look at, to watch",
+    "ex": {
+     "jp": "彼[かれ]は空[そら]を見[み]ていた。",
+     "en": "He was looking at the sky.",
+     "src": 108100
+    }
+   },
+   {
+    "w": "見える",
+    "r": "みえる",
+    "en": "to be visible, can see",
+    "ex": {
+     "jp": "ここから富士山[ふじさん]が見[み]えるよ。",
+     "en": "Mt Fuji can be seen from here.",
+     "src": 224730
+    }
+   },
+   {
+    "w": "見せる",
+    "r": "みせる",
+    "en": "to show",
+    "ex": {
+     "jp": "それ見[み]せて。",
+     "en": "Let me see that.",
+     "src": 3560587
+    }
+   }
+  ],
+  "note": "見る is looking on purpose, with を. 見える is something coming into your sight by itself, with が: 海が見える. 見せる is letting someone else see it.",
+  "questions": [
+   {
+    "jp": "少[すこ]しテレビを{見[み]て}もいいですか。",
+    "en": "Do you mind if I watch TV for a while?",
+    "src": 146856,
+    "wrong": [
+     {
+      "t": "見[み]えて",
+      "note": "takes が: 山が見えている"
+     },
+     {
+      "t": "見[み]せて",
+      "note": "to show to someone: 写真を見せてもいい"
+     }
+    ]
+   },
+   {
+    "jp": "右手[みぎて]に海[うみ]が{見[み]えます}よ。",
+    "en": "You can see the sea on your right.",
+    "src": 189907,
+    "wrong": [
+     {
+      "t": "見[み]ます",
+      "note": "looking on purpose, with を: 海を見ます"
+     },
+     {
+      "t": "見[み]せます",
+      "note": "to show, with を: 写真を見せます"
+     }
+    ]
+   },
+   {
+    "jp": "切符[きっぷ]を{見[み]せて}ください。",
+    "en": "Please show your ticket.",
+    "src": 142089,
+    "wrong": [
+     {
+      "t": "見[み]て",
+      "note": "to look yourself: 地図を見てください"
+     },
+     {
+      "t": "見[み]えて",
+      "note": "to be visible: 星が見えている"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "s-n4-10",
+  "kind": "synonym",
+  "level": 4,
+  "key": "上手・得意",
+  "en": "skilful / good at, one's strong point",
+  "words": [
+   {
+    "w": "上手",
+    "r": "じょうず",
+    "en": "skilful, good at",
+    "ex": {
+     "jp": "妹[いもうと]は絵[え]が上手[じょうず]です。",
+     "en": "My younger sister is good at drawing.",
+     "src": 10901736
+    }
+   },
+   {
+    "w": "得意",
+    "r": "とくい",
+    "en": "good at, one's strong point",
+    "ex": {
+     "jp": "数学[すうがく]が得意[とくい]です。",
+     "en": "I'm good at math.",
+     "src": 143578
+    }
+   }
+  ],
+  "note": "上手 praises how well something is done, and 上手に describes the action: 上手に弾く. 得意 is a person's strong point, also your own: 得意な科目. Calling yourself 上手 sounds boastful.",
+  "questions": [
+   {
+    "jp": "彼[かれ]はピアノを{上手[じょうず]に}弾[ひ]く。",
+    "en": "He plays the piano very well.",
+    "src": 5156,
+    "wrong": [
+     {
+      "t": "得意[とくい]に",
+      "note": "used with が, for a strong point: ピアノが得意だ"
+     }
+    ]
+   },
+   {
+    "jp": "{得意[とくい]な}料理[りょうり]は何[なん]ですか。",
+    "en": "What's your specialty?",
+    "src": 123488,
+    "wrong": [
+     {
+      "t": "上手[じょうず]な",
+      "note": "for a skilful person or work: 料理が上手な人"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "s-n4-11",
+  "kind": "synonym",
+  "level": 4,
+  "key": "覚える・思い出す",
+  "en": "remember, memorize / recall",
+  "words": [
+   {
+    "w": "覚える",
+    "r": "おぼえる",
+    "en": "to memorize, to learn",
+    "ex": {
+     "jp": "これらの単語[たんご]を一[ひと]つずつ覚[おぼ]えなさい。",
+     "en": "Learn these words, one by one.",
+     "src": 217827
+    }
+   },
+   {
+    "w": "思い出す",
+    "r": "おもいだす",
+    "en": "to recall, to be reminded of",
+    "ex": {
+     "jp": "何[なに]も思[おも]い出[だ]せません。",
+     "en": "I can't remember anything.",
+     "src": 2813846
+    }
+   }
+  ],
+  "note": "覚える is putting something into your memory, and 覚えている is still having it there. 思い出す is the moment it comes back to you.",
+  "questions": [
+   {
+    "jp": "私[わたし]の名前[なまえ]、{覚[おぼ]えて}ますか？",
+    "en": "Do you remember my name?",
+    "src": 10932558,
+    "wrong": [
+     {
+      "t": "思[おも]い出[だ]して",
+      "note": "for a memory coming back: 名前を思い出した"
+     }
+    ]
+   },
+   {
+    "jp": "君[きみ]をみていると母[かあ]さんを{思[おも]い出[だ]す}。",
+    "en": "You remind me of my mother.",
+    "src": 176780,
+    "wrong": [
+     {
+      "t": "覚[おぼ]える",
+      "note": "for putting into memory: 漢字を覚える"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "s-n4-12",
+  "kind": "synonym",
+  "level": 4,
+  "key": "連れて行く・持って行く",
+  "en": "take a person / take a thing",
+  "words": [
+   {
+    "w": "連れて行く",
+    "r": "つれていく",
+    "en": "to take (a person, an animal)",
+    "ex": {
+     "jp": "私[わたし]は彼[かれ]を京都御所[きょうとごしょ]に連[つ]れて行[い]きました。",
+     "en": "I took him to the Kyoto Imperial Palace.",
+     "src": 153630
+    }
+   },
+   {
+    "w": "持って行く",
+    "r": "もっていく",
+    "en": "to take (a thing)",
+    "ex": {
+     "jp": "カメラを持[も]っていった。",
+     "en": "I took my camera along.",
+     "src": 226214
+    }
+   }
+  ],
+  "note": "English \"take\" splits in two: 連れて行く is for people and pets who go with you, and 持って行く is for things you carry.",
+  "questions": [
+   {
+    "jp": "彼[かれ]を病院[びょういん]に{連[つ]れて}行[い]って。",
+    "en": "Take him to the hospital.",
+    "src": 8831603,
+    "wrong": [
+     {
+      "t": "持[も]って",
+      "note": "for things you carry: 薬を持って行く"
+     }
+    ]
+   },
+   {
+    "jp": "傘[かさ]を{持[も]って}行[い]きなさい。",
+    "en": "Take your umbrella with you.",
+    "src": 169462,
+    "wrong": [
+     {
+      "t": "連[つ]れて",
+      "note": "for people and animals: 犬を連れて行く"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "s-n4-13",
+  "kind": "synonym",
+  "level": 4,
+  "key": "約束・予約・予定",
+  "en": "promise / reservation / plan",
+  "words": [
+   {
+    "w": "約束",
+    "r": "やくそく",
+    "en": "promise, arrangement to meet",
+    "ex": {
+     "jp": "約束[やくそく]は守[まも]りなさい。",
+     "en": "You must keep your promise.",
+     "src": 79520
+    }
+   },
+   {
+    "w": "予約",
+    "r": "よやく",
+    "en": "reservation, booking",
+    "ex": {
+     "jp": "座席[ざせき]を予約[よやく]しました。",
+     "en": "I booked a seat.",
+     "src": 170829
+    }
+   },
+   {
+    "w": "予定",
+    "r": "よてい",
+    "en": "plan, schedule",
+    "ex": {
+     "jp": "今週末[こんしゅうまつ]は何[なに]も予定[よてい]がない。",
+     "en": "I have nothing on this weekend.",
+     "src": 172356
+    }
+   }
+  ],
+  "note": "約束 is something you agree with another person: 約束を守る. 予約 is booking a seat, a room or a time: ホテルを予約する. 予定 is what you plan to do: 行く予定です.",
+  "questions": [
+   {
+    "jp": "彼[かれ]は{約束[やくそく]}を守[まも]った。",
+    "en": "He kept his promise.",
+    "src": 1683157,
+    "wrong": [
+     {
+      "t": "予約[よやく]",
+      "note": "for booking: 予約を取る"
+     },
+     {
+      "t": "予定[よてい]",
+      "note": "for plans: 予定を立てる"
+     }
+    ]
+   },
+   {
+    "jp": "席[せき]を{予約[よやく]}したいのですが。",
+    "en": "I'd like to reserve a seat.",
+    "src": 142462,
+    "wrong": [
+     {
+      "t": "約束[やくそく]",
+      "note": "to promise a person: 友達と約束する"
+     },
+     {
+      "t": "予定[よてい]",
+      "note": "for plans: 旅行の予定がある"
+     }
+    ]
+   },
+   {
+    "jp": "いつ戻[もど]る{予定[よてい]}ですか？",
+    "en": "When do you plan to return?",
+    "src": 11571592,
+    "wrong": [
+     {
+      "t": "約束[やくそく]",
+      "note": "for a promise: 五時に会う約束をした"
+     },
+     {
+      "t": "予約[よやく]",
+      "note": "for booking, with a noun: ホテルの予約"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "s-n4-14",
+  "kind": "synonym",
+  "level": 4,
+  "key": "手伝う・助ける",
+  "en": "help with work / save",
+  "words": [
+   {
+    "w": "手伝う",
+    "r": "てつだう",
+    "en": "to help (with a task)",
+    "ex": {
+     "jp": "暇[ひま]だったら、手伝[てつだ]ってください。",
+     "en": "If you are free, give me a hand.",
+     "src": 6018
+    }
+   },
+   {
+    "w": "助ける",
+    "r": "たすける",
+    "en": "to save, to rescue, to help",
+    "ex": {
+     "jp": "助[たす]けてくれ。",
+     "en": "Help me.",
+     "src": 147381
+    }
+   }
+  ],
+  "note": "手伝う is doing part of someone's work with them: 掃除を手伝う. 助ける is getting someone out of danger or trouble.",
+  "questions": [
+   {
+    "jp": "後片[あとかた]づけを{手伝[てつだ]いましょう}か。",
+    "en": "May I help you clear the table?",
+    "src": 174281,
+    "wrong": [
+     {
+      "t": "助[たす]けましょう",
+      "note": "for danger or trouble: 困っている人を助ける"
+     }
+    ]
+   },
+   {
+    "jp": "川[かわ]に落[お]ちた犬[いぬ]を{助[たす]けました}。",
+    "en": "I rescued a dog that had fallen into the river.",
+    "src": null,
+    "wrong": [
+     {
+      "t": "手伝[てつだ]いました",
+      "note": "for work: 母の料理を手伝いました"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "s-n4-16",
+  "kind": "synonym",
+  "level": 4,
+  "key": "やむ・止まる・終わる",
+  "en": "stop / end",
+  "words": [
+   {
+    "w": "やむ",
+    "r": "やむ",
+    "en": "to stop (rain, snow, wind)",
+    "ex": {
+     "jp": "風[かぜ]がやみました。",
+     "en": "The wind died away.",
+     "src": 84056
+    }
+   },
+   {
+    "w": "止まる",
+    "r": "とまる",
+    "en": "to stop moving",
+    "ex": {
+     "jp": "わたしの前[まえ]に車[くるま]が止[と]まりました。",
+     "en": "A car stopped in front of me.",
+     "src": 10899769
+    }
+   },
+   {
+    "w": "終わる",
+    "r": "おわる",
+    "en": "to end, to finish",
+    "ex": {
+     "jp": "その会[かい]は十時[じゅうじ]に終[お]わった。",
+     "en": "The party ended at ten o'clock.",
+     "src": 211902
+    }
+   }
+  ],
+  "note": "やむ is for rain, snow and wind. 止まる is for something that was moving, like a car or a clock. 終わる is for something with an end, like a lesson or a film.",
+  "questions": [
+   {
+    "jp": "雨[あめ]が{やんだ}よ。",
+    "en": "The rain's stopped.",
+    "src": 10032530,
+    "wrong": [
+     {
+      "t": "終[お]わった",
+      "note": "for lessons, films and work: 仕事が終わった"
+     }
+    ]
+   },
+   {
+    "jp": "時計[とけい]が{止[と]まった}。",
+    "en": "A clock stopped.",
+    "src": 150511,
+    "wrong": [
+     {
+      "t": "やんだ",
+      "note": "for rain, snow and wind: 雪がやんだ"
+     },
+     {
+      "t": "終[お]わった",
+      "note": "for lessons, films and work: 映画が終わった"
+     }
+    ]
+   },
+   {
+    "jp": "今日[きょう]の授業[じゅぎょう]は三時[さんじ]に{終[お]わります}。",
+    "en": "Today's classes finish at three.",
+    "src": null,
+    "wrong": [
+     {
+      "t": "やみます",
+      "note": "for rain, snow and wind: 雨がやみます"
+     },
+     {
+      "t": "止[と]まります",
+      "note": "for things that move: バスが止まります"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "s-n4-17",
+  "kind": "synonym",
+  "level": 4,
+  "key": "ずっと・いつも",
+  "en": "all the time / always",
+  "words": [
+   {
+    "w": "ずっと",
+    "r": "ずっと",
+    "en": "the whole time, all along",
+    "ex": {
+     "jp": "きのうはずっと曇[くも]っていました。",
+     "en": "It was cloudy all day yesterday.",
+     "src": 10899617
+    }
+   },
+   {
+    "w": "いつも",
+    "r": "いつも",
+    "en": "always, every time",
+    "ex": {
+     "jp": "彼[かれ]はいつも時間[じかん]を守[まも]る。",
+     "en": "He is always punctual.",
+     "src": 114526
+    }
+   }
+  ],
+  "note": "ずっと is one situation that continues without a break: 昨日からずっと. いつも is the same thing every time: いつも遅れる.",
+  "questions": [
+   {
+    "jp": "昨日[きのう]から{ずっと}寒[さむ]い。",
+    "en": "It has been cold since yesterday.",
+    "src": 170111,
+    "wrong": [
+     {
+      "t": "いつも",
+      "note": "for every time, not since a point: 冬はいつも寒い"
+     }
+    ]
+   },
+   {
+    "jp": "彼[かれ]は{いつも}学校[がっこう]に遅[おく]れる。",
+    "en": "He is always late for school.",
+    "src": 114571,
+    "wrong": [
+     {
+      "t": "ずっと",
+      "note": "for something without a break: ずっと学校にいる"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "s-n4-18",
+  "kind": "synonym",
+  "level": 4,
+  "key": "住む・泊まる・生きる",
+  "en": "live / stay / be alive",
+  "words": [
+   {
+    "w": "住む",
+    "r": "すむ",
+    "en": "to live (in a place)",
+    "ex": {
+     "jp": "ボストンに住[す]んでいます。",
+     "en": "I live in Boston.",
+     "src": 2740891
+    }
+   },
+   {
+    "w": "泊まる",
+    "r": "とまる",
+    "en": "to stay overnight",
+    "ex": {
+     "jp": "ホテルに泊[と]まります。",
+     "en": "We'll stay at a hotel.",
+     "src": 10953998
+    }
+   },
+   {
+    "w": "生きる",
+    "r": "いきる",
+    "en": "to live, to be alive",
+    "ex": {
+     "jp": "魚[さかな]は水中[すいちゅう]でなければ生[い]きられない。",
+     "en": "Fish cannot live out of water.",
+     "src": 182097
+    }
+   }
+  ],
+  "note": "住む is having your home somewhere: 東京に住む. 泊まる is staying for a night or more away from home: ホテルに泊まる. 生きる is being alive: 百歳まで生きる.",
+  "questions": [
+   {
+    "jp": "彼[かれ]は東京[とうきょう]に{住[す]んで}います。",
+    "en": "He lives in Tokyo.",
+    "src": 101774,
+    "wrong": [
+     {
+      "t": "泊[と]まって",
+      "note": "for some nights: ホテルに泊まっている"
+     },
+     {
+      "t": "生[い]きて",
+      "note": "for being alive: まだ生きている"
+     }
+    ]
+   },
+   {
+    "jp": "今晩[こんばん]、友達[ともだち]がうちに{泊[と]まります}。",
+    "en": "A friend is staying at my house tonight.",
+    "src": 11007604,
+    "wrong": [
+     {
+      "t": "住[す]みます",
+      "note": "for your home: 来年から京都に住みます"
+     },
+     {
+      "t": "生[い]きます",
+      "note": "for being alive: 長く生きます"
+     }
+    ]
+   },
+   {
+    "jp": "祖母[そぼ]は９５歳[さい]まで{生[い]きました}。",
+    "en": "My grandmother lived to be ninety-five years old.",
+    "src": 140679,
+    "wrong": [
+     {
+      "t": "住[す]みました",
+      "note": "for a home, with に: 京都に三年住みました"
+     },
+     {
+      "t": "泊[と]まりました",
+      "note": "for nights away: 友達の家に泊まりました"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "s-n3-01",
+  "kind": "synonym",
+  "level": 3,
+  "key": "わざと・わざわざ",
+  "en": "on purpose / going to the trouble",
+  "words": [
+   {
+    "w": "わざと",
+    "r": "わざと",
+    "en": "on purpose, deliberately",
+    "ex": {
+     "jp": "彼[かれ]はわざと間違[まちが]えた。",
+     "en": "He made a mistake on purpose.",
+     "src": 110275
+    }
+   },
+   {
+    "w": "わざわざ",
+    "r": "わざわざ",
+    "en": "going out of one's way to",
+    "ex": {
+     "jp": "彼[かれ]はわざわざその本[ほん]を送[おく]ってくれた。",
+     "en": "He took the trouble to send me the book.",
+     "src": 110269
+    }
+   }
+  ],
+  "note": "わざと means you did it deliberately, usually something bad or a trick. わざわざ means someone made a special effort that wasn't required, so it often comes with thanks or with “you don't have to”.",
+  "questions": [
+   {
+    "jp": "すみません、{わざと}じゃないんです。",
+    "en": "My bad. Just so you know, it wasn't on purpose.",
+    "src": 2522590,
+    "wrong": [
+     {
+      "t": "わざわざ",
+      "note": "for a special effort: わざわざ来てくれてありがとう"
+     }
+    ]
+   },
+   {
+    "jp": "彼[かれ]は{わざわざ}家[いえ]まで送[おく]ってくれた。",
+    "en": "He kindly took the trouble to see me home.",
+    "src": 110259,
+    "wrong": [
+     {
+      "t": "わざと",
+      "note": "for something done deliberately: わざと負ける"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "s-n3-02",
+  "kind": "synonym",
+  "level": 3,
+  "key": "経験・体験",
+  "en": "experience built up / something you lived through",
+  "words": [
+   {
+    "w": "経験",
+    "r": "けいけん",
+    "en": "experience (knowledge and skill gained)",
+    "ex": {
+     "jp": "この職業[しょくぎょう]には経験[けいけん]が必要[ひつよう]だ。",
+     "en": "Experience is a must for this job.",
+     "src": 221061
+    }
+   },
+   {
+    "w": "体験",
+    "r": "たいけん",
+    "en": "a personal experience, trying something",
+    "ex": {
+     "jp": "私[わたし]は乗馬[じょうば]を体験[たいけん]した。",
+     "en": "I experienced horse riding.",
+     "src": 155805
+    }
+   }
+  ],
+  "note": "経験 is the experience and skill you build up over time, so it can be 豊富, 浅い or 必要 for a job. 体験 is something you try or go through yourself, often once, as in 体験レッスン or 戦争の体験.",
+  "questions": [
+   {
+    "jp": "彼[かれ]は教師[きょうし]としての{経験[けいけん]}が浅[あさ]い。",
+    "en": "He has little experience in teaching.",
+    "src": 108333,
+    "wrong": [
+     {
+      "t": "体験[たいけん]",
+      "note": "for trying or living through something: 一日体験, 体験談"
+     }
+    ]
+   },
+   {
+    "jp": "ピアノ教室[きょうしつ]に入[はい]る前[まえ]に、無料[むりょう]の{体験[たいけん]}レッスンを受[う]けてみた。",
+    "en": "Before joining the piano school, I took a free trial lesson.",
+    "src": null,
+    "wrong": [
+     {
+      "t": "経験[けいけん]",
+      "note": "for skill built up over time: 経験を積む, 経験が豊富"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "s-n3-03",
+  "kind": "synonym",
+  "level": 3,
+  "key": "結果・効果・影響",
+  "en": "result / effectiveness / influence",
+  "words": [
+   {
+    "w": "結果",
+    "r": "けっか",
+    "en": "result, outcome",
+    "ex": {
+     "jp": "テストの結果[けっか]が心配[しんぱい]だ。",
+     "en": "I'm concerned about the result of the exam.",
+     "src": 202243
+    }
+   },
+   {
+    "w": "効果",
+    "r": "こうか",
+    "en": "effect, effectiveness",
+    "ex": {
+     "jp": "このお薬[くすり]は効果[こうか]があったの？",
+     "en": "Did this medication help you?",
+     "src": 9531910
+    }
+   },
+   {
+    "w": "影響",
+    "r": "えいきょう",
+    "en": "influence, impact",
+    "ex": {
+     "jp": "多[おお]くのテレビ番組[ばんぐみ]が子供[こども]たちに悪[わる]い影響[えいきょう]を与[あた]えている。",
+     "en": "Many TV programs have a bad influence on children.",
+     "src": 138450
+    }
+   }
+  ],
+  "note": "結果 is what comes out in the end, like a test result. 効果 is the good effect you were aiming for, as with medicine. 影響 is the influence one thing has on another, good or bad.",
+  "questions": [
+   {
+    "jp": "検査[けんさ]の{結果[けっか]}が出[で]たら電話[でんわ]します。",
+    "en": "I'll call you when I get the results of the examination.",
+    "src": 237494,
+    "wrong": [
+     {
+      "t": "効果[こうか]",
+      "note": "for the effect you hope for: 薬の効果"
+     },
+     {
+      "t": "影響[えいきょう]",
+      "note": "for influence, good or bad: 影響を受ける"
+     }
+    ]
+   },
+   {
+    "jp": "毎日[まいにち]の運動[うんどう]はダイエットに{効果[こうか]}的[てき]だ。",
+    "en": "Daily exercise is effective for losing weight.",
+    "src": null,
+    "wrong": [
+     {
+      "t": "結果[けっか]",
+      "note": "for how something turned out: 試合の結果"
+     },
+     {
+      "t": "影響[えいきょう]",
+      "note": "for influence, good or bad: 影響を受ける"
+     }
+    ]
+   },
+   {
+    "jp": "私[わたし]、人[ひと]に{影響[えいきょう]}されやすいタイプなんです。",
+    "en": "I'm easily influenced.",
+    "src": 3014668,
+    "wrong": [
+     {
+      "t": "結果[けっか]",
+      "note": "for how something turned out: 試合の結果"
+     },
+     {
+      "t": "効果[こうか]",
+      "note": "for the effect you hope for: 薬の効果"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "s-n3-04",
+  "kind": "synonym",
+  "level": 3,
+  "key": "目的・目標",
+  "en": "purpose / goal",
+  "words": [
+   {
+    "w": "目的",
+    "r": "もくてき",
+    "en": "purpose, aim",
+    "ex": {
+     "jp": "この旅行[りょこう]の目的[もくてき]は、古[ふる]い友達[ともだち]に会[あ]うことだ。",
+     "en": "The purpose of this trip is to see an old friend.",
+     "src": null
+    }
+   },
+   {
+    "w": "目標",
+    "r": "もくひょう",
+    "en": "goal, target",
+    "ex": {
+     "jp": "来年[らいねん]の目標[もくひょう]はなんですか。",
+     "en": "What are your goals for next year?",
+     "src": 10588567
+    }
+   }
+  ],
+  "note": "目的 is why you do something. 目標 is the point or number you are trying to reach, so you set it, get close to it and reach it: 目標に達する, 目標額.",
+  "questions": [
+   {
+    "jp": "入国[にゅうこく]の{目的[もくてき]}は何[なん]ですか。",
+    "en": "What's the purpose of your visit?",
+    "src": 122070,
+    "wrong": [
+     {
+      "t": "目標[もくひょう]",
+      "note": "for a target to reach: 今年の目標, 目標を立てる"
+     }
+    ]
+   },
+   {
+    "jp": "募金[ぼきん]はまだ{目標[もくひょう]}額[がく]に達[たっ]しない。",
+    "en": "The amount donated still falls short of the goal.",
+    "src": 83187,
+    "wrong": [
+     {
+      "t": "目的[もくてき]",
+      "note": "for the reason you do something: 旅行の目的, 目的地"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "s-n3-05",
+  "kind": "synonym",
+  "level": 3,
+  "key": "うっかり・ぼんやり",
+  "en": "carelessly / absent-mindedly, vaguely",
+  "words": [
+   {
+    "w": "うっかり",
+    "r": "うっかり",
+    "en": "carelessly, by a slip",
+    "ex": {
+     "jp": "彼[かれ]は宿題[しゅくだい]をうっかり忘[わす]れた。",
+     "en": "He overlooked his assignment.",
+     "src": 104314
+    }
+   },
+   {
+    "w": "ぼんやり",
+    "r": "ぼんやり",
+    "en": "absent-mindedly; dimly",
+    "ex": {
+     "jp": "遠[とお]くにぼんやりした明[あ]かりが見[み]えた。",
+     "en": "We saw a dim light in the distance.",
+     "src": 188692
+    }
+   }
+  ],
+  "note": "うっかり is for a slip: you forget or do something by mistake because you weren't careful. ぼんやり is a state: gazing or sitting there with your mind on nothing, or something that looks dim and unclear.",
+  "questions": [
+   {
+    "jp": "{うっかり}ミスしちゃった。",
+    "en": "I made a careless mistake.",
+    "src": 10224870,
+    "wrong": [
+     {
+      "t": "ぼんやり",
+      "note": "for a blank mind or a dim view: ぼんやり座っている"
+     }
+    ]
+   },
+   {
+    "jp": "彼女[かのじょ]は{ぼんやり}と窓[まど]の外[そと]を眺[なが]めていた。",
+    "en": "She was idly looking out of the window.",
+    "src": 91511,
+    "wrong": [
+     {
+      "t": "うっかり",
+      "note": "for a careless slip: うっかり忘れる"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "s-n3-06",
+  "kind": "synonym",
+  "level": 3,
+  "key": "寂しい・悔しい・惜しい",
+  "en": "lonely / frustrated at losing / too good to lose",
+  "words": [
+   {
+    "w": "寂しい",
+    "r": "さびしい",
+    "en": "lonely",
+    "ex": {
+     "jp": "私[わたし]はとても寂[さび]しい。",
+     "en": "I'm very lonely.",
+     "src": 159274
+    }
+   },
+   {
+    "w": "悔しい",
+    "r": "くやしい",
+    "en": "frustrating, mortifying",
+    "ex": {
+     "jp": "弟[おとうと]にゲームで負[ま]けて、すごく悔[くや]しい。",
+     "en": "I lost to my little brother at a game, and it really annoys me.",
+     "src": null
+    }
+   },
+   {
+    "w": "惜しい",
+    "r": "おしい",
+    "en": "a pity to lose; so close",
+    "ex": {
+     "jp": "惜[お]しい！あともうちょっとだったのに！",
+     "en": "We almost had it.",
+     "src": 10605308
+    }
+   }
+  ],
+  "note": "寂しい is feeling alone or missing someone. 悔しい is the angry frustration of losing or failing. 惜しい is said of something it would be a pity to lose, or of a try that very nearly worked.",
+  "questions": [
+   {
+    "jp": "一人[ひとり]で生活[せいかつ]するのは{寂[さび]しい}。",
+    "en": "It is lonely to live alone.",
+    "src": 190488,
+    "wrong": [
+     {
+      "t": "悔[くや]しい",
+      "note": "for losing or failing: 負けて悔しい"
+     },
+     {
+      "t": "惜[お]しい",
+      "note": "for a near miss or a loss: 惜しい！もう少しだった"
+     }
+    ]
+   },
+   {
+    "jp": "決勝戦[けっしょうせん]で負[ま]けるほど{悔[くや]しい}ものはない。",
+    "en": "Nothing is more disappointing than to lose in the finals.",
+    "src": 175912,
+    "wrong": [
+     {
+      "t": "寂[さび]しい",
+      "note": "for missing people: 友達がいなくて寂しい"
+     },
+     {
+      "t": "惜[お]しい",
+      "note": "for a near miss or a loss: 惜しい！もう少しだった"
+     }
+    ]
+   },
+   {
+    "jp": "これはまだ捨[す]てるには{惜[お]しい}。",
+    "en": "This is still too good to be thrown away.",
+    "src": 218520,
+    "wrong": [
+     {
+      "t": "寂[さび]しい",
+      "note": "for missing people: 友達がいなくて寂しい"
+     },
+     {
+      "t": "悔[くや]しい",
+      "note": "for losing or failing: 負けて悔しい"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "s-n3-07",
+  "kind": "synonym",
+  "level": 3,
+  "key": "慣れる・覚える",
+  "en": "get used to / learn, memorize",
+  "words": [
+   {
+    "w": "慣れる",
+    "r": "なれる",
+    "en": "to get used to",
+    "ex": {
+     "jp": "彼女[かのじょ]は早起[はやお]きに慣[な]れている。",
+     "en": "She is used to getting up early.",
+     "src": 88192
+    }
+   },
+   {
+    "w": "覚える",
+    "r": "おぼえる",
+    "en": "to learn, to memorize",
+    "ex": {
+     "jp": "そろそろプログラミングを覚[おぼ]えようかな。",
+     "en": "Maybe it's about time I started learning to program.",
+     "src": 204469
+    }
+   }
+  ],
+  "note": "慣れる means something stops feeling new or hard, and takes に: 仕事に慣れる. 覚える means it goes into your memory or becomes a skill, and takes を: 仕事を覚える.",
+  "questions": [
+   {
+    "jp": "もう夏[なつ]の暑[あつ]さに{慣[な]れて}いる。",
+    "en": "I'm already used to the summer heat.",
+    "src": 5388353,
+    "wrong": [
+     {
+      "t": "覚[おぼ]えて",
+      "note": "for learning something, with を: 漢字を覚える"
+     }
+    ]
+   },
+   {
+    "jp": "猿[さる]はたくさん芸[げい]を{覚[おぼ]える}。",
+    "en": "Monkeys can learn a lot of tricks.",
+    "src": 188724,
+    "wrong": [
+     {
+      "t": "慣[な]れる",
+      "note": "for getting used to something, with に: 新しい学校に慣れる"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "s-n3-08",
+  "kind": "synonym",
+  "level": 3,
+  "key": "断る・禁止する・反対する",
+  "en": "refuse / forbid / oppose",
+  "words": [
+   {
+    "w": "断る",
+    "r": "ことわる",
+    "en": "to refuse, to turn down",
+    "ex": {
+     "jp": "彼[かれ]は忙[いそが]しいからと私[わたし]の頼[たの]みを断[ことわ]った。",
+     "en": "He declined my request, saying that he was busy.",
+     "src": 100006
+    }
+   },
+   {
+    "w": "禁止する",
+    "r": "きんしする",
+    "en": "to forbid, to ban",
+    "ex": {
+     "jp": "この公園[こうえん]では、花火[はなび]が禁止[きんし]されている。",
+     "en": "Fireworks are banned in this park.",
+     "src": null
+    }
+   },
+   {
+    "w": "反対する",
+    "r": "はんたいする",
+    "en": "to oppose, to be against",
+    "ex": {
+     "jp": "彼[かれ]はその計画[けいかく]に反対[はんたい]した。",
+     "en": "He opposed the plan.",
+     "src": 112958
+    }
+   }
+  ],
+  "note": "断る is saying no to a request, offer or invitation made to you. 禁止する is making a rule that nobody may do something. 反対する is being against an idea or plan, and takes に.",
+  "questions": [
+   {
+    "jp": "彼女[かのじょ]は私[わたし]の招待[しょうたい]を{断[ことわ]った}。",
+    "en": "She refused my invitation.",
+    "src": 89358,
+    "wrong": [
+     {
+      "t": "禁止[きんし]した",
+      "note": "for a rule against something: 撮影を禁止する"
+     },
+     {
+      "t": "反対[はんたい]した",
+      "note": "for disagreeing with an idea, with に: 意見に反対する"
+     }
+    ]
+   },
+   {
+    "jp": "ここは大型車[おおがたしゃ]の通行[つうこう]は{禁止[きんし]されて}いる。",
+    "en": "There is no passage for big vehicles here.",
+    "src": 224289,
+    "wrong": [
+     {
+      "t": "断[ことわ]られて",
+      "note": "for saying no to a request or offer: 頼みを断る"
+     },
+     {
+      "t": "反対[はんたい]されて",
+      "note": "for disagreeing with an idea, with に: 意見に反対する"
+     }
+    ]
+   },
+   {
+    "jp": "両親[りょうしん]は私[わたし]の留学[りゅうがく]に{反対[はんたい]して}いる。",
+    "en": "My parents are against my studying abroad.",
+    "src": null,
+    "wrong": [
+     {
+      "t": "断[ことわ]って",
+      "note": "for saying no to a request or offer: 頼みを断る"
+     },
+     {
+      "t": "禁止[きんし]して",
+      "note": "for a rule against something: 撮影を禁止する"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "s-n3-09",
+  "kind": "synonym",
+  "level": 3,
+  "key": "疲れる・飽きる・困る",
+  "en": "get tired / get bored of / be in trouble",
+  "words": [
+   {
+    "w": "疲れる",
+    "r": "つかれる",
+    "en": "to get tired",
+    "ex": {
+     "jp": "１日中[にちじゅう]歩[ある]き回[まわ]って大変[たいへん]疲[つか]れた。",
+     "en": "I am dead tired from walking around all day.",
+     "src": 235685
+    }
+   },
+   {
+    "w": "飽きる",
+    "r": "あきる",
+    "en": "to get bored of, to have had enough of",
+    "ex": {
+     "jp": "ゲームは飽[あ]きたよ。",
+     "en": "I'm tired of games.",
+     "src": 10172588
+    }
+   },
+   {
+    "w": "困る",
+    "r": "こまる",
+    "en": "to be in trouble, to be at a loss",
+    "ex": {
+     "jp": "困[こま]ったら私[わたし]に助[たす]けを求[もと]めなさい。",
+     "en": "Turn to me for help if you are in difficulty.",
+     "src": 171017
+    }
+   }
+  ],
+  "note": "疲れる is losing energy, in body or mind. 飽きる is losing interest because you've had too much of something. 困る is having a problem you don't know how to solve; お金に困る means being short of money. English “tired of” is usually 飽きる.",
+  "questions": [
+   {
+    "jp": "{疲[つか]れて}るならもう寝[ね]なよ。",
+    "en": "If you're tired, go to bed already.",
+    "src": 3573104,
+    "wrong": [
+     {
+      "t": "飽[あ]きて",
+      "note": "for losing interest: ゲームに飽きる"
+     },
+     {
+      "t": "困[こま]って",
+      "note": "for having a problem: 道が分からなくて困る"
+     }
+    ]
+   },
+   {
+    "jp": "同[おな]じおもちゃばかりで、子[こ]どもはもう{飽[あ]きて}しまった。",
+    "en": "With nothing but the same toys, the child has already gotten bored.",
+    "src": null,
+    "wrong": [
+     {
+      "t": "疲[つか]れて",
+      "note": "for running out of energy: 歩いて疲れる"
+     },
+     {
+      "t": "困[こま]って",
+      "note": "for having a problem: 道が分からなくて困る"
+     }
+    ]
+   },
+   {
+    "jp": "この頃[ごろ]は、誰[だれ]もがお金[かね]に{困[こま]って}いるようです。",
+    "en": "Everyone seems to be short of money these days.",
+    "src": 221905,
+    "wrong": [
+     {
+      "t": "疲[つか]れて",
+      "note": "for running out of energy: 歩いて疲れる"
+     },
+     {
+      "t": "飽[あ]きて",
+      "note": "for losing interest: ゲームに飽きる"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "s-n3-10",
+  "kind": "synonym",
+  "level": 3,
+  "key": "習慣・癖",
+  "en": "custom, regular habit / personal quirk",
+  "words": [
+   {
+    "w": "習慣",
+    "r": "しゅうかん",
+    "en": "custom, habit",
+    "ex": {
+     "jp": "日記[にっき]をつけるのはよい習慣[しゅうかん]です。",
+     "en": "Keeping a diary is a good habit.",
+     "src": 122892
+    }
+   },
+   {
+    "w": "癖",
+    "r": "くせ",
+    "en": "a (personal, often bad) habit",
+    "ex": {
+     "jp": "彼[かれ]は頭[あたま]を掻[か]く癖[くせ]がある。",
+     "en": "He has the habit of scratching his head.",
+     "src": 101692
+    }
+   }
+  ],
+  "note": "習慣 is something people do regularly, by choice or by tradition, and can belong to a whole country. 癖 is a personal quirk that comes out without thinking, often a bad one, as in 口癖 (a pet phrase) or 爪をかむ癖.",
+  "questions": [
+   {
+    "jp": "この{習慣[しゅうかん]}は江戸時代[えどじだい]に始[はじ]まった。",
+    "en": "This custom began in the Edo Period.",
+    "src": 221253,
+    "wrong": [
+     {
+      "t": "癖[くせ]",
+      "note": "for things done without thinking: 爪をかむ癖"
+     }
+    ]
+   },
+   {
+    "jp": "「まあ、いいか」が父[ちち]の口[くち]{癖[ぐせ]}だ。",
+    "en": "“Oh well, never mind” is my father's pet phrase.",
+    "src": null,
+    "wrong": [
+     {
+      "t": "習慣[しゅうかん]",
+      "note": "for customs and regular habits: 日本の習慣, 早寝の習慣"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "s-n3-12",
+  "kind": "synonym",
+  "level": 3,
+  "key": "気分・気持ち・機嫌",
+  "en": "how you feel now / feelings / temper",
+  "words": [
+   {
+    "w": "気分",
+    "r": "きぶん",
+    "en": "mood, how one feels",
+    "ex": {
+     "jp": "今朝[けさ]は気分[きぶん]が良[い]いです。",
+     "en": "I'm feeling good this morning.",
+     "src": 172272
+    }
+   },
+   {
+    "w": "気持ち",
+    "r": "きもち",
+    "en": "feeling, thoughts",
+    "ex": {
+     "jp": "気持[きも]ちは分[わ]かるよ。",
+     "en": "I know how you feel.",
+     "src": 183194
+    }
+   },
+   {
+    "w": "機嫌",
+    "r": "きげん",
+    "en": "temper, humor",
+    "ex": {
+     "jp": "うちの社長[しゃちょう]は今日[きょう]とても機嫌[きげん]がいい。",
+     "en": "My boss is very cheerful today.",
+     "src": 228194
+    }
+   }
+  ],
+  "note": "気分 is how you feel at the moment, in body or mood: 気分転換 is a change of mood. 気持ち is a feeling or thought toward someone or something: 感謝の気持ち. 機嫌 is a person's temper as others see it: 機嫌がいい, 機嫌を取る.",
+  "questions": [
+   {
+    "jp": "{気分[きぶん]}転換[てんかん]に散歩[さんぽ]しよう。",
+    "en": "Let's take a walk for a change.",
+    "src": 183152,
+    "wrong": [
+     {
+      "t": "気持[きも]ち",
+      "note": "for feelings toward someone: 相手の気持ちを考える"
+     },
+     {
+      "t": "機嫌[きげん]",
+      "note": "for someone's temper: 機嫌を直す"
+     }
+    ]
+   },
+   {
+    "jp": "彼女[かのじょ]の笑顔[えがお]が感謝[かんしゃ]の{気持[きも]ち}を表[あらわ]した。",
+    "en": "Her smile expressed her thanks.",
+    "src": 94288,
+    "wrong": [
+     {
+      "t": "気分[きぶん]",
+      "note": "for how you feel right now: 旅行気分"
+     },
+     {
+      "t": "機嫌[きげん]",
+      "note": "for someone's temper: 機嫌を直す"
+     }
+    ]
+   },
+   {
+    "jp": "彼[かれ]の{機嫌[きげん]}を取[と]るのは難[むずか]しい。",
+    "en": "He's hard to please.",
+    "src": 108602,
+    "wrong": [
+     {
+      "t": "気分[きぶん]",
+      "note": "for how you feel right now: 旅行気分"
+     },
+     {
+      "t": "気持[きも]ち",
+      "note": "for feelings toward someone: 相手の気持ちを考える"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "s-n3-13",
+  "kind": "synonym",
+  "level": 3,
+  "key": "しばらく・たまに・いつの間にか",
+  "en": "for a while / once in a while / before you know it",
+  "words": [
+   {
+    "w": "しばらく",
+    "r": "しばらく",
+    "en": "for a while",
+    "ex": {
+     "jp": "しばらくここにいてもらえますか。",
+     "en": "Will you stay here for a while?",
+     "src": 216130
+    }
+   },
+   {
+    "w": "たまに",
+    "r": "たまに",
+    "en": "once in a while, occasionally",
+    "ex": {
+     "jp": "たまに夕食[ゆうしょく]作[つく]るよ。",
+     "en": "I sometimes cook dinner.",
+     "src": 10776963
+    }
+   },
+   {
+    "w": "いつの間にか",
+    "r": "いつのまにか",
+    "en": "before one knows it",
+    "ex": {
+     "jp": "私[わたし]はいつの間[ま]にかぐっすり眠[ねむ]っていた。",
+     "en": "I fell sound asleep before I knew it.",
+     "src": 161413
+    }
+   }
+  ],
+  "note": "しばらく is a stretch of time. たまに is how often: only now and then. いつの間にか is for a change you didn't notice happening, so it goes with a finished result.",
+  "questions": [
+   {
+    "jp": "{しばらく}お待[ま]ちください。",
+    "en": "Please hold on a moment.",
+    "src": 1401160,
+    "wrong": [
+     {
+      "t": "たまに",
+      "note": "for how often: たまに映画を見る"
+     },
+     {
+      "t": "いつの間[ま]にか",
+      "note": "for an unnoticed change: いつの間にか雨がやんでいた"
+     }
+    ]
+   },
+   {
+    "jp": "{たまに}は会[あ]いに来[き]て下[くだ]さい。",
+    "en": "Come and see me once in a while.",
+    "src": 203293,
+    "wrong": [
+     {
+      "t": "しばらく",
+      "note": "for a length of time: しばらく休む"
+     },
+     {
+      "t": "いつの間[ま]にか",
+      "note": "for an unnoticed change: いつの間にか雨がやんでいた"
+     }
+    ]
+   },
+   {
+    "jp": "本[ほん]を読[よ]んでいたら、{いつの間[ま]にか}外[そと]が暗[くら]くなっていた。",
+    "en": "I was reading, and before I knew it, it was dark outside.",
+    "src": null,
+    "wrong": [
+     {
+      "t": "しばらく",
+      "note": "for a length of time: しばらく休む"
+     },
+     {
+      "t": "たまに",
+      "note": "for how often: たまに映画を見る"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "s-n3-14",
+  "kind": "synonym",
+  "level": 3,
+  "key": "壊れる・破れる・割れる・折れる",
+  "en": "break: stop working / tear / crack / snap",
+  "words": [
+   {
+    "w": "壊れる",
+    "r": "こわれる",
+    "en": "to break, to stop working",
+    "ex": {
+     "jp": "電話機[でんわき]が壊[こわ]れているかどうか調[しら]べて下[くだ]さい。",
+     "en": "Can you check if the phone is out of order?",
+     "src": 124639
+    }
+   },
+   {
+    "w": "破れる",
+    "r": "やぶれる",
+    "en": "to tear",
+    "ex": {
+     "jp": "君[きみ]のシャツは破[やぶ]れている。別[べつ]のシャツを着[き]た方[ほう]がいい。",
+     "en": "Your shirt is torn. You better put on another shirt.",
+     "src": 178532
+    }
+   },
+   {
+    "w": "割れる",
+    "r": "われる",
+    "en": "to crack, to shatter",
+    "ex": {
+     "jp": "カップが割[わ]れた。",
+     "en": "The cup broke.",
+     "src": 226319
+    }
+   },
+   {
+    "w": "折れる",
+    "r": "おれる",
+    "en": "to snap",
+    "ex": {
+     "jp": "骨[ほね]が折[お]れてます。",
+     "en": "The bone is broken.",
+     "src": 12144413
+    }
+   }
+  ],
+  "note": "壊れる is for machines and things that stop working or fall apart. 破れる is for paper and cloth that tear. 割れる is for hard things like glass, plates and eggs that crack into pieces. 折れる is for long things like branches and bones that snap.",
+  "questions": [
+   {
+    "jp": "長[なが]く使[つか]ってきたイヤホンがとうとう{壊[こわ]れた}。",
+    "en": "The earphones I'd been using for a long time finally broke.",
+    "src": 11033374,
+    "wrong": [
+     {
+      "t": "破[やぶ]れた",
+      "note": "for paper and cloth: 紙が破れる"
+     },
+     {
+      "t": "割[わ]れた",
+      "note": "for glass, plates and eggs: 皿が割れる"
+     },
+     {
+      "t": "折[お]れた",
+      "note": "for long, thin things: 鉛筆のしんが折れる"
+     }
+    ]
+   },
+   {
+    "jp": "そんなに引[ひ]っ張[ぱ]らないで、服[ふく]が{破[やぶ]れる}でしょ！",
+    "en": "Don't pull like that! You'll rip my clothes.",
+    "src": 10699051,
+    "wrong": [
+     {
+      "t": "壊[こわ]れる",
+      "note": "for machines and buildings: テレビが壊れる"
+     },
+     {
+      "t": "割[わ]れる",
+      "note": "for glass, plates and eggs: 皿が割れる"
+     },
+     {
+      "t": "折[お]れる",
+      "note": "for long, thin things: 鉛筆のしんが折れる"
+     }
+    ]
+   },
+   {
+    "jp": "卵[たまご]が{割[わ]れて}る。",
+    "en": "The egg is cracked.",
+    "src": 11851974,
+    "wrong": [
+     {
+      "t": "壊[こわ]れて",
+      "note": "for machines and buildings: テレビが壊れる"
+     },
+     {
+      "t": "破[やぶ]れて",
+      "note": "for paper and cloth: 紙が破れる"
+     },
+     {
+      "t": "折[お]れて",
+      "note": "for long, thin things: 鉛筆のしんが折れる"
+     }
+    ]
+   },
+   {
+    "jp": "雪[ゆき]の重[おも]さで枝[えだ]が{折[お]れて}しまった。",
+    "en": "The weight of the snow broke the branches.",
+    "src": 11513216,
+    "wrong": [
+     {
+      "t": "壊[こわ]れて",
+      "note": "for machines and buildings: テレビが壊れる"
+     },
+     {
+      "t": "破[やぶ]れて",
+      "note": "for paper and cloth: 紙が破れる"
+     },
+     {
+      "t": "割[わ]れて",
+      "note": "for glass, plates and eggs: 皿が割れる"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "s-n3-15",
+  "kind": "synonym",
+  "level": 3,
+  "key": "値段・費用・料金",
+  "en": "price of a thing / cost of doing something / charge",
+  "words": [
+   {
+    "w": "値段",
+    "r": "ねだん",
+    "en": "price",
+    "ex": {
+     "jp": "このラジオの値段[ねだん]はいくらですか。",
+     "en": "What is the price of this radio?",
+     "src": 223033
+    }
+   },
+   {
+    "w": "費用",
+    "r": "ひよう",
+    "en": "cost, expenses",
+    "ex": {
+     "jp": "パーティーの費用[ひよう]は一人[ひとり]当[あ]たり４０００円[えん]です。",
+     "en": "Each person's share of the expenses for the party is 4000 yen.",
+     "src": 198460
+    }
+   },
+   {
+    "w": "料金",
+    "r": "りょうきん",
+    "en": "fee, charge, fare",
+    "ex": {
+     "jp": "ドリンク料金[りょうきん]は別[べつ]ですか。",
+     "en": "Do you charge separately for drinks?",
+     "src": 199688
+    }
+   }
+  ],
+  "note": "値段 is the price on a thing you buy. 費用 is the money needed to do something, like a wedding or a trip. 料金 is the set charge for using a service, like a taxi, water or a phone.",
+  "questions": [
+   {
+    "jp": "野菜[やさい]の{値段[ねだん]}は日々[ひび]変[か]わる。",
+    "en": "The price of vegetables varies from day to day.",
+    "src": 79598,
+    "wrong": [
+     {
+      "t": "費用[ひよう]",
+      "note": "for the money something takes: 引っ越しの費用"
+     },
+     {
+      "t": "料金[りょうきん]",
+      "note": "for using a service: 電気料金, 駐車料金"
+     }
+    ]
+   },
+   {
+    "jp": "彼[かれ]らの結婚[けっこん]{費用[ひよう]}は相当[そうとう]なものだった。",
+    "en": "Their expenses for the wedding were considerable.",
+    "src": 98512,
+    "wrong": [
+     {
+      "t": "値段[ねだん]",
+      "note": "for the price of goods: 服の値段"
+     },
+     {
+      "t": "料金[りょうきん]",
+      "note": "for using a service: 電気料金, 駐車料金"
+     }
+    ]
+   },
+   {
+    "jp": "来月[らいげつ]タクシー{料金[りょうきん]}があがります。",
+    "en": "Taxi fares will go up next month.",
+    "src": 78688,
+    "wrong": [
+     {
+      "t": "値段[ねだん]",
+      "note": "for the price of goods: 服の値段"
+     },
+     {
+      "t": "費用[ひよう]",
+      "note": "for the money something takes: 引っ越しの費用"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "s-n3-16",
+  "kind": "synonym",
+  "level": 3,
+  "key": "祝う・喜ぶ・楽しむ",
+  "en": "celebrate / be glad / enjoy",
+  "words": [
+   {
+    "w": "祝う",
+    "r": "いわう",
+    "en": "to celebrate",
+    "ex": {
+     "jp": "友達[ともだち]が私[わたし]の誕生日[たんじょうび]を祝[いわ]ってくれた。",
+     "en": "My friends celebrated my birthday.",
+     "src": 79325
+    }
+   },
+   {
+    "w": "喜ぶ",
+    "r": "よろこぶ",
+    "en": "to be glad, to be delighted",
+    "ex": {
+     "jp": "彼[かれ]は母親[ははおや]の到着[とうちゃく]を喜[よろこ]んだ。",
+     "en": "He rejoiced at his mother's arrival.",
+     "src": 100063
+    }
+   },
+   {
+    "w": "楽しむ",
+    "r": "たのしむ",
+    "en": "to enjoy",
+    "ex": {
+     "jp": "できるあいだに人生[じんせい]を楽[たの]しみなさい。",
+     "en": "Enjoy your life while you are able to.",
+     "src": 202356
+    }
+   }
+  ],
+  "note": "祝う is marking a happy event, like a birthday or a wedding. 喜ぶ is being glad about something that happened or was given to you. 楽しむ is having a good time while doing something.",
+  "questions": [
+   {
+    "jp": "私[わたし]たちは母[はは]の４５歳[さい]の誕生日[たんじょうび]を{祝[いわ]った}。",
+    "en": "We celebrated Mother's 45th birthday.",
+    "src": 165146,
+    "wrong": [
+     {
+      "t": "喜[よろこ]んだ",
+      "note": "for being glad at news or a gift: プレゼントを喜ぶ"
+     },
+     {
+      "t": "楽[たの]しんだ",
+      "note": "for enjoying an activity: 旅行を楽しむ"
+     }
+    ]
+   },
+   {
+    "jp": "彼[かれ]らは良[よ]い知[し]らせを聞[き]いて{喜[よろこ]んだ}。",
+    "en": "They were delighted at the good news.",
+    "src": 96030,
+    "wrong": [
+     {
+      "t": "祝[いわ]った",
+      "note": "for marking an event: 結婚を祝う"
+     },
+     {
+      "t": "楽[たの]しんだ",
+      "note": "for enjoying an activity: 旅行を楽しむ"
+     }
+    ]
+   },
+   {
+    "jp": "彼[かれ]は学校生活[がっこうせいかつ]を{楽[たの]しんで}いる。",
+    "en": "He is enjoying his school life.",
+    "src": 108858,
+    "wrong": [
+     {
+      "t": "祝[いわ]って",
+      "note": "for marking an event: 結婚を祝う"
+     },
+     {
+      "t": "喜[よろこ]んで",
+      "note": "for being glad at news or a gift: プレゼントを喜ぶ"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "s-n3-17",
+  "kind": "synonym",
+  "level": 3,
+  "key": "失敗・間違い・故障",
+  "en": "failure / mistake / breakdown",
+  "words": [
+   {
+    "w": "失敗",
+    "r": "しっぱい",
+    "en": "failure",
+    "ex": {
+     "jp": "ああ、また失敗[しっぱい]した。",
+     "en": "Ah, I've failed again!",
+     "src": 234708
+    }
+   },
+   {
+    "w": "間違い",
+    "r": "まちがい",
+    "en": "mistake, error",
+    "ex": {
+     "jp": "これは学生[がくせい]がよくする間違[まちが]いだ。",
+     "en": "This is a mistake students are apt to make.",
+     "src": 218463
+    }
+   },
+   {
+    "w": "故障",
+    "r": "こしょう",
+    "en": "breakdown, being out of order",
+    "ex": {
+     "jp": "この蛇口[じゃぐち]は使[つか]えません。故障[こしょう]しています。",
+     "en": "You can't use this faucet. It's out of order.",
+     "src": 221367
+    }
+   }
+  ],
+  "note": "失敗 is trying something and not managing it: 〜に失敗する. 間違い is something that isn't correct, like a wrong answer or a wrong number. 故障 is only for machines that stop working.",
+  "questions": [
+   {
+    "jp": "ケーキ作[づく]りに{失敗[しっぱい]}した。",
+    "en": "I failed to make a cake.",
+    "src": 225292,
+    "wrong": [
+     {
+      "t": "間違[まちが]い",
+      "note": "for something incorrect: 答えの間違い"
+     },
+     {
+      "t": "故障[こしょう]",
+      "note": "for machines: エレベーターの故障"
+     }
+    ]
+   },
+   {
+    "jp": "{間違[まちが]い}電話[でんわ]だった。",
+    "en": "It was a wrong number.",
+    "src": 1325188,
+    "wrong": [
+     {
+      "t": "失敗[しっぱい]",
+      "note": "for a try that didn't work: 実験に失敗する"
+     },
+     {
+      "t": "故障[こしょう]",
+      "note": "for machines: エレベーターの故障"
+     }
+    ]
+   },
+   {
+    "jp": "車[くるま]が{故障[こしょう]}したので遅[おく]れました。",
+    "en": "I was late because my car broke down.",
+    "src": 149121,
+    "wrong": [
+     {
+      "t": "失敗[しっぱい]",
+      "note": "for a try that didn't work: 実験に失敗する"
+     },
+     {
+      "t": "間違[まちが]い",
+      "note": "for something incorrect: 答えの間違い"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "s-n3-18",
+  "kind": "synonym",
+  "level": 3,
+  "key": "全員・全部・全体",
+  "en": "everyone / all of it / the whole",
+  "words": [
+   {
+    "w": "全員",
+    "r": "ぜんいん",
+    "en": "all the people, every member",
+    "ex": {
+     "jp": "全員[ぜんいん]ここにいる？",
+     "en": "Is everyone here?",
+     "src": 8699245
+    }
+   },
+   {
+    "w": "全部",
+    "r": "ぜんぶ",
+    "en": "all, everything",
+    "ex": {
+     "jp": "宿題[しゅくだい]が全部[ぜんぶ]終[お]わりました。",
+     "en": "I've finished all my homework.",
+     "src": 10899871
+    }
+   },
+   {
+    "w": "全体",
+    "r": "ぜんたい",
+    "en": "the whole",
+    "ex": {
+     "jp": "体[からだ]全体[ぜんたい]がだるいです。",
+     "en": "My whole body feels heavy.",
+     "src": 138014
+    }
+   }
+  ],
+  "note": "全員 is every member of a group of people. 全部 is every one of the things, or all of an amount. 全体 is something seen as one whole: 町全体, 全体的に.",
+  "questions": [
+   {
+    "jp": "一人[ひとり]を除[のぞ]いて{全員[ぜんいん]}が彼[かれ]の計画[けいかく]に賛成[さんせい]した。",
+    "en": "All except one agreed to his plan.",
+    "src": 190450,
+    "wrong": [
+     {
+      "t": "全部[ぜんぶ]",
+      "note": "for things and amounts: 全部食べる"
+     },
+     {
+      "t": "全体[ぜんたい]",
+      "note": "for one thing as a whole: 会社全体"
+     }
+    ]
+   },
+   {
+    "jp": "お湯[ゆ]を{全部[ぜんぶ]}使[つか]わないで。",
+    "en": "Don't use all the hot water.",
+    "src": 226793,
+    "wrong": [
+     {
+      "t": "全員[ぜんいん]",
+      "note": "for people: クラス全員"
+     },
+     {
+      "t": "全体[ぜんたい]",
+      "note": "for one thing as a whole: 会社全体"
+     }
+    ]
+   },
+   {
+    "jp": "彼[かれ]の論文[ろんぶん]は{全体[ぜんたい]}的[てき]にみて満足[まんぞく]のいくものでした。",
+    "en": "His paper was, on the whole, satisfactory.",
+    "src": 115842,
+    "wrong": [
+     {
+      "t": "全員[ぜんいん]",
+      "note": "for people: クラス全員"
+     },
+     {
+      "t": "全部[ぜんぶ]",
+      "note": "for things and amounts: 全部食べる"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "s-n2-01",
+  "kind": "synonym",
+  "level": 2,
+  "key": "原因・理由・きっかけ",
+  "en": "cause / reason / what set it off",
+  "words": [
+   {
+    "w": "原因",
+    "r": "げんいん",
+    "en": "cause",
+    "ex": {
+     "jp": "熱[ねつ]の原因[げんいん]は、ただの風邪[かぜ]だった。",
+     "en": "The cause of the fever was just a cold.",
+     "src": null
+    }
+   },
+   {
+    "w": "理由",
+    "r": "りゆう",
+    "en": "reason",
+    "ex": {
+     "jp": "理由[りゆう]聞[き]いてもいい？",
+     "en": "May I ask why?",
+     "src": 3559174
+    }
+   },
+   {
+    "w": "きっかけ",
+    "r": "きっかけ",
+    "en": "trigger, what got something started",
+    "ex": {
+     "jp": "英会話[えいかいわ]を始[はじ]めたきっかけは何[なん]ですか？",
+     "en": "What made you start conversing in English?",
+     "src": 2434549
+    }
+   }
+  ],
+  "note": "原因 is what made something happen, usually a problem, and its opposite is 結果. 理由 is the reason a person gives for doing something. きっかけ is the event that got something started: 〜をきっかけに.",
+  "questions": [
+   {
+    "jp": "この文章[ぶんしょう]では、{原因[げんいん]}と結果[けっか]が逆[ぎゃく]になっている。",
+    "en": "This text has cause and effect the wrong way round.",
+    "src": null,
+    "wrong": [
+     {
+      "t": "理由[りゆう]",
+      "note": "for why someone does something: 休む理由"
+     },
+     {
+      "t": "きっかけ",
+      "note": "for how something began: 知り合ったきっかけ"
+     }
+    ]
+   },
+   {
+    "jp": "健康上[けんこうじょう]の{理由[りゆう]}で仕事[しごと]を辞[や]めます。",
+    "en": "I'll quit my job for the sake of my health.",
+    "src": 175445,
+    "wrong": [
+     {
+      "t": "原因[げんいん]",
+      "note": "for what caused a problem: 事故の原因"
+     },
+     {
+      "t": "きっかけ",
+      "note": "for how something began: 知り合ったきっかけ"
+     }
+    ]
+   },
+   {
+    "jp": "松川先生[まつかわせんせい]との出会[であ]いを{きっかけ}に、私[わたし]の人生[じんせい]は変[か]わった。",
+    "en": "My life changed, sparked by meeting Mr Matsukawa.",
+    "src": 75275,
+    "wrong": [
+     {
+      "t": "原因[げんいん]",
+      "note": "for what caused a problem: 事故の原因"
+     },
+     {
+      "t": "理由[りゆう]",
+      "note": "for why someone does something: 休む理由"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "s-n2-02",
+  "kind": "synonym",
+  "level": 2,
+  "key": "性格・性質・個性",
+  "en": "personality / property / individuality",
+  "words": [
+   {
+    "w": "性格",
+    "r": "せいかく",
+    "en": "personality, character",
+    "ex": {
+     "jp": "彼[かれ]は真面目[まじめ]な性格[せいかく]だ。",
+     "en": "He is of a serious turn of mind.",
+     "src": 103701
+    }
+   },
+   {
+    "w": "性質",
+    "r": "せいしつ",
+    "en": "nature, property",
+    "ex": {
+     "jp": "ゼラチンは、冷[ひ]えると固[かた]まる性質[せいしつ]があります。",
+     "en": "Gelatine has the property of setting as it cools.",
+     "src": 75126
+    }
+   },
+   {
+    "w": "個性",
+    "r": "こせい",
+    "en": "individuality",
+    "ex": {
+     "jp": "人[ひと]それぞれに個性[こせい]があります。",
+     "en": "Every person is unique.",
+     "src": 11238539
+    }
+   }
+  ],
+  "note": "性格 is what a person is like: 明るい性格, 性格が合う. 性質 is mostly how a material or thing naturally behaves. 個性 is what makes someone different from everyone else, and 個性的 is said of a person or style that stands out.",
+  "questions": [
+   {
+    "jp": "彼女[かのじょ]はご主人[しゅじん]と{性格[せいかく]}が合[あ]わないそうよ。",
+    "en": "They say she and her husband can't agree on anything.",
+    "src": 92838,
+    "wrong": [
+     {
+      "t": "性質[せいしつ]",
+      "note": "for how a thing behaves: 金属の性質"
+     },
+     {
+      "t": "個性[こせい]",
+      "note": "for what makes someone unique: 個性を伸ばす"
+     }
+    ]
+   },
+   {
+    "jp": "油[あぶら]は水[みず]に浮[う]く{性質[せいしつ]}がある。",
+    "en": "Oil floats on water.",
+    "src": 79451,
+    "wrong": [
+     {
+      "t": "性格[せいかく]",
+      "note": "for what a person is like: 明るい性格"
+     },
+     {
+      "t": "個性[こせい]",
+      "note": "for what makes someone unique: 個性を伸ばす"
+     }
+    ]
+   },
+   {
+    "jp": "彼女[かのじょ]の{個性[こせい]}的[てき]な服装[ふくそう]は、とても目立[めだ]つ。",
+    "en": "Her distinctive clothes really stand out.",
+    "src": null,
+    "wrong": [
+     {
+      "t": "性格[せいかく]",
+      "note": "for what a person is like: 明るい性格"
+     },
+     {
+      "t": "性質[せいしつ]",
+      "note": "for how a thing behaves: 金属の性質"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "s-n2-03",
+  "kind": "synonym",
+  "level": 2,
+  "key": "解決・解消・解散",
+  "en": "solve / get rid of / break up",
+  "words": [
+   {
+    "w": "解決",
+    "r": "かいけつ",
+    "en": "solution, settlement",
+    "ex": {
+     "jp": "彼[かれ]は難問[なんもん]を解決[かいけつ]した。",
+     "en": "He solved the difficult problem.",
+     "src": 237440
+    }
+   },
+   {
+    "w": "解消",
+    "r": "かいしょう",
+    "en": "getting rid of; cancelling",
+    "ex": {
+     "jp": "私[わたし]は婚約[こんやく]を解消[かいしょう]しました。",
+     "en": "I have broken off our engagement.",
+     "src": 74891
+    }
+   },
+   {
+    "w": "解散",
+    "r": "かいさん",
+    "en": "breaking up, dispersing",
+    "ex": {
+     "jp": "あの人気[にんき]グループが解散[かいさん]するそうだ。",
+     "en": "I hear that popular group will be disbanded.",
+     "src": 230701
+    }
+   }
+  ],
+  "note": "解決 is settling a problem or case. 解消 is making something unwanted go away, like stress or a shortage, or ending a contract or engagement. 解散 is a group breaking up or going home.",
+  "questions": [
+   {
+    "jp": "その事件[じけん]の早期[そうき]{解決[かいけつ]}を期待[きたい]する。",
+    "en": "We expect an early settlement of the affair.",
+    "src": 209967,
+    "wrong": [
+     {
+      "t": "解消[かいしょう]",
+      "note": "for stress, shortages and contracts: 運動不足の解消"
+     },
+     {
+      "t": "解散[かいさん]",
+      "note": "for groups: バンドの解散"
+     }
+    ]
+   },
+   {
+    "jp": "カラオケはストレス{解消[かいしょう]}によい。",
+    "en": "Karaoke is good for reducing stress.",
+    "src": 226198,
+    "wrong": [
+     {
+      "t": "解決[かいけつ]",
+      "note": "for problems and cases: 問題の解決"
+     },
+     {
+      "t": "解散[かいさん]",
+      "note": "for groups: バンドの解散"
+     }
+    ]
+   },
+   {
+    "jp": "私[わたし]たちは駅[えき]で３時[じ]に{解散[かいさん]}した。",
+    "en": "We parted at the station at three.",
+    "src": 166049,
+    "wrong": [
+     {
+      "t": "解決[かいけつ]",
+      "note": "for problems and cases: 問題の解決"
+     },
+     {
+      "t": "解消[かいしょう]",
+      "note": "for stress, shortages and contracts: 運動不足の解消"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "s-n2-04",
+  "kind": "synonym",
+  "level": 2,
+  "key": "制限・禁止・中止",
+  "en": "limit / ban / cancellation",
+  "words": [
+   {
+    "w": "制限",
+    "r": "せいげん",
+    "en": "limit, restriction",
+    "ex": {
+     "jp": "私[わたし]は食事[しょくじ]制限[せいげん]をしています。",
+     "en": "I'm on a diet.",
+     "src": 155784
+    }
+   },
+   {
+    "w": "禁止",
+    "r": "きんし",
+    "en": "ban, prohibition",
+    "ex": {
+     "jp": "喫煙[きつえん]は絶対[ぜったい]禁止[きんし]。",
+     "en": "Smoking is strictly prohibited.",
+     "src": 182817
+    }
+   },
+   {
+    "w": "中止",
+    "r": "ちゅうし",
+    "en": "calling off, cancellation",
+    "ex": {
+     "jp": "本日[ほんじつ]の会議[かいぎ]は中止[ちゅうし]になりました。",
+     "en": "Today's meeting has been cancelled.",
+     "src": 2858265
+    }
+   }
+  ],
+  "note": "制限 sets a limit but still allows something: 制限速度, 食事制限. 禁止 doesn't allow it at all. 中止 is calling off something that was planned or under way.",
+  "questions": [
+   {
+    "jp": "{制限[せいげん]}速度[そくど]を超[こ]えていましたね。",
+    "en": "You were exceeding the speed limit, weren't you?",
+    "src": 143314,
+    "wrong": [
+     {
+      "t": "禁止[きんし]",
+      "note": "for not allowing something: 立入禁止"
+     },
+     {
+      "t": "中止[ちゅうし]",
+      "note": "for calling off an event: 試合の中止"
+     }
+    ]
+   },
+   {
+    "jp": "この付近[ふきん]は駐車[ちゅうしゃ]{禁止[きんし]}です。",
+    "en": "You can't park around here.",
+    "src": 2764096,
+    "wrong": [
+     {
+      "t": "制限[せいげん]",
+      "note": "for a limit: 年齢制限, 制限時間"
+     },
+     {
+      "t": "中止[ちゅうし]",
+      "note": "for calling off an event: 試合の中止"
+     }
+    ]
+   },
+   {
+    "jp": "水泳大会[すいえいたいかい]が{中止[ちゅうし]}になった。",
+    "en": "The swimming event was called off.",
+    "src": 143680,
+    "wrong": [
+     {
+      "t": "制限[せいげん]",
+      "note": "for a limit: 年齢制限, 制限時間"
+     },
+     {
+      "t": "禁止[きんし]",
+      "note": "for not allowing something: 立入禁止"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "s-n2-05",
+  "kind": "synonym",
+  "level": 2,
+  "key": "徐々に・一気に・いっせいに",
+  "en": "gradually / in one go / all at the same time",
+  "words": [
+   {
+    "w": "徐々に",
+    "r": "じょじょに",
+    "en": "gradually",
+    "ex": {
+     "jp": "列車[れっしゃ]は徐々[じょじょ]にスピードを上[あ]げた。",
+     "en": "The train gained speed gradually.",
+     "src": 77484
+    }
+   },
+   {
+    "w": "一気に",
+    "r": "いっきに",
+    "en": "in one go, all in one burst",
+    "ex": {
+     "jp": "車[くるま]は一気[いっき]にスピードを上[あ]げてトラックを追[お]い越[こ]した。",
+     "en": "The car put on a burst of speed and passed the truck.",
+     "src": 149002
+    }
+   },
+   {
+    "w": "一斉に",
+    "r": "いっせいに",
+    "en": "all together, at the same time",
+    "ex": {
+     "jp": "彼[かれ]らは一斉[いっせい]にスタートした。",
+     "en": "They started all at once.",
+     "src": 97539
+    }
+   }
+  ],
+  "note": "徐々に is little by little. 一気に is in one burst without stopping. いっせいに is many people or things doing the same thing at the same moment, so it can't be used of just one person.",
+  "questions": [
+   {
+    "jp": "父[ちち]は{徐々[じょじょ]に}回復[かいふく]しています。",
+    "en": "My father is getting better by degrees.",
+    "src": 84442,
+    "wrong": [
+     {
+      "t": "一気[いっき]に",
+      "note": "for doing it without a break: 階段を一気に上る"
+     },
+     {
+      "t": "一斉[いっせい]に",
+      "note": "for many people at the same moment: 一斉に手を挙げる"
+     }
+    ]
+   },
+   {
+    "jp": "その報告書[ほうこくしょ]を{一気[いっき]に}書[か]き上[あ]げた。",
+    "en": "I dashed off the report.",
+    "src": 206784,
+    "wrong": [
+     {
+      "t": "徐々[じょじょ]に",
+      "note": "for slow change: 徐々に慣れる"
+     },
+     {
+      "t": "一斉[いっせい]に",
+      "note": "for many people at the same moment: 一斉に手を挙げる"
+     }
+    ]
+   },
+   {
+    "jp": "全国[ぜんこく]の小学校[しょうがっこう]で、{一斉[いっせい]に}テストが行[おこな]われた。",
+    "en": "The test was held at elementary schools all over the country at the same time.",
+    "src": null,
+    "wrong": [
+     {
+      "t": "徐々[じょじょ]に",
+      "note": "for slow change: 徐々に慣れる"
+     },
+     {
+      "t": "一気[いっき]に",
+      "note": "for doing it without a break: 階段を一気に上る"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "s-n2-06",
+  "kind": "synonym",
+  "level": 2,
+  "key": "あらかじめ・とっくに",
+  "en": "in advance / long since",
+  "words": [
+   {
+    "w": "あらかじめ",
+    "r": "あらかじめ",
+    "en": "in advance, beforehand",
+    "ex": {
+     "jp": "あらかじめ電話[でんわ]をしておくべきでしたね。",
+     "en": "You should've telephoned in advance.",
+     "src": 230069
+    }
+   },
+   {
+    "w": "とっくに",
+    "r": "とっくに",
+    "en": "long ago, already",
+    "ex": {
+     "jp": "皿[さら]はとっくに洗[あら]ったよ。",
+     "en": "I washed the dishes long ago.",
+     "src": 11136728
+    }
+   }
+  ],
+  "note": "あらかじめ is doing something beforehand, to be ready. とっくに means it already happened long before now, often with the feeling “ages ago”, so it goes with finished actions, not requests.",
+  "questions": [
+   {
+    "jp": "授業[じゅぎょう]に出[で]る前[まえ]に、{あらかじめ}単語[たんご]を調[しら]べなさい。",
+    "en": "Look up words in advance, before you attend a class.",
+    "src": 148345,
+    "wrong": [
+     {
+      "t": "とっくに",
+      "note": "for what is long finished: とっくに終わった"
+     }
+    ]
+   },
+   {
+    "jp": "学校[がっこう]へ走[はし]って行[い]ったがベルは{とっくに}鳴[な]っていた。",
+    "en": "I ran to school, but the bell had already rung.",
+    "src": 184366,
+    "wrong": [
+     {
+      "t": "あらかじめ",
+      "note": "for getting ready: あらかじめ席を予約しておく"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "s-n2-07",
+  "kind": "synonym",
+  "level": 2,
+  "key": "補う・加える",
+  "en": "make up for / add",
+  "words": [
+   {
+    "w": "補う",
+    "r": "おぎなう",
+    "en": "to make up for, to supplement",
+    "ex": {
+     "jp": "あなたの食事[しょくじ]にはビタミンを補[おぎな]うほうがよい。",
+     "en": "You had better supplement your diet with vitamins.",
+     "src": 233176
+    }
+   },
+   {
+    "w": "加える",
+    "r": "くわえる",
+    "en": "to add",
+    "ex": {
+     "jp": "油[あぶら]を少[すこ]し加[くわ]えて。",
+     "en": "Add some oil.",
+     "src": 11891553
+    }
+   }
+  ],
+  "note": "補う is filling a gap: you make up for something missing, like experience, sleep or water. 加える is simply adding something to what is there, whether or not anything was missing.",
+  "questions": [
+   {
+    "jp": "彼[かれ]は経験不足[けいけんぶそく]を{補[おぎな]う}ために一生懸命[いっしょうけんめい]に働[はたら]いた。",
+    "en": "He worked hard to make up for his lack of experience.",
+    "src": 107980,
+    "wrong": [
+     {
+      "t": "加[くわ]える",
+      "note": "for adding something: 砂糖を加える"
+     }
+    ]
+   },
+   {
+    "jp": "スパゲッティのソースにバジルを{加[くわ]える}のが好[す]きです。",
+    "en": "I like to add basil to season my spaghetti sauce.",
+    "src": 214574,
+    "wrong": [
+     {
+      "t": "補[おぎな]う",
+      "note": "for filling a lack: 水分を補う"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "s-n2-08",
+  "kind": "synonym",
+  "level": 2,
+  "key": "避ける・防ぐ",
+  "en": "avoid / prevent",
+  "words": [
+   {
+    "w": "避ける",
+    "r": "さける",
+    "en": "to avoid, to keep away from",
+    "ex": {
+     "jp": "私[わたし]たちは交通渋滞[こうつうじゅうたい]を避[さ]けるために裏道[うらみち]を通[とお]った。",
+     "en": "We took a back road to avoid the heavy traffic.",
+     "src": 165833
+    }
+   },
+   {
+    "w": "防ぐ",
+    "r": "ふせぐ",
+    "en": "to prevent, to keep out",
+    "ex": {
+     "jp": "注意深[ちゅういぶか]い運転[うんてん]は事故[じこ]を防[ふせ]ぐ。",
+     "en": "Careful driving prevents accidents.",
+     "src": 126342
+    }
+   }
+  ],
+  "note": "避ける is keeping yourself away from someone or something. 防ぐ is stopping something bad from happening or getting in: 事故を防ぐ, 寒さを防ぐ.",
+  "questions": [
+   {
+    "jp": "彼女[かのじょ]は私[わたし]を{避[さ]けて}いる。",
+    "en": "She avoids me.",
+    "src": 89249,
+    "wrong": [
+     {
+      "t": "防[ふせ]いで",
+      "note": "for stopping something bad: 病気を防ぐ"
+     }
+    ]
+   },
+   {
+    "jp": "塩[しお]は魚[さかな]が腐[くさ]るのを{防[ふせ]ぐ}。",
+    "en": "Salt preserves fish from spoilage.",
+    "src": 188607,
+    "wrong": [
+     {
+      "t": "避[さ]ける",
+      "note": "for keeping away: 人ごみを避ける"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "s-n2-09",
+  "kind": "synonym",
+  "level": 2,
+  "key": "含む・占める・満たす",
+  "en": "contain / make up a share / fill, meet",
+  "words": [
+   {
+    "w": "含む",
+    "r": "ふくむ",
+    "en": "to contain, to include",
+    "ex": {
+     "jp": "水[みず]は水素[すいそ]と酸素[さんそ]を含[ふく]む。",
+     "en": "Water contains hydrogen and oxygen.",
+     "src": 143750
+    }
+   },
+   {
+    "w": "占める",
+    "r": "しめる",
+    "en": "to occupy, to make up (a share)",
+    "ex": {
+     "jp": "本[ほん]が彼[かれ]の部屋[へや]の大部分[だいぶぶん]を占[し]めている。",
+     "en": "Books occupy most of his room.",
+     "src": 81667
+    }
+   },
+   {
+    "w": "満たす",
+    "r": "みたす",
+    "en": "to fill, to satisfy, to meet",
+    "ex": {
+     "jp": "その食事[しょくじ]で彼[かれ]は空腹[くうふく]を満[み]たした。",
+     "en": "The meal satisfied his hunger.",
+     "src": 208882
+    }
+   }
+  ],
+  "note": "含む is having something inside as a part. 占める is taking up a share or a place, so it often comes with a percentage. 満たす is filling something up, or meeting a standard or condition.",
+  "questions": [
+   {
+    "jp": "人参[にんじん]はビタミンＡをたくさん{含[ふく]んで}いる。",
+    "en": "Carrots contain a lot of vitamin A.",
+    "src": 144200,
+    "wrong": [
+     {
+      "t": "占[し]めて",
+      "note": "for a share: 全体の半分を占める"
+     },
+     {
+      "t": "満[み]たして",
+      "note": "for meeting conditions or filling: 条件を満たす"
+     }
+    ]
+   },
+   {
+    "jp": "広告費[こうこくひ]はこの会社[かいしゃ]の経費[けいひ]の約[やく]７％を{占[し]めて}いる。",
+    "en": "Advertising makes up about 7% of this company's expenses.",
+    "src": 173622,
+    "wrong": [
+     {
+      "t": "含[ふく]んで",
+      "note": "for what is inside: 税金を含む"
+     },
+     {
+      "t": "満[み]たして",
+      "note": "for meeting conditions or filling: 条件を満たす"
+     }
+    ]
+   },
+   {
+    "jp": "彼[かれ]は水準[すいじゅん]を{満[み]たして}いなかった。",
+    "en": "He didn't meet the standards.",
+    "src": 103486,
+    "wrong": [
+     {
+      "t": "含[ふく]んで",
+      "note": "for what is inside: 税金を含む"
+     },
+     {
+      "t": "占[し]めて",
+      "note": "for a share: 全体の半分を占める"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "s-n2-10",
+  "kind": "synonym",
+  "level": 2,
+  "key": "保つ・守る・支える",
+  "en": "keep in a state / protect, obey / hold up",
+  "words": [
+   {
+    "w": "保つ",
+    "r": "たもつ",
+    "en": "to keep, to maintain",
+    "ex": {
+     "jp": "海岸[かいがん]をきれいに保[たも]ちましょう。",
+     "en": "Let's keep our beaches clean.",
+     "src": 10012781
+    }
+   },
+   {
+    "w": "守る",
+    "r": "まもる",
+    "en": "to protect; to keep (a rule, a promise)",
+    "ex": {
+     "jp": "人[ひと]は自分[じぶん]の約束[やくそく]を守[まも]らなければならない。",
+     "en": "One should keep one's promise.",
+     "src": 144481
+    }
+   },
+   {
+    "w": "支える",
+    "r": "ささえる",
+    "en": "to support, to hold up",
+    "ex": {
+     "jp": "彼女[かのじょ]が一家[いっか]を支[ささ]えている。",
+     "en": "She supports her family.",
+     "src": 91176
+    }
+   }
+  ],
+  "note": "保つ is keeping something in the same state: 温度を保つ, 若さを保つ. 守る is protecting something, or sticking to a promise, rule or time. 支える is holding something up so it doesn't fall, also a family or a person.",
+  "questions": [
+   {
+    "jp": "体温[たいおん]を適温[てきおん]に{保[たも]つ}ということは大切[たいせつ]なことです。",
+    "en": "It is important to maintain your body temperature at a suitable level.",
+    "src": 74387,
+    "wrong": [
+     {
+      "t": "守[まも]る",
+      "note": "for rules, promises and safety: 約束を守る"
+     },
+     {
+      "t": "支[ささ]える",
+      "note": "for holding up: 家計を支える"
+     }
+    ]
+   },
+   {
+    "jp": "彼[かれ]はいつも時間[じかん]を{守[まも]る}。",
+    "en": "He is always punctual.",
+    "src": 114526,
+    "wrong": [
+     {
+      "t": "保[たも]つ",
+      "note": "for keeping a state: 健康を保つ"
+     },
+     {
+      "t": "支[ささ]える",
+      "note": "for holding up: 家計を支える"
+     }
+    ]
+   },
+   {
+    "jp": "太[ふと]い柱[はしら]が、重[おも]い屋根[やね]を{支[ささ]えて}いる。",
+    "en": "Thick pillars hold up the heavy roof.",
+    "src": null,
+    "wrong": [
+     {
+      "t": "保[たも]って",
+      "note": "for keeping a state: 健康を保つ"
+     },
+     {
+      "t": "守[まも]って",
+      "note": "for rules, promises and safety: 約束を守る"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "s-n2-11",
+  "kind": "synonym",
+  "level": 2,
+  "key": "延期・延長",
+  "en": "postponement / extension",
+  "words": [
+   {
+    "w": "延期",
+    "r": "えんき",
+    "en": "postponement",
+    "ex": {
+     "jp": "結婚式[けっこんしき]は延期[えんき]された。",
+     "en": "The wedding was put off.",
+     "src": 175731
+    }
+   },
+   {
+    "w": "延長",
+    "r": "えんちょう",
+    "en": "extension",
+    "ex": {
+     "jp": "ビザの延長[えんちょう]をお願[ねが]いします。",
+     "en": "Please extend this visa.",
+     "src": 197611
+    }
+   }
+  ],
+  "note": "延期 moves the whole thing to a later date. 延長 makes something longer: it goes on past the time it was due to end, like a stay, a visa or a game.",
+  "questions": [
+   {
+    "jp": "雨[あめ]が降[ふ]ったら、練習[れんしゅう]試合[じあい]は{延期[えんき]}にするつもりだ。",
+    "en": "If it rains, we will put off our practice match.",
+    "src": 189791,
+    "wrong": [
+     {
+      "t": "延長[えんちょう]",
+      "note": "for making it longer: 契約の延長, 延長戦"
+     }
+    ]
+   },
+   {
+    "jp": "宿泊[しゅくはく]をもう一晩[ひとばん]{延長[えんちょう]}できますか。",
+    "en": "Can I extend my stay one more night?",
+    "src": 147835,
+    "wrong": [
+     {
+      "t": "延期[えんき]",
+      "note": "for a later date: 来週に延期する"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "s-n2-12",
+  "kind": "synonym",
+  "level": 2,
+  "key": "面倒・迷惑・邪魔",
+  "en": "care, bother / nuisance / obstacle",
+  "words": [
+   {
+    "w": "面倒",
+    "r": "めんどう",
+    "en": "trouble, bother; care",
+    "ex": {
+     "jp": "自分[じぶん]の犬[いぬ]の面倒[めんどう]は見[み]ろよ。",
+     "en": "You must take care of your dog.",
+     "src": 10252118
+    }
+   },
+   {
+    "w": "迷惑",
+    "r": "めいわく",
+    "en": "nuisance, trouble to others",
+    "ex": {
+     "jp": "誰[だれ]にも迷惑[めいわく]はかけたくない。",
+     "en": "I don't want to get in anyone’s way.",
+     "src": 10995301
+    }
+   },
+   {
+    "w": "邪魔",
+    "r": "じゃま",
+    "en": "obstacle, interruption",
+    "ex": {
+     "jp": "そこにいると邪魔[じゃま]なんだよね。どいてよ。",
+     "en": "Move! You're in my way.",
+     "src": 213696
+    }
+   }
+  ],
+  "note": "面倒 is trouble that takes effort, and 面倒を見る means to look after someone. 迷惑 is the trouble or annoyance you cause other people: 迷惑をかける, 迷惑メール. 邪魔 is being in the way or interrupting: 邪魔をする.",
+  "questions": [
+   {
+    "jp": "彼女[かのじょ]は息子[むすこ]の{面倒[めんどう]}をみた。",
+    "en": "She cared for her son.",
+    "src": 88110,
+    "wrong": [
+     {
+      "t": "迷惑[めいわく]",
+      "note": "for annoying others: 近所迷惑"
+     },
+     {
+      "t": "邪魔[じゃま]",
+      "note": "for getting in the way: 勉強の邪魔をする"
+     }
+    ]
+   },
+   {
+    "jp": "うっとうしい、また{迷惑[めいわく]}メール来[き]てる。",
+    "en": "This is so annoying. I'm getting spam again.",
+    "src": 11027883,
+    "wrong": [
+     {
+      "t": "面倒[めんどう]",
+      "note": "for looking after someone or a tiresome task: 子どもの面倒を見る"
+     },
+     {
+      "t": "邪魔[じゃま]",
+      "note": "for getting in the way: 勉強の邪魔をする"
+     }
+    ]
+   },
+   {
+    "jp": "彼[かれ]は何度[なんど]も質問[しつもん]して発言者[はつげんしゃ]の話[はなし]の{邪魔[じゃま]}をした。",
+    "en": "He interrupted the speaker with frequent questions.",
+    "src": 109322,
+    "wrong": [
+     {
+      "t": "面倒[めんどう]",
+      "note": "for looking after someone or a tiresome task: 子どもの面倒を見る"
+     },
+     {
+      "t": "迷惑[めいわく]",
+      "note": "for annoying others: 近所迷惑"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "s-n2-13",
+  "kind": "synonym",
+  "level": 2,
+  "key": "確認・確信・確保",
+  "en": "check / be sure / secure",
+  "words": [
+   {
+    "w": "確認",
+    "r": "かくにん",
+    "en": "confirmation, checking",
+    "ex": {
+     "jp": "二度[にど]確認[かくにん]しました。",
+     "en": "I checked twice.",
+     "src": 2040907
+    }
+   },
+   {
+    "w": "確信",
+    "r": "かくしん",
+    "en": "conviction, being certain",
+    "ex": {
+     "jp": "勝利[しょうり]を確信[かくしん]している。",
+     "en": "We're confident of our victory.",
+     "src": 147158
+    }
+   },
+   {
+    "w": "確保",
+    "r": "かくほ",
+    "en": "securing, making sure of having",
+    "ex": {
+     "jp": "会議[かいぎ]のために、広[ひろ]い部屋[へや]を確保[かくほ]した。",
+     "en": "I secured a large room for the meeting.",
+     "src": null
+    }
+   }
+  ],
+  "note": "確認する is checking that something is right. 確信する is being sure of it in your own mind. 確保する is getting hold of something you need, like a seat, money or staff, and keeping it.",
+  "questions": [
+   {
+    "jp": "時計[とけい]を{確認[かくにん]}すると、２１時[じ]ジャスト。",
+    "en": "Checking the clock it was exactly 21:00.",
+    "src": 76068,
+    "wrong": [
+     {
+      "t": "確信[かくしん]",
+      "note": "for being sure: 合格を確信する"
+     },
+     {
+      "t": "確保[かくほ]",
+      "note": "for getting what you need: 場所を確保する"
+     }
+    ]
+   },
+   {
+    "jp": "彼[かれ]は成功[せいこう]を{確信[かくしん]}している。",
+    "en": "He is sure of success.",
+    "src": 103375,
+    "wrong": [
+     {
+      "t": "確認[かくにん]",
+      "note": "for checking: 日時を確認する"
+     },
+     {
+      "t": "確保[かくほ]",
+      "note": "for getting what you need: 場所を確保する"
+     }
+    ]
+   },
+   {
+    "jp": "席[せき]を{確保[かくほ]}するには列[れつ]に並[なら]びさえすればいい。",
+    "en": "All you have to do to secure a seat is to wait in line.",
+    "src": 142465,
+    "wrong": [
+     {
+      "t": "確認[かくにん]",
+      "note": "for checking: 日時を確認する"
+     },
+     {
+      "t": "確信[かくしん]",
+      "note": "for being sure: 合格を確信する"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "s-n2-14",
+  "kind": "synonym",
+  "level": 2,
+  "key": "せいぜい・少なくとも",
+  "en": "at most / at least",
+  "words": [
+   {
+    "w": "せいぜい",
+    "r": "せいぜい",
+    "en": "at most, at best",
+    "ex": {
+     "jp": "この時計[とけい]はせいぜい１０ドルだ。",
+     "en": "This watch costs ten dollars at the most.",
+     "src": 221611
+    }
+   },
+   {
+    "w": "少なくとも",
+    "r": "すくなくとも",
+    "en": "at least",
+    "ex": {
+     "jp": "少[すく]なくとも３時間[じかん]はかかるよ。",
+     "en": "It'll take at least three hours.",
+     "src": 8873472
+    }
+   }
+  ],
+  "note": "せいぜい sets the upper end: no more than this, and it isn't much, so it often goes with しか. 少なくとも sets the lower end: this much or more.",
+  "questions": [
+   {
+    "jp": "桜[さくら]の花[はな]は数日[すうじつ]、{せいぜい}一週間[いっしゅうかん]しか持[も]たない。",
+    "en": "Cherry blossoms last only for a few days, a week at the most.",
+    "src": 169577,
+    "wrong": [
+     {
+      "t": "少[すく]なくとも",
+      "note": "for the lower limit: 少なくとも一日一回は歩く"
+     }
+    ]
+   },
+   {
+    "jp": "栗[くり]は{少[すく]なくとも}15分[ふん]は茹[ゆ]でなくてはいけない。",
+    "en": "Chestnuts have to be boiled for at least fifteen minutes.",
+    "src": 179221,
+    "wrong": [
+     {
+      "t": "せいぜい",
+      "note": "for the upper limit: せいぜい千円しかしない"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "s-n2-15",
+  "kind": "synonym",
+  "level": 2,
+  "key": "重要・貴重・深刻",
+  "en": "important / precious / serious",
+  "words": [
+   {
+    "w": "重要",
+    "r": "じゅうよう",
+    "en": "important",
+    "ex": {
+     "jp": "これはとても重要[じゅうよう]なポイントです。",
+     "en": "This is an extremely important point.",
+     "src": 218563
+    }
+   },
+   {
+    "w": "貴重",
+    "r": "きちょう",
+    "en": "precious, valuable",
+    "ex": {
+     "jp": "あれは貴重[きちょう]な経験[けいけん]だった。",
+     "en": "That was a valuable experience.",
+     "src": 229717
+    }
+   },
+   {
+    "w": "深刻",
+    "r": "しんこく",
+    "en": "serious, grave",
+    "ex": {
+     "jp": "住宅不足[じゅうたくぶそく]は深刻[しんこく]だ。",
+     "en": "The housing shortage is very acute.",
+     "src": 148083
+    }
+   }
+  ],
+  "note": "重要 is for something that matters a lot. 貴重 is for something valuable because it is rare or can't be replaced, like time or an experience. 深刻 is for a bad situation that is serious.",
+  "questions": [
+   {
+    "jp": "旅[たび]は情報収集[じょうほうしゅうしゅう]が{重要[じゅうよう]}。",
+    "en": "Gathering information is one of the essentials of travel.",
+    "src": 78199,
+    "wrong": [
+     {
+      "t": "貴重[きちょう]",
+      "note": "for rare, valuable things: 貴重な資料"
+     },
+     {
+      "t": "深刻[しんこく]",
+      "note": "for bad situations: 深刻な問題"
+     }
+    ]
+   },
+   {
+    "jp": "{貴重[きちょう]}品[ひん]はフロントにお預[あず]けください。",
+    "en": "Please check your valuables at the front desk.",
+    "src": 183033,
+    "wrong": [
+     {
+      "t": "重要[じゅうよう]",
+      "note": "for what matters: 重要な会議"
+     },
+     {
+      "t": "深刻[しんこく]",
+      "note": "for bad situations: 深刻な問題"
+     }
+    ]
+   },
+   {
+    "jp": "{深刻[しんこく]}な水不足[みずぶそく]である。",
+    "en": "There is a serious water shortage.",
+    "src": 145053,
+    "wrong": [
+     {
+      "t": "重要[じゅうよう]",
+      "note": "for what matters: 重要な会議"
+     },
+     {
+      "t": "貴重[きちょう]",
+      "note": "for rare, valuable things: 貴重な資料"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "s-n2-16",
+  "kind": "synonym",
+  "level": 2,
+  "key": "縮む・減る・衰える",
+  "en": "shrink / decrease / weaken",
+  "words": [
+   {
+    "w": "縮む",
+    "r": "ちぢむ",
+    "en": "to shrink",
+    "ex": {
+     "jp": "私[わたし]のジーンズは洗[あら]うと縮[ちぢ]んだ。",
+     "en": "My jeans shrank in the wash.",
+     "src": 164178
+    }
+   },
+   {
+    "w": "減る",
+    "r": "へる",
+    "en": "to decrease",
+    "ex": {
+     "jp": "会員[かいいん]は５人[にん]に減[へ]った。",
+     "en": "The number of members decreased to five.",
+     "src": 185422
+    }
+   },
+   {
+    "w": "衰える",
+    "r": "おとろえる",
+    "en": "to weaken, to decline",
+    "ex": {
+     "jp": "記憶力[きおくりょく]が衰[おとろ]えました。",
+     "en": "My memory is failing.",
+     "src": 183088
+    }
+   }
+  ],
+  "note": "縮む is getting smaller in size or length, like a sweater in the wash. 減る is a number or amount going down. 衰える is strength, health or ability getting weaker, often with age.",
+  "questions": [
+   {
+    "jp": "セーターが洗濯[せんたく]で{縮[ちぢ]んだ}。",
+    "en": "My sweater shrank in the wash.",
+    "src": 214074,
+    "wrong": [
+     {
+      "t": "減[へ]った",
+      "note": "for numbers and amounts: 人口が減る"
+     },
+     {
+      "t": "衰[おとろ]えた",
+      "note": "for strength and ability: 足の力が衰える"
+     }
+    ]
+   },
+   {
+    "jp": "転職後[てんしょくご]、彼[かれ]の収入[しゅうにゅう]は{減[へ]った}。",
+    "en": "His income has been reduced after he changed his job.",
+    "src": 124952,
+    "wrong": [
+     {
+      "t": "縮[ちぢ]んだ",
+      "note": "for size and length: 服が縮む"
+     },
+     {
+      "t": "衰[おとろ]えた",
+      "note": "for strength and ability: 足の力が衰える"
+     }
+    ]
+   },
+   {
+    "jp": "視力[しりょく]が{衰[おとろ]え}始[はじ]めた。",
+    "en": "My eyesight is beginning to fail.",
+    "src": 151178,
+    "wrong": [
+     {
+      "t": "縮[ちぢ]み",
+      "note": "for size and length: 服が縮む"
+     },
+     {
+      "t": "減[へ]り",
+      "note": "for numbers and amounts: 人口が減る"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "s-n2-17",
+  "kind": "synonym",
+  "level": 2,
+  "key": "関心・感心・感動",
+  "en": "interest / admiration / being moved",
+  "words": [
+   {
+    "w": "関心",
+    "r": "かんしん",
+    "en": "interest, concern",
+    "ex": {
+     "jp": "妹[いもうと]は環境問題[かんきょうもんだい]に関心[かんしん]を持[も]っている。",
+     "en": "My little sister is interested in environmental issues.",
+     "src": null
+    }
+   },
+   {
+    "w": "感心",
+    "r": "かんしん",
+    "en": "admiration, being impressed",
+    "ex": {
+     "jp": "君[きみ]の勇気[ゆうき]には感心[かんしん]する。",
+     "en": "I admire your courage.",
+     "src": 178022
+    }
+   },
+   {
+    "w": "感動",
+    "r": "かんどう",
+    "en": "being deeply moved",
+    "ex": {
+     "jp": "その小説[しょうせつ]を読[よ]んで深[ふか]く感動[かんどう]した。",
+     "en": "I was deeply moved by that novel.",
+     "src": 160033
+    }
+   }
+  ],
+  "note": "関心 is interest in a subject: 〜に関心がある. 感心する is being impressed by how well someone does something, and 感心しない means you don't approve. 感動する is being deeply moved, as by a film or a kind act.",
+  "questions": [
+   {
+    "jp": "推理小説[すいりしょうせつ]には全[まった]く{関心[かんしん]}がありません。",
+    "en": "I have not the least interest in detective stories.",
+    "src": 143844,
+    "wrong": [
+     {
+      "t": "感心[かんしん]",
+      "note": "for admiring what someone does: 子どもの努力に感心する"
+     },
+     {
+      "t": "感動[かんどう]",
+      "note": "for being moved: 映画に感動する"
+     }
+    ]
+   },
+   {
+    "jp": "食事中[しょくじちゅう]にスマホばかり見[み]るのは、あまり{感心[かんしん]}しないね。",
+    "en": "I don't really approve of staring at your phone during meals.",
+    "src": null,
+    "wrong": [
+     {
+      "t": "関心[かんしん]",
+      "note": "for interest in a subject: 環境問題への関心"
+     },
+     {
+      "t": "感動[かんどう]",
+      "note": "for being moved: 映画に感動する"
+     }
+    ]
+   },
+   {
+    "jp": "{感動[かんどう]}的[てき]な光景[こうけい]だった。",
+    "en": "It was a moving sight.",
+    "src": 205290,
+    "wrong": [
+     {
+      "t": "関心[かんしん]",
+      "note": "for interest in a subject: 環境問題への関心"
+     },
+     {
+      "t": "感心[かんしん]",
+      "note": "for admiring what someone does: 子どもの努力に感心する"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "s-n2-18",
+  "kind": "synonym",
+  "level": 2,
+  "key": "通う・通じる・通る",
+  "en": "go regularly / get through / pass",
+  "words": [
+   {
+    "w": "通う",
+    "r": "かよう",
+    "en": "to go regularly, to commute",
+    "ex": {
+     "jp": "彼女[かのじょ]は女子高校[じょしこうこう]に通[かよ]っている。",
+     "en": "She goes to a girls' high school.",
+     "src": 88723
+    }
+   },
+   {
+    "w": "通じる",
+    "r": "つうじる",
+    "en": "to get through, to be understood; to lead to",
+    "ex": {
+     "jp": "その道[みち]は駅[えき]に通[つう]じている。",
+     "en": "This road leads to the station.",
+     "src": 207429
+    }
+   },
+   {
+    "w": "通る",
+    "r": "とおる",
+    "en": "to pass, to go through",
+    "ex": {
+     "jp": "車[くるま]が通[とお]った時[とき]に泥水[どろみず]をかぶった。",
+     "en": "The passing car splashed muddy water on me.",
+     "src": 149115
+    }
+   }
+  ],
+  "note": "通う is going to the same place again and again, like a school or a clinic. 通じる is getting through: a phone line, a language or a meaning, or a road that leads somewhere. 通る is passing along or through a place.",
+  "questions": [
+   {
+    "jp": "あの子[こ]を無理[むり]に塾[じゅく]に{通[かよ]わせる}のは反対[はんたい]だね。",
+    "en": "I'm against us forcing the child to go to cram school.",
+    "src": 230956,
+    "wrong": [
+     {
+      "t": "通[つう]じさせる",
+      "note": "for calls, language and roads: 英語が通じる"
+     },
+     {
+      "t": "通[とお]らせる",
+      "note": "for passing: 橋の下を通る"
+     }
+    ]
+   },
+   {
+    "jp": "電話[でんわ]が{通[つう]じません}。",
+    "en": "The telephone doesn't work.",
+    "src": 124741,
+    "wrong": [
+     {
+      "t": "通[かよ]いません",
+      "note": "for going again and again: 病院に通う"
+     },
+     {
+      "t": "通[とお]りません",
+      "note": "for passing: 橋の下を通る"
+     }
+    ]
+   },
+   {
+    "jp": "すみません、{通[とお]ります}。",
+    "en": "Excuse me, I'm coming through.",
+    "src": 3277390,
+    "wrong": [
+     {
+      "t": "通[かよ]います",
+      "note": "for going again and again: 病院に通う"
+     },
+     {
+      "t": "通[つう]じます",
+      "note": "for calls, language and roads: 英語が通じる"
+     }
+    ]
+   }
+  ]
+ }
+]

@@ -11,6 +11,7 @@ import { HttpError } from "../srs.ts";
 import { radicalName } from "../kanjiMeaning.ts";
 import { radicalIndex } from "../radicals.ts";
 import { logPractice, rng, shuffle } from "./log.ts";
+import { fromLevel, levelSql } from "../pathWords.ts";
 
 interface KanjiRow { literal: string; freq: number | null; data: string }
 export interface Parts {
@@ -69,11 +70,11 @@ function pickWord(db: DB, rand: () => number, only?: string[]): { w: WordRow; op
             json_extract(e.data, '$.sense[0].gloss[0].text') gloss,
             EXISTS (SELECT 1 FROM items i WHERE i.kind = 'vocab' AND i.ref = CAST(e.id AS TEXT)) mine
      FROM kanji_words kw JOIN dict_entries e ON e.id = kw.entry_id
-     WHERE e.common = 1 AND (e.jlpt >= 3 OR EXISTS (SELECT 1 FROM items i WHERE i.kind = 'vocab' AND i.ref = CAST(e.id AS TEXT)))
+     WHERE e.common = 1 AND (${fromLevel(3)} OR EXISTS (SELECT 1 FROM items i WHERE i.kind = 'vocab' AND i.ref = CAST(e.id AS TEXT)))
        AND instr(json_extract(e.data, '$.kanji[0].text'), kw.kanji) > 0 AND json_extract(e.data, '$.sense[0].misc') NOT LIKE '%"uk"%'
        AND length(json_extract(e.data, '$.kanji[0].text')) >= 2
        ${only?.length ? `AND kw.kanji IN (${only.map(() => "?").join(",")})` : ""}
-     ORDER BY mine DESC, e.jlpt DESC, e.freq_rank LIMIT 1500`,
+     ORDER BY mine DESC, ${levelSql()} DESC, e.freq_rank LIMIT 1500`,
   ).all(...(only ?? [])) as (WordRow & { mine: number })[];
   if (!words.length) throw new HttpError(404, "No words found with those kanji");
   const mine = words.filter((w) => w.mine);

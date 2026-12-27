@@ -7,6 +7,7 @@ import { headword, summarize } from "./dict.ts";
 import { isKanji } from "./import/components.ts";
 import { KANA } from "../shared/kana.ts";
 import type { JmdictWord, KanjiData } from "../shared/model.ts";
+import { atLevel } from "./pathWords.ts";
 
 export const FLASH_TYPES = ["kana", "kanji", "word"] as const;
 export type FlashType = (typeof FLASH_TYPES)[number];
@@ -74,8 +75,8 @@ function kanjiItems(db: DB, o: { pool: "studied" | "level"; level: number; n: nu
     ? db.prepare(`SELECT k.literal, k.data FROM kanji k WHERE ${STUDIED("kanji").replace("%REF%", "k.literal")} ORDER BY random() LIMIT ?`).all(o.n)
     : db.prepare(
       `SELECT k.literal, k.data FROM kanji k WHERE k.literal IN (
-         SELECT kw.kanji FROM kanji_words kw JOIN dict_entries e ON e.id = kw.entry_id WHERE e.jlpt = ? AND e.common = 1)
-       AND k.grade BETWEEN 1 AND 8 ORDER BY random() LIMIT ?`).all(o.level, o.n)) as { literal: string; data: string }[];
+         SELECT kw.kanji FROM kanji_words kw JOIN dict_entries e ON e.id = kw.entry_id WHERE ${atLevel(o.level)} AND e.common = 1)
+       AND k.grade BETWEEN 1 AND 8 ORDER BY random() LIMIT ?`).all(o.n)) as { literal: string; data: string }[];
   return rows.map((r) => {
     const d = JSON.parse(r.data) as KanjiData;
     return { type: "kanji" as const, key: `kanji:${r.literal}`, text: r.literal, readings: kanjiReadings(d), gloss: d.meanings.slice(0, 3).join(", ") };
@@ -86,7 +87,7 @@ function wordItems(db: DB, o: { pool: "studied" | "level"; level: number; n: num
   // Oversample: words written in kana only, or longer than five characters, are dropped below.
   const rows = (o.pool === "studied"
     ? db.prepare(`SELECT e.id, e.common, e.data FROM dict_entries e WHERE ${STUDIED("vocab").replace("%REF%", "CAST(e.id AS TEXT)")} ORDER BY random() LIMIT ?`).all(o.n * 4)
-    : db.prepare(`SELECT e.id, e.common, e.data FROM dict_entries e WHERE e.jlpt = ? AND e.common = 1 ORDER BY random() LIMIT ?`).all(o.level, o.n * 4)
+    : db.prepare(`SELECT e.id, e.common, e.data FROM dict_entries e WHERE ${atLevel(o.level)} AND e.common = 1 ORDER BY random() LIMIT ?`).all(o.n * 4)
   ) as { id: number; common: number; data: string }[];
   const out: FlashItem[] = [];
   for (const r of rows) {

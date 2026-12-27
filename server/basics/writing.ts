@@ -8,6 +8,7 @@ import { HttpError } from "../srs.ts";
 import { KANA } from "../../shared/kana.ts";
 import { partsOf } from "./lookalike.ts";
 import { logPractice, rng } from "./log.ts";
+import { levelSql } from "../pathWords.ts";
 
 export const WRITING_SOURCES = ["hiragana", "katakana", "kanji"] as const;
 export type WritingSource = (typeof WRITING_SOURCES)[number];
@@ -49,7 +50,7 @@ export function writingQuestion(db: DB, o: { seed?: number; source?: WritingSour
             EXISTS (SELECT 1 FROM items i WHERE i.kind = 'vocab' AND i.ref = CAST(e.id AS TEXT)) mine
      FROM kanji_words kw JOIN dict_entries e ON e.id = kw.entry_id
      WHERE kw.kanji = ? AND e.common = 1 AND instr(json_extract(e.data, '$.kanji[0].text'), ?) > 0
-     ORDER BY mine DESC, e.jlpt DESC NULLS LAST, e.freq_rank LIMIT 1`,
+     ORDER BY mine DESC, ${levelSql()} DESC NULLS LAST, e.freq_rank LIMIT 1`,
   ).get(ch, ch) as { text: string; reading: string; gloss: string } | undefined;
   return {
     seed, char: ch, source, paths: strokes(db, ch)!,

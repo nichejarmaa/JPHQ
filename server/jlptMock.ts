@@ -16,12 +16,13 @@ import type { Part } from "./jlptContent.ts";
 
 export type Gen = "kanji_reading" | "orthography" | "context" | "grammar";
 export type Scoring = "language" | "reading" | "listening" | "langread";
-export interface Mondai { gen?: Gen; part?: Part; type?: string; count: number; scoring: Scoring }
+// sizes: questions per item where a 問題 mixes them (統合理解 of listening: single talks, then one with two questions).
+export interface Mondai { gen?: Gen; part?: Part; type?: string; count: number; scoring: Scoring; sizes?: number[] }
 export interface MockSection { key: string; jp: string; label: string; minutes: number; mondai: Mondai[] }
 export interface MockLevel { sections: MockSection[]; scoring: { key: Scoring; jp: string; label: string; max: number; min: number }[]; pass: number }
 
 const g = (gen: Gen, count: number, scoring: Scoring): Mondai => ({ gen, count, scoring });
-const c = (part: Part, type: string, count: number, scoring: Scoring): Mondai => ({ part, type, count, scoring });
+const c = (part: Part, type: string, count: number, scoring: Scoring, sizes?: number[]): Mondai => ({ part, type, count, scoring, ...(sizes ? { sizes } : {}) });
 const L = "language", R = "reading", H = "listening", LR = "langread";
 
 const THREE = (pass: number): Pick<MockLevel, "scoring" | "pass"> => ({
@@ -51,7 +52,7 @@ export const MOCK: Record<number, MockLevel> = {
         c("reading", "short", 4, R), c("reading", "mid", 9, R), c("reading", "long", 4, R), c("reading", "integrated", 3, R),
         c("reading", "thematic", 4, R), c("reading", "info", 2, R),
       ] },
-      listening(55, [c("listening", "task", 5, H), c("listening", "point", 6, H), c("listening", "summary", 5, H), c("listening", "quick", 11, H), c("listening", "integrated", 3, H)]),
+      listening(55, [c("listening", "task", 5, H), c("listening", "point", 6, H), c("listening", "summary", 5, H), c("listening", "quick", 11, H), c("listening", "integrated", 3, H, [1, 2])]),
     ],
   },
   2: {
@@ -63,7 +64,7 @@ export const MOCK: Record<number, MockLevel> = {
         c("language", "textgrammar", 5, L),
         c("reading", "short", 5, R), c("reading", "mid", 9, R), c("reading", "integrated", 2, R), c("reading", "thematic", 3, R), c("reading", "info", 2, R),
       ] },
-      listening(50, [c("listening", "task", 5, H), c("listening", "point", 6, H), c("listening", "summary", 5, H), c("listening", "quick", 12, H), c("listening", "integrated", 4, H)]),
+      listening(50, [c("listening", "task", 5, H), c("listening", "point", 6, H), c("listening", "summary", 5, H), c("listening", "quick", 12, H), c("listening", "integrated", 4, H, [1, 1, 2])]),
     ],
   },
   3: {

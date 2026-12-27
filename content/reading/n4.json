@@ -1,0 +1,567 @@
+[
+  {
+    "id": "n4-red-gloves",
+    "title": "落[お]とし物[もの]のお知[し]らせ",
+    "en": "Lost property",
+    "about": "A school office finds a glove, and then something else.",
+    "kind": "Notice",
+    "topic": "School",
+    "body": "一月[いちがつ]十日[とおか]\n今朝[けさ]、二階[にかい]の階段[かいだん]に手袋[てぶくろ]が落[お]ちていました。赤[あか]い手袋[てぶくろ]で、右手[みぎて]だけです。小[ちい]さな白[しろ]い犬[いぬ]の絵[え]がついています。落[お]とした方[かた]は、一階[いっかい]の事務室[じむしつ]まで取[と]りに来[き]てください。\n一月[いちがつ]十七日[じゅうしちにち]\n左手[ひだりて]の手袋[てぶくろ]も見[み]つかりました。三階[さんがい]の廊下[ろうか]の窓[まど]の所[ところ]に置[お]いてありました。今[いま]、両方[りょうほう]とも事務室[じむしつ]にあります。\n一月[いちがつ]二十四日[にじゅうよっか]\n今度[こんど]は、同[おな]じ犬[いぬ]の絵[え]がついた帽子[ぼうし]が届[とど]けられました。寒[さむ]くないですか。事務室[じむしつ]のみんなが心配[しんぱい]しています。春[はる]になる前[まえ]に、ぜひ取[と]りに来[き]てください。",
+    "tr": [
+      "January 10",
+      "This morning, a glove was found on the second-floor stairs. It is a red glove, the right hand only. It has a picture of a small white dog on it. If you dropped it, please come to the office on the first floor to pick it up.",
+      "January 17",
+      "The left glove has been found, too. It had been left by the window in the third-floor hallway. Both gloves are now in the office.",
+      "January 24",
+      "This time, a hat with a picture of the same dog on it was turned in. Aren't you cold? Everyone in the office is worried. Please be sure to come and pick them up before spring comes."
+    ]
+  },
+  {
+    "id": "n4-grandma-voicemail",
+    "title": "おばあちゃんの留守番[るすばん]電話[でんわ]",
+    "en": "A voicemail from Grandma",
+    "about": "Grandma calls to say that she has sent a box.",
+    "kind": "Phone message",
+    "topic": "People",
+    "body": "もしもし、さくら？おばあちゃんです。元気[げんき]ですか。\n昨日[きのう]、そちらに荷物[にもつ]を送[おく]りました。明日[あした]の午前中[ごぜんちゅう]に着[つ]くはずです。庭[にわ]でできたトマトと、あなたが好[す]きなみそを入[い]れておきました。トマトは上[うえ]に入[い]れたから、大丈夫[だいじょうぶ]だと思[おも]います。\nあれ、みそが上[うえ]だったかな。\n箱[はこ]を開[あ]けるときは、気[き]をつけてね。もしトマトがつぶれていたら、スープにすればおいしいですよ。\n忙[いそが]しいと思[おも]うから、電話[でんわ]はしなくてもいいですよ。でも、夜[よる]の七時[しちじ]から九時[くじ]までは、うちにいます。八時[はちじ]ごろが一番[いちばん]ひまです。じゃあね。",
+    "tr": [
+      "Hello, Sakura? It's Grandma. How are you?",
+      "Yesterday I sent a package to you. It should arrive tomorrow morning. I put in some tomatoes from the garden and the miso you like. I put the tomatoes on top, so I think they'll be fine.",
+      "Oh, or was the miso on top?",
+      "Be careful when you open the box, okay? If the tomatoes are crushed, they'll be delicious if you make them into soup.",
+      "I'm sure you're busy, so you don't have to call. But I'll be home from seven to nine in the evening. Around eight is when I'm most free. Bye now."
+    ]
+  },
+  {
+    "id": "n4-pudding-note",
+    "title": "冷蔵庫[れいぞうこ]のプリン",
+    "en": "The pudding in the fridge",
+    "about": "A note one roommate leaves for the other before going out.",
+    "kind": "Message",
+    "topic": "Daily life",
+    "body": "ゆうきへ\nおはよう。今日[きょう]は先[さき]に出[で]かけるね。\n実[じつ]は、謝[あやま]らないといけないことがある。昨日[きのう]の夜[よる]、冷蔵庫[れいぞうこ]のプリンを食[た]べてしまった。本当[ほんとう]にごめん。遅[おそ]くまで勉強[べんきょう]していたら、おなかがすいてしまったんだ。ふたにゆうきの名前[なまえ]が書[か]いてあったけど、暗[くら]くてよく見[み]えなかった。\nいや、うそはよくないね。名前[なまえ]ははっきり見[み]えた。\n帰[かえ]りに、駅[えき]の近[ちか]くの店[みせ]で同[おな]じプリンを買[か]ってくる。二[ふた]つ買[か]うから、怒[おこ]らないで。テーブルの上[うえ]にパンを置[お]いておいたから、よかったら食[た]べて。\nけん\nもう一[ひと]つ。ぼくの牛乳[ぎゅうにゅう]がなくなっているんだけど、何[なに]か知[し]らない？",
+    "tr": [
+      "To Yuki",
+      "Good morning. I'm heading out before you today.",
+      "Actually, there's something I have to apologize for. Last night, I ate the pudding in the fridge. I'm really sorry. I was studying until late, and I got hungry. Your name was written on the lid, but it was dark and I couldn't see it well.",
+      "No, lying isn't good. I could see the name clearly.",
+      "On my way home, I'll buy the same pudding at the shop near the station. I'll buy two, so don't be angry. I left some bread on the table, so have it if you like.",
+      "Ken",
+      "One more thing. My milk is gone. Do you know anything about it?"
+    ]
+  },
+  {
+    "id": "n4-small-library-rules",
+    "title": "小[ちい]さな図書館[としょかん]の決[き]まり",
+    "en": "Rules of a small library",
+    "about": "What you can and can't do in a friendly little library.",
+    "kind": "Notice",
+    "topic": "Town",
+    "body": "図書館[としょかん]を使[つか]う皆[みな]さんへ\n・本[ほん]は一人[ひとり]五冊[ごさつ]まで、二週間[にしゅうかん]借[か]りられます。\n・飲[の]み物[もの]は、ふたがあれば持[も]って入[はい]ってもかまいません。食[た]べ物[もの]はご遠慮[えんりょ]ください。\n・寝[ね]てもかまいませんが、いびきが大[おお]きいときは、起[お]こします。\n・雨[あめ]の日[ひ]は、本[ほん]がぬれないように、袋[ふくろ]をさしあげます。\n・本[ほん]に字[じ]を書[か]かないでください。先月[せんげつ]、ある小説[しょうせつ]の最初[さいしょ]のページに、「犯人[はんにん]は医者[いしゃ]」と書[か]かれていました。\n・返[かえ]すのを忘[わす]れてしまった方[かた]は、いつでも返[かえ]しに来[き]てください。怒[おこ]りません。今[いま]まで一番[いちばん]長[なが]かった方[かた]は、十二年[じゅうにねん]でした。とてもおもしろい本[ほん]だったそうです。",
+    "tr": [
+      "To everyone who uses the library",
+      "・You can borrow up to five books per person, for two weeks.",
+      "・You may bring in drinks if they have a lid. Please refrain from bringing in food.",
+      "・You may sleep, but if your snoring is loud, we will wake you up.",
+      "・On rainy days, we will give you a bag so that the books don't get wet.",
+      "・Please do not write in the books. Last month, \"The culprit is the doctor\" was written on the first page of a certain novel.",
+      "・If you forgot to return a book, please come and return it at any time. We won't get angry. The longest anyone has taken so far was twelve years. Apparently it was a very interesting book."
+    ]
+  },
+  {
+    "id": "n4-where-are-you",
+    "title": "どこにいるの？",
+    "en": "Where are you?",
+    "about": "Two friends try to find each other outside a bookstore.",
+    "kind": "Chat",
+    "topic": "Town",
+    "body": "はると：駅[えき]に着[つ]いたよ。どこにいる？\nみく：もう着[つ]いているよ。北口[きたぐち]の本屋[ほんや]の前[まえ]。\nはると：ぼくも本屋[ほんや]の前[まえ]にいるんだけど、みくが見[み]えない。\nみく：本当[ほんとう]？赤[あか]いかばんを持[も]っているから、すぐ分[わ]かるはずだよ。\nはると：いないなあ。ちょっと手[て]を振[ふ]ってみて。\nみく：振[ふ]ったよ。知[し]らないおじいさんが、手[て]を振[ふ]ってくれた。\nはると：待[ま]って。みく、今[いま]、どこの駅[えき]にいるの？\nみく：東町[ひがしまち]駅[えき]。映画館[えいがかん]があるから。\nはると：今日[きょう]は西町[にしまち]の映画館[えいがかん]だよ。先週[せんしゅう]、二人[ふたり]で決[き]めたじゃない。\nみく：あっ、ごめん！すぐ行[い]く！映画[えいが]に間[ま]に合[あ]うかな。\nはると：大丈夫[だいじょうぶ]。こうなるかもしれないと思[おも]って、三十分[さんじゅっぷん]早[はや]い時間[じかん]を言[い]っておいたから。",
+    "tr": [
+      "Haruto: I'm at the station. Where are you?",
+      "Miku: I'm already here. In front of the bookstore at the north exit.",
+      "Haruto: I'm in front of the bookstore, too, but I can't see you, Miku.",
+      "Miku: Really? I'm carrying a red bag, so you should be able to spot me right away.",
+      "Haruto: You're not here. Try waving your hand.",
+      "Miku: I waved. An old man I don't know waved back.",
+      "Haruto: Wait. Miku, what station are you at now?",
+      "Miku: Higashimachi Station. Because that's where the movie theater is.",
+      "Haruto: Today it's the movie theater in Nishimachi. We decided it together last week, remember?",
+      "Miku: Oh, sorry! I'm coming right now! I wonder if I'll make it in time for the movie.",
+      "Haruto: It's okay. I thought this might happen, so I told you a time thirty minutes early."
+    ]
+  },
+  {
+    "id": "n4-coin-laundry",
+    "title": "コインランドリーの使[つか]い方[かた]",
+    "en": "How to use a laundromat",
+    "about": "Step by step, from the empty machine to the best moment.",
+    "kind": "How-to",
+    "topic": "Daily life",
+    "body": "布団[ふとん]のような大[おお]きい物[もの]を洗[あら]いたいときは、コインランドリーが便利[べんり]です。\nまず、機械[きかい]の中[なか]に何[なに]も残[のこ]っていないか、見[み]ておきましょう。前[まえ]の人[ひと]の靴下[くつした]が入[はい]っていることがあります。\n次[つぎ]に、洗濯物[せんたくもの]を入[い]れます。入[い]れすぎると、きれいになりません。少[すこ]し空[あ]けておいてください。それからお金[かね]を入[い]れて、ボタンを押[お]します。洗剤[せんざい]は機械[きかい]が入[い]れてくれる店[みせ]が多[おお]いですが、自分[じぶん]で入[い]れる店[みせ]もあるので、先[さき]に説明[せつめい]を読[よ]みましょう。\n終[お]わる時間[じかん]が近[ちか]くなったら、店[みせ]に戻[もど]ります。遅[おく]れると、待[ま]っている人[ひと]が困[こま]ってしまいます。\n乾[かわ]いたばかりの布団[ふとん]は、とても温[あたた]かいです。すぐ持[も]って帰[かえ]らないで、一度[いちど]、顔[かお]をつけてみてください。ここまで運[はこ]んできてよかったと思[おも]うはずです。",
+    "tr": [
+      "When you want to wash big things like a futon, a laundromat is convenient.",
+      "First, check that there is nothing left inside the machine. Sometimes the last person's socks are in there.",
+      "Next, put your laundry in. If you put in too much, it won't get clean. Please leave a little space. Then put in the money and press the button. At many places the machine adds the detergent for you, but at some places you put it in yourself, so read the instructions first.",
+      "When it is almost time for it to finish, go back to the laundromat. If you are late, it causes trouble for the people waiting.",
+      "A futon that has just been dried is very warm. Don't take it home right away; try putting your face against it once. I'm sure you'll be glad you carried it all the way here."
+    ]
+  },
+  {
+    "id": "n4-cat-in-line",
+    "title": "一番[いちばん]前[まえ]の猫[ねこ]",
+    "en": "First in line",
+    "about": "One morning a cat sits down in front of a closed fish shop.",
+    "kind": "Story",
+    "topic": "Town",
+    "body": "駅[えき]の裏[うら]に、小[ちい]さな魚屋[さかなや]がある。ある朝[あさ]、その店[みせ]の前[まえ]に、黒[くろ]い猫[ねこ]が座[すわ]っていた。店[みせ]はまだ開[あ]いていなかったが、猫[ねこ]は動[うご]かないで、ドアを見[み]ていた。\nそこを、散歩中[さんぽちゅう]のおじいさんが通[とお]った。「こんなに早[はや]くから待[ま]っているのか。きっといい店[みせ]なんだろう。」おじいさんは猫[ねこ]の後[うし]ろに立[た]った。買[か]い物[もの]に来[き]た女[おんな]の人[ひと]が、その後[うし]ろに並[なら]んだ。三十分後[さんじゅっぷんご]には、二十人[にじゅうにん]も並[なら]んでいた。どうして並[なら]んでいるのか、だれも知[し]らなかった。\n九時[くじ]に店[みせ]の主人[しゅじん]がドアを開[あ]けて、びっくりした。こんなにたくさんの客[きゃく]は初[はじ]めてだった。魚[さかな]は一時間[いちじかん]で全部[ぜんぶ]売[う]れてしまった。\n猫[ねこ]は一番[いちばん]前[まえ]にいたから、もちろん一番[いちばん]いい魚[さかな]をもらった。\n今[いま]では毎朝[まいあさ]、店[みせ]の前[まえ]に小[ちい]さな椅子[いす]が一[ひと]つ置[お]いてある。",
+    "tr": [
+      "Behind the station, there is a small fish shop. One morning, a black cat was sitting in front of the shop. The shop wasn't open yet, but the cat didn't move and was looking at the door.",
+      "An old man out for a walk passed by. \"You're already waiting, this early? It must be a good shop.\" The old man stood behind the cat. A woman who had come to do some shopping lined up behind him. Thirty minutes later, as many as twenty people were in line. Nobody knew why they were lining up.",
+      "At nine o'clock, the shop owner opened the door and was surprised. It was the first time there had been so many customers. The fish all sold out in one hour.",
+      "The cat was at the very front, so of course it got the best fish.",
+      "Now, every morning, one small chair is set out in front of the shop."
+    ]
+  },
+  {
+    "id": "n4-oyakodon",
+    "title": "親子丼[おやこどん]の作[つく]り方[かた]",
+    "en": "How to make oyakodon",
+    "about": "A quick rice bowl for one, and where its name comes from.",
+    "kind": "Recipe",
+    "topic": "Food",
+    "body": "親子丼[おやこどん]は、鶏肉[とりにく]と卵[たまご]をご飯[はん]にのせた料理[りょうり]です。十五分[じゅうごふん]ぐらいで作[つく]れるので、忙[いそが]しい日[ひ]にちょうどいいです。\n用意[ようい]する物[もの]（一人分[ひとりぶん]）\n鶏肉[とりにく]100グラム、玉[たま]ねぎ半分[はんぶん]、卵[たまご]二[ふた]つ、ご飯[はん]、水[みず]、しょうゆ、砂糖[さとう]\n作[つく]り方[かた]\n一[いち]、鶏肉[とりにく]は小[ちい]さく、玉[たま]ねぎは薄[うす]く切[き]ります。\n二[に]、小[ちい]さい鍋[なべ]に、水[みず]100ミリリットルと、しょうゆと砂糖[さとう]を大[おお]きいスプーンで一杯[いっぱい]ずつ入[い]れて、火[ひ]をつけます。\n三[さん]、熱[あつ]くなったら、鶏肉[とりにく]と玉[たま]ねぎを入[い]れます。中[なか]まで火[ひ]が通[とお]ったら、次[つぎ]に進[すす]みます。\n四[よん]、卵[たまご]を軽[かる]くまぜて、上[うえ]からゆっくり入[い]れます。入[い]れたあとは、さわりすぎないほうがおいしくなります。\n五[ご]、ふたをして少[すこ]し待[ま]って、ご飯[はん]の上[うえ]にのせます。さあ、食[た]べましょう。\n鶏肉[とりにく]が「親[おや]」で、卵[たまご]が「子[こ]」だから、「親子[おやこ]」という名前[なまえ]になりました。考[かんが]えてみると、少[すこ]し怖[こわ]い名前[なまえ]です。でも、食[た]べ始[はじ]めると、忘[わす]れてしまいます。",
+    "tr": [
+      "Oyakodon is a dish of chicken and egg on top of rice. You can make it in about fifteen minutes, so it's just right for busy days.",
+      "What you need (for one person)",
+      "100 grams of chicken, half an onion, two eggs, rice, water, soy sauce, sugar",
+      "How to make it",
+      "1. Cut the chicken into small pieces and the onion into thin slices.",
+      "2. Put 100 milliliters of water and one large spoonful each of soy sauce and sugar in a small pot, and turn on the heat.",
+      "3. When it gets hot, add the chicken and onion. When they are cooked through, go on to the next step.",
+      "4. Mix the eggs lightly and pour them in slowly from above. After you add them, it will taste better if you don't touch them too much.",
+      "5. Put the lid on and wait a little, then put the chicken and egg on top of the rice. Now, let's eat.",
+      "The chicken is the \"parent\" (oya) and the egg is the \"child\" (ko), so it got the name \"oyako.\" When you think about it, it's a slightly scary name. But once you start eating, you forget about it."
+    ]
+  },
+  {
+    "id": "n4-if-i-can-go",
+    "title": "行[い]けたら行[い]く",
+    "en": "I'll go if I can",
+    "about": "A diary entry about a curry party and a phrase people use in Osaka.",
+    "kind": "Diary",
+    "topic": "Culture",
+    "body": "十月[じゅうがつ]五日[いつか]（日[にち]）晴[は]れ\n大阪[おおさか]に来[き]て半年[はんとし]になる。こちらの言葉[ことば]にはもう慣[な]れたと思[おも]っていたが、そうではなかった。\n先週[せんしゅう]、クラスの五人[ごにん]に「日曜日[にちようび]、うちにカレーを食[た]べに来[こ]ない？」と聞[き]いた。三人[さんにん]は「行[い]く」と言[い]ってくれた。田中[たなか]さんと森[もり]さんは「行[い]けたら行[い]くわ」と言[い]った。それで、今日[きょう]は六人分[ろくにんぶん]のカレーを作[つく]っておいた。\nところが、七時[しちじ]になっても、八時[はちじ]になっても、二人[ふたり]は来[こ]なかった。「何[なに]かあったのかな」と私[わたし]が心配[しんぱい]すると、みんなが笑[わら]い出[だ]した。\n「大阪[おおさか]の『行[い]けたら行[い]く』は、だいたい『行[い]かない』という意味[いみ]だよ。」\nカレーは二人分[ふたりぶん]残[のこ]ってしまった。明日[あした]の朝[あさ]ご飯[はん]も昼[ひる]ご飯[はん]もカレーになりそうだ。\n来月[らいげつ]、森[もり]さんのうちでパーティーがあるらしい。私[わたし]も「行[い]けたら行[い]くわ」と言[い]ってみようと思[おも]う。でも、私[わたし]は本当[ほんとう]に行[い]くつもりだ。",
+    "tr": [
+      "October 5 (Sun.), sunny",
+      "It has been half a year since I came to Osaka. I thought I was already used to the way people talk here, but I wasn't.",
+      "Last week, I asked five people in my class, \"Do you want to come and eat curry at my place on Sunday?\" Three of them said, \"I'll come.\" Tanaka-san and Mori-san said, \"I'll come if I can.\" So today I made enough curry for six people.",
+      "However, seven o'clock came, and then eight o'clock, and the two of them didn't come. When I worried, \"I wonder if something happened,\" everyone burst out laughing.",
+      "\"In Osaka, 'I'll come if I can' usually means 'I'm not coming.'\"",
+      "Two people's worth of curry was left over. It looks like both breakfast and lunch tomorrow will be curry.",
+      "I hear there's going to be a party at Mori-san's place next month. I think I'll try saying \"I'll come if I can,\" too. But I really do intend to go."
+    ]
+  },
+  {
+    "id": "n4-breakfast-club",
+    "title": "「朝[あさ]ごはん部[ぶ]」に入[はい]りませんか",
+    "en": "Join the Breakfast Club",
+    "about": "A student club looks for people who want to get up in the morning.",
+    "kind": "Invitation",
+    "topic": "School",
+    "body": "皆[みな]さん、毎日[まいにち]朝[あさ]ご飯[はん]を食[た]べていますか。「時間[じかん]がない」「起[お]きられない」という人[ひと]が多[おお]いでしょう。でも、だれかと約束[やくそく]をすれば、起[お]きられるようになります。\n朝[あさ]ごはん部[ぶ]は、毎週[まいしゅう]水曜日[すいようび]の朝[あさ]七時半[しちじはん]に集[あつ]まって、一緒[いっしょ]に朝[あさ]ご飯[はん]を食[た]べるクラブです。それだけです。料理[りょうり]ができなくてもかまいません。食[た]べることができれば、大丈夫[だいじょうぶ]です。\n月[つき]に一度[いちど]は、だれかの国[くに]の朝[あさ]ご飯[はん]をみんなで作[つく]ってみます。先月[せんげつ]はトルコの朝[あさ]ご飯[はん]でした。皿[さら]が多[おお]すぎて、全部[ぜんぶ]食[た]べていたら、授業[じゅぎょう]に遅[おく]れそうになりました。\n場所[ばしょ]：学生[がくせい]食堂[しょくどう]の二階[にかい]\nお金[かね]：一回[いっかい]三百円[さんびゃくえん]\n興味[きょうみ]がある人[ひと]は、水曜日[すいようび]に食堂[しょくどう]へ来[き]てください。寝坊[ねぼう]してしまったら、次[つぎ]の水曜日[すいようび]に来[く]ればいいです。部長[ぶちょう]の私[わたし]も、ときどき寝坊[ねぼう]します。",
+    "tr": [
+      "Everyone, do you eat breakfast every day? Many of you probably say \"I don't have time\" or \"I can't get up.\" But if you make plans with someone, you'll become able to get up.",
+      "The Breakfast Club is a club that meets every Wednesday at 7:30 in the morning and eats breakfast together. That's all. It doesn't matter if you can't cook. If you can eat, you're fine.",
+      "Once a month, we all try making breakfast from someone's country. Last month it was a Turkish breakfast. There were too many dishes, and eating everything almost made us late for class.",
+      "Place: 2nd floor of the student cafeteria",
+      "Cost: 300 yen each time",
+      "If you're interested, please come to the cafeteria on a Wednesday. If you oversleep, you can just come the next Wednesday. Even I, the club president, oversleep sometimes."
+    ]
+  },
+  {
+    "id": "n4-sorting-rubbish",
+    "title": "ごみの出[だ]し方[かた]",
+    "en": "How to put out the garbage",
+    "about": "What goes where, and when, for people new to Japan.",
+    "kind": "How-to",
+    "topic": "Daily life",
+    "body": "日本[にほん]に引[ひ]っ越[こ]してきた人[ひと]がよく困[こま]るのは、ごみの出[だ]し方[かた]です。\nまず、ごみを分[わ]けます。台所[だいどころ]から出[で]るごみや汚[よご]れた紙[かみ]は「燃[も]えるごみ」です。ペットボトルや缶[かん]は、中[なか]を水[みず]で軽[かる]く洗[あら]ってから出[だ]します。ペットボトルのふたは、取[と]ってください。\n次[つぎ]に、出[だ]す日[ひ]を調[しら]べます。「燃[も]えるごみは月曜日[げつようび]と木曜日[もくようび]、缶[かん]は水曜日[すいようび]」のように、決[き]まっています。前[まえ]の日[ひ]の夜[よる]ではなく、その日[ひ]の朝[あさ]に出[だ]すようにしましょう。夜[よる]に出[だ]すと、猫[ねこ]や鳥[とり]に食[た]べられてしまうことがあります。\n古[ふる]い机[つくえ]や布団[ふとん]のような大[おお]きいごみは、普通[ふつう]のごみと一緒[いっしょ]に出[だ]してはいけません。先[さき]に市[し]に連絡[れんらく]する必要[ひつよう]があります。\n町[まち]が変[か]わると、分[わ]け方[かた]も変[か]わります。前[まえ]の町[まち]で正[ただ]しかった出[だ]し方[かた]が、新[あたら]しい町[まち]では正[ただ]しくないかもしれません。引[ひ]っ越[こ]したら、まず市[し]の案内[あんない]を読[よ]んでください。分[わ]からなければ、近所[きんじょ]の人[ひと]に聞[き]いてみましょう。ごみの話[はなし]から友達[ともだち]ができることもあります。",
+    "tr": [
+      "What often troubles people who have moved to Japan is how to put out the garbage.",
+      "First, you sort the garbage. Garbage from the kitchen and dirty paper are \"burnable garbage.\" Rinse the inside of plastic bottles and cans lightly with water before you put them out. Please take the caps off plastic bottles.",
+      "Next, check which day to put it out. The days are fixed, like \"burnable garbage on Mondays and Thursdays, cans on Wednesdays.\" Try to put it out on the morning of that day, not the night before. If you put it out at night, it sometimes gets eaten by cats and birds.",
+      "You must not put out big garbage, like old desks and futons, together with ordinary garbage. You need to contact the city first.",
+      "When the town changes, the way of sorting changes, too. The way that was right in your last town may not be right in your new town. When you move, please read the city's guide first. If you don't understand, try asking someone in the neighborhood. Sometimes you can even make friends by talking about garbage."
+    ]
+  },
+  {
+    "id": "n4-cafe-job",
+    "title": "アルバイトを探[さが]している方[かた]へ",
+    "en": "Part-time staff wanted",
+    "about": "A small coffee shop is looking for someone for the weekend.",
+    "kind": "Job ad",
+    "topic": "Work",
+    "body": "喫茶店[きっさてん]「月[つき]の窓[まど]」で、一緒[いっしょ]に働[はたら]いてくださる方[かた]を探[さが]しています。\n仕事[しごと]：注文[ちゅうもん]を聞[き]く、コーヒーをいれて運[はこ]ぶ、皿[さら]を洗[あら]う\n時間[じかん]：土曜日[どようび]と日曜日[にちようび]の午前[ごぜん]八時[はちじ]から午後[ごご]二時[にじ]まで\nお金[かね]：一時間[いちじかん]1300円[えん]（昼[ひる]ご飯[はん]がつきます）\n場所[ばしょ]：みどり駅[えき]から歩[ある]いて三分[さんぷん]\n・初[はじ]めての方[かた]でも大丈夫[だいじょうぶ]です。コーヒーのいれ方[かた]は、店長[てんちょう]が丁寧[ていねい]に教[おし]えます。話[はなし]は少[すこ]し長[なが]いですが、最後[さいご]まで聞[き]いてあげてください。\n・日本語[にほんご]は、簡単[かんたん]な会話[かいわ]ができればかまいません。お客様[きゃくさま]は近所[きんじょ]のお年寄[としよ]りが多[おお]いので、皆[みな]さんゆっくり話[はな]してくださいます。\n・試験[しけん]の前[まえ]は休[やす]めます。一週間[いっしゅうかん]前[まえ]までに言[い]ってください。\n・朝[あさ]早[はや]い仕事[しごと]なので、よく寝坊[ねぼう]をする方[かた]には、少[すこ]し大変[たいへん]かもしれません。\n働[はたら]いてみたい方[かた]は、店[みせ]に電話[でんわ]をするか、コーヒーを飲[の]みに来[き]てください。「アルバイトのことで」と言[い]ってくだされば、その日[ひ]のコーヒー代[だい]はいただきません。\n「月[つき]の窓[まど]」スタッフ　木村[きむら]",
+    "tr": [
+      "At the coffee shop \"Tsuki no Mado\" (Moon Window), we are looking for someone to work with us.",
+      "Work: taking orders, making and serving coffee, washing dishes",
+      "Hours: Saturdays and Sundays from 8 a.m. to 2 p.m.",
+      "Pay: 1,300 yen an hour (lunch included)",
+      "Place: three minutes on foot from Midori Station",
+      "・It's fine if this is your first time. The manager will carefully teach you how to make coffee. The manager's talk is a little long, but please be kind and listen to the end.",
+      "・As for Japanese, it's fine if you can have a simple conversation. Many of our customers are older people from the neighborhood, so they all speak slowly for you.",
+      "・You can take time off before exams. Please tell us at least one week ahead.",
+      "・The work is early in the morning, so it may be a little hard for people who often oversleep.",
+      "If you would like to work here, please call the shop or come and have a coffee. If you say \"It's about the part-time job,\" we won't charge you for your coffee that day.",
+      "Kimura, \"Tsuki no Mado\" staff"
+    ]
+  },
+  {
+    "id": "n4-no-water-friday",
+    "title": "水道[すいどう]工事[こうじ]のお知[し]らせ",
+    "en": "The water will be off",
+    "about": "A landlord tells everyone in the building about work on the water pipes.",
+    "kind": "Notice",
+    "topic": "Daily life",
+    "body": "みどりアパートの皆様[みなさま]へ\nいつもお世話[せわ]になっております。大家[おおや]の山本[やまもと]です。\n六月[ろくがつ]十二日[じゅうににち]の金曜日[きんようび]、午前[ごぜん]九時[くじ]から午後[ごご]三時[さんじ]まで、水道[すいどう]の工事[こうじ]を行[おこな]います。工事[こうじ]の間[あいだ]は、水[みず]が使[つか]えません。ご不便[ふべん]をおかけしますが、よろしくお願[ねが]いいたします。\n・料理[りょうり]やトイレに使[つか]う水[みず]は、前[まえ]の日[ひ]に用意[ようい]しておいてください。\n・工事[こうじ]が終[お]わるまで、洗濯機[せんたくき]を使[つか]わないでください。\n・工事[こうじ]のあと、水[みず]に少[すこ]し色[いろ]がついていることがあります。きれいになってからお使[つか]いください。\n・雨[あめ]が強[つよ]ければ、十九日[じゅうくにち]の金曜日[きんようび]に行[おこな]います。\nもう一[ひと]つ、大切[たいせつ]なお願[ねが]いがあります。前[まえ]の工事[こうじ]のとき、水道[すいどう]を閉[し]めるのを忘[わす]れて出[で]かけてしまった方[かた]がいて、工事[こうじ]のあと、二階[にかい]の廊下[ろうか]が川[かわ]のようになりました。お出[で]かけの前[まえ]に、水道[すいどう]が閉[し]まっているかどうか、もう一度[いちど]見[み]てください。\nお困[こま]りのときは、一階[いっかい]の私[わたし]の部屋[へや]へおいでください。お茶[ちゃ]も用意[ようい]しておきます。",
+    "tr": [
+      "To everyone at Midori Apartments",
+      "Thank you as always. This is Yamamoto, your landlord.",
+      "On Friday, June 12, from 9 a.m. to 3 p.m., work will be done on the water pipes. During the work, you will not be able to use the water. We are sorry for the inconvenience, and thank you for your understanding.",
+      "・Please prepare the water you will use for cooking and the toilet the day before.",
+      "・Please do not use your washing machine until the work is finished.",
+      "・After the work, the water may have a little color in it. Please use it after it becomes clear.",
+      "・If it rains hard, the work will be done on Friday the 19th.",
+      "I have one more important request. At the time of the last work, someone went out and forgot to turn off the tap, and after the work, the second-floor hallway became like a river. Before you go out, please check once more whether your taps are turned off.",
+      "If you have any trouble, please come to my apartment on the first floor. I will have tea ready, too."
+    ]
+  },
+  {
+    "id": "n4-wrong-file",
+    "title": "レポートについて",
+    "en": "About my report",
+    "about": "A student writes to her teacher about the file she sent last night.",
+    "kind": "Email",
+    "topic": "School",
+    "body": "山下[やました]先生[せんせい]\nおはようございます。火曜日[かようび]の「日本[にほん]の文化[ぶんか]」の授業[じゅぎょう]に出[で]ているマリアです。\n昨日[きのう]の夜[よる]、レポートをお送[おく]りしましたが、違[ちが]うファイルを送[おく]ってしまいました。先生[せんせい]がご覧[らん]になったのは、レポートではなく、私[わたし]の買[か]い物[もの]のメモだと思[おも]います。「牛乳[ぎゅうにゅう]、卵[たまご]、安[やす]ければ肉[にく]」と書[か]いてあるファイルです。大変[たいへん]失礼[しつれい]いたしました。\n正[ただ]しいレポートを、このメールと一緒[いっしょ]にお送[おく]りします。お忙[いそが]しいところすみませんが、もう一度[いちど]見[み]ていただけないでしょうか。これからは、送[おく]る前[まえ]に必[かなら]ずファイルを開[ひら]いて見[み]るようにします。\nそれから、レポートについて先生[せんせい]にご相談[そうだん]したいことがあります。来週[らいしゅう]の授業[じゅぎょう]のあと、先生[せんせい]のお部屋[へや]に伺[うかが]ってもよろしいでしょうか。ご都合[つごう]のいい時間[じかん]を教[おし]えていただければ、その時間[じかん]に参[まい]ります。\nどうぞよろしくお願[ねが]いいたします。\nマリア\nP.S. 昨日[きのう]は肉[にく]が安[やす]かったので、買[か]いました。",
+    "tr": [
+      "Dear Professor Yamashita,",
+      "Good morning. This is Maria, from your Tuesday \"Japanese Culture\" class.",
+      "Last night, I sent you my report, but I sent the wrong file. I think what you saw was not my report but my shopping list. It is the file that says \"milk, eggs, meat if it's cheap.\" I am very sorry.",
+      "I am sending the correct report with this email. I am sorry to trouble you when you are busy, but could you please look at it one more time? From now on, I will make sure to always open and look at the file before I send it.",
+      "Also, there is something about the report I would like to discuss with you. May I visit your office after class next week? If you let me know a time that is convenient for you, I will come at that time.",
+      "Thank you very much.",
+      "Maria",
+      "P.S. Meat was cheap yesterday, so I bought some."
+    ]
+  },
+  {
+    "id": "n4-kotatsu",
+    "title": "こたつから出[で]られない",
+    "en": "You can't leave the kotatsu",
+    "about": "What a kotatsu is, and the one big problem with it.",
+    "kind": "Explainer",
+    "topic": "Culture",
+    "body": "こたつを知[し]っていますか。低[ひく]いテーブルに布団[ふとん]をかけて、中[なか]を電気[でんき]で暖[あたた]める、冬[ふゆ]の道具[どうぐ]です。昔[むかし]は電気[でんき]ではなく、火[ひ]を使[つか]っていました。\n使[つか]い方[かた]は簡単[かんたん]です。床[ゆか]に座[すわ]って、足[あし]を布団[ふとん]の中[なか]に入[い]れるだけです。部屋[へや]が少[すこ]し寒[さむ]くても、足[あし]が温[あたた]かいと、とても気持[きも]ちがいいです。テーブルの上[うえ]には、よくみかんが置[お]いてあります。本[ほん]を読[よ]んだり、テレビを見[み]ながら晩[ばん]ご飯[はん]を食[た]べたりする人[ひと]もいます。\nでも、こたつには一[ひと]つ、大[おお]きな問題[もんだい]があります。一度[いちど]入[はい]ると、出[で]たくなくなるのです。のどがかわいても、電話[でんわ]が鳴[な]っても、だれも立[た]ちません。だから、冬[ふゆ]の夜[よる]には、こんな会話[かいわ]をよく聞[き]きます。\n「悪[わる]いけど、お茶[ちゃ]を持[も]ってきてくれない？」\n「今[いま]、こたつに入[はい]ったばかりなのに。」\n「じゃあ、だれかが立[た]つまで待[ま]とう。」\nこうして、三人[さんにん]ともお茶[ちゃ]が飲[の]めなくなります。\nこたつで朝[あさ]まで寝[ね]るのは体[からだ]によくないと、昔[むかし]からよく言[い]われています。気[き]をつけましょう。猫[ねこ]は一日中[いちにちじゅう]寝[ね]ていますが。",
+    "tr": [
+      "Do you know what a kotatsu is? It is a winter item: a low table with a futon over it, heated inside by electricity. Long ago, people used fire, not electricity.",
+      "It is easy to use. You just sit on the floor and put your legs under the futon. Even if the room is a little cold, it feels very good when your legs are warm. There are often mandarin oranges on the table. Some people read books, or eat dinner while watching TV.",
+      "But the kotatsu has one big problem. Once you get in, you stop wanting to get out. Even if they're thirsty, even if the phone is ringing, nobody gets up. So on winter nights, you often hear a conversation like this.",
+      "\"Sorry, but could you bring me some tea?\"",
+      "\"But I just got into the kotatsu.\"",
+      "\"Then let's wait until somebody gets up.\"",
+      "And so, none of the three gets to drink any tea.",
+      "People have long said that sleeping in a kotatsu until morning is not good for your body. Let's be careful. Cats sleep there all day, though."
+    ]
+  },
+  {
+    "id": "n4-no-menu",
+    "title": "メニューのない店[みせ]",
+    "en": "The restaurant with no menu",
+    "about": "A review of a small restaurant that asks only one question.",
+    "kind": "Review",
+    "topic": "Food",
+    "body": "星[ほし]四[よっ]つ\n駅[えき]から歩[ある]いて十五分[じゅうごふん]、細[ほそ]い道[みち]の奥[おく]にある小[ちい]さな食堂[しょくどう]です。入[い]り口[ぐち]が分[わ]かりにくくて、二回[にかい]も店[みせ]の前[まえ]を通[とお]りすぎてしまいました。\nこの店[みせ]には、メニューがありません。座[すわ]ると、お店[みせ]のおばさんに「おなか、どのくらいすいてる？」と聞[き]かれるだけです。「とても」と答[こた]えたら、焼[や]き魚[ざかな]、卵[たまご]料理[りょうり]、みそ汁[しる]、サラダ、それに山[やま]のようなご飯[はん]が出[で]てきました。魚[さかな]は熱[あつ]くて柔[やわ]らかかったです。みそ汁[しる]を飲[の]んで、祖母[そぼ]の味[あじ]を思[おも]い出[だ]しました。これで八百円[はっぴゃくえん]は安[やす]いと思[おも]います。\n残念[ざんねん]なのは、席[せき]が六[むっ]つしかないことです。昼[ひる]に行[い]ったら、三十分[さんじゅっぷん]待[ま]たされました。それから、ご飯[はん]を残[のこ]すと、おばさんがとても悲[かな]しそうな顔[かお]をします。おなかがすいていないときは、行[い]かないほうがいいでしょう。\n隣[となり]のお客[きゃく]さんは「少[すこ]しだけ」と答[こた]えていましたが、出[で]てきたご飯[はん]は私[わたし]のとほとんど同[おな]じでした。それで、星[ほし]を一[ひと]つ減[へ]らしました。あの質問[しつもん]は何[なん]のためにあるのでしょうか。今度[こんど]、聞[き]いてみるつもりです。もちろん、また行[い]きます。",
+    "tr": [
+      "Four stars",
+      "It's a small diner at the end of a narrow street, fifteen minutes on foot from the station. The entrance is hard to find, and I walked right past the place twice.",
+      "This place has no menu. When you sit down, the woman who works there just asks you, \"How hungry are you?\" When I answered \"Very,\" out came grilled fish, an egg dish, miso soup, salad, and on top of that a mountain of rice. The fish was hot and tender. When I drank the miso soup, I remembered my grandmother's cooking. I think 800 yen is cheap for this.",
+      "What's disappointing is that there are only six seats. When I went at lunchtime, I was made to wait thirty minutes. Also, if you leave some of your food, the woman makes a very sad face. When you aren't hungry, it's probably better not to go.",
+      "The customer next to me answered \"Just a little,\" but the meal that came out was almost the same as mine. So I took off one star. What is that question for, I wonder? I plan to ask next time. Of course, I'll go again."
+    ]
+  },
+  {
+    "id": "n4-cheap-room",
+    "title": "駅[えき]から一分[いっぷん]の部屋[へや]",
+    "en": "One minute from the station",
+    "about": "A customer asks why such a convenient room is so cheap.",
+    "kind": "Dialogue",
+    "topic": "Town",
+    "body": "客[きゃく]：駅[えき]に近[ちか]くて、安[やす]い部屋[へや]を探[さが]しているんですが。\n店員[てんいん]：でしたら、ちょうどいい部屋[へや]がございます。駅[えき]から歩[ある]いて一分[いっぷん]で、一[いっ]か月[げつ]四万円[よんまんえん]です。\n客[きゃく]：えっ、一分[いっぷん]で四万円[よんまんえん]？どうしてそんなに安[やす]いんですか。\n店員[てんいん]：建物[たてもの]が少[すこ]し古[ふる]いんです。でも、中[なか]はきれいですし、朝[あさ]は明[あか]るいですよ。\n客[きゃく]：それだけですか。\n店員[てんいん]：そうですね。電車[でんしゃ]がお好[す]きなら、とてもいい部屋[へや]だと思[おも]います。\n客[きゃく]：どういう意味[いみ]ですか。\n店員[てんいん]：窓[まど]を開[あ]けると、電車[でんしゃ]がよく見[み]えます。運転手[うんてんしゅ]さんの顔[かお]も見[み]えます。\n客[きゃく]：それは、うるさくないですか。\n店員[てんいん]：朝[あさ]五時[ごじ]から夜[よる]十二時[じゅうにじ]までは、少[すこ]し。でも、前[まえ]に住[す]んでいらっしゃった方[かた]は、「寝坊[ねぼう]しなくなった」と喜[よろこ]んでいらっしゃいました。\n客[きゃく]：その方[かた]は、どうして引[ひ]っ越[こ]されたんですか。やっぱり、うるさくて？\n店員[てんいん]：いいえ。毎日[まいにち]窓[まど]から電車[でんしゃ]をご覧[らん]になって、大好[だいす]きになられたそうです。今[いま]は遠[とお]い町[まち]で、電車[でんしゃ]の運転手[うんてんしゅ]をなさっています。\n客[きゃく]：へえ。あの、一度[いちど]見[み]に行[い]ってもいいですか。部屋[へや]だけですよ。",
+    "tr": [
+      "Customer: I'm looking for a cheap room close to a station.",
+      "Agent: In that case, we have just the room for you. It's one minute on foot from the station, and 40,000 yen a month.",
+      "Customer: What, one minute and 40,000 yen? Why is it so cheap?",
+      "Agent: The building is a little old. But it's clean inside, and it's bright in the morning.",
+      "Customer: Is that all?",
+      "Agent: Let me see. If you like trains, I think it's a very good room.",
+      "Customer: What do you mean?",
+      "Agent: When you open the window, you can see the trains well. You can see the driver's face, too.",
+      "Customer: Isn't that noisy?",
+      "Agent: From five in the morning until midnight, a little. But the person who lived there before was happy about it and said, \"I stopped oversleeping.\"",
+      "Customer: Why did that person move out? Because it was noisy after all?",
+      "Agent: No. I hear that they watched the trains from the window every day and came to love them. Now they're a train driver in a faraway town.",
+      "Customer: Wow. Um, could I go and see it once? Just the room, okay?"
+    ]
+  },
+  {
+    "id": "n4-host-family-letter",
+    "title": "松本[まつもと]さんのご家族[かぞく]へ",
+    "en": "To the Matsumoto family",
+    "about": "A student writes to the family she stayed with in Japan.",
+    "kind": "Letter",
+    "topic": "People",
+    "body": "松本[まつもと]さんのご家族[かぞく]の皆[みな]さんへ\nお元気[げんき]ですか。国[くに]に帰[かえ]ってから、もう一[いっ]か月[げつ]がたちました。こちらは毎日[まいにち]雨[あめ]で、日本[にほん]の青[あお]い空[そら]を思[おも]い出[だ]しています。\n三週間[さんしゅうかん]、本当[ほんとう]にお世話[せわ]になりました。最初[さいしょ]の日[ひ]、私[わたし]は玄関[げんかん]で「ただいま」と言[い]うつもりで、大[おお]きな声[こえ]で「おかえりなさい」と言[い]ってしまいました。でも、お母[かあ]さんは笑[わら]わないで、「ただいま」と答[こた]えてくださいました。あのとき、とても安心[あんしん]しました。\nお父[とう]さんに教[おし]えていただいたトランプのゲームを、弟[おとうと]に教[おし]えてあげました。今[いま]では、弟[おとうと]のほうが強[つよ]くて困[こま]っています。ゆいちゃんがくれた紙[かみ]の鳥[とり]は、机[つくえ]の上[うえ]に飾[かざ]ってあります。\n先週[せんしゅう]、家族[かぞく]に卵焼[たまごや]きを作[つく]ってあげました。形[かたち]は変[へん]でしたが、みんな全部[ぜんぶ]食[た]べてくれました。でも、お母[かあ]さんの味[あじ]とは少[すこ]し違[ちが]います。何[なに]を入[い]れ忘[わす]れたのでしょうか。今度[こんど]、教[おし]えていただけませんか。\n来年[らいねん]の夏[なつ]、また日本[にほん]へ行[い]くつもりです。そのときは、間違[まちが]えないで「ただいま」と言[い]います。\nどうぞお体[からだ]を大切[たいせつ]に。\nエミリー",
+    "tr": [
+      "To everyone in the Matsumoto family",
+      "How are you? It has already been a month since I returned to my country. Here it rains every day, and I'm remembering Japan's blue sky.",
+      "Thank you so much for taking care of me for three weeks. On the first day, at the front door, I meant to say \"I'm home,\" but I said \"Welcome home\" in a loud voice. But Mom didn't laugh and answered, \"I'm home.\" I felt very relieved then.",
+      "I taught my little brother the card game that Dad taught me. Now my brother is better at it than I am, and that's a problem. The paper bird that Yui gave me is on display on my desk.",
+      "Last week, I made rolled omelet for my family. The shape was strange, but they all ate every bit of it. But it tastes a little different from Mom's. What did I forget to put in, I wonder? Could you please teach me sometime?",
+      "I plan to go to Japan again next summer. When I do, I'll say \"I'm home\" without making a mistake.",
+      "Please take good care of yourselves.",
+      "Emily"
+    ]
+  },
+  {
+    "id": "n4-rainy-season",
+    "title": "梅雨[つゆ]の話[はなし]",
+    "en": "About the rainy season",
+    "about": "What the rainy season is, when it comes, and why it isn't all bad.",
+    "kind": "Explainer",
+    "topic": "Nature",
+    "body": "六月[ろくがつ]になると、日本[にほん]の多[おお]くの所[ところ]で雨[あめ]の日[ひ]が続[つづ]きます。この季節[きせつ]を「梅雨[つゆ]」と言[い]います。「梅[うめ]」と「雨[あめ]」という漢字[かんじ]を使[つか]うのは、梅[うめ]の実[み]が大[おお]きくなるころに降[ふ]る雨[あめ]だからだと言[い]われています。\n梅雨[つゆ]は、だいたい七月[しちがつ]の中[なか]ごろまで続[つづ]きます。南[みなみ]の沖縄[おきなわ]では、もっと早[はや]く、五月[ごがつ]ごろに始[はじ]まります。反対[はんたい]に、北海道[ほっかいどう]には梅雨[つゆ]がほとんどないので、この季節[きせつ]に北海道[ほっかいどう]を旅行[りょこう]する人[ひと]もいます。\n梅雨[つゆ]の間[あいだ]は、洗濯物[せんたくもの]が乾[かわ]きにくく、食[た]べ物[もの]は悪[わる]くなりやすいです。朝[あさ]は雨[あめ]でも、帰[かえ]りに晴[は]れると、電車[でんしゃ]に傘[かさ]を忘[わす]れてしまうことがあります。\nでも、この雨[あめ]が降[ふ]らないと困[こま]ります。米[こめ]を育[そだ]てるために、水[みず]がたくさん必要[ひつよう]だからです。それに、雨[あめ]のあとの木[き]や草[くさ]は、いつもよりきれいに見[み]えます。\n次[つぎ]の日[ひ]に晴[は]れてほしいとき、子供[こども]たちは白[しろ]い紙[かみ]で「てるてる坊主[ぼうず]」という人形[にんぎょう]を作[つく]って、窓[まど]の所[ところ]にかけておきます。本当[ほんとう]に晴[は]れるかどうかは分[わ]かりません。でも、雨[あめ]の日[ひ]にすることが一[ひと]つ増[ふ]えます。",
+    "tr": [
+      "When June comes, rainy days continue in many parts of Japan. This season is called \"tsuyu.\" It is said that it is written with the kanji for \"plum\" and \"rain\" because it is the rain that falls around the time the plums grow big.",
+      "Tsuyu usually continues until about the middle of July. In Okinawa, in the south, it starts earlier, around May. On the other hand, Hokkaido has almost no tsuyu, so some people travel in Hokkaido in this season.",
+      "During tsuyu, laundry doesn't dry easily, and food goes bad easily. When it's raining in the morning but sunny on the way home, people sometimes leave their umbrellas on the train.",
+      "But if this rain doesn't fall, it's a problem. That's because a lot of water is needed to grow rice. Besides, trees and grass after the rain look more beautiful than usual.",
+      "When they want it to be sunny the next day, children make a doll called a \"teru teru bozu\" out of white paper and hang it by the window. Nobody knows whether it will really be sunny. But it gives you one more thing to do on a rainy day."
+    ]
+  },
+  {
+    "id": "n4-dog-bread",
+    "title": "いぬのパン",
+    "en": "Dog bread",
+    "about": "Someone new at a bakery writes one letter wrong.",
+    "kind": "Story",
+    "topic": "Work",
+    "body": "パン屋[や]でアルバイトを始[はじ]めて、二週間[にしゅうかん]になる。昨日[きのう]、小[ちい]さな失敗[しっぱい]をしてしまった。\n店長[てんちょう]に「新[あたら]しいパンの名前[なまえ]を紙[かみ]に書[か]いて、棚[たな]に置[お]いておいて」と頼[たの]まれた。甘[あま]いいもが入[はい]った「いものパン」だ。私[わたし]は急[いそ]いでいたので、よく見[み]ないで置[お]いてしまった。\nしばらくすると、お客[きゃく]さんに何度[なんど]も質問[しつもん]された。「これは、犬[いぬ]に食[た]べさせてもいいんですか。」「犬[いぬ]の形[かたち]じゃないんですね。」何[なん]の話[はなし]か、全然[ぜんぜん]分[わ]からなかった。三人目[さんにんめ]のお客[きゃく]さんに言[い]われて、やっと気[き]がついた。紙[かみ]に「いぬのパン」と書[か]いてあったのだ。\n顔[かお]が熱[あつ]くなった。すぐ店長[てんちょう]に謝[あやま]りに行[い]った。怒[おこ]られるだろうと思[おも]ったが、店長[てんちょう]は紙[かみ]を見[み]て、しばらく笑[わら]っていた。そして、「これ、いいかもしれない」と言[い]った。\n今朝[けさ]、店[みせ]に行[い]くと、棚[たな]に犬[いぬ]の顔[かお]のパンが並[なら]んでいた。中[なか]には甘[あま]いいもが入[はい]っている。パンは昼[ひる]までに全部[ぜんぶ]売[う]れてしまった。\n「次[つぎ]は、どんな間違[まちが]いをしてくれるの？」と店長[てんちょう]が聞[き]く。私[わたし]は、書[か]いたら必[かなら]ず二回[にかい]読[よ]むようにすると約束[やくそく]した。店長[てんちょう]は、少[すこ]し残念[ざんねん]そうだった。",
+    "tr": [
+      "It has been two weeks since I started a part-time job at a bakery. Yesterday, I made a small mistake.",
+      "The manager asked me, \"Write the name of the new bread on a piece of paper and put it on the shelf.\" It was \"Imo no Pan\" (sweet potato bread), with sweet potato inside. I was in a hurry, so I put it there without looking at it carefully.",
+      "After a while, customers asked me questions again and again. \"Is it okay to feed this to my dog?\" \"It isn't shaped like a dog, is it?\" I had no idea what they were talking about. When the third customer said something, I finally noticed. The paper said \"Inu no Pan\" (dog bread).",
+      "My face got hot. I went to apologize to the manager right away. I thought I would be scolded, but the manager looked at the paper and laughed for a while. Then the manager said, \"This might be good.\"",
+      "This morning, when I went to the shop, bread with dog faces was lined up on the shelf. There is sweet potato inside. The bread was all sold out by noon.",
+      "\"What kind of mistake will you make for me next?\" asked the manager. I promised to always read things twice after I write them. The manager looked a little disappointed."
+    ]
+  },
+  {
+    "id": "n4-summer-festival",
+    "title": "みなみ町[まち]夏祭[なつまつ]りのご案内[あんない]",
+    "en": "Minami Town Summer Festival",
+    "about": "The program for a small town's summer festival, with a few requests.",
+    "kind": "Schedule",
+    "topic": "Town",
+    "body": "いつ：八月[はちがつ]二日[ふつか]（土[ど]）\nどこで：みなみ公園[こうえん]\n午後[ごご]三時[さんじ]　子供[こども]たちの踊[おど]り\n午後[ごご]四時[よじ]　カラオケ（今年[ことし]は一人[ひとり]一曲[いっきょく]までです。去年[きょねん]、一人[ひとり]で七曲[ななきょく]歌[うた]った方[かた]がいました。）\n午後[ごご]六時[ろくじ]　みんなで踊[おど]りましょう\n午後[ごご]八時[はちじ]　花火[はなび]\nお願[ねが]い\n・公園[こうえん]の近[ちか]くには、車[くるま]を止[と]める所[ところ]がありません。歩[ある]いて来[く]るか、バスをご利用[りよう]ください。\n・ごみは、入[い]り口[ぐち]の箱[はこ]に捨[す]てるか、持[も]って帰[かえ]ってください。\n・花火[はなび]は、池[いけ]のそばが一番[いちばん]よく見[み]えます。でも、虫[むし]も一番[いちばん]多[おお]い所[ところ]です。長[なが]いズボンをはいて来[く]るといいでしょう。\n雨[あめ]のとき\n少[すこ]しの雨[あめ]なら、行[おこな]います。雨[あめ]が強[つよ]ければ、次[つぎ]の日[ひ]にします。朝[あさ]九時[くじ]に、町[まち]のホームページでお知[し]らせします。\n手伝[てつだ]ってくださる方[かた]へ\n朝[あさ]十時[じゅうじ]に公園[こうえん]に集[あつ]まってください。テーブルや椅子[いす]を運[はこ]びます。終[お]わったら、冷[つめ]たいお茶[ちゃ]とアイスクリームをさしあげます。\n最近[さいきん]引[ひ]っ越[こ]してきた方[かた]も、ぜひおいでください。踊[おど]り方[かた]を知[し]らなくても、心配[しんぱい]はいりません。前[まえ]の人[ひと]を見[み]ながら踊[おど]れば、だんだんできるようになります。前[まえ]の人[ひと]も、たぶん、その前[まえ]の人[ひと]を見[み]ています。",
+    "tr": [
+      "When: August 2 (Sat.)",
+      "Where: Minami Park",
+      "3:00 p.m.  Children's dance",
+      "4:00 p.m.  Karaoke (This year, up to one song per person. Last year, one person sang seven songs.)",
+      "6:00 p.m.  Let's all dance together",
+      "8:00 p.m.  Fireworks",
+      "Requests",
+      "・There is no place to park a car near the park. Please walk or use the bus.",
+      "・Please throw your garbage away in the boxes at the entrance, or take it home.",
+      "・You can see the fireworks best from beside the pond. But that is also the place with the most bugs. It's a good idea to come in long pants.",
+      "If it rains",
+      "If it's only a little rain, we will hold the festival. If it rains hard, we will hold it the next day. We will let you know at 9 a.m. on the town's website.",
+      "To those who will help us",
+      "Please gather at the park at 10 a.m. We will carry tables and chairs. When we finish, we will give you cold tea and ice cream.",
+      "If you have moved here recently, please be sure to come, too. Even if you don't know how to dance, there's no need to worry. If you dance while watching the person in front of you, you'll gradually become able to do it. The person in front of you is probably watching the person in front of them, too."
+    ]
+  },
+  {
+    "id": "n4-slow-train",
+    "title": "急行[きゅうこう]に乗[の]る前[まえ]に",
+    "en": "Before you take the express",
+    "about": "Why the fastest train isn't always the right one.",
+    "kind": "Explainer",
+    "topic": "Travel",
+    "body": "初[はじ]めて日本[にほん]の電車[でんしゃ]に乗[の]る人[ひと]は、駅[えき]の案内[あんない]を見[み]て、びっくりするかもしれません。同[おな]じ線路[せんろ]の上[うえ]を、いろいろな速[はや]さの電車[でんしゃ]が走[はし]っているからです。\n「普通[ふつう]」や「各駅[かくえき]停車[ていしゃ]」は、全部[ぜんぶ]の駅[えき]に止[と]まります。「急行[きゅうこう]」は大[おお]きい駅[えき]にだけ止[と]まるので、早[はや]く着[つ]きます。「特急[とっきゅう]」はもっと速[はや]いですが、乗[の]るために別[べつ]の切符[きっぷ]がいることもあります。\nでは、いつも急行[きゅうこう]に乗[の]ればいいのでしょうか。そうではありません。急行[きゅうこう]が止[と]まらない駅[えき]で降[お]りたい人[ひと]は、窓[まど]から自分[じぶん]の駅[えき]にさようならを言[い]うことになります。日本[にほん]に長[なが]く住[す]んでいる人[ひと]でも、ときどき同[おな]じ失敗[しっぱい]をします。\n乗[の]る前[まえ]に、駅[えき]の案内[あんない]を見[み]て、どの駅[えき]に止[と]まるか調[しら]べておきましょう。間違[まちが]えて乗[の]ってしまったら、次[つぎ]に止[と]まる駅[えき]で降[お]りて、反対[はんたい]の方[ほう]へ行[い]く電車[でんしゃ]で戻[もど]れば大丈夫[だいじょうぶ]です。\n急[いそ]いでいないなら、普通[ふつう]電車[でんしゃ]に乗[の]ってみるのもおもしろいです。すいていることが多[おお]いので、座[すわ]りやすいし、知[し]らない駅[えき]の名前[なまえ]もゆっくり読[よ]めます。好[す]きな名前[なまえ]の駅[えき]があったら、降[お]りてみましょう。普通[ふつう]電車[でんしゃ]なら、どこでも降[お]りられます。",
+    "tr": [
+      "People who ride a Japanese train for the first time may be surprised when they see the signs at the station. That's because trains of various speeds run on the same tracks.",
+      "\"Local\" trains, also called \"every-station\" trains, stop at all the stations. \"Express\" trains stop only at big stations, so they arrive sooner. \"Limited express\" trains are even faster, but sometimes you need a separate ticket to ride them.",
+      "So, should you always take the express? No, you shouldn't. People who want to get off at a station where the express doesn't stop will end up saying goodbye to their station from the window. Even people who have lived in Japan for a long time sometimes make the same mistake.",
+      "Before you get on, look at the signs at the station and check which stations the train stops at. If you get on by mistake, it's okay: just get off at the next station where it stops and go back on a train going the opposite way.",
+      "If you're not in a hurry, it's also interesting to try taking a local train. They are often uncrowded, so it's easy to get a seat, and you can take your time reading the names of stations you don't know. If there's a station with a name you like, try getting off. On a local train, you can get off anywhere."
+    ]
+  },
+  {
+    "id": "n4-walking-map",
+    "title": "一時間[いちじかん]歩[ある]いて学校[がっこう]へ",
+    "en": "An hour's walk to school",
+    "about": "A classmate explains why he never takes the train.",
+    "kind": "Interview",
+    "topic": "People",
+    "body": "クラスメートに聞[き]きました　ブラジルから来[き]たルーカスさん\n――毎朝[まいあさ]、一時間[いちじかん]歩[ある]いて学校[がっこう]に来[く]るそうですね。\nはい。電車[でんしゃ]なら十分[じゅっぷん]ですが、歩[ある]くようにしています。\n――お金[かね]のためですか。\n最初[さいしょ]はそうでした。でも、今[いま]は地図[ちず]を作[つく]るためです。道[みち]で見[み]つけたおもしろいものを、ノートに書[か]いているんです。例[たと]えば、いつも寝[ね]ている犬[いぬ]、一[ひと]つ百円[ひゃくえん]で野菜[やさい]を売[う]っている棚[たな]、だれも座[すわ]らない古[ふる]いベンチとか。\n――子供[こども]のころから、歩[ある]くのが好[す]きだったんですか。\nいいえ、大嫌[だいきら]いでした。父[ちち]は山[やま]が好[す]きで、私[わたし]は休[やす]みの日[ひ]に山[やま]に登[のぼ]らされました。いつも「もう休[やす]ませて」と泣[な]いていましたよ。\n――それが、今[いま]では毎日[まいにち]一時間[いちじかん]ですね。\n不思議[ふしぎ]ですよね。先月[せんげつ]、父[ちち]が日本[にほん]に遊[あそ]びに来[き]たので、地図[ちず]の道[みち]を一緒[いっしょ]に歩[ある]きました。そうしたら、二時間後[にじかんご]に父[ちち]が言[い]ったんです。「もう休[やす]ませて」って。\n――地図[ちず]作[づく]りは、いつ終[お]わりますか。\n終[お]わらないと思[おも]います。毎日[まいにち]、何[なに]か変[か]わりますから。昨日[きのう]は、あの犬[いぬ]が起[お]きていました。初[はじ]めて見[み]ましたよ。地図[ちず]を直[なお]さなければなりません。\n――だれも座[すわ]らないベンチは？\n父[ちち]が座[すわ]りました。",
+    "tr": [
+      "I asked a classmate: Lucas, from Brazil",
+      "—I hear you walk for an hour to school every morning.",
+      "Yes. It's ten minutes by train, but I make a point of walking.",
+      "—Is it to save money?",
+      "At first it was. But now it's to make a map. I write down the interesting things I find along the way in a notebook. For example, a dog that's always sleeping, a shelf where vegetables are sold for 100 yen each, an old bench nobody sits on, things like that.",
+      "—Have you liked walking since you were a child?",
+      "No, I hated it. My father likes mountains, and on my days off I was made to climb them. I was always crying, \"Let me rest already.\"",
+      "—And now it's an hour every day.",
+      "It's strange, isn't it? Last month, my father came to visit me in Japan, so we walked the route on the map together. Then, two hours later, my father said it: \"Let me rest already.\"",
+      "—When will you finish making the map?",
+      "I don't think it will ever be finished. Something changes every day. Yesterday, that dog was awake. It was the first time I'd seen that. I have to fix the map.",
+      "—And the bench nobody sits on?",
+      "My father sat on it."
+    ]
+  },
+  {
+    "id": "n4-mountain-inn",
+    "title": "ご予約[よやく]ありがとうございます",
+    "en": "Thank you for your booking",
+    "about": "A mountain inn writes to a guest before his stay.",
+    "kind": "Email",
+    "topic": "Travel",
+    "body": "ジョンソン様[さま]\nこのたびは、山[やま]の旅館[りょかん]「ほしの家[いえ]」をご予約[よやく]いただき、ありがとうございます。\nお泊[と]まりの日[ひ]：十一月[じゅういちがつ]七日[なのか]（土[ど]）\nお客様[きゃくさま]：お二人[ふたり]\nお食事[しょくじ]：晩[ばん]ご飯[はん]と朝[あさ]ご飯[はん]\nおいでになる前[まえ]に、いくつかお知[し]らせがございます。\n一[いち]、駅[えき]からのバスは、一日[いちにち]に三本[さんぼん]しかありません。最後[さいご]のバスは午後[ごご]四時[よじ]です。間[ま]に合[あ]わない場合[ばあい]は、駅[えき]からお電話[でんわ]ください。主人[しゅじん]が車[くるま]でお迎[むか]えに参[まい]ります。運転[うんてん]は上手[じょうず]ですが、ずっと歌[うた]っております。\n二[に]、山[やま]の夜[よる]は寒[さむ]くなりますので、暖[あたた]かい服[ふく]をお持[も]ちください。\n三[さん]、こちらでは、インターネットがお使[つか]いになれません。大切[たいせつ]なメールは、先[さき]に送[おく]っておいてください。\n四[よん]、召[め]し上[あ]がれないものがございましたら、前[まえ]の日[ひ]までにお知[し]らせください。\n「本当[ほんとう]に何[なに]もない所[ところ]ですね」とおっしゃるお客様[きゃくさま]が、よくいらっしゃいます。そのとおりです。けれども、晴[は]れた夜[よる]には、空[そら]いっぱいの星[ほし]がご覧[らん]になれます。静[しず]かなので、川[かわ]の音[おと]もよく聞[き]こえます。お帰[かえ]りのときには、皆様[みなさま]「何[なに]もなくてよかった」と言[い]ってくださいます。\nお会[あ]いできるのを、楽[たの]しみにしております。\nほしの家[いえ]　上田[うえだ]",
+    "tr": [
+      "Dear Mr. Johnson,",
+      "Thank you very much for your reservation at our mountain inn, \"Hoshi no Ie\" (House of Stars).",
+      "Date of stay: November 7 (Sat.)",
+      "Guests: two",
+      "Meals: dinner and breakfast",
+      "Before you come, we have a few things to let you know.",
+      "1. There are only three buses a day from the station. The last bus is at 4 p.m. If you cannot make it in time, please call us from the station. The owner will come to pick you up by car. The owner drives well, but sings the whole time.",
+      "2. Nights in the mountains get cold, so please bring warm clothes.",
+      "3. You cannot use the internet here. Please send any important emails beforehand.",
+      "4. If there is anything you cannot eat, please let us know by the day before.",
+      "We often have guests who say, \"There really is nothing here, is there?\" That is exactly right. However, on clear nights, you can see a sky full of stars. It is quiet, so you can also hear the sound of the river well. When they leave, all our guests kindly tell us, \"I'm glad there was nothing here.\"",
+      "We look forward to meeting you.",
+      "Ueda, Hoshi no Ie"
+    ]
+  },
+  {
+    "id": "n4-last-stop",
+    "title": "終点[しゅうてん]の町[まち]",
+    "en": "The town at the end of the line",
+    "about": "A trip to a hot spring doesn't go as planned.",
+    "kind": "Travel diary",
+    "topic": "Travel",
+    "body": "三月[さんがつ]二十日[はつか]\n一人[ひとり]で山[やま]の温泉[おんせん]へ行[い]くつもりだった。朝[あさ]早[はや]く起[お]きたので、電車[でんしゃ]の中[なか]で少[すこ]し寝[ね]ようと思[おも]った。それがよくなかった。\n起[お]きると、窓[まど]の外[そと]に海[うみ]があった。山[やま]に行[い]くはずなのに、海[うみ]だ。急[いそ]いで駅員[えきいん]さんに聞[き]いたら、「ここは終点[しゅうてん]です。次[つぎ]の電車[でんしゃ]は三時間後[さんじかんご]ですよ」と言[い]われた。\n仕方[しかた]がないので、町[まち]を歩[ある]いてみることにした。開[あ]いている店[みせ]は一軒[いっけん]しかなかった。おばあさんが、一人[ひとり]で魚[さかな]を焼[や]いていた。一匹[いっぴき]頼[たの]むと、「旅行[りょこう]ですか」と聞[き]かれた。「間違[まちが]えて来[き]てしまいました」と答[こた]えると、おばあさんは大[おお]きな声[こえ]で笑[わら]った。そして、「間違[まちが]えて来[き]た人[ひと]には、もう一匹[いっぴき]」と言[い]って、また焼[や]いてくれた。\n食事[しょくじ]のあと、海[うみ]のそばに座[すわ]って、船[ふね]を見[み]ていた。人[ひと]がいなくて、とても静[しず]かだった。三時間[さんじかん]は、思[おも]ったより短[みじか]かった。帰[かえ]るとき、おばあさんが「今度[こんど]は間違[まちが]えないで来[き]てね」と言[い]って、みかんを三[みっ]つくれた。\n夜[よる]、友達[ともだち]に「温泉[おんせん]はどうだった？」と聞[き]かれた。「魚[さかな]がおいしかったよ」と答[こた]えたら、友達[ともだち]は変[へん]な顔[かお]をしていた。\n来月[らいげつ]、もう一度[いちど]あの町[まち]へ行[い]こうと思[おも]う。今度[こんど]は、最初[さいしょ]から「間違[まちが]えた電車[でんしゃ]」に乗[の]るつもりだ。",
+    "tr": [
+      "March 20",
+      "I was planning to go to a hot spring in the mountains by myself. I had gotten up early in the morning, so I thought I would sleep a little on the train. That was a mistake.",
+      "When I woke up, the sea was outside the window. I was supposed to be going to the mountains, but it was the sea. I hurried to ask a station employee and was told, \"This is the last stop. The next train is in three hours.\"",
+      "There was nothing I could do, so I decided to walk around the town. Only one shop was open. An old woman was grilling fish by herself. When I ordered one, she asked, \"Are you traveling?\" When I answered, \"I came here by mistake,\" the old woman laughed in a loud voice. Then she said, \"For people who came by mistake, one more,\" and grilled another one for me.",
+      "After the meal, I sat by the sea and watched the boats. There was nobody there, and it was very quiet. The three hours were shorter than I had expected. When I was leaving, the old woman said, \"Next time, come without making a mistake,\" and gave me three mandarin oranges.",
+      "At night, a friend asked me, \"How was the hot spring?\" When I answered, \"The fish was delicious,\" my friend made a strange face.",
+      "Next month, I think I'll go to that town again. This time, I plan to take the \"wrong train\" from the start."
+    ]
+  },
+  {
+    "id": "n4-cold-noodles",
+    "title": "食[た]べさせてくれない友達[ともだち]",
+    "en": "The friend who won't let me eat",
+    "about": "A student asks an advice column about lunch with a friend.",
+    "kind": "Advice column",
+    "topic": "Food",
+    "body": "相談[そうだん]\n友達[ともだち]とご飯[はん]を食[た]べに行[い]くと、いつも困[こま]ります。料理[りょうり]が来[き]ても、すぐに食[た]べさせてくれないのです。友達[ともだち]が写真[しゃしん]を撮[と]るからです。皿[さら]を動[うご]かしたり、窓[まど]の近[ちか]くへ持[も]っていったりして、五分[ごふん]はかかります。この間[あいだ]は、ラーメンが冷[つめ]たくなってしまいました。いい友達[ともだち]なので、けんかはしたくありません。どう言[い]えばいいでしょうか。（大学生[だいがくせい]、十九歳[じゅうきゅうさい]）\n答[こた]え\nそれは大変[たいへん]ですね。ラーメンは待[ま]ってくれません。\nでも、お友達[ともだち]は、あなたを困[こま]らせるつもりはないでしょう。きっと、楽[たの]しい時間[じかん]を忘[わす]れたくないのだと思[おも]います。「やめて」と言[い]う前[まえ]に、二人[ふたり]で約束[やくそく]をしてみてはどうですか。例[たと]えば、「熱[あつ]い料理[りょうり]の写真[しゃしん]は一枚[いちまい]だけ。冷[つめ]たい料理[りょうり]なら、何枚[なんまい]でもいい」という約束[やくそく]です。\nまたは、あなたが撮[と]ってあげるのもいいでしょう。おいしそうに食[た]べているお友達[ともだち]を撮[と]れば、すぐに食[た]べ始[はじ]められます。\n実[じつ]は、私[わたし]の夫[おっと]も同[おな]じことをします。今[いま]も、冷[つめ]たいピザを食[た]べながら、この答[こた]えを書[か]いています。うまくいったら、ぜひ教[おし]えてください。うちでもやってみたいので、できれば早[はや]くお願[ねが]いします。",
+    "tr": [
+      "Question",
+      "When I go out to eat with my friend, I always have a problem. Even when the food comes, my friend doesn't let me eat right away. That's because my friend takes photos. They move the plates, take them over near the window and so on, and it takes at least five minutes. The other day, my ramen got cold. They're a good friend, so I don't want to fight. What should I say? (University student, age 19)",
+      "Answer",
+      "That sounds hard. Ramen doesn't wait for us.",
+      "But your friend probably doesn't mean to cause you trouble. I'm sure they just don't want to forget the fun times. Before you say \"Stop it,\" how about trying to make a promise together? For example, a promise like \"Only one photo of hot food. For cold food, as many as you like.\"",
+      "Or it might be good for you to take the photos for them. If you take photos of your friend enjoying the food, you can both start eating right away.",
+      "Actually, my husband does the same thing. Even now, I'm writing this answer while eating cold pizza. If it goes well, please be sure to let me know. I want to try it at my house, too, so please let me know soon, if you can."
+    ]
+  },
+  {
+    "id": "n4-bus-stop-chairs",
+    "title": "バス停[てい]の椅子[いす]",
+    "en": "The chairs at the bus stop",
+    "about": "A town newspaper tries to find out who is leaving chairs at a bus stop.",
+    "kind": "News",
+    "topic": "Town",
+    "body": "北山町[きたやまちょう]のバス停[てい]に、毎月[まいつき]新[あたら]しい椅子[いす]が置[お]かれています。\n最初[さいしょ]の椅子[いす]が見[み]つかったのは、十月[じゅうがつ]です。木[き]で作[つく]った青[あお]い椅子[いす]で、「どうぞ」と書[か]かれた紙[かみ]がついていました。十一月[じゅういちがつ]には赤[あか]い椅子[いす]、十二月[じゅうにがつ]には子供[こども]のための低[ひく]い椅子[いす]が置[お]かれました。今[いま]では、椅子[いす]は五[いつ]つになりました。\nこのバス停[てい]には、前[まえ]は座[すわ]る所[ところ]がありませんでした。病院[びょういん]の近[ちか]くなので、お年寄[としよ]りがよく利用[りよう]しますが、バスは一時間[いちじかん]に一本[いっぽん]しか来[き]ません。「立[た]って待[ま]つのは大変[たいへん]でした。お礼[れい]を言[い]いたいです」と、八十二歳[はちじゅうにさい]の女性[じょせい]は話[はな]します。\nだれが置[お]いているのでしょうか。町[まち]の人[ひと]は、「駅前[えきまえ]の家具屋[かぐや]さんらしいよ」「高校[こうこう]の先生[せんせい]だそうです」と、いろいろなことを言[い]います。家具屋[かぐや]さんは、「私[わたし]ではありません。でも、よくできていますね」と笑[わら]っていました。\n先週[せんしゅう]、私[わたし]は朝[あさ]四時[よじ]からバス停[てい]で待[ま]ってみました。寒[さむ]かったですが、椅子[いす]があったので、足[あし]は疲[つか]れませんでした。座[すわ]りやすくて、少[すこ]し寝[ね]てしまいました。\n起[お]きると、隣[となり]の椅子[いす]に、温[あたた]かいお茶[ちゃ]と一枚[いちまい]の紙[かみ]が置[お]いてありました。「朝[あさ]早[はや]くから、お疲[つか]れさまです。来月[らいげつ]は、屋根[やね]を作[つく]るつもりです。」",
+    "tr": [
+      "At the bus stop in Kitayama-cho, a new chair is left every month.",
+      "The first chair was found in October. It was a blue chair made of wood, and it had a piece of paper on it that said \"Please sit.\" In November a red chair was left, and in December a low chair for children. Now there are five chairs.",
+      "Before, there was no place to sit at this bus stop. It is near a hospital, so older people often use it, but only one bus comes an hour. \"It was hard to stand and wait. I want to say thank you,\" says an 82-year-old woman.",
+      "Who is leaving them? The people of the town say all sorts of things, like \"It seems to be the owner of the furniture store in front of the station\" and \"I hear it's a high school teacher.\" The furniture store owner laughed and said, \"It's not me. But they're well made, aren't they?\"",
+      "Last week, I tried waiting at the bus stop from four in the morning. It was cold, but there were chairs, so my legs didn't get tired. The chair was comfortable, and I fell asleep for a little while.",
+      "When I woke up, some hot tea and a piece of paper had been left on the chair next to me. \"Thank you for your hard work from so early in the morning. Next month, I plan to make a roof.\""
+    ]
+  },
+  {
+    "id": "n4-clock-shop",
+    "title": "時計屋[とけいや]の時間[じかん]",
+    "en": "Time in the clock shop",
+    "about": "A visit to an old clock shop where every clock shows a different time.",
+    "kind": "Profile",
+    "topic": "People",
+    "body": "駅前[えきまえ]の細[ほそ]い道[みち]に、古[ふる]い時計屋[とけいや]がある。主人[しゅじん]の中川[なかがわ]さんは七十六歳[ななじゅうろくさい]で、五十年[ごじゅうねん]もここで時計[とけい]を直[なお]している。\n店[みせ]に入[はい]ると、だれでも変[へん]だと思[おも]うはずだ。壁[かべ]に時計[とけい]が四十[よんじゅう]ぐらいかけてあるのに、時間[じかん]が全部[ぜんぶ]違[ちが]うのだ。「どれが正[ただ]しいんですか」と客[きゃく]に聞[き]かれると、中川[なかがわ]さんは「どれも正[ただ]しいですよ」と答[こた]える。\n実[じつ]は、これは全部[ぜんぶ]、だれも取[と]りに来[こ]なかった時計[とけい]だ。中川[なかがわ]さんは、その客[きゃく]が初[はじ]めて店[みせ]に来[き]た時間[じかん]で、時計[とけい]を止[と]めておく。「そうすれば、お客[きゃく]さんの顔[かお]を忘[わす]れませんから。」三時[さんじ]十分[じゅっぷん]の時計[とけい]は、雨[あめ]の日[ひ]に走[はし]ってきた学生[がくせい]のものだった。九時半[くじはん]の時計[とけい]は、結婚[けっこん]したばかりの二人[ふたり]のものだそうだ。\n何年[なんねん]もたってから、取[と]りに来[く]る人[ひと]もいる。去年[きょねん]の冬[ふゆ]、白[しろ]い髪[かみ]の男[おとこ]の人[ひと]が入[はい]ってきて、三時[さんじ]十分[じゅっぷん]の時計[とけい]の前[まえ]で止[と]まった。あの学生[がくせい]だった。中川[なかがわ]さんが時計[とけい]を動[うご]かすと、二人[ふたり]は何[なに]も言[い]わないで、その音[おと]を聞[き]いていたそうだ。\n中川[なかがわ]さんは腕時計[うでどけい]をしていない。「困[こま]りませんか」と聞[き]いてみた。「お昼[ひる]の時間[じかん]は、隣[となり]のパン屋[や]のにおいで分[わ]かりますから。」そのとき、本当[ほんとう]にパンのいいにおいがしてきた。\nちょうど十二時[じゅうにじ]だった。",
+    "tr": [
+      "On a narrow street in front of the station, there is an old clock shop. The owner, Nakagawa-san, is seventy-six years old and has been repairing clocks here for fifty years.",
+      "Anyone who goes into the shop is sure to think it's strange. There are about forty clocks hanging on the wall, but they all show different times. When customers ask, \"Which one is right?\" Nakagawa-san answers, \"They're all right.\"",
+      "Actually, these are all clocks that nobody came to pick up. Nakagawa-san stops each clock at the time when that customer first came to the shop. \"That way, I don't forget the customer's face.\" The clock at 3:10 belonged to a student who came running in on a rainy day. The clock at 9:30, I hear, belongs to a couple who had just gotten married.",
+      "Some people come to pick them up after many years have passed. Last winter, a man with white hair came in and stopped in front of the clock at 3:10. It was that student. When Nakagawa-san started the clock, I hear the two of them listened to its sound without saying anything.",
+      "Nakagawa-san doesn't wear a watch. \"Isn't that a problem?\" I asked. \"I can tell when it's lunchtime from the smell of the bakery next door.\" Just then, there really was a good smell of bread.",
+      "It was exactly twelve o'clock."
+    ]
+  },
+  {
+    "id": "n4-living-alone",
+    "title": "一人[ひとり]暮[ぐ]らしは寂[さび]しい？",
+    "en": "Is living alone lonely?",
+    "about": "A student gives an honest answer to a question everyone asks.",
+    "kind": "Opinion",
+    "topic": "Daily life",
+    "body": "「一人[ひとり]暮[ぐ]らしは寂[さび]しくない？」とよく聞[き]かれる。私[わたし]の答[こた]えは「ときどき」だ。\nいいことは多[おお]い。好[す]きな時間[じかん]に起[お]きて、好[す]きなものを食[た]べられる。お風呂[ふろ]に一時間[いちじかん]入[はい]っていても、だれにも怒[おこ]られない。\nけれども、掃除[そうじ]も洗濯[せんたく]も、自分[じぶん]でしなければ、だれもしてくれない。家族[かぞく]と住[す]んでいたときは、トイレの紙[かみ]がなくなることは一度[いちど]もなかった。母[はは]がいつも買[か]っておいてくれたのだ。子供[こども]のころ、皿[さら]を洗[あら]わされて、よく怒[おこ]っていた。今[いま]は母[はは]に謝[あやま]りたい。\n一番[いちばん]困[こま]るのは、病気[びょうき]のときだ。先月[せんげつ]、熱[ねつ]が出[で]て、一日中[いちにちじゅう]寝[ね]ていた。夕方[ゆうがた]、ドアを開[あ]けると、温[あたた]かいスープと手紙[てがみ]が置[お]いてあった。「せきが聞[き]こえました。無理[むり]をしないでね。隣[となり]の林[はやし]」と書[か]いてあった。林[はやし]さんとは、あいさつしかしたことがなかったのに。\nそれから、考[かんが]えが少[すこ]し変[か]わった。一人[ひとり]で住[す]んでいても、全部[ぜんぶ]一人[ひとり]でしなくてもいいのだ。困[こま]ったら助[たす]けてもらって、だれかが困[こま]っていたら、助[たす]けてあげればいい。\nこれから一人[ひとり]暮[ぐ]らしを始[はじ]める人[ひと]は、テレビや机[つくえ]を買[か]う前[まえ]に、隣[となり]の人[ひと]の名前[なまえ]を覚[おぼ]えたほうがいい。スープの作[つく]り方[かた]も教[おし]えてもらえるかもしれない。",
+    "tr": [
+      "People often ask me, \"Isn't it lonely living alone?\" My answer is \"Sometimes.\"",
+      "There are many good things. I can get up when I like and eat what I like. Even if I stay in the bath for an hour, nobody gets angry at me.",
+      "However, if I don't do the cleaning and the laundry myself, nobody does them for me. When I lived with my family, we never once ran out of toilet paper. My mother always bought it for us ahead of time. When I was a child, I was made to wash the dishes, and I often got angry. Now I want to apologize to my mother.",
+      "The hardest time is when I'm sick. Last month, I had a fever and was in bed all day. In the early evening, when I opened the door, some hot soup and a letter had been left there. It said, \"I heard you coughing. Don't push yourself too hard. Hayashi, next door.\" And yet Hayashi-san and I had never done more than say hello.",
+      "After that, my thinking changed a little. Even if you live alone, you don't have to do everything alone. When you're in trouble, you can get help, and when someone else is in trouble, you can help them.",
+      "People who are about to start living alone should learn the name of the person next door before they buy a TV or a desk. They might even get to learn how to make soup."
+    ]
+  },
+  {
+    "id": "n4-piano-next-door",
+    "title": "隣[となり]のピアノ",
+    "en": "The piano next door",
+    "about": "Every night at eight, the same tune and the same mistake come through the wall.",
+    "kind": "Story",
+    "topic": "People",
+    "body": "今[いま]のアパートに引[ひ]っ越[こ]してきてから、毎晩[まいばん]八時[はちじ]になると、隣[となり]の部屋[へや]からピアノが聞[き]こえる。いつも同[おな]じ曲[きょく]で、いつも同[おな]じ所[ところ]で間違[まちが]える。\n最初[さいしょ]の晩[ばん]は、変[へん]な音[おと]がおかしくて、声[こえ]を出[だ]して笑[わら]ってしまった。それからは、毎晩[まいばん]その音[おと]が楽[たの]しみで、いつも笑[わら]っていた。\nところが先週[せんしゅう]、急[きゅう]にピアノが聞[き]こえなくなった。三日[みっか]待[ま]っても聞[き]こえないので、心配[しんぱい]になった。りんごを持[も]って、初[はじ]めて隣[となり]へ行[い]ってみた。\n出[で]てきたのは、小[ちい]さなおばあさんだった。「娘[むすめ]の家[いえ]に行[い]っていたんですよ」と言[い]って、お茶[ちゃ]をいれてくれた。\n「あの曲[きょく]は、そんなに難[むずか]しいんですか」と聞[き]いてみた。\nおばあさんはピアノの前[まえ]に座[すわ]って、その曲[きょく]を最後[さいご]まで弾[ひ]いた。一度[いちど]も間違[まちが]えなかった。\n「昔[むかし]、ピアノの先生[せんせい]をしていたんです。」\n「じゃあ、どうして毎晩[まいばん]……。」\n「あなたが引[ひ]っ越[こ]してきた日[ひ]に、間違[まちが]えてしまったんです。そうしたら、壁[かべ]の向[む]こうから笑[わら]い声[ごえ]が聞[き]こえました。この部屋[へや]でだれかの笑[わら]い声[ごえ]を聞[き]くのは、久[ひさ]しぶりでした。だから、次[つぎ]の日[ひ]も間違[まちが]えることにしたんですよ。」\nその晩[ばん]、八時[はちじ]。ピアノは、やっぱり同[おな]じ所[ところ]で間違[まちが]えた。私[わたし]は、いつもより大[おお]きな声[こえ]で笑[わら]った。",
+    "tr": [
+      "Since I moved into my current apartment, I hear a piano from the room next door every night at eight o'clock. It's always the same piece, and there's always a mistake in the same place.",
+      "On the first night, the strange note was funny, and I laughed out loud. After that, I looked forward to that note every night, and I always laughed.",
+      "However, last week, I suddenly stopped hearing the piano. I waited three days and still didn't hear it, so I got worried. I took some apples and went next door for the first time.",
+      "The person who came out was a small old woman. \"I was at my daughter's house,\" she said, and she made me some tea.",
+      "\"Is that piece so difficult?\" I asked.",
+      "The old woman sat down at the piano and played the piece to the end. She didn't make a single mistake.",
+      "\"I used to be a piano teacher, long ago.\"",
+      "\"Then why, every night...?\"",
+      "\"On the day you moved in, I made a mistake. Then I heard laughter from the other side of the wall. It had been a long time since I'd heard anyone's laughter in this room. So I decided to make the mistake the next day, too.\"",
+      "That night, eight o'clock. Sure enough, the piano made a mistake in the same place. I laughed in a louder voice than usual."
+    ]
+  }
+]

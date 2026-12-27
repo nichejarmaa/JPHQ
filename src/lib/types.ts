@@ -1,4 +1,5 @@
 // Response types are derived from the server functions so client and server can't drift apart.
+import type { Readings } from "../../shared/furigana.ts";
 import type { kanjiDetail, recommend, listKanji } from "../../server/kanji.ts";
 import type { dashboard } from "../../server/stats.ts";
 import type { wordDetail } from "../../server/dict.ts";
@@ -24,7 +25,7 @@ export type Dashboard = ReturnType<typeof dashboard> & {
 export type PathWord = ReturnType<typeof nextWords>[number];
 export type Coverage = ReturnType<typeof coverage>;
 export type GrammarListItem = ReturnType<typeof listGrammar>[number];
-export type GrammarDetail = NonNullable<ReturnType<typeof grammarDetail>>;
+export type GrammarDetail = NonNullable<ReturnType<typeof grammarDetail>> & { readings: Readings };
 export type GrammarCard = NonNullable<ReturnType<typeof grammarCardContent>>;
 export type RadicalCard = NonNullable<ReturnType<typeof radicalCardContent>>;
 export type RadicalListItem = ReturnType<typeof listRadicals>[number];

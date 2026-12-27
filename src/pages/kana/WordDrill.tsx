@@ -119,7 +119,7 @@ function WordCard({ word, pos, total, onNext }: { word: KanaWord; pos: number; t
 
   return (
     <div className="max-w-xl mx-auto text-center space-y-5 py-2">
-      <p className="text-xs text-ink-faint tabular-nums">{pos + 1} / {total}{word.jlpt ? ` · N${word.jlpt}` : ""}</p>
+      <p className="text-xs text-ink-faint tabular-nums">{pos + 1} / {total}{word.jlpt ? ` · N${word.jlpt}` : word.note ? ` · ${word.note}` : ""}</p>
       <div lang="ja" className={cx("jp leading-tight break-all", [...word.text].length > 6 ? "text-5xl md:text-6xl" : "text-6xl md:text-7xl")}>{word.text}</div>
       <input
         ref={input}
