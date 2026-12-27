@@ -219,8 +219,9 @@ export function leeches(db: DB, perDimension = 5) {
 }
 
 // ----- Drill accuracy (practice_log: generated drills, no FSRS) -----
+// Kansai-ben (server/kansai/) is a separate track with its own progress page, so it's left out here.
 function drills(db: DB, grid: ReturnType<typeof dayGrid>, now: number) {
-  const rows = db.prepare(`SELECT drill, key, correct, at FROM practice_log WHERE at >= ? ORDER BY at`).all(grid.from) as { drill: string; key: string; correct: number; at: number }[];
+  const rows = db.prepare(`SELECT drill, key, correct, at FROM practice_log WHERE at >= ? AND drill NOT LIKE 'kansai%' ORDER BY at`).all(grid.from) as { drill: string; key: string; correct: number; at: number }[];
   const days = grid.starts.length;
   const weeks = Math.ceil(days / 7);
   const out = new Map<string, { n: number; correct: number; weekly: [number, number][]; keys: Map<string, { n: number; correct: number; recentN: number; recentCorrect: number }> }>();

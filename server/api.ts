@@ -28,6 +28,7 @@ import { convoExists, getConvo, logSpoken } from "./convo.ts";
 import { compareSpoken } from "./speech.ts";
 import { speakingRoutes } from "./routes/speaking.ts";
 import { progressRoutes } from "./routes/progress.ts";
+import { kansaiRoutes } from "./routes/kansai.ts";
 import { syncRoutes } from "./routes/sync.ts";
 import { grammarCardContent, grammarDetail, listGrammar, setGrammarCheck } from "./grammar.ts";
 import { studyKanji, studyWord, nextWords, addNextWords, coverage } from "./learn.ts";
@@ -338,6 +339,7 @@ export function api(db: DB, token?: string, extend?: (app: Hono) => void) {
   app.route("/drills", savedDrillRoutes(db));
   app.route("/convo", convoRoutes(db));
   app.route("/progress", progressRoutes(db));
+  app.route("/kansai", kansaiRoutes(db));
   app.route("/sync", syncRoutes(db));
 
   // ----- Settings, data -----

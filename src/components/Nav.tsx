@@ -38,6 +38,9 @@ const ICON = {
   write: "M4 20l4-1 11-11-3-3L5 16zM14 6l3 3",
   radical: "M4 4h7v16H4zM14 4h6v7h-6zM14 14h6v6h-6z",
   cards: "M4 8h12v12H4zM8 4h12v12",
+  castle: "M3 21h18M5 21v-6h14v6M4 15l2-4h12l2 4M8 11V8h8v3M6.5 8L12 3l5.5 5zM10.5 21v-3h3v3",
+  swap: "M4 8h15l-4-4M20 16H5l4 4",
+  melody: "M3 16h4l3-9h5l2 6h4",
 } as const;
 type IconName = keyof typeof ICON;
 
@@ -50,7 +53,8 @@ export function Icon({ name, size = 18, className }: { name: IconName; size?: nu
   );
 }
 
-interface Item { to: string; label: string; icon: IconName; count?: "inbox" }
+// end: only this exact page counts as open (its sub-pages have items of their own).
+interface Item { to: string; label: string; icon: IconName; count?: "inbox" | "kansai"; end?: boolean }
 interface Group { key: string; name: string; jp: string; items: Item[] }
 
 export const GROUPS: Group[] = [
@@ -72,6 +76,14 @@ export const GROUPS: Group[] = [
     { to: "/flash", label: "Flash reading", icon: "flash" },
     { to: "/drills", label: "Saved drills", icon: "star" },
   ] },
+  // Its own track (server/kansai/): counted here only, never in Review.
+  { key: "kansai", name: "Kansai-ben", jp: "関西弁", items: [
+    { to: "/kansai", label: "Lessons", icon: "castle", end: true },
+    { to: "/kansai/cards", label: "Kansai cards", icon: "cards", count: "kansai" },
+    { to: "/kansai/convert", label: "Convert it", icon: "swap" },
+    { to: "/kansai/talk", label: "Kansai talk", icon: "convo" },
+    { to: "/kansai/guide", label: "Melody & manners", icon: "melody" },
+  ] },
   { key: "jlpt", name: "JLPT", jp: "試験", items: [
     { to: "/practice", label: "Practice & mock exams", icon: "jlpt" },
     { to: "/progress", label: "Progress", icon: "progress" },
@@ -88,12 +100,13 @@ export const GROUPS: Group[] = [
 // Reviews due now and unread inbox captures, refreshed on navigation, focus and every minute.
 function useCounts() {
   const { pathname } = useLocation();
-  const [c, setC] = useState({ due: 0, inbox: 0 });
+  const [c, setC] = useState({ due: 0, inbox: 0, kansai: 0 });
   const load = useCallback(() => {
     void Promise.all([
       api<{ at: { due: number }[] }>(`/reminders?at=${Date.now()}`).then((r) => r.at[0]?.due ?? 0).catch(() => 0),
       api<unknown[]>("/inbox").then((r) => r.length).catch(() => 0),
-    ]).then(([due, inbox]) => setC({ due, inbox }));
+      api<{ due: number }>("/kansai/due").then((r) => r.due).catch(() => 0),
+    ]).then(([due, inbox, kansai]) => setC({ due, inbox, kansai }));
   }, []);
   useEffect(() => { load(); }, [load, pathname]);
   useEffect(() => {
@@ -157,10 +170,10 @@ export function Sidebar({ pending }: { pending: number }) {
               <Icon name="chevron" size={12} className={cx("transition-transform", shut && "-rotate-90")} />
             </button>
             {!shut && g.items.map((it) => (
-              <NavLink key={it.to} to={it.to} className={itemClass}>
+              <NavLink key={it.to} to={it.to} end={it.end} className={itemClass}>
                 <Icon name={it.icon} />
                 <span className="flex-1 truncate">{it.label}</span>
-                {it.count === "inbox" && counts.inbox > 0 && <span className="text-[11px] font-semibold rounded-full px-1.5 bg-paper text-ink-soft tabular-nums">{counts.inbox}</span>}
+                {it.count && counts[it.count] > 0 && <span className="text-[11px] font-semibold rounded-full px-1.5 bg-paper text-ink-soft tabular-nums">{counts[it.count]}</span>}
               </NavLink>
             ))}
           </div>
@@ -286,11 +299,11 @@ export function MorePage() {
           </h2>
           <div className="grid grid-cols-4 gap-1.5">
             {g.items.map((it) => (
-              <NavLink key={it.to} to={it.to} className="relative flex flex-col items-center justify-center gap-1.5 h-[76px] rounded-xl bg-panel border border-line text-ink">
+              <NavLink key={it.to} to={it.to} end={it.end} className="relative flex flex-col items-center justify-center gap-1.5 h-[76px] rounded-xl bg-panel border border-line text-ink">
                 <Icon name={it.icon} size={22} />
                 <span className="text-[11px] font-medium text-center leading-tight px-1">{it.label === "Practice & mock exams" ? "JLPT practice" : it.label}</span>
-                {it.count === "inbox" && counts.inbox > 0 && (
-                  <span className="absolute top-1.5 right-2 rounded-full bg-accent text-white text-[10px] font-bold px-1.5">{counts.inbox}</span>
+                {it.count && counts[it.count] > 0 && (
+                  <span className="absolute top-1.5 right-2 rounded-full bg-accent text-white text-[10px] font-bold px-1.5">{counts[it.count]}</span>
                 )}
               </NavLink>
             ))}

@@ -13,6 +13,7 @@ import { lazy, Suspense } from "react";
 const GraphPage = lazy(() => import("./pages/GraphPage.tsx").then((m) => ({ default: m.GraphPage })));
 // OCR (tesseract.js) likewise loads only when Scan text is opened.
 const Scan = lazy(() => import("./pages/Scan.tsx").then((m) => ({ default: m.Scan })));
+const Kansai = lazy(() => import("./pages/Kansai.tsx").then((m) => ({ default: m.Kansai })));
 import { Dictionary } from "./pages/Dictionary.tsx";
 import { WordPage } from "./pages/WordPage.tsx";
 import { Settings } from "./pages/Settings.tsx";
@@ -89,6 +90,7 @@ export function App() {
           <Route path="/scan" element={<Suspense fallback={null}><Scan /></Suspense>} />
           <Route path="/kana/*" element={<Kana />} />
           <Route path="/basics/*" element={<Basics />} />
+          <Route path="/kansai/*" element={<Suspense fallback={null}><Kansai /></Suspense>} />
           <Route path="/writing" element={<Writing />} />
           <Route path="/radicals/*" element={<Radicals />} />
           <Route path="/cards" element={<Cards />} />
