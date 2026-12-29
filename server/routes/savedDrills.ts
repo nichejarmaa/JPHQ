@@ -17,7 +17,7 @@ export function savedDrillRoutes(db: DB) {
   app.get("/", (c) => c.json(listSavedDrills(db)));
   app.get("/:id", (c) => c.json(getSavedDrill(db, c.req.param("id"))));
   app.post("/", async (c) => {
-    const b = z.object({ name: z.string().max(200), path: z.string().max(500), desc: z.string().max(500).optional(), items: z.array(item).max(100).optional() })
+    const b = z.object({ name: z.string().max(200), path: z.string().max(2000), desc: z.string().max(500).optional(), items: z.array(item).max(100).optional() })
       .parse(await c.req.json());
     return c.json(saveDrill(db, b));
   });

@@ -35,6 +35,7 @@ import { Radicals } from "./pages/Radicals.tsx";
 import { Cards } from "./pages/Cards.tsx";
 import { startOfflineAudioSync } from "./lib/offlineAudio.ts";
 import { startReminders } from "./lib/reminders.ts";
+import { startDesktopNav } from "./lib/historyNav.ts";
 import { Progress } from "./pages/Progress.tsx";
 import { NotepadPanel, NotepadWindow } from "./components/Notepad.tsx";
 
@@ -48,6 +49,8 @@ export function App() {
   useEffect(() => startOfflineAudioSync(), []);
   // Study reminders (Settings): keeps the next week scheduled.
   useEffect(() => startReminders(), []);
+  // Alt+Left/Right and the mouse's side buttons, in the desktop window.
+  useEffect(() => startDesktopNav(), []);
   useEffect(() => {
     const on = () => setSignedOut(true);
     window.addEventListener("jhq-signed-out", on);

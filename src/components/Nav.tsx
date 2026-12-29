@@ -7,6 +7,7 @@ import { matchPages } from "../lib/pages.ts";
 import { cx } from "./ui.tsx";
 import { SessionChip } from "./SessionChip.tsx";
 import { toggleNotepad } from "./Notepad.tsx";
+import { goStep, useReachable } from "../lib/historyNav.ts";
 
 const ICON = {
   home: "M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z",
@@ -22,6 +23,8 @@ const ICON = {
   star: "M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z",
   speak: "M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3zM5 11a7 7 0 0 0 14 0M12 18v3",
   convo: "M4 5h16v11H10l-5 4v-4H4z",
+  back: "M19 12H5M11 6l-6 6 6 6",
+  forward: "M5 12h14M13 6l6 6-6 6",
   jlpt: "M9 4h6v3H9zM7 5H5v16h14V5h-2M9 14l2 2 4-4",
   progress: "M4 20V10M10 20V4M16 20v-7M2 20h20",
   plan: "M4 6h16v15H4zM4 10h16M8 3v4M16 3v4",
@@ -144,7 +147,8 @@ export function Sidebar({ pending }: { pending: number }) {
     <nav className="hidden md:flex w-60 shrink-0 flex-col border-r border-line bg-panel" aria-label="Main">
       <div className="flex items-center gap-2.5 px-4 h-14 shrink-0">
         <img src="/icon.svg" alt="" className="size-6" />
-        <span className="font-semibold">Japanese HQ</span>
+        <span className="font-semibold flex-1">Japanese HQ</span>
+        <HistoryButtons />
       </div>
       <div className="px-3 pb-3 flex flex-col gap-1">
         <SearchBox inputRef={search} className="mb-2" />
@@ -196,6 +200,21 @@ export function Sidebar({ pending }: { pending: number }) {
         </div>
       </div>
     </nav>
+  );
+}
+
+// Always at the top of the sidebar, on every page (Review and the drills included).
+function HistoryButtons() {
+  const can = useReachable();
+  return (
+    <div className="flex -mr-1.5" role="group" aria-label="Page history">
+      {([[-1, "Back", "back", can.back, "Alt+Left"], [1, "Forward", "forward", can.forward, "Alt+Right"]] as const).map(([step, label, icon, on, keys]) => (
+        <button key={label} type="button" aria-label={label} title={`${label} (${keys})`} disabled={!on} onClick={() => goStep(step)}
+          className="size-8 rounded-lg flex items-center justify-center text-ink-soft hover:bg-paper hover:text-ink disabled:opacity-30 disabled:pointer-events-none">
+          <Icon name={icon} size={17} />
+        </button>
+      ))}
+    </div>
   );
 }
 

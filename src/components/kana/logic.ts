@@ -34,6 +34,15 @@ export const LOOKALIKES: string[] = [
   "シツソン", "クケタ", "ワウフ", "スヌ", "チテ", "コユロ", "マムア", "ナメノ", "セヤ", "ルレ", "ホオ", "ラフ",
   "ぬめね", "われね", "はほま", "さちきそ", "るろ", "いり", "あおめ", "けは", "たな", "こに", "うつら", "しつ",
 ];
+export const scriptOf = (kana: string): KanaScript => (/^[ァ-ヺ]/.test(kana) ? "katakana" : "hiragana");
+/** The look-alike sets of one script. */
+export const lookalikeSets = (script: KanaScript) => LOOKALIKES.filter((s) => scriptOf(s) === script).map((s) => [...s]);
+/** Every kana that shares a look-alike set with this one, itself first; empty when there is none. */
+export function lookalikesOf(kana: string): string[] {
+  const all = LOOKALIKES.filter((s) => s.includes(kana)).flatMap((s) => [...s]);
+  return all.length ? [...new Set([kana, ...all])] : [];
+}
+
 // Syllables that sound close (never identical: じ/ぢ and お/を are excluded as homophones).
 const SOUNDALIKE: string[][] = [
   ["shi", "chi", "ji", "hi", "si"], ["tsu", "su", "zu"], ["sha", "cha", "ja"], ["shu", "chu", "ju"], ["sho", "cho", "jo"],
@@ -207,4 +216,85 @@ export function wordAnswerOk(word: string, typed: string): boolean {
   if (isKana(t.replace(/-/g, "ー"))) return toKatakana(t.replace(/-/g, "ー")) === toKatakana(word);
   const re = new RegExp(`^${wordParts(word).map((alts) => `(?:${alts.map(esc).join("|")})`).join("")}$`);
   return expandMacrons(t).some((x) => re.test(x));
+}
+
+// ---------- Speed drill: what to drill ----------
+
+export const GROUPS: KanaGroup[] = ["basic", "voiced", "combo", "extended"];
+export const ROWS: Record<KanaGroup, string[]> = { basic: BASIC_ROWS, voiced: VOICED_ROWS, combo: COMBO_ROWS, extended: [] };
+export const DRILL_LENGTHS = [10, 20, 50, 100];
+
+/** picked: the kana chosen one by one, by row or by look-alike set, in chart order; none = everything in `groups`. */
+export interface DrillSetup { script: KanaScript; groups: KanaGroup[]; picked: string[]; count: number; ordered: boolean }
+
+const inChartOrder = (script: KanaScript, kana: Iterable<string>) => {
+  const want = new Set(kana);
+  return KANA.filter((k) => k.script === script && k.kana !== "ー" && want.has(k.kana));
+};
+/** Reads picked kana out of `rows=k,s` (whole rows of the groups) and `kana=シツソン` (single ones). */
+export function readPicked(params: URLSearchParams, script: KanaScript, groups: KanaGroup[] = GROUPS): string[] {
+  const rows = params.get("rows")?.split(",").filter(Boolean) ?? [];
+  return inChartOrder(script, [...(rows.length ? kanaOf(script, groups, rows).map((k) => k.kana) : []), ...kanaUnits(params.get("kana") ?? "")]).map((k) => k.kana);
+}
+/** The same the other way: full rows by name, the rest by kana, so a link stays short. */
+export function pickedParams(script: KanaScript, picked: string[]): { groups: KanaGroup[]; rows: string[]; kana: string } {
+  const has = new Set(picked), list = inChartOrder(script, picked);
+  const groups = GROUPS.filter((g) => list.some((k) => k.group === g));
+  const rows = groups.flatMap((g) => ROWS[g].filter((r) => kanaOf(script, [g], [r]).every((k) => has.has(k.kana)) && kanaOf(script, [g], [r]).length));
+  return { groups, rows, kana: list.filter((k) => !(k.group !== "extended" && rows.includes(k.row))).map((k) => k.kana).join("") };
+}
+
+export function parseDrill(params: URLSearchParams): DrillSetup {
+  const script: KanaScript = params.get("script") === "katakana" ? "katakana" : "hiragana";
+  const asked = (params.get("groups") ?? "").split(",").filter((g): g is KanaGroup => GROUPS.includes(g as KanaGroup) && (script === "katakana" || g !== "extended"));
+  const base: KanaGroup[] = asked.length ? asked : ["basic"];
+  const picked = readPicked(params, script, base);
+  const groups = GROUPS.filter((g) => base.includes(g) || picked.some((k) => kanaInfo(k)?.group === g));
+  const n = Number(params.get("n"));
+  return { script, groups, picked, count: DRILL_LENGTHS.includes(n) ? n : 20, ordered: params.get("order") === "ordered" };
+}
+export function drillQuery(s: DrillSetup): string {
+  // Extended katakana share row names with the basic ones (ティ is a "t" too), so with them every pick is spelled out.
+  const p = s.groups.includes("extended") ? { rows: [], kana: s.picked.join("") } : pickedParams(s.script, s.picked);
+  return new URLSearchParams({
+    script: s.script, groups: s.groups.join(","), ...(p.rows.length ? { rows: p.rows.join(",") } : {}), ...(p.kana ? { kana: p.kana } : {}),
+    n: String(s.count), ...(s.ordered ? { order: "ordered" } : {}),
+  }).toString();
+}
+export const drillPool = (s: DrillSetup) => (s.picked.length ? s.picked : kanaOf(s.script, s.groups).map((k) => k.kana));
+
+/** Adds all of `list`, or takes it out again when all of it is already picked. A kana that another
+ *  fully picked set in `keep` needs stays: taking out われね leaves ね for ぬめね. */
+export function togglePicked(picked: string[], list: string[], keep: string[][] = []): string[] {
+  if (!list.every((k) => picked.includes(k))) return [...new Set([...picked, ...list])];
+  const needed = new Set(keep.filter((s) => s !== list && s.join() !== list.join() && s.every((k) => picked.includes(k))).flat());
+  return picked.filter((k) => !list.includes(k) || needed.has(k));
+}
+
+/** What a drill is, in a few words: "rows k s", "シツソン", "12 kana". */
+export function describePicked(script: KanaScript, picked: string[]): string {
+  const p = pickedParams(script, picked);
+  if (p.rows.length && !p.kana) return `rows ${p.rows.map((r) => (r === "n'" ? "n" : r)).join(" ")}`;
+  return picked.length <= 10 ? inChartOrder(script, picked).map((k) => k.kana).join("") : `${picked.length} kana`;
+}
+
+/** n kana from the pool. Shuffled: everything comes once before anything comes again. Up to four kana
+ *  would then be easy to predict (the last of a round is always known), so there one may come again a
+ *  little early. Never the same kana twice in a row, except now and then with only two: strict turns
+ *  could be answered without looking. */
+export function drillDeck(pool: string[], n: number, ordered = false, rng: () => number = Math.random): string[] {
+  if (ordered) return pool.length ? Array.from({ length: n }, (_, i) => pool[i % pool.length]) : [];
+  const seen = new Map(pool.map((k) => [k, 0])), out: string[] = [];
+  const slack = pool.length <= 4 ? 1 : 0;
+  while (out.length < n && pool.length) {
+    const last = out.at(-1), least = Math.min(...seen.values());
+    const again = pool.length === 2 && last !== out.at(-2) && rng() < 0.3;
+    const others = pool.filter((k) => k !== last || again || pool.length === 1);
+    const due = others.filter((k) => seen.get(k)! <= least + slack);
+    const from = due.length ? due : others;
+    const next = again ? last! : from[Math.floor(rng() * from.length)];
+    seen.set(next, seen.get(next)! + 1);
+    out.push(next);
+  }
+  return out;
 }

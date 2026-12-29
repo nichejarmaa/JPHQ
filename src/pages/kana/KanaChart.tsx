@@ -5,7 +5,9 @@ import { speak } from "../../lib/speech.ts";
 import { Button, ErrorNote, Loading, MASTERY_LABEL, MasteryDot, Section, cx } from "../../components/ui.tsx";
 import { PlayButton } from "../../components/Pitch.tsx";
 import { KanaExamples, type KanaProgress } from "../../components/kana/KanaExamples.tsx";
-import { BASIC_ROWS, COMBO_ROWS, VOICED_ROWS, comboRow, gridRow, kanaOf } from "../../components/kana/logic.ts";
+import {
+  BASIC_ROWS, COMBO_ROWS, GROUPS, VOICED_ROWS, comboRow, describePicked, drillQuery, gridRow, kanaOf, lookalikesOf, readPicked, togglePicked,
+} from "../../components/kana/logic.ts";
 import { KANA, kanaInfo, type Kana, type KanaGroup, type KanaScript } from "../../../shared/kana.ts";
 
 const GROUP_LABEL: Record<KanaGroup, string> = { basic: "Basic", voiced: "Voiced (゛゜)", combo: "Combinations", extended: "Extended katakana" };
@@ -18,8 +20,12 @@ export function KanaChart() {
   const [selected, setSelected] = useState<string | null>(null);
   const [note, setNote] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
-  // Rows picked for a combined drill or study: "group:row".
-  const [rows, setRows] = useState<string[]>([]);
+  // Kana picked to drill or study together, kept in the URL so they're still picked on coming back.
+  // While picking, tapping a kana adds or removes it; otherwise it opens its details.
+  const picked = readPicked(params, script);
+  const [wantPick, setWantPick] = useState(false);
+  const picking = wantPick || picked.length > 0;
+  const setPicked = (list: string[]) => setParams({ ...(script === "katakana" ? { script } : {}), ...(list.length ? { kana: list.join("") } : {}) }, { replace: true });
   const { data: progress, error, reload } = useApi<KanaProgress>("/kana/progress");
 
   const study = async (list: Kana[], label: string) => {
@@ -36,7 +42,11 @@ export function KanaChart() {
       setBusy(false);
     }
   };
-  const pick = (k: Kana) => { setSelected(k.kana); speak(k.kana); };
+  const pick = (k: Kana) => {
+    speak(k.kana);
+    if (!picking) setSelected(k.kana);
+    else if (k.kana !== "ー") { setWantPick(true); setPicked(togglePicked(picked, [k.kana])); }
+  };
   const studying = (list: Kana[]) => list.every((k) => progress?.kana[k.kana]?.reading);
   const groups: KanaGroup[] = script === "hiragana" ? ["basic", "voiced", "combo"] : ["basic", "voiced", "combo", "extended"];
   const scriptName = script === "hiragana" ? "hiragana" : "katakana";
@@ -49,9 +59,10 @@ export function KanaChart() {
         key={k.kana}
         onClick={() => pick(k)}
         aria-label={`${k.kana} ${k.romaji}`}
+        aria-pressed={picking ? picked.includes(k.kana) : undefined}
         className={cx(
           "relative flex flex-col items-center justify-center rounded-md border h-16 md:h-[4.5rem] bg-panel min-w-0",
-          selected === k.kana ? "border-accent ring-1 ring-accent" : "border-line hover:border-ink-faint",
+          picked.includes(k.kana) ? "border-accent !bg-accent-soft" : !picking && selected === k.kana ? "border-accent ring-1 ring-accent" : "border-line hover:border-ink-faint",
         )}
       >
         <span lang="ja" className={cx("jp leading-none", [...k.kana].length > 1 ? "text-xl md:text-2xl" : "text-[26px] md:text-3xl")}>{k.kana}</span>
@@ -66,22 +77,18 @@ export function KanaChart() {
     );
   };
 
-  const rowKey = (group: KanaGroup, r: string) => `${group}:${r}`;
   const rowLabel = (group: KanaGroup, r: string) => {
-    const on = rows.includes(rowKey(group, r));
+    const list = kanaOf(script, [group], [r]).map((k) => k.kana), on = list.every((k) => picked.includes(k));
     return (
-      <button type="button" aria-pressed={on} title={on ? "Unselect this row" : "Select this row (pick several to drill or study together)"}
-        onClick={() => setRows(on ? rows.filter((x) => x !== rowKey(group, r)) : [...rows, rowKey(group, r)])}
+      <button type="button" aria-pressed={on} aria-label={`Whole row ${list.join(" ")}`} title={on ? "Unselect this row" : "Select this row (pick several to drill or study together)"}
+        onClick={() => { setWantPick(true); setSelected(null); setPicked(togglePicked(picked, list)); }}
         className={cx("self-center h-8 rounded-md border text-[11px] font-medium", on ? "border-accent bg-accent text-paper" : "border-line text-ink-faint hover:border-ink-faint hover:text-ink")}>
         {r === "n'" ? "n" : r === "a" ? "∅" : r}
       </button>
     );
   };
-  // Selected rows in chart order, for the current script.
-  const picked = groups.flatMap((g) => (g === "basic" ? BASIC_ROWS : g === "voiced" ? VOICED_ROWS : g === "combo" ? COMBO_ROWS : [])
-    .filter((r) => rows.includes(rowKey(g, r))).map((r) => ({ g, r, kana: kanaOf(script, [g], [r]) })));
-  const pickedKana = picked.flatMap((p) => p.kana);
-  const drillLink = `/kana/drill?script=${script}&groups=${[...new Set(picked.map((p) => p.g))].join(",")}&rows=${encodeURIComponent(picked.map((p) => p.r).join(","))}`;
+  const pickedKana = picked.map((k) => kanaInfo(k)!);
+  const pickedText = picked.length <= 24 ? picked.join(" ") : describePicked(script, picked);
 
   const section = (group: KanaGroup) => {
     const list = kanaOf(script, [group]);
@@ -127,7 +134,7 @@ export function KanaChart() {
         <div className="flex flex-wrap items-center gap-2">
           <div className="flex rounded-md border border-line bg-panel p-0.5">
             {(["hiragana", "katakana"] as const).map((s) => (
-              <button key={s} onClick={() => { setParams(s === "katakana" ? { script: s } : {}); setSelected(null); setRows([]); }}
+              <button key={s} onClick={() => { setParams(s === "katakana" ? { script: s } : {}); setSelected(null); setWantPick(false); }}
                 className={cx("px-3 h-8 rounded text-sm", script === s ? "bg-ink text-paper font-medium" : "text-ink-soft hover:bg-paper")}>
                 {s === "hiragana" ? "Hiragana ひらがな" : "Katakana カタカナ"}
               </button>
@@ -136,6 +143,9 @@ export function KanaChart() {
           <label className="flex items-center gap-1.5 text-sm text-ink-soft ml-1">
             <input type="checkbox" checked={hideRomaji} onChange={(e) => setHideRomaji(e.target.checked)} /> Hide romaji
           </label>
+          <Button aria-pressed={picking} className={cx(picking && "border-accent")} onClick={() => { setSelected(null); if (picking) { setPicked([]); setWantPick(false); } else setWantPick(true); }}>
+            {picking ? "Stop picking" : "Pick kana to drill"}
+          </Button>
           <Button className="ml-auto" disabled={busy || !progress || studying(kanaOf(script, groups))}
             onClick={() => void study(kanaOf(script, groups), `all ${scriptName}`)}>
             Study all {scriptName}
@@ -161,8 +171,9 @@ export function KanaChart() {
         <div className="rounded-lg border border-line bg-panel px-4 py-3 text-sm text-ink-soft space-y-1.5">
           <p>
             <b className="font-medium text-ink">Study</b> adds kana to Review (spaced repetition): after you answer a card it leaves Review
-            until it's due again, minutes to days later. <b className="font-medium text-ink">Drill</b> practises any rows right now, as often as
-            you like, without touching that schedule. Tap the letters beside the rows to pick several.
+            until it's due again, minutes to days later. <b className="font-medium text-ink">Drill</b> practises any kana right now, as often as
+            you like, without touching that schedule: press <b className="font-medium text-ink">Pick kana to drill</b> and tap them, or tap the letters
+            beside the rows for whole rows.
           </p>
           <p>
             Suggested order: hiragana basic → voiced → combinations, then katakana the same way, then extended katakana.
@@ -180,18 +191,23 @@ export function KanaChart() {
           {note && <p className="text-xs text-ink">{note} <Link to="/review" className="text-accent hover:underline">Review now →</Link></p>}
         </div>
 
-        {picked.length > 0 && (
+        {picking && (
           <div className="sticky top-2 z-10 flex flex-wrap items-center gap-2 rounded-lg border border-accent bg-panel px-3 py-2 shadow-sm">
-            <span className="text-sm">
-              {picked.length} row{picked.length > 1 ? "s" : ""}: <span lang="ja" className="jp">{picked.map((p) => p.kana.map((k) => k.kana).join("")).join("・")}</span>
+            <span className="text-sm min-w-0">
+              {picked.length ? <>{picked.length} kana: <span lang="ja" className="jp">{pickedText}</span></> : "Tap kana, or the letter beside a row."}
             </span>
             <span className="ml-auto flex flex-wrap gap-1.5">
-              <Link to={drillLink}><Button variant="primary" className="h-8 text-xs">Drill these now</Button></Link>
-              <Button className="h-8 text-xs" disabled={busy || studying(pickedKana)}
-                onClick={() => void study(pickedKana, `${picked.length} row${picked.length > 1 ? "s" : ""}`)}>
-                {studying(pickedKana) ? "All in Review" : "Add to Review"}
-              </Button>
-              <Button variant="ghost" className="h-8 text-xs" onClick={() => setRows([])}>Clear</Button>
+              {picked.length > 0 && (
+                <>
+                  <Link to={`/kana/drill?${drillQuery({ script, groups: GROUPS.filter((g) => pickedKana.some((k) => k.group === g)), picked, count: 20, ordered: false })}`}>
+                    <Button variant="primary" className="h-8 text-xs">Drill these</Button>
+                  </Link>
+                  <Button className="h-8 text-xs" disabled={busy || studying(pickedKana)} onClick={() => void study(pickedKana, `${picked.length} kana`)}>
+                    {studying(pickedKana) ? "All in Review" : "Add to Review"}
+                  </Button>
+                </>
+              )}
+              <Button variant="ghost" className="h-8 text-xs" onClick={() => { setPicked([]); setWantPick(false); }}>{picked.length ? "Clear" : "Cancel"}</Button>
             </span>
           </div>
         )}
@@ -199,7 +215,7 @@ export function KanaChart() {
         {!progress && !error ? <Loading /> : groups.map(section)}
       </div>
 
-      {selected && (
+      {selected && !picking && (
         <Detail kana={selected} progress={progress} busy={busy} onClose={() => setSelected(null)}
           onStudy={(list, label) => void study(list, label)} hideRomaji={hideRomaji} />
       )}
@@ -213,6 +229,7 @@ function Detail({ kana, progress, busy, onClose, onStudy, hideRomaji }: {
   const k = kanaInfo(kana)!;
   const p = progress?.kana[kana];
   const row = kanaOf(k.script, [k.group], [k.row]);
+  const alike = lookalikesOf(kana);
   const [show, setShow] = useState(false);
   const romaji = k.romaji === "-" ? "long vowel mark" : k.romaji;
   return (
@@ -239,6 +256,14 @@ function Detail({ kana, progress, busy, onClose, onStudy, hideRomaji }: {
           <dt className="text-ink-faint">Drill (30 days)</dt>
           <dd>{p?.drill ? `${p.drill.correct}/${p.drill.n} right${p.drill.avgMs ? ` · ${(p.drill.avgMs / 1000).toFixed(1)} s` : ""}` : "—"}</dd>
         </dl>
+      )}
+      {alike.length > 0 && (
+        <div className="mt-4 flex flex-wrap items-center gap-2 text-sm">
+          <span>Don&apos;t confuse with <span lang="ja" className="jp text-lg">{alike.slice(1).join(" ")}</span></span>
+          <Link to={`/kana/drill?${drillQuery({ script: k.script, groups: ["basic"], picked: alike, count: 20, ordered: false })}`}>
+            <Button className="h-7 text-xs">Drill look-alikes</Button>
+          </Link>
+        </div>
       )}
       <h3 className="mt-4 mb-1 text-[11px] uppercase tracking-wide text-ink-faint">Common words</h3>
       <KanaExamples kana={kana} limit={3} />

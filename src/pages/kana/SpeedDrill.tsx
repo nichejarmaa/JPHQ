@@ -6,56 +6,44 @@ import { api, useApi } from "../../lib/api.ts";
 import { Button, Section, cx } from "../../components/ui.tsx";
 import { SaveDrill } from "../../components/SaveDrill.tsx";
 import { ContinueButton, TapToContinue, hasKeyboard } from "../../components/Continue.tsx";
-import { BASIC_ROWS, COMBO_ROWS, VOICED_ROWS, couldContinue, kanaOf, shuffle } from "../../components/kana/logic.ts";
+import {
+  DRILL_LENGTHS, GROUPS, ROWS, couldContinue, describePicked, drillDeck, drillPool, drillQuery, comboRow, gridRow, kanaOf, lookalikeSets, parseDrill, togglePicked, type DrillSetup,
+} from "../../components/kana/logic.ts";
 import type { KanaProgress } from "../../components/kana/KanaExamples.tsx";
-import { kanaAnswerOk, kanaInfo, type KanaGroup, type KanaScript } from "../../../shared/kana.ts";
+import { KANA, kanaAnswerOk, kanaInfo, type KanaGroup, type KanaScript } from "../../../shared/kana.ts";
 
 interface Answer { kana: string; typed: string; correct: boolean; ms: number }
 
-const ALL_GROUPS: KanaGroup[] = ["basic", "voiced", "combo", "extended"];
 const GROUP_LABEL: Record<KanaGroup, string> = { basic: "Basic", voiced: "Voiced", combo: "Combinations", extended: "Extended" };
-const ROWS: Record<KanaGroup, string[]> = { basic: BASIC_ROWS, voiced: VOICED_ROWS, combo: COMBO_ROWS, extended: [] };
 
-// n kana from the pool, shuffled (or in chart order), repeating the pool if needed but never the
-// same kana twice in a row.
-function deck(pool: string[], n: number, ordered = false): string[] {
-  const out: string[] = [];
-  while (out.length < n && pool.length) {
-    const round = ordered ? [...pool] : shuffle(pool);
-    if (out.length && round[0] === out.at(-1) && round.length > 1) round.push(round.shift()!);
-    out.push(...round);
-  }
-  return out.slice(0, n);
+// The same kana in the other script, where it has one (シ ↔ し).
+function inScript(kana: string[], script: KanaScript) {
+  const want = kana.map((k) => kanaInfo(k)!);
+  return KANA.filter((k) => k.script === script && k.kana !== "ー" && want.some((w) => w.group === k.group && w.row === k.row && w.romaji === k.romaji)).map((k) => k.kana);
 }
 
 export function SpeedDrill() {
-  const [params] = useSearchParams();
-  const [script, setScript] = useState<KanaScript>(params.get("script") === "katakana" ? "katakana" : "hiragana");
-  const [groups, setGroups] = useState<KanaGroup[]>(() => {
-    const g = (params.get("groups") ?? "basic").split(",").filter((x): x is KanaGroup => ALL_GROUPS.includes(x as KanaGroup));
-    return g.length ? g : ["basic"];
-  });
-  const [rows, setRows] = useState<string[]>(() => params.get("rows")?.split(",").filter(Boolean) ?? []);
-  const [count, setCount] = useState(() => [20, 50, 100].includes(Number(params.get("n"))) ? Number(params.get("n")) : 20);
-  const [ordered, setOrdered] = useState(params.get("order") === "ordered");
+  // The setup lives in the URL, so it is still there after going back and forward, and Save drill keeps it.
+  const [params, setParams] = useSearchParams();
+  const setup = parseDrill(params);
+  const { script, groups, picked, count, ordered } = setup;
+  const change = (c: Partial<DrillSetup>) => setParams(drillQuery({ ...setup, ...c }), { replace: true });
   const [queue, setQueue] = useState<string[] | null>(null);
   const [answers, setAnswers] = useState<Answer[]>([]);
   const { data: progress, reload } = useApi<KanaProgress>("/kana/progress");
 
-  const usable = groups.filter((g) => script === "katakana" || g !== "extended");
-  const pool = kanaOf(script, usable, rows.length ? rows : undefined).map((k) => k.kana);
+  const pool = drillPool(setup);
   const weak = (progress?.weak ?? []).filter((w) => kanaInfo(w.kana)?.script === script);
 
-  const start = (list: string[], n = count) => { setAnswers([]); setQueue(deck(list, n, ordered)); };
-  // Opened from Saved drills: start straight away.
-  useEffect(() => { if (params.get("go") && pool.length) start(pool); }, []); // eslint-disable-line react-hooks/exhaustive-deps
+  const start = (list: string[], n = count) => { setAnswers([]); setQueue(drillDeck(list, n, ordered)); };
+  // Opened from Saved drills: start straight away, once (not again on coming back to this page).
+  useEffect(() => { if (params.get("go")) { start(pool); change({}); } }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
   const scriptLabel = script === "hiragana" ? "Hiragana" : "Katakana";
-  const what = rows.length ? `rows ${rows.map((r) => (r === "n'" ? "n" : r)).join(" ")}` : usable.map((g) => GROUP_LABEL[g].toLowerCase()).join(" + ");
+  const what = picked.length ? describePicked(script, picked) : groups.map((g) => GROUP_LABEL[g].toLowerCase()).join(" + ");
   const save = (
-    <SaveDrill name={`${scriptLabel} ${what}`} desc={`${scriptLabel} · ${what} · ${count} kana · ${ordered ? "in order" : "shuffled"}`}
-      path={`/kana/drill?script=${script}&groups=${usable.join(",")}${rows.length ? `&rows=${encodeURIComponent(rows.join(","))}` : ""}&n=${count}${ordered ? "&order=ordered" : ""}`}
-      key={`${script}${usable}${rows}${count}${ordered}`} />
+    <SaveDrill name={`${scriptLabel} ${what}`} desc={`${scriptLabel} · ${what} · ${count} long · ${ordered ? "in order" : "shuffled"}`}
+      path={`/kana/drill?${drillQuery(setup)}`} key={drillQuery(setup)} />
   );
 
   if (queue && answers.length < queue.length) {
@@ -66,8 +54,21 @@ export function SpeedDrill() {
       onDone={() => { setQueue(null); void reload(); }} />;
   }
 
-  const toggle = <T,>(list: T[], x: T) => (list.includes(x) ? list.filter((y) => y !== x) : [...list, x]);
-  const rowChoices = usable.flatMap((g) => ROWS[g].map((r) => ({ g, r })));
+  const sets = lookalikeSets(script), everySet = [...new Set(sets.flat())];
+  const pick = (list: string[], keep?: string[][]) => change({ picked: togglePicked(picked, list, keep) });
+  const all = (list: string[]) => list.every((k) => picked.includes(k));
+  const setGroup = (g: KanaGroup) => {
+    const next = groups.includes(g) ? groups.filter((x) => x !== g) : GROUPS.filter((x) => x === g || groups.includes(x));
+    if (next.length) change({ groups: next, picked: picked.filter((k) => next.includes(kanaInfo(k)!.group)) });
+  };
+  const setScript = (to: KanaScript) => {
+    if (to !== script) change({ script: to, groups: groups.filter((g) => to === "katakana" || g !== "extended"), picked: inScript(picked, to) });
+  };
+  const chip = (on: boolean) => cx("rounded-md border jp", on ? "border-accent bg-accent-soft text-ink" : "border-line bg-panel hover:border-ink-faint");
+  const kanaButton = (k: string) => (
+    <button key={k} type="button" aria-pressed={picked.includes(k)} aria-label={`${k} ${kanaInfo(k)?.romaji}`} onClick={() => pick([k])}
+      className={cx("h-10 min-w-0", [...k].length > 1 ? "text-base" : "text-xl", chip(picked.includes(k)))}><span lang="ja">{k}</span></button>
+  );
   return (
     <div className="grid gap-4 md:grid-cols-[minmax(0,1fr)_280px]">
       <Section title="Speed drill">
@@ -81,45 +82,66 @@ export function SpeedDrill() {
             ))}
           </div>
           <div className="flex flex-wrap gap-2">
-            {ALL_GROUPS.filter((g) => script === "katakana" || g !== "extended").map((g) => (
+            {GROUPS.filter((g) => script === "katakana" || g !== "extended").map((g) => (
               <label key={g} className="flex items-center gap-1.5 text-sm">
-                <input type="checkbox" checked={groups.includes(g)} onChange={() => { setGroups(toggle(groups, g)); setRows([]); }} />{GROUP_LABEL[g]}
+                <input type="checkbox" checked={groups.includes(g)} disabled={groups.length === 1 && groups[0] === g} onChange={() => setGroup(g)} />{GROUP_LABEL[g]}
               </label>
             ))}
           </div>
-          {rowChoices.length > 0 && (
-            <div>
-              <p className="text-xs text-ink-faint mb-1">Rows: tap as many as you like {rows.length ? `(${rows.length} picked)` : "(none picked = all)"}</p>
-              <div className="flex flex-wrap gap-1">
-                {rowChoices.map(({ g, r }) => {
-                  const first = kanaOf(script, [g], [r])[0];
-                  return (
-                    <button key={`${g}${r}`} onClick={() => setRows(toggle(rows, r))}
-                      className={cx("h-8 min-w-10 px-2 rounded-md border text-sm jp", rows.includes(r) ? "border-accent bg-accent-soft" : "border-line bg-panel")}>
-                      {first?.kana}<span className="text-[10px] text-ink-faint ml-0.5 font-sans">{r === "n'" ? "n" : r}</span>
-                    </button>
-                  );
-                })}
-              </div>
+          <div>
+            <p className="text-xs text-ink-faint mb-1">Look-alikes: tap a set, or several</p>
+            <div className="flex flex-wrap gap-1.5">
+              {sets.map((set) => (
+                <button key={set.join("")} type="button" aria-pressed={all(set)} onClick={() => pick(set, sets)} className={cx("h-9 px-2.5 text-lg", chip(all(set)))}>
+                  <span lang="ja">{set.join("")}</span>
+                </button>
+              ))}
+              <button type="button" aria-pressed={all(everySet)} onClick={() => pick(everySet)} className={cx("h-9 px-2.5 text-sm font-sans", chip(all(everySet)))}>All look-alikes</button>
             </div>
-          )}
+          </div>
+          <div>
+            <div className="flex items-baseline gap-2 mb-1 min-h-5">
+              <p className="text-xs text-ink-faint">Or tap single kana. The letter in front picks the whole row. {picked.length ? <b className="font-medium text-ink">{picked.length} picked</b> : "None picked = all of them."}</p>
+              {picked.length > 0 && <button type="button" onClick={() => change({ picked: [] })} className="ml-auto text-xs text-accent hover:underline shrink-0">Clear</button>}
+            </div>
+            <div className="space-y-3 max-w-md">
+              {groups.map((g) => (g === "extended"
+                ? <div key={g} className="grid grid-cols-6 gap-1">{kanaOf(script, [g]).map((k) => kanaButton(k.kana))}</div>
+                : (
+                  <div key={g} className={cx("grid gap-1", g === "combo" ? "grid-cols-[2.25rem_repeat(3,minmax(0,1fr))]" : "grid-cols-[2.25rem_repeat(5,minmax(0,1fr))]")}>
+                    {ROWS[g].flatMap((row) => {
+                      const cells = g === "combo" ? comboRow(script, row) : gridRow(script, g, row), list = cells.flatMap((c) => c?.kana ?? []);
+                      return [
+                        <button key={`row ${row}`} type="button" aria-pressed={all(list)} aria-label={`Whole row ${list.join(" ")}`} onClick={() => pick(list)}
+                          className={cx("h-10 rounded-md border text-[11px] font-medium", all(list) ? "border-accent bg-accent text-white" : "border-line text-ink-faint hover:border-ink-faint hover:text-ink")}>
+                          {row === "n'" ? "n" : row === "a" ? "∅" : row}
+                        </button>,
+                        ...cells.map((c, i) => (c ? kanaButton(c.kana) : <span key={`${row}${i}`} aria-hidden />)),
+                      ];
+                    })}
+                  </div>
+                )))}
+            </div>
+          </div>
           <div className="flex flex-wrap items-center gap-2">
             <span className="text-sm text-ink-soft">Order</span>
             {([[false, "Shuffled"], [true, "In order"]] as const).map(([v, label]) => (
-              <button key={label} onClick={() => setOrdered(v)} className={cx("h-8 px-3 rounded-md border text-sm", ordered === v ? "border-ink bg-ink text-paper" : "border-line bg-panel")}>{label}</button>
+              <button key={label} onClick={() => change({ ordered: v })} className={cx("h-8 px-3 rounded-md border text-sm", ordered === v ? "border-ink bg-ink text-paper" : "border-line bg-panel")}>{label}</button>
             ))}
           </div>
           <div className="flex flex-wrap items-center gap-2">
             <span className="text-sm text-ink-soft">Length</span>
-            {[20, 50, 100].map((n) => (
-              <button key={n} onClick={() => setCount(n)} className={cx("h-8 px-3 rounded-md border text-sm", count === n ? "border-ink bg-ink text-paper" : "border-line bg-panel")}>{n}</button>
+            {DRILL_LENGTHS.map((n) => (
+              <button key={n} onClick={() => change({ count: n })} className={cx("h-8 px-3 rounded-md border text-sm", count === n ? "border-ink bg-ink text-paper" : "border-line bg-panel")}>{n}</button>
             ))}
           </div>
-          <div className="flex flex-wrap items-center gap-2">
+          {/* Stays in reach while you pick further down the list. On phones the page is padded 11px more than the tab bar is tall. */}
+          <div className="sticky z-10 -bottom-[11px] md:bottom-0 -mx-4 -mb-4 px-4 py-3 rounded-b-lg border-t border-line bg-panel flex flex-wrap items-center gap-x-3 gap-y-2">
             <Button variant="primary" className="h-10 px-5" disabled={!pool.length} onClick={() => start(pool)}>
               Start · {pool.length} kana
             </Button>
-            {pool.length > 0 && save}
+            {save}
+            {count >= pool.length * 2 && <span className="text-xs text-ink-faint">{count} long: each about {Math.round(count / pool.length)} times</span>}
           </div>
         </div>
       </Section>
