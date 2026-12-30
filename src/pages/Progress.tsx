@@ -508,5 +508,7 @@ function FsrsSection() {
 
 const DRILL_NAME: Record<string, string> = {
   sounds: "Sound pairs", loanword: "Loanwords", verbpair: "Verb pairs", lookalike: "Look-alike kanji", kana_word: "Kana words", wordchoice: "Word choice", soundword: "Sound words",
+  auto_lesson: "Car lessons", auto_word: "Workshop words", auto_tf: "Car exam questions", auto_pic: "Car exam pictures", auto_mock: "Car exam mocks",
+  jft_vocab: "JFT words", jft_expr: "JFT conversation", jft_listen: "JFT listening", jft_read: "JFT reading", jft_mock: "JFT mocks",
   sayword: "Say the word", shadow: "Shadowing", pitch: "Pitch accent", speaking: "Shadow sentences", speech: "Speech",
 };

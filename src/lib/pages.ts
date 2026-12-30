@@ -1,6 +1,8 @@
 // Every place in the app the search box can jump to, with the words people might type for it.
 // Matching is plain and predictable: the start of a label or keyword beats a match inside one.
 
+import { EXAM_SECTIONS } from "./examSections.ts";
+
 export interface PageEntry { to: string; label: string; where: string; keywords: string[] }
 
 export const PAGES: PageEntry[] = [
@@ -44,12 +46,17 @@ export const PAGES: PageEntry[] = [
   { to: "/kansai/convert", label: "Convert it (Kansai-ben)", where: "Kansai-ben", keywords: ["convert", "hen", "へん", "ねん", "kansai conjugation"] },
   { to: "/kansai/talk", label: "Kansai talk", where: "Kansai-ben", keywords: ["kansai conversation", "osaka conversation", "role play"] },
   { to: "/kansai/guide", label: "Melody & manners (Kansai-ben)", where: "Kansai-ben", keywords: ["kansai accent", "osaka accent", "melody", "intonation"] },
-  { to: "/practice", label: "JLPT practice", where: "JLPT", keywords: ["jlpt", "practice test", "test", "exam", "模試"] },
-  { to: "/practice", label: "Mock exam", where: "JLPT · Practice", keywords: ["mock", "mock exam", "full test", "exam"] },
-  { to: "/practice", label: "Official workbooks", where: "JLPT · Practice", keywords: ["official", "workbook", "samples", "公式問題集"] },
-  { to: "/practice", label: "Readiness", where: "JLPT · Practice", keywords: ["readiness", "ready", "pass"] },
-  { to: "/progress", label: "Progress", where: "JLPT", keywords: ["progress", "stats", "statistics", "history", "retention", "進歩"] },
-  { to: "/planner", label: "Study plan", where: "JLPT", keywords: ["study plan", "planner", "schedule", "session", "timer", "計画"] },
+  { to: "/practice", label: "JLPT practice", where: "Exams", keywords: ["jlpt", "practice test", "test", "exam", "模試"] },
+  { to: "/practice", label: "Mock exam", where: "Exams · JLPT", keywords: ["mock", "mock exam", "full test", "exam"] },
+  { to: "/practice", label: "Official workbooks", where: "Exams · JLPT", keywords: ["official", "workbook", "samples", "公式問題集"] },
+  { to: "/practice", label: "Readiness", where: "Exams · JLPT", keywords: ["readiness", "ready", "pass"] },
+  ...(EXAM_SECTIONS.jft ? [{ to: "/exams/jft", label: "JFT-Basic", where: "Exams", keywords: ["jft", "jft basic", "a2", "japan foundation", "everyday japanese test", "国際交流基金"] }] : []),
+  ...(EXAM_SECTIONS.auto ? [
+    { to: "/exams/auto", label: "Car mechanic exam (SSW1)", where: "Exams", keywords: ["car", "mechanic", "automotive", "ssw", "specified skill", "tokutei ginou", "caliper", "micrometer", "自動車整備", "特定技能"] },
+    { to: "/exams/auto/words", label: "Workshop words", where: "Exams · Car mechanic", keywords: ["car parts", "tools", "workshop", "工具", "部品"] },
+  ] : []),
+  { to: "/progress", label: "Progress", where: "Exams", keywords: ["progress", "stats", "statistics", "history", "retention", "進歩"] },
+  { to: "/planner", label: "Study plan", where: "Exams", keywords: ["study plan", "planner", "schedule", "session", "timer", "計画"] },
   { to: "/inbox", label: "Lookup inbox", where: "Tools", keywords: ["inbox", "captures", "shared", "受信"] },
   { to: "/scan", label: "Scan text", where: "Tools", keywords: ["scan", "ocr", "photo", "image", "screenshot", "camera", "読取"] },
   { to: "/dictionaries", label: "Dictionaries", where: "Tools", keywords: ["dictionaries", "yomitan", "import", "monolingual", "辞書"] },

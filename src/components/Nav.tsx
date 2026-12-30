@@ -4,6 +4,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { NavLink, useLocation, useNavigate } from "react-router-dom";
 import { api } from "../lib/api.ts";
 import { matchPages } from "../lib/pages.ts";
+import { EXAM_SECTIONS } from "../lib/examSections.ts";
 import { cx } from "./ui.tsx";
 import { SessionChip } from "./SessionChip.tsx";
 import { toggleNotepad } from "./Notepad.tsx";
@@ -44,6 +45,8 @@ const ICON = {
   castle: "M3 21h18M5 21v-6h14v6M4 15l2-4h12l2 4M8 11V8h8v3M6.5 8L12 3l5.5 5zM10.5 21v-3h3v3",
   swap: "M4 8h15l-4-4M20 16H5l4 4",
   melody: "M3 16h4l3-9h5l2 6h4",
+  plane: "M10.500 13.500L4 11l16-7-4 16-3-6.500zM10.500 13.500L20 4",
+  wrench: "M14.5 6.5a4.500 4.500 0 0 1 5.800-2.800L17.500 6.500l.5 2 2 .5 2.500-2.800a4.500 4.500 0 0 1-6 5.700L8 20.500a2.100 2.100 0 0 1-3-3l8.500-8.500a4.500 4.500 0 0 1 1-2.500z",
 } as const;
 type IconName = keyof typeof ICON;
 
@@ -87,8 +90,10 @@ export const GROUPS: Group[] = [
     { to: "/kansai/talk", label: "Kansai talk", icon: "convo" },
     { to: "/kansai/guide", label: "Melody & manners", icon: "melody" },
   ] },
-  { key: "jlpt", name: "JLPT", jp: "試験", items: [
-    { to: "/practice", label: "Practice & mock exams", icon: "jlpt" },
+  { key: "jlpt", name: "Exams", jp: "試験", items: [
+    { to: "/practice", label: "JLPT practice & mocks", icon: "jlpt" },
+    ...(EXAM_SECTIONS.jft ? [{ to: "/exams/jft", label: "JFT-Basic", icon: "plane" as const }] : []),
+    ...(EXAM_SECTIONS.auto ? [{ to: "/exams/auto", label: "Car mechanic exam", icon: "wrench" as const }] : []),
     { to: "/progress", label: "Progress", icon: "progress" },
     { to: "/planner", label: "Study plan", icon: "plan" },
   ] },

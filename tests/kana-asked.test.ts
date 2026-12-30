@@ -138,7 +138,7 @@ describe("を", () => {
       expect(PARTICLE_OPTIONS.filter((p) => w.reading.includes(p)), w.reading).toEqual([]);
     }
     real.close();
-  });
+  }, 30_000); // the whole dictionary file, from a cold disk
 });
 
 describe("sync with a device on an earlier version", () => {
