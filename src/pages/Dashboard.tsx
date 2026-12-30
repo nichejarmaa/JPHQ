@@ -176,7 +176,7 @@ function QuickStudy({ due, total }: { due: DashboardData["due"]; total: number }
                     {a.key === "all" ? `${n ? `${n} due, then` : "A little of"} kana, words, kanji and grammar, with something new in each` : n ? `${n} due` : "Learn new ones"}
                   </span>
                 </span>
-                <span lang="ja" className="jp text-xl shrink-0 text-ink-faint group-hover:text-accent">{a.jp}</span>
+                <span lang="ja" className="jp text-base sm:text-xl shrink-0 text-ink-faint group-hover:text-accent">{a.jp}</span>
               </Link>
               <Link to={`/review?mode=known${a.key === "all" ? "" : `&kind=${a.key}`}`} title="Go over what you've already learned; doesn't change when cards are due"
                 className="border-t border-line px-3.5 h-8 flex items-center text-xs text-ink-soft hover:text-ink hover:bg-paper">

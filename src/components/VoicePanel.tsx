@@ -166,7 +166,7 @@ function SpeakerRow({ s }: { s: VoicevoxSpeaker }) {
         <span className="flex-1 min-w-0 flex flex-wrap items-center gap-x-2 gap-y-1">
           <span className="jp font-medium">{s.name}</span>
           {s.styles.length > 1 && (
-            <select value={style} aria-label={`${s.name} style`} className="h-6 rounded-md border border-line bg-panel px-1 text-xs jp"
+            <select value={style} aria-label={`${s.name} style`} className="h-6 max-w-full rounded-md border border-line bg-panel px-1 text-xs jp"
               onChange={(e) => { const id = Number(e.target.value); setStyle(id); if (mine) setVoicePrefs({ speaker: id, speakerName: s.name }); }}>
               {s.styles.map((st) => <option key={st.id} value={st.id}>{st.name}</option>)}
             </select>

@@ -5,6 +5,7 @@ import { speak } from "../../lib/speech.ts";
 import { Button, ErrorNote, Loading, MASTERY_LABEL, MasteryDot, Section, cx } from "../../components/ui.tsx";
 import { PlayButton } from "../../components/Pitch.tsx";
 import { HearInWord } from "../../components/kana/HeardWord.tsx";
+import { KanaRows } from "../../components/kana/KanaRows.tsx";
 import { KanaExamples, type KanaProgress } from "../../components/kana/KanaExamples.tsx";
 import {
   BASIC_ROWS, COMBO_ROWS, GROUPS, VOICED_ROWS, comboRow, describePicked, drillQuery, gridRow, kanaOf, lookalikesOf, readPicked, togglePicked,
@@ -64,11 +65,11 @@ export function KanaChart() {
         aria-label={`${k.kana} ${k.romaji}`}
         aria-pressed={picking ? picked.includes(k.kana) : undefined}
         className={cx(
-          "relative flex flex-col items-center justify-center rounded-md border h-16 md:h-[4.5rem] bg-panel min-w-0",
+          "relative flex flex-col items-center justify-center rounded-md border h-16 md:h-[4.5rem] pt-2.5 bg-panel min-w-0",
           picked.includes(k.kana) ? "border-accent !bg-accent-soft" : !picking && selected === k.kana ? "border-accent ring-1 ring-accent" : "border-line hover:border-ink-faint",
         )}
       >
-        <span lang="ja" className={cx("jp leading-none", [...k.kana].length > 1 ? "text-xl md:text-2xl" : "text-[26px] md:text-3xl")}>{k.kana}</span>
+        <span lang="ja" className={cx("jp leading-none whitespace-nowrap", [...k.kana].length > 1 ? "text-xl md:text-2xl" : "text-[26px] md:text-3xl")}>{k.kana}</span>
         <span className={cx("text-[11px] mt-1 text-ink-faint h-3.5", hideRomaji && "invisible")}>{k.romaji === "-" ? "long" : k.romaji}</span>
         {k.kana !== "ー" && (
           <span className="absolute top-1 right-1 flex gap-0.5">
@@ -112,11 +113,11 @@ export function KanaChart() {
       >
         {group === "combo" ? (
           <div className="grid grid-cols-[2rem_repeat(3,minmax(0,1fr))] gap-1.5 max-w-sm">
-            {COMBO_ROWS.flatMap((r) => [<span key={`l${r}`} className="contents">{rowLabel(group, r)}</span>, ...comboRow(script, r).map(cell)])}
+            <KanaRows rows={COMBO_ROWS} cellsOf={(r) => comboRow(script, r)} label={(r) => rowLabel(group, r)} cell={cell} />
           </div>
         ) : group === "extended" ? (
           <>
-            <div className="grid grid-cols-4 sm:grid-cols-6 lg:grid-cols-7 gap-1.5">{KANA.filter((k) => k.group === "extended").map(cell)}</div>
+            <div className="grid grid-cols-4 sm:grid-cols-6 xl:grid-cols-7 gap-1.5">{KANA.filter((k) => k.group === "extended").map(cell)}</div>
             <p className="text-xs text-ink-faint mt-3">
               <span className="jp">ー</span> lengthens the vowel before it: <span className="jp">コーヒー</span> kōhī (type koohii or ko-hi-).
               Small <span className="jp">ッ</span> doubles the next consonant: <span className="jp">カップ</span> kappu.
@@ -124,7 +125,7 @@ export function KanaChart() {
           </>
         ) : (
           <div className="grid grid-cols-[2rem_repeat(5,minmax(0,1fr))] gap-1.5 max-w-lg">
-            {(group === "basic" ? BASIC_ROWS : VOICED_ROWS).flatMap((r) => [<span key={`l${r}`} className="contents">{rowLabel(group, r)}</span>, ...gridRow(script, group, r).map(cell)])}
+            <KanaRows rows={group === "basic" ? BASIC_ROWS : VOICED_ROWS} cellsOf={(r) => gridRow(script, group, r)} label={(r) => rowLabel(group, r)} cell={cell} />
           </div>
         )}
       </Section>
