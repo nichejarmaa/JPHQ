@@ -4,6 +4,7 @@ import { api, useApi } from "../../lib/api.ts";
 import { speak } from "../../lib/speech.ts";
 import { Button, ErrorNote, Loading, MASTERY_LABEL, MasteryDot, Section, cx } from "../../components/ui.tsx";
 import { PlayButton } from "../../components/Pitch.tsx";
+import { HearInWord } from "../../components/kana/HeardWord.tsx";
 import { KanaExamples, type KanaProgress } from "../../components/kana/KanaExamples.tsx";
 import {
   BASIC_ROWS, COMBO_ROWS, GROUPS, VOICED_ROWS, comboRow, describePicked, drillQuery, gridRow, kanaOf, lookalikesOf, readPicked, togglePicked,
@@ -265,6 +266,7 @@ function Detail({ kana, progress, busy, onClose, onStudy, hideRomaji }: {
           </Link>
         </div>
       )}
+      <HearInWord key={kana} kana={kana} className="mt-4" />
       <h3 className="mt-4 mb-1 text-[11px] uppercase tracking-wide text-ink-faint">Common words</h3>
       <KanaExamples kana={kana} limit={3} />
       {kana !== "ー" && (

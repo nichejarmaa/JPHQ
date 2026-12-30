@@ -21,6 +21,12 @@ const keyOf = (a: Recording): AudioKey => (isWord(a) ? a.key : a.audioId);
 // one (Settings → offline recordings), otherwise streamed from tatoeba.org or upload.wikimedia.org.
 // Imperative helper for keyboard shortcuts and auto-play.
 let current: HTMLAudioElement | null = null;
+/** Makes this the one recording that plays: stops any other, and the synthetic voice. */
+export function takeOver(el: HTMLAudioElement) {
+  if (current !== el) current?.pause();
+  stopSpeech();
+  current = el;
+}
 export async function playNative(a: Recording, rate = 1) {
   current?.pause();
   stopSpeech(); // never on top of the synthetic voice

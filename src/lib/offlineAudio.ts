@@ -49,6 +49,9 @@ function savedIds() {
   return saved;
 }
 
+/** Keys of the recordings saved on this device. */
+export const savedAudio = () => savedIds();
+
 // The saved copy when there is one, otherwise the stream (Tatoeba or Wikimedia).
 export async function audioSrc(key: AudioKey, streamUrl: string): Promise<string> {
   if (!store) return streamUrl;

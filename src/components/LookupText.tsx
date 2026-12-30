@@ -3,6 +3,7 @@
 // click a word (or use the arrow keys and Enter) for a popover with meaning, reading, pitch and
 // actions. Used by the Reader and the Lookup inbox.
 import { Fragment, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { saidAs } from "../lib/speech.ts";
 import { Tags } from "./WordType.tsx";
 import { Link } from "react-router-dom";
 import { api } from "../lib/api.ts";
@@ -280,7 +281,7 @@ function WordPopover({ token, sentence, anchor, source, profile, hideEnglish, on
       </div>
       <div className="mt-2 flex flex-wrap items-end gap-3">
         {w?.pitch.slice(0, 1).map((p) => <Pitch key={p.reading} reading={p.reading} patterns={p.patterns} />)}
-        {reading && <PlayButton text={reading} />}
+        {reading && <PlayButton text={saidAs(reading, w?.word.sense[0]?.partOfSpeech)} />}
       </div>
       <div className="mt-3 max-h-[38vh] md:max-h-56 overflow-y-auto pr-1">
         {error ? <p className="text-sm text-accent">{error}</p> : !w ? <p className="text-sm text-ink-faint">Loading…</p> : <Meanings w={w} profile={profile} hideEnglish={hideEnglish} />}

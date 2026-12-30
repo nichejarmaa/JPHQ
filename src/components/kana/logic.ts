@@ -49,7 +49,7 @@ const SOUNDALIKE: string[][] = [
   ["ra", "na", "da"], ["ri", "ni", "di"], ["ru", "nu"], ["re", "ne"], ["ro", "no"], ["e", "i"], ["u", "o"], ["fu", "hu", "ho"],
   ["kyo", "kyu", "ko"], ["ryo", "ryu", "ro"], ["nyo", "nyu", "no"], ["fa", "ha"], ["fi", "hi"], ["fe", "he"], ["fo", "ho"],
   ["ti", "chi"], ["di", "ji"], ["vu", "bu"], ["va", "ba"], ["vi", "bi"], ["ve", "be"], ["vo", "bo"], ["wi", "ui"], ["we", "ue"],
-  ["she", "se"], ["je", "ze"], ["che", "te"],
+  ["n", "nu"], ["n", "mu"], ["n", "u"], ["she", "se"], ["je", "ze"], ["che", "te"],
 ];
 // Unvoiced ↔ voiced consonants (か/が, さ/ざ, た/だ, は/ば/ぱ).
 const VOICING: string[][] = [["k", "g"], ["s", "z", "sh", "j"], ["t", "d", "ch"], ["h", "b", "p", "f"]];
@@ -75,11 +75,12 @@ const COMPATIBLE: Record<KanaGroup, KanaGroup[]> = {
 };
 
 // Wrong options for "which kana did you hear?": same script, never the answer or a homophone,
-// look-alikes and sound-alikes first, then same vowel / same row, with some randomness.
+// look-alikes and sound-alikes first, then same vowel / same row, with some randomness. ん is heard
+// at the end of a word, the others at the start, where it never stands: it isn't offered for them.
 export function distractors(kana: string, n = 3, rng: () => number = Math.random): string[] {
   const info = kanaInfo(kana);
   if (!info) return [];
-  const pool = KANA.filter((k) => k.script === info.script && k.kana !== info.kana && k.kana !== "ー"
+  const pool = KANA.filter((k) => k.script === info.script && k.kana !== info.kana && k.kana !== "ー" && k.romaji !== "n"
     && COMPATIBLE[info.group].includes(k.group) && !homophones(k, info));
   const score = (k: Kana) => (looksAlike(k.kana, info.kana) ? 4 : 0) + (soundsAlike(k, info) ? 3 : 0)
     + (vowelOf(k.romaji) === vowelOf(info.romaji) ? 1 : 0) + (k.row === info.row ? 1 : 0) + rng() * 2;

@@ -1,7 +1,8 @@
 // Review card for kind 'kana' (ref = the kana). Rendered entirely from shared/kana.ts:
 //   kana_reading   — big kana → type its romaji (plain input, not converted to kana).
-//   kana_listening — the kana is spoken (synthetic voice, R replays) → pick it from 4 kana of the
-//                    same script, look-alikes and sound-alikes preferred (keys 1–4).
+//   kana_listening — a native recording of a word plays (R replays) → pick the kana it starts with
+//                    from 4 of the same script, look-alikes and sound-alikes preferred (keys 1–4).
+//                    No recording, or it doesn't start in time: the synthetic voice says the kana.
 // The answer decides the suggested grade (Good / Again); any grade can still be chosen.
 import { useEffect, useMemo, useRef, useState } from "react";
 import { KANA, kanaAnswerOk, kanaInfo } from "../../../shared/kana.ts";
@@ -13,6 +14,9 @@ import { Button, cx } from "../ui.tsx";
 import { PlayButton } from "../Pitch.tsx";
 import { VoiceNote } from "../VoiceNote.tsx";
 import { KanaExamples } from "./KanaExamples.tsx";
+import { HearInWord, HeardWordLine } from "./HeardWord.tsx";
+import { firstHearing, noteFailed, rememberHeard, startWithin, takeHeard, type Heard } from "./heard.ts";
+import { takeOver } from "../NativeAudio.tsx";
 import { listeningOptions, looksAlike } from "./logic.ts";
 import { Key, hasKeyboard } from "../Continue.tsx";
 
@@ -26,16 +30,32 @@ export function KanaReviewCard({ card, practice, onGrade, onCantListen }: { card
   const [verdict, setVerdict] = useState<boolean | null>(null);
   const [choice, setChoice] = useState<string | null>(null);
   const [voice, setVoice] = useState(true);
+  const [heard, setHeard] = useState<Heard | null | undefined>(undefined); // undefined: loading; null: synthetic voice
   const started = useRef(Date.now());
   const input = useRef<HTMLInputElement>(null);
   const options = useMemo(() => (listening ? listeningOptions(kana) : []), [kana, listening]);
 
   useEffect(() => {
     if (!listening) { input.current?.focus(); return; }
-    let live = true;
-    void voicesReady().then((ok) => { if (!live) return; setVoice(ok); if (ok) speak(kana); });
-    return () => { live = false; };
+    let live = true, el: HTMLAudioElement | null = null;
+    void firstHearing(() => takeHeard(kana), (h) => { if (!live) return false; el = h.el; takeOver(h.el); return true; }, noteFailed).then(async (r) => {
+      if (!live) return;
+      setHeard(r.heard);
+      if (r.heard) { rememberHeard(kana, r.heard.word.audio.key); return; }
+      const ok = await voicesReady();
+      if (!live) return;
+      setVoice(ok);
+      if (ok) speak(kana);
+    });
+    return () => { live = false; el?.pause(); };
   }, [card.id]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  const replay = async () => {
+    if (!listening || heard === null) { speak(kana); return; }
+    if (!heard) return; // still loading: it plays by itself
+    takeOver(heard.el);
+    if (await startWithin(heard.el) === "failed" && !revealed) { setHeard(null); speak(kana); }
+  };
 
   const reveal = () => {
     if (revealed) return;
@@ -58,7 +78,7 @@ export function KanaReviewCard({ card, practice, onGrade, onCantListen }: { card
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       const inInput = e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement;
-      if ((e.key === "r" || e.key === "R") && !inInput) { e.preventDefault(); speak(kana); return; }
+      if ((e.key === "r" || e.key === "R") && !inInput) { e.preventDefault(); void replay(); return; }
       if (!revealed) {
         if (listening && /^[1-4]$/.test(e.key) && !inInput) { e.preventDefault(); const o = options[Number(e.key) - 1]; if (o) choose(o); return; }
         if (e.key === "Enter" || (e.key === " " && !inInput)) { e.preventDefault(); reveal(); }
@@ -89,9 +109,14 @@ export function KanaReviewCard({ card, practice, onGrade, onCantListen }: { card
 
           {listening ? (
             <div className="flex flex-col items-center gap-3">
-              <PlayButton big text={kana} />
-              <p className="text-sm text-ink-faint">Which {info.script} did you hear?{hasKeyboard() && <> <kbd>1</kbd>–<kbd>4</kbd> · <kbd>R</kbd> replays</>}</p>
-              <VoiceNote />
+              {heard === null ? <PlayButton big text={kana} /> : (
+                <button type="button" onClick={() => void replay()} disabled={!heard} aria-label="Play the word again (native recording)" title="Native recording"
+                  className="h-20 w-20 text-3xl rounded-full border border-m-mature/40 text-m-mature hover:bg-m-mature/10 disabled:opacity-50">{heard ? "▶" : "…"}</button>
+              )}
+              <p className="text-sm text-ink-faint text-center">
+                {heard === null ? <>Which {info.script} did you hear?</>
+                  : <>Which {info.script} do you hear at the <b className="text-ink">{info.romaji === "n" ? "end" : "start"}</b> of the word?</>}{hasKeyboard() && <> <kbd>1</kbd>–<kbd>4</kbd> · <kbd>R</kbd> replays</>}</p>
+              {heard === null ? <VoiceNote /> : <p className="text-[11px] text-ink-faint">{heard ? "Native recording of a word" : "Loading a native recording…"}</p>}
               {!voice && <p className="text-sm text-accent text-center">No Japanese voice is installed on this device. Add one in your system's speech settings; you can still reveal the answer.</p>}
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 w-full max-w-md mt-2">
                 {options.map((o, i) => (
@@ -145,8 +170,9 @@ export function KanaReviewCard({ card, practice, onGrade, onCantListen }: { card
                 {listening && <span lang="ja" className="jp text-5xl">{kana}</span>}
                 <span className="text-3xl font-semibold">{info.romaji === "-" ? "long vowel mark" : info.romaji}</span>
                 {info.alt.length > 0 && <span className="text-sm text-ink-faint">also {info.alt.filter((a) => /^[a-z']+$/.test(a)).join(", ")}</span>}
-                <PlayButton text={kana} />
+                {!heard && <PlayButton text={kana} />}
               </div>
+              {listening && heard && <HeardWordLine kana={kana} word={heard.word} at={heard.at} />}
               {listening && choice && choice !== kana && (
                 <p className="text-center text-sm text-ink-soft">
                   You picked <span lang="ja" className="jp text-lg">{choice}</span> ({kanaInfo(choice)?.romaji})
@@ -158,6 +184,7 @@ export function KanaReviewCard({ card, practice, onGrade, onCantListen }: { card
                   {similar.map((s) => <span key={s.kana} className="mx-1"><span lang="ja" className="jp text-base text-ink-soft">{s.kana}</span> {s.romaji}</span>)}
                 </p>
               )}
+              {!listening && <HearInWord kana={kana} className="text-center" />}
               <KanaExamples kana={kana} limit={2} className="max-w-sm mx-auto" />
             </div>
           )}

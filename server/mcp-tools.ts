@@ -126,7 +126,7 @@ export function tools(db: DB) {
 
     get_study_stats: tool({
       title: "Get study stats",
-      description: "Learning progress per dimension (kanji meaning / on'yomi / kun'yomi / writing, vocab meaning / reading / recall) as counts of known, mature, young, learning and unseen cards; today's reviews and time; true retention over 7 and 30 days; 14-day review forecast and study history.",
+      description: "Learning progress per dimension (kanji meaning / on'yomi / kun'yomi / writing, vocab meaning / reading / recall) as counts of known, mature, young, learning and unseen cards; today's reviews and review time (ms), and drill answers and drill time beside them (drills, drillMs; reviews never include drills); true retention over 7 and 30 days; 14-day review forecast; study per day for 14 days (minutes = reviews, drillMinutes = drills; add them for total study time, but not the timed sessions of get_study_time, which cover the same minutes).",
       input: {},
       handler: () => dashboard(db),
     }),

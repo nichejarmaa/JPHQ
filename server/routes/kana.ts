@@ -2,6 +2,7 @@
 import { Hono } from "hono";
 import { z } from "zod";
 import type { DB } from "../core/db.ts";
+import { heardWords } from "../kanaListen.ts";
 import { exampleWords, kanaProgress, kanaWords, logPractice, studyKana } from "../kana.ts";
 
 const entry = z.object({
@@ -31,6 +32,9 @@ export function kanaRoutes(db: DB) {
     const kana = c.req.query("kana") ?? "";
     return c.json(exampleWords(db, kana, Math.min(Number(c.req.query("limit") ?? 3) || 3, 10)));
   });
+
+  // Recorded words for a kana's listening card, best first; none = the synthetic voice.
+  app.get("/heard", (c) => c.json(heardWords(db, c.req.query("kana") ?? "")));
 
   // Real words written in one script, for the word-reading drills.
   app.get("/words", (c) => {

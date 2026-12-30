@@ -3,6 +3,7 @@ import type { DB } from "./core/db.ts";
 import { DIMENSIONS, MATURE_STABILITY_DAYS, type Dimension } from "../shared/model.ts";
 import { dayStart, newIntroducedToday } from "./srs.ts";
 import { getSettings } from "./settings.ts";
+import { dayGrid, studyDays, toMinutes } from "./studyTime.ts";
 
 export function dashboard(db: DB, now = Date.now()) {
   const s = getSettings(db);
@@ -40,19 +41,17 @@ export function dashboard(db: DB, now = Date.now()) {
       .get(start, end) as { n: number }).n;
   });
 
-  // Study time per day over the last 14 days, from review durations.
-  const history = Array.from({ length: 14 }, (_, i) => {
-    const start = today - (13 - i) * 86_400_000;
-    const r = db.prepare(`SELECT count(*) n, coalesce(sum(duration_ms), 0) ms FROM review_logs WHERE reviewed_at >= ? AND reviewed_at < ?`)
-      .get(start, start + 86_400_000) as { n: number; ms: number };
-    return { day: start, reviews: r.n, minutes: Math.round(r.ms / 60000) };
-  });
+  // Study per day over the last 14 days: reviews (minutes) and drills beside them (drillMinutes).
+  const study = studyDays(db, dayGrid(now, 14, s.rolloverHour));
+  const history = study.map((d) => ({
+    day: d.day, reviews: d.reviews + d.practice, minutes: toMinutes(d.ms), drills: d.drills, drillMinutes: toMinutes(d.drillMs),
+  }));
 
   const items = db.prepare(`SELECT kind, count(*) n FROM items GROUP BY kind`).all() as { kind: string; n: number }[];
 
   return {
     dimensions: perDim.map((d) => ({ ...d, label: DIMENSIONS[d.dimension]?.label ?? d.dimension, kind: DIMENSIONS[d.dimension]?.kind })),
-    today: { ...todayLog, again: todayLog.again ?? 0, newIntroduced: newIntroducedToday(db, now), newLimit: s.newPerDay },
+    today: { ...todayLog, again: todayLog.again ?? 0, newIntroduced: newIntroducedToday(db, now), newLimit: s.newPerDay, drills: study[13].drills, drillMs: study[13].drillMs },
     retention: { last7: retention(now - 7 * 86_400_000), last30: retention(now - 30 * 86_400_000) },
     forecast,
     history,

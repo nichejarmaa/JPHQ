@@ -22,6 +22,9 @@
   --color-m-young: #5aa08a;
   --color-m-mature: #2f7d4f;
   --color-m-known: #4a6fb5;
+  /* Study-time charts: told apart by colour-blind readers too, 3:1 on the panel. */
+  --color-study-reviews: #4a6fb5;
+  --color-study-drills: #bf7d15;
 
   --font-sans: "Inter", "Segoe UI", system-ui, -apple-system, "Hiragino Sans", "Yu Gothic UI", "Noto Sans JP", "Meiryo", sans-serif;
   --font-jp: "Hiragino Sans", "Yu Gothic UI", "Yu Gothic", "Noto Sans JP", "Meiryo", sans-serif;
@@ -45,6 +48,8 @@
   --color-reading-soft: #262b45;
   --color-m-none: #3d3a35;
   --color-m-new: #5f6773;
+  --color-study-reviews: #6f86d6;
+  --color-study-drills: #c98a22;
 }
 
 html, body, #root { height: 100%; }

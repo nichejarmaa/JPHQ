@@ -5,6 +5,7 @@
 import type { DB } from "./core/db.ts";
 import { audioFor, wordAudioForMany } from "./audio.ts";
 import { getWord, recordedSentences } from "./dict.ts";
+import { wantedKanaAudio } from "./kanaListen.ts";
 import { grammarExamples } from "./grammar.ts";
 
 // Per word: the recordings of its dictionary examples plus the first few "real sentences" (what
@@ -31,13 +32,14 @@ export function wantedAudio(db: DB): number[] {
   return [...ids].sort((a, b) => a - b);
 }
 
-// The recording of each studied word itself (the one the word page and review cards play), by
+// The recording of each studied word itself (the one the word page and review cards play) and a few
+// words for each studied kana (its listening cards), by
 // its key ("w<Commons page id>" / "t<git blob id prefix>"), with the address it's downloaded from.
 export function wantedWordAudio(db: DB): { key: string; url: string }[] {
   const words = (db.prepare(`SELECT ref FROM items WHERE kind = 'vocab'`).all() as { ref: string }[]).flatMap((r) => {
     const w = getWord(db, Number(r.ref));
     return w ? [{ id: Number(r.ref), reading: w.word.kana[0]?.text }] : [];
   });
-  const byKey = new Map([...wordAudioForMany(db, words).values()].map((a) => [a.key, a.url]));
+  const byKey = new Map([...wordAudioForMany(db, words).values(), ...wantedKanaAudio(db)].map((a) => [a.key, a.url]));
   return [...byKey].sort((a, b) => (a[0] < b[0] ? -1 : 1)).map(([key, url]) => ({ key, url }));
 }

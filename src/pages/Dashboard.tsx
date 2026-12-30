@@ -4,6 +4,7 @@ import { minutes, pct } from "../lib/format.ts";
 import { useState } from "react";
 import type { Coverage, Dashboard as DashboardData, PathWord } from "../lib/types.ts";
 import { Button, ErrorNote, Loading, Page, Section, cx } from "../components/ui.tsx";
+import { StudyBars, StudyLegend, TIME_NOTE } from "../components/StudyBars.tsx";
 import { DIMENSIONS, type Dimension } from "../../shared/model.ts";
 
 const ORDER = Object.keys(DIMENSIONS) as Dimension[];
@@ -24,6 +25,7 @@ export function Dashboard() {
   const { dueTotal: due, newAvailable: startable } = d.queue;
   const dims = [...d.dimensions].sort((a, b) => ORDER.indexOf(a.dimension) - ORDER.indexOf(b.dimension));
   const empty = !d.dimensions.length;
+  const today = d.history[d.history.length - 1];
   const label = [due && `${due} due`, startable && `${startable} new`].filter(Boolean).join(" + ");
 
   return (
@@ -106,6 +108,12 @@ export function Dashboard() {
             <dd className="text-right tabular-nums">{d.today.reviews}</dd>
             <dt className="text-ink-soft">Review time</dt>
             <dd className="text-right tabular-nums">{minutes(d.today.ms)}</dd>
+            <dt className="text-ink-soft" title="Answers in every drill outside Review. Kansai-ben has its own progress page and isn't counted here.">Drill answers</dt>
+            <dd className="text-right tabular-nums">{d.today.drills}</dd>
+            <dt className="text-ink-soft" title={TIME_NOTE}>Drill time</dt>
+            <dd className="text-right tabular-nums">{minutes(d.today.drillMs)}</dd>
+            <dt className="font-medium" title={TIME_NOTE}>Study time</dt>
+            <dd className="text-right tabular-nums font-medium">{minutes((today.minutes + today.drillMinutes) * 60_000)}</dd>
             <dt className="text-ink-soft">New started</dt>
             <dd className="text-right tabular-nums">{d.today.newIntroduced} <span className="text-ink-faint">/ {d.today.newLimit}</span></dd>
             <dt className="text-ink-soft" title="Share of reviews of already-learned cards answered Hard, Good or Easy">Retention 7d</dt>
@@ -121,9 +129,16 @@ export function Dashboard() {
           </Section>
         )}
 
-        {d.history.some((h) => h.reviews) && (
-          <Section title="Review time, last 14 days">
-            <Bars values={d.history.map((h) => h.minutes)} labels={d.history.map((h) => new Date(h.day).toLocaleDateString(undefined, { weekday: "narrow" }))} unit="min" />
+        {d.history.some((h) => h.reviews || h.drills) && (
+          <Section title="Study time, last 14 days">
+            <div title={TIME_NOTE}>
+              <StudyBars totals height="h-24" unit="min" reviews={d.history.map((h) => h.minutes)} drills={d.history.map((h) => h.drillMinutes)}
+                labels={d.history.map((h) => new Date(h.day).toLocaleDateString(undefined, { weekday: "short", month: "short", day: "numeric" }))} />
+              <div className="flex gap-1 mt-1">
+                {d.history.map((h) => <span key={h.day} className="flex-1 text-center text-[10px] text-ink-faint">{new Date(h.day).toLocaleDateString(undefined, { weekday: "narrow" })}</span>)}
+              </div>
+              <div className="mt-2 flex flex-wrap items-center gap-x-4 text-[11px] text-ink-faint"><StudyLegend /> <span>minutes a day</span></div>
+            </div>
           </Section>
         )}
 
@@ -183,7 +198,7 @@ function Bars({ values, labels, unit }: { values: number[]; labels: string[]; un
         {values.map((v, i) => (
           <div key={i} className="flex-1 flex flex-col items-center justify-end h-full" title={`${labels[i]}: ${v} ${unit}`}>
             <span className="text-[10px] text-ink-faint tabular-nums mb-0.5">{v || ""}</span>
-            <div className={cx("w-full rounded-sm", i === 0 && unit === "reviews" ? "bg-accent" : "bg-ink-faint/60")} style={{ height: `${(v / max) * 80}%`, minHeight: v ? 2 : 0 }} />
+            <div className={cx("w-full rounded-sm", i === 0 ? "bg-accent" : "bg-ink-faint/60")} style={{ height: `${(v / max) * 80}%`, minHeight: v ? 2 : 0 }} />
           </div>
         ))}
       </div>

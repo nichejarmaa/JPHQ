@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Link, useParams } from "react-router-dom";
+import { saidAs } from "../lib/speech.ts";
 import { useApi } from "../lib/api.ts";
 import type { WordDetail } from "../lib/types.ts";
 import { ErrorNote, Loading, MasteryBars, Page, Section } from "../components/ui.tsx";
@@ -33,7 +34,7 @@ export function WordPage() {
             <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1">
               <span lang="ja" className="jp text-5xl">{w.headword}</span>
               <span lang="ja" className="jp text-2xl text-reading">{word.kana.map((k) => k.text).join("、")}</span>
-              <WordVoice text={word.kana[0]?.text ?? w.headword} audio={w.wordAudio} accent={w.pitch.find((p) => p.reading === word.kana[0]?.text)?.patterns[0]} className="self-center" />
+              <WordVoice text={saidAs(word.kana[0]?.text ?? w.headword, word.sense[0]?.partOfSpeech)} audio={w.wordAudio} accent={w.pitch.find((p) => p.reading === word.kana[0]?.text)?.patterns[0]} className="self-center" />
             </div>
             <div className="mt-2 flex flex-wrap gap-1.5 text-[11px]">
               {w.jlpt && <span className="rounded-full bg-reading-soft text-reading px-2 py-0.5" title="Jonathan Waller's JLPT list. No official JLPT word lists exist since 2010.">JLPT N{w.jlpt} · Waller list, unofficial</span>}

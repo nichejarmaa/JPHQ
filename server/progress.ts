@@ -4,9 +4,10 @@
 import { DefaultScheduler } from "ts-fsrs";
 import { json, tx, type DB } from "./core/db.ts";
 import { DIMENSIONS, MATURE_STABILITY_DAYS, type Dimension, type ItemKind } from "../shared/model.ts";
-import { dayStart, HttpError, type CardRow } from "./srs.ts";
+import { HttpError, type CardRow } from "./srs.ts";
 import { getSettings } from "./settings.ts";
 import { studyStats } from "./study.ts";
+import { dayGrid, studyDays, toMinutes, type DayGrid } from "./studyTime.ts";
 import { itemLabels } from "./labels.ts";
 
 const DAY = 86_400_000;
@@ -14,27 +15,6 @@ const LEARNING_MAX_MS = 12 * 3_600_000; // a scheduled interval shorter than thi
 
 export type Maturity = "learning" | "young" | "mature" | "known";
 export const MATURITIES: Maturity[] = ["mature", "young", "learning", "known"];
-
-// Local study days (starting at the rollover hour) ending with today.
-function dayGrid(now: number, days: number, rolloverHour: number) {
-  const today = dayStart(now, rolloverHour);
-  const starts: number[] = [];
-  for (let i = days - 1; i >= 0; i--) {
-    const d = new Date(today);
-    d.setDate(d.getDate() - i);
-    starts.push(d.getTime());
-  }
-  const end = new Date(today);
-  end.setDate(end.getDate() + 1);
-  const ends = [...starts.slice(1), end.getTime()];
-  // First day whose end is after t (0 for anything before the window, days for anything after it).
-  const index = (t: number) => {
-    let lo = 0, hi = ends.length;
-    while (lo < hi) { const mid = (lo + hi) >> 1; if (ends[mid] > t) hi = mid; else lo = mid + 1; }
-    return lo;
-  };
-  return { starts, ends, index, from: starts[0] };
-}
 
 interface LogRow { card_id: number; reviewed_at: number; state_before: number | null; stability_after: number | null; due_after: number | null; rating: number }
 interface CardLite { id: number; dimension: Dimension; status: CardRow["status"]; state: number; updated_at: number }
@@ -157,18 +137,8 @@ export function progress(db: DB, days = 90, now = Date.now()) {
       weekly: x.weekly.map(([n, passed], w) => ({ weekStart: weekStart(w), ...rate(n, passed) })),
     }));
 
-  // ----- Activity per day: reviews and review minutes (time spent, not learning) -----
-  const activityRows = db.prepare(
-    `SELECT reviewed_at, mode, duration_ms, state_before FROM review_logs WHERE reviewed_at >= ?`,
-  ).all(grid.from) as { reviewed_at: number; mode: string; duration_ms: number | null; state_before: number | null }[];
-  const activity = grid.starts.map((day) => ({ day, reviews: 0, practice: 0, started: 0, ms: 0 }));
-  for (const r of activityRows) {
-    const a = activity[grid.index(r.reviewed_at)];
-    if (!a) continue;
-    if (r.mode === "practice") a.practice++; else a.reviews++;
-    if (r.mode === "scheduled" && r.state_before === 0) a.started++;
-    a.ms += r.duration_ms ?? 0;
-  }
+  // ----- Study per day: reviews and drills (time spent, not learning) -----
+  const activity = studyDays(db, grid).map(({ ms, drillMs, ...a }) => ({ ...a, minutes: toMinutes(ms), drillMinutes: toMinutes(drillMs) }));
 
   // ----- JLPT word coverage over time: a word counts from the day its meaning card first graduated -----
   const totals = db.prepare(`SELECT jlpt level, count(*) total FROM dict_entries WHERE jlpt IS NOT NULL GROUP BY jlpt ORDER BY jlpt DESC`).all() as { level: number; total: number }[];
@@ -190,7 +160,7 @@ export function progress(db: DB, days = 90, now = Date.now()) {
 
   return {
     days, from: grid.from, today: grid.starts[days - 1], matureDays: MATURE_STABILITY_DAYS,
-    maturity, retention, activity: activity.map(({ ms, ...a }) => ({ ...a, minutes: Math.round(ms / 60000) })),
+    maturity, retention, activity,
     study: studyStats(db, days, now), coverage, leeches: leeches(db), drills: drills(db, grid, now),
   };
 }
@@ -220,7 +190,7 @@ export function leeches(db: DB, perDimension = 5) {
 
 // ----- Drill accuracy (practice_log: generated drills, no FSRS) -----
 // Kansai-ben (server/kansai/) is a separate track with its own progress page, so it's left out here.
-function drills(db: DB, grid: ReturnType<typeof dayGrid>, now: number) {
+function drills(db: DB, grid: DayGrid, now: number) {
   const rows = db.prepare(`SELECT drill, key, correct, at FROM practice_log WHERE at >= ? AND drill NOT LIKE 'kansai%' ORDER BY at`).all(grid.from) as { drill: string; key: string; correct: number; at: number }[];
   const days = grid.starts.length;
   const weeks = Math.ceil(days / 7);

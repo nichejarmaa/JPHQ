@@ -147,6 +147,15 @@ export function useVoice(dialogue = false) {
   return { label: voiceLabel(), credit: voicevoxCredit(dialogue) };
 }
 
+// A kana on its own goes to every voice as katakana: as hiragana, は and へ are taken for the
+// particles and said "wa" and "e". Longer text is left alone, since there that reading is right.
+export const spokenText = (text: string) =>
+  (/^[ぁ-ゖ][ゃゅょ]?$/.test(text.trim()) ? [...text.trim()].map((c) => String.fromCharCode(c.charCodeAt(0) + 0x60)).join("") : text);
+// A dictionary word's reading as it is said: the particles は and へ themselves are "wa" and "e",
+// unlike 歯 (は). pos: the part-of-speech tags of its first meaning.
+export const saidAs = (reading: string, pos: string[] = []) =>
+  (pos.includes("prt") ? { は: "わ", へ: "え" }[reading] ?? reading : reading);
+
 const speedScale = (rate: number) => Math.round(Math.min(2, Math.max(0.5, prefs.speed * (rate / 0.9))) * 20) / 20;
 // kana: the same text in VOICEVOX's kana notation with its accent marked (accentKana in
 // components/Pitch.tsx), to have it said with that pitch pattern rather than VOICEVOX's guess.
@@ -176,7 +185,7 @@ function playClip(text: string, speaker: number, speed: number, kana?: string | 
 // the voice here or the clip can't be had.
 export async function voicevoxClipBytes(text: string, kana?: string | null): Promise<ArrayBuffer | null> {
   if (!voicevoxOn() || vvWorking === false) return null;
-  const r = await fetch(clipUrl(text, prefs.speaker!, speedScale(0.9), kana)).catch(() => null);
+  const r = await fetch(clipUrl(spokenText(text), prefs.speaker!, speedScale(0.9), kana)).catch(() => null);
   return r?.ok ? r.arrayBuffer() : null;
 }
 // VOICEVOX's accent for a text (server/voicevox.ts GET /accent): a computer's guess at standard
@@ -276,7 +285,8 @@ function speakSystem(text: string, rate: number): boolean {
 
 // Speaks a word or sentence. False when nothing can speak (no Japanese voice at all).
 // kana: see clipUrl (VOICEVOX only; other voices say text).
-export function speak(text: string, o: { rate?: number; kana?: string | null } = {}): boolean {
+export function speak(what: string, o: { rate?: number; kana?: string | null } = {}): boolean {
+  const text = spokenText(what);
   const rate = o.rate ?? 0.9;
   if (import.meta.env.VITE_TARGET === "mobile" && nativeSpeech) {
     if (!nativeSpeech.hasJapaneseVoice()) return false;

@@ -9,10 +9,11 @@ import { Button, ErrorNote, Loading, cx } from "../components/ui.tsx";
 import { DIMENSIONS, RATINGS } from "../../shared/model.ts";
 import { ExampleText, Furigana, markOf, useExampleFurigana } from "../components/Furigana.tsx";
 import { NativeAudio, WordVoice, playNative, speakWord, type NativeAudioInfo } from "../components/NativeAudio.tsx";
-import { speak, voicesReady } from "../lib/speech.ts";
+import { saidAs, speak, voicesReady } from "../lib/speech.ts";
 import { VoiceNote } from "../components/VoiceNote.tsx";
 import { Pitch, accentKana, formatKanjiReading, readingInWord } from "../components/Pitch.tsx";
 import { KanaReviewCard } from "../components/kana/KanaReviewCard.tsx";
+import { prepareHeard } from "../components/kana/heard.ts";
 import { ConvoReviewCard } from "../components/ConvoReviewCard.tsx";
 import { listeningOff, needsListening, setListeningOff, useListeningOff } from "../lib/listening.ts";
 
@@ -82,6 +83,10 @@ export function Review() {
     if (!cards?.length) return null;
     return cards.find((c) => c.showAt <= now) ?? [...cards].sort((a, b) => a.showAt - b.showAt)[0];
   }, [cards, now]);
+
+  // The next card's recording loads while this one is answered.
+  const next = cards?.find((c) => c !== current && c.showAt <= now);
+  useEffect(() => { if (next?.dimension === "kana_listening") prepareHeard(next.ref); }, [next?.id]); // eslint-disable-line react-hooks/exhaustive-deps
 
   // A due card answered (or un-answered): one less (more) due in its sections.
   const countDue = (card: Pending, by: number) => {
@@ -289,7 +294,7 @@ function CardView({ card, practice, onGrade, onCantListen }: { card: ReviewCard;
   const typed = acceptedAnswers(card);
   const cloze = useMemo(() => (card.dimension === "vocab_cloze" || card.dimension === "vocab_context" ? pickCloze(card) : null), [card]);
   const [voice, setVoice] = useState(true);
-  const listenText = card.word?.word.kana[0]?.text ?? card.word?.headword ?? "";
+  const listenText = saidAs(card.word?.word.kana[0]?.text ?? card.word?.headword ?? "", card.word?.word.sense[0]?.partOfSpeech);
   const listenAccent = card.word?.pitch.find((p) => p.reading === listenText)?.patterns[0];
 
   // Listening cards play the word once on arrival: its native recording if there is one, else the device voice.
@@ -505,7 +510,7 @@ function Prompt({ card, cloze, voice }: { card: ReviewCard; cloze: ClozeExample;
     case "vocab_listening":
       return (
         <div className="flex flex-col items-center gap-3">
-          <WordVoice big text={w!.word.kana[0]?.text ?? w!.headword} audio={w!.wordAudio} accent={w!.pitch.find((p) => p.reading === w!.word.kana[0]?.text)?.patterns[0]} />
+          <WordVoice big text={saidAs(w!.word.kana[0]?.text ?? w!.headword, w!.word.sense[0]?.partOfSpeech)} audio={w!.wordAudio} accent={w!.pitch.find((p) => p.reading === w!.word.kana[0]?.text)?.patterns[0]} />
           <p className="text-sm text-ink-faint">What does this word mean? <kbd>R</kbd> replays</p>
           {!w!.wordAudio && <VoiceNote />}
           {!voice && !w!.wordAudio && <p className="text-sm text-accent">No Japanese voice is installed on this device. Add one in your system's speech settings; you can still reveal the answer.</p>}
@@ -666,7 +671,7 @@ function Answer({ card, cloze }: { card: ReviewCard; cloze: ClozeExample }) {
           {(card.dimension === "vocab_context" && cloze) && <Big small={w.headword.length > 3}>{w.headword}</Big>}
           <div className="flex flex-wrap items-center justify-center gap-3">
             <p className="jp text-2xl text-reading">{w.word.kana.map((x) => x.text).join("、")}</p>
-            <WordVoice text={w.word.kana[0]?.text ?? w.headword} audio={w.wordAudio} accent={w.pitch.find((p) => p.reading === w.word.kana[0]?.text)?.patterns[0]} />
+            <WordVoice text={saidAs(w.word.kana[0]?.text ?? w.headword, w.word.sense[0]?.partOfSpeech)} audio={w.wordAudio} accent={w.pitch.find((p) => p.reading === w.word.kana[0]?.text)?.patterns[0]} />
           </div>
           {card.dimension === "vocab_listening" && w.recordedSentences[0] && (
             <p className="text-center text-sm">

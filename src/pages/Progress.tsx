@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { api, useApi } from "../lib/api.ts";
 import { pct } from "../lib/format.ts";
 import { Button, ErrorNote, Loading, Page, Section, cx } from "../components/ui.tsx";
+import { StudyBars, StudyLegend, TIME_NOTE } from "../components/StudyBars.tsx";
 import type { progress } from "../../server/progress.ts";
 import type { fsrsStatus, OptimizeResult } from "../../server/optimizer.ts";
 
@@ -271,26 +272,32 @@ function Line({ values, days }: { values: number[]; days: number[] }) {
 
 function ActivitySection({ d }: { d: Data }) {
   const days = d.activity.map((a) => a.day);
-  const any = d.activity.some((a) => a.reviews || a.practice);
-  const total = d.activity.reduce((s, a) => ({ r: s.r + a.reviews + a.practice, m: s.m + a.minutes }), { r: 0, m: 0 });
-  const active = d.activity.filter((a) => a.reviews || a.practice).length;
+  const sum = (f: (a: Data["activity"][number]) => number) => d.activity.reduce((s, a) => s + f(a), 0);
+  const active = d.activity.filter((a) => a.reviews || a.practice || a.drills).length;
+  const labels = days.map(short);
+  const practised = sum((a) => a.practice);
   return (
-    <Section title="Reviews and review time">
-      {any ? (
+    <Section title="Study: reviews and drills">
+      {active ? (
         <div className="space-y-4">
           <div>
-            <div className="text-sm mb-1 flex justify-between"><span>Reviews per day</span><span className="text-[12px] text-ink-faint tabular-nums">{total.r} total · {active} of {d.days} days</span></div>
-            <Bars values={d.activity.map((a) => a.reviews + a.practice)} days={days} unit="reviews" />
+            <div className="text-sm mb-1 flex flex-wrap justify-between gap-x-3"><span>Answers per day</span><span className="text-[12px] text-ink-faint tabular-nums">{sum((a) => a.reviews + a.practice)} reviews · {sum((a) => a.drills)} drill answers · {active} of {d.days} days</span></div>
+            <StudyBars unit="answers" labels={labels} reviews={d.activity.map((a) => a.reviews + a.practice)} drills={d.activity.map((a) => a.drills)} />
+            <Axis days={days} />
           </div>
           <div>
-            <div className="text-sm mb-1 flex justify-between"><span>Minutes reviewing per day</span><span className="text-[12px] text-ink-faint tabular-nums">{total.m} min</span></div>
-            <Bars values={d.activity.map((a) => a.minutes)} days={days} unit="min" />
+            <div className="text-sm mb-1 flex flex-wrap justify-between gap-x-3"><span>Minutes per day</span><span className="text-[12px] text-ink-faint tabular-nums">{sum((a) => a.minutes)} min reviews · {sum((a) => a.drillMinutes)} min drills</span></div>
+            <StudyBars unit="min" labels={labels} reviews={d.activity.map((a) => a.minutes)} drills={d.activity.map((a) => a.drillMinutes)} />
+            <Axis days={days} />
           </div>
+          <StudyLegend />
         </div>
-      ) : <Empty>No reviews in this period.</Empty>}
+      ) : <Empty>No reviews or drills in this period.</Empty>}
       <Caption>
-        Counts every review, including practice drilling (which doesn't change schedules). Minutes are time spent answering cards as
-        timed by the app — effort, not learning: a slow day can teach more than a fast one.
+        Reviews are your cards{practised > 0 && <> ({practised} of them under Practise or Weak spots, which don't change schedules)</>}. Drills are
+        the exercises outside Review, such as kana speed drills, Basics and flash reading; <span title={TIME_NOTE} className="underline decoration-dotted">their time</span> includes
+        pauses of up to 30 seconds between answers. Kansai-ben (it has its own progress page), mock exams, reading and listening aren't counted, and timed sessions cover these same
+        minutes. Time is effort, not learning: a slow day can teach more than a fast one.
       </Caption>
     </Section>
   );
