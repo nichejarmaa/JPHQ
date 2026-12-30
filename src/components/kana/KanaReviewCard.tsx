@@ -3,6 +3,8 @@
 //   kana_listening — a native recording of a word plays (R replays) → pick the kana it starts with
 //                    from 4 of the same script, look-alikes and sound-alikes preferred (keys 1–4).
 //                    No recording, or it doesn't start in time: the synthetic voice says the kana.
+//                    を is asked as the particle in a recorded phrase, and never by the synthetic
+//                    voice (it would only say "o"): without the recording it waits for another try.
 // The answer decides the suggested grade (Good / Again); any grade can still be chosen.
 import { useEffect, useMemo, useRef, useState } from "react";
 import { KANA, kanaAnswerOk, kanaInfo } from "../../../shared/kana.ts";
@@ -25,13 +27,15 @@ const MAX_COUNTED_MS = 90_000;
 export function KanaReviewCard({ card, practice, onGrade, onCantListen }: { card: ReviewCard; practice: boolean; onGrade: (r: 1 | 2 | 3 | 4, ms: number) => void; onCantListen?: () => void }) {
   const kana = card.ref;
   const info = kanaInfo(kana);
-  const listening = card.dimension === "kana_listening";
+  const listening = card.dimension === "kana_listening", particle = listening && kana === "を";
   const [revealed, setRevealed] = useState(false);
   const [verdict, setVerdict] = useState<boolean | null>(null);
   const [choice, setChoice] = useState<string | null>(null);
   const [voice, setVoice] = useState(true);
-  const [heard, setHeard] = useState<Heard | null | undefined>(undefined); // undefined: loading; null: synthetic voice
+  const [heard, setHeard] = useState<Heard | null | undefined>(undefined); // undefined: loading; null: synthetic voice (を: no sound)
   const started = useRef(Date.now());
+  const [attempt, setAttempt] = useState(0);
+  const silent = particle && heard === null;
   const input = useRef<HTMLInputElement>(null);
   const options = useMemo(() => (listening ? listeningOptions(kana) : []), [kana, listening]);
 
@@ -42,23 +46,27 @@ export function KanaReviewCard({ card, practice, onGrade, onCantListen }: { card
       if (!live) return;
       setHeard(r.heard);
       if (r.heard) { rememberHeard(kana, r.heard.word.audio.key); return; }
+      if (particle) return;
       const ok = await voicesReady();
       if (!live) return;
       setVoice(ok);
       if (ok) speak(kana);
     });
     return () => { live = false; el?.pause(); };
-  }, [card.id]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [card.id, attempt]); // eslint-disable-line react-hooks/exhaustive-deps
 
+  const retry = () => { setHeard(undefined); setAttempt((n) => n + 1); };
   const replay = async () => {
+    if (silent) { retry(); return; }
     if (!listening || heard === null) { speak(kana); return; }
     if (!heard) return; // still loading: it plays by itself
     takeOver(heard.el);
-    if (await startWithin(heard.el) === "failed" && !revealed) { setHeard(null); speak(kana); }
+    if (await startWithin(heard.el) === "failed" && !revealed) { setHeard(null); if (!particle) speak(kana); }
   };
 
   const reveal = () => {
     if (revealed) return;
+    if (silent) { retry(); return; } // nothing was heard, so there is nothing to answer
     if (listening) setVerdict(false); // revealed without choosing: didn't recognise it
     else {
       const v = input.current?.value.trim() ?? "";
@@ -67,7 +75,7 @@ export function KanaReviewCard({ card, practice, onGrade, onCantListen }: { card
     setRevealed(true);
   };
   const choose = (k: string) => {
-    if (revealed) return;
+    if (revealed || silent) return;
     setChoice(k);
     setVerdict(k === kana);
     setRevealed(true);
@@ -109,24 +117,26 @@ export function KanaReviewCard({ card, practice, onGrade, onCantListen }: { card
 
           {listening ? (
             <div className="flex flex-col items-center gap-3">
-              {heard === null ? <PlayButton big text={kana} /> : (
-                <button type="button" onClick={() => void replay()} disabled={!heard} aria-label="Play the word again (native recording)" title="Native recording"
-                  className="h-20 w-20 text-3xl rounded-full border border-m-mature/40 text-m-mature hover:bg-m-mature/10 disabled:opacity-50">{heard ? "▶" : "…"}</button>
+              {heard === null && !particle ? <PlayButton big text={kana} /> : (
+                <button type="button" onClick={() => void replay()} disabled={heard === undefined} aria-label={silent ? "Try the recording again" : `Play the ${particle ? "phrase" : "word"} again (native recording)`} title="Native recording"
+                  className="h-20 w-20 text-3xl rounded-full border border-m-mature/40 text-m-mature hover:bg-m-mature/10 disabled:opacity-50">{heard ? "▶" : silent ? "↻" : "…"}</button>
               )}
               <p className="text-sm text-ink-faint text-center">
-                {heard === null ? <>Which {info.script} did you hear?</>
+                {particle ? <>Which <b className="text-ink">particle</b> do you hear in the phrase?</>
+                  : heard === null ? <>Which {info.script} did you hear?</>
                   : <>Which {info.script} do you hear at the <b className="text-ink">{info.romaji === "n" ? "end" : "start"}</b> of the word?</>}{hasKeyboard() && <> <kbd>1</kbd>–<kbd>4</kbd> · <kbd>R</kbd> replays</>}</p>
-              {heard === null ? <VoiceNote /> : <p className="text-[11px] text-ink-faint">{heard ? "Native recording of a word" : "Loading a native recording…"}</p>}
+              {silent ? <p role="status" className="text-sm text-accent text-center">The recording couldn&apos;t play. Try again, or press &quot;Can&apos;t listen now&quot;.</p>
+                : heard === null ? <VoiceNote /> : <p className="text-[11px] text-ink-faint">{heard ? `Native recording of a ${particle ? "phrase" : "word"}` : "Loading a native recording…"}</p>}
               {!voice && <p className="text-sm text-accent text-center">No Japanese voice is installed on this device. Add one in your system's speech settings; you can still reveal the answer.</p>}
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 w-full max-w-md mt-2">
                 {options.map((o, i) => (
                   <button
                     key={o}
                     onClick={() => choose(o)}
-                    disabled={revealed}
+                    disabled={revealed || silent}
                     className={cx(
-                      "relative h-20 rounded-lg border text-4xl jp",
-                      !revealed && "border-line bg-panel hover:border-ink-faint",
+                      "relative disabled:cursor-default h-20 rounded-lg border text-4xl jp",
+                      !revealed && (silent ? "border-line opacity-50" : "border-line bg-panel hover:border-ink-faint"),
                       revealed && o === kana && "border-m-mature bg-m-mature/10",
                       revealed && o === choice && o !== kana && "border-accent bg-accent-soft",
                       revealed && o !== kana && o !== choice && "border-line opacity-50",
@@ -170,7 +180,7 @@ export function KanaReviewCard({ card, practice, onGrade, onCantListen }: { card
                 {listening && <span lang="ja" className="jp text-5xl">{kana}</span>}
                 <span className="text-3xl font-semibold">{info.romaji === "-" ? "long vowel mark" : info.romaji}</span>
                 {info.alt.length > 0 && <span className="text-sm text-ink-faint">also {info.alt.filter((a) => /^[a-z']+$/.test(a)).join(", ")}</span>}
-                {!heard && <PlayButton text={kana} />}
+                {!heard && !particle && <PlayButton text={kana} />}
               </div>
               {listening && heard && <HeardWordLine kana={kana} word={heard.word} at={heard.at} />}
               {listening && choice && choice !== kana && (
@@ -197,7 +207,7 @@ export function KanaReviewCard({ card, practice, onGrade, onCantListen }: { card
             <div className="flex gap-2">
               {listening && onCantListen && <Button className="h-12 shrink-0" onClick={onCantListen} title="Set listening cards aside for an hour; they stay due">Can't listen now</Button>}
               <Button variant="primary" className="flex-1 h-12 text-base" onClick={reveal}>
-                {listening ? "Don't know — show" : "Check"} <Key className="!text-white/70 !border-white/30 ml-2">{listening ? "Space" : "Enter"}</Key>
+                {silent ? "Try again" : listening ? "Don't know — show" : "Check"} <Key className="!text-white/70 !border-white/30 ml-2">{listening ? "Space" : "Enter"}</Key>
               </Button>
             </div>
           ) : (

@@ -83,13 +83,13 @@ export function wordAudioForMany(db: DB, words: { id: number; reading?: string }
   return out;
 }
 
-export interface RecordedWord { entryId: number; key: string; reading: string; source: WordAudio["source"]; text: string; common: number; jlpt: number | null }
+export interface RecordedWord { entryId: number; key: string; reading: string; source: WordAudio["source"]; speaker: string | null; text: string; common: number; jlpt: number | null }
 
 // Every word recording, briefly: for picking words by sound (server/kanaListen.ts).
 export function recordedWords(db: DB): RecordedWord[] {
   if (!wordAudioReady(db)) return [];
   return db.prepare(
-    `SELECT a.entry_id AS entryId, a.audio_key AS key, a.reading, a.source, a.text, e.common, e.jlpt
+    `SELECT a.entry_id AS entryId, a.audio_key AS key, a.reading, a.source, a.speaker, a.text, e.common, e.jlpt
      FROM word_audio a JOIN dict_entries e ON e.id = a.entry_id`,
   ).all() as RecordedWord[];
 }

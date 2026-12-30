@@ -4,6 +4,7 @@ import type { DB } from "./core/db.ts";
 import { addItem, masteryMap, HttpError } from "./srs.ts";
 import { headword, summarize, recordedSentences } from "./dict.ts";
 import { wordAudioFor } from "./audio.ts";
+import { unaskedKana } from "./kanaAsked.ts";
 import { KANA, kanaInfo, type KanaGroup, type KanaScript } from "../shared/kana.ts";
 import type { Dimension, JmdictWord, Mastery } from "../shared/model.ts";
 import { ON_NO_LIST, atLevel, commonWord, fromLevel, levelSql } from "./pathWords.ts";
@@ -13,7 +14,7 @@ import { ON_NO_LIST, atLevel, commonWord, fromLevel, levelSql } from "./pathWord
 export const STUDYABLE = KANA.filter((k) => k.kana !== "ー");
 
 // Adds each kana as an item with its reading and listening cards (listening waits until the
-// reading card has been seen once). Returns how many kana were new.
+// reading card has been seen once; ぢ, づ, ヂ, ヅ and ヲ have none). Returns how many kana were new.
 export function studyKana(db: DB, list: string[], now = Date.now()) {
   const unknown = list.filter((k) => !kanaInfo(k) || k === "ー");
   if (unknown.length) throw new HttpError(400, `Not a studyable kana: ${unknown.join(" ")}`);
@@ -120,11 +121,12 @@ export function kanaProgress(db: DB, now = Date.now()) {
     `SELECT count(*) n, coalesce(sum(correct), 0) correct, avg(ms) avgMs FROM practice_log WHERE drill = 'kana_word' AND at >= ?`,
   ).get(since) as { n: number; correct: number; avgMs: number | null };
 
+  const unasked = unaskedKana(db);
   const kana: Record<string, { reading?: Mastery; listening?: Mastery; drill?: DrillStat }> = {};
   for (const k of STUDYABLE) {
     const m = mastery.get(k.kana) as Partial<Record<Dimension, Mastery>> | undefined;
     const d = drill.get(k.kana);
-    if (m || d) kana[k.kana] = { reading: m?.kana_reading, listening: m?.kana_listening, drill: d };
+    if (m || d) kana[k.kana] = { reading: m?.kana_reading, listening: unasked.includes(k.kana) ? undefined : m?.kana_listening, drill: d };
   }
   const learned = (m?: Mastery) => m === "young" || m === "mature" || m === "known";
   const groups: { script: KanaScript; group: KanaGroup; total: number; studying: number; learned: number; mature: number; drillN: number; drillCorrect: number }[] = [];
@@ -145,5 +147,5 @@ export function kanaProgress(db: DB, now = Date.now()) {
     .sort(([, a], [, b]) => a.correct / a.n - b.correct / b.n || (b.avgMs ?? 0) - (a.avgMs ?? 0))
     .slice(0, 15)
     .map(([k, d]) => ({ kana: k, ...d }));
-  return { kana, groups, weak, words: { n: words.n, correct: words.correct, avgMs: words.avgMs == null ? null : Math.round(words.avgMs) } };
+  return { kana, unasked, groups, weak, words: { n: words.n, correct: words.correct, avgMs: words.avgMs == null ? null : Math.round(words.avgMs) } };
 }

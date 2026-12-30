@@ -7,13 +7,13 @@ import { api } from "../server/api.ts";
 import { addItem } from "../server/srs.ts";
 import { heardWords, unclearStart, withoutRecording, wordMorae, type HeardWord } from "../server/kanaListen.ts";
 import { wantedWordAudio } from "../server/offlineAudio.ts";
-import { KANA, kanaInfo } from "../shared/kana.ts";
+import { KANA, NO_LISTENING, kanaInfo } from "../shared/kana.ts";
 import { homophones, listeningOptions, looksAlike, soundsAlike } from "../src/components/kana/logic.ts";
 import { firstHearing, pickHeard, startWithin, type Player } from "../src/components/kana/heard.ts";
 
 let db: DB, n = 0;
 // A recorded word. text: what the file is titled with (Commons); defaults to the reading.
-function rec(reading: string, o: { kanji?: string; common?: boolean; source?: string; text?: string; misc?: string[]; gloss?: string; also?: string[]; id?: number } = {}) {
+function rec(reading: string, o: { kanji?: string; common?: boolean; source?: string; text?: string; misc?: string[]; gloss?: string; also?: string[]; id?: number; speaker?: string } = {}) {
   const id = o.id ?? 5_000_000 + ++n, common = o.common ?? true;
   if (!o.id) {
     const kana = [reading, ...(o.also ?? [])];
@@ -27,7 +27,7 @@ function rec(reading: string, o: { kanji?: string; common?: boolean; source?: st
   }
   const key = `w${++n}`;
   db.prepare(`INSERT INTO word_audio (entry_id, reading, audio_key, file, url, page, speaker, license, source, text) VALUES (?,?,?,?,?,?,?,?,?,?)`)
-    .run(id, reading, key, `${key}.mp3`, `https://upload.wikimedia.org/${key}.mp3`, "https://commons.wikimedia.org/x", "S", "CC0", o.source ?? "tofugu", o.text ?? o.kanji ?? reading);
+    .run(id, reading, key, `${key}.mp3`, `https://upload.wikimedia.org/${key}.mp3`, "https://commons.wikimedia.org/x", o.speaker ?? "S", "CC0", o.source ?? "tofugu", o.text ?? o.kanji ?? reading);
   return id;
 }
 const readings = (kana: string) => heardWords(db, kana).words.map((w) => w.reading);
@@ -65,14 +65,14 @@ describe("words for a kana", () => {
     expect(readings("い").sort()).toEqual(["いえ", "いぬ", "いみ"]);
   });
 
-  it("have an answer for kana no word starts with", () => {
-    for (const r of ["じかん", "ずつう", "おかね", "ほん", "んだ"]) rec(r);
-    expect([readings("ぢ"), readings("ヅ"), readings("を")]).toEqual([["じかん"], ["ずつう"], ["おかね"]]);
+  it("come from the end for ん, and never from another kana that sounds the same", () => {
+    for (const r of ["じかん", "ずつう", "おかね", "ほん", "んだ", "づけ"]) rec(r);
+    expect([...NO_LISTENING, "を"].flatMap(readings)).toEqual([]); // never a borrowed word
     expect(heardWords(db, "ん")).toMatchObject({ at: "end", words: [{ reading: "じかん", part: "ん" }, { reading: "ほん", part: "ん" }] });
     expect(heardWords(db, "ぴゃ").words).toEqual([]);
     expect(heardWords(db, "ー").words).toEqual([]);
     expect(withoutRecording(db)).toContain("ぴゃ");
-    expect(withoutRecording(db)).not.toContain("ヂ");
+    expect(withoutRecording(db)).not.toContain("ジ");
     // The twin itself is never an option, so one answer is right.
     for (const k of KANA.filter((x) => x.kana !== "ー")) for (let i = 0; i < 5; i++) {
       const o = listeningOptions(k.kana);
@@ -99,6 +99,32 @@ describe("words for a kana", () => {
     for (const x of rest) rec("ぱ" + x, { source: "lingualibre" });
     const commons = (k: string) => heardWords(db, k).words.filter((w) => w.audio.source !== "tofugu").length;
     expect(["か", "ば", "ぱ"].map((k) => [readings(k).length, commons(k)])).toEqual([[16, 4], [16, 8], [16, 16]]);
+  });
+
+  it("mix voices in the ば row even when few of its words are on Commons alone", () => {
+    for (const x of "いえおけこさすせそた") { const id = rec("べ" + x); rec("べ" + x, { id, source: "lingualibre" }); }
+    expect(heardWords(db, "べ").words.filter((w) => w.audio.source !== "tofugu")).toHaveLength(8);
+    expect(readings("べ")).toHaveLength(16);
+  });
+
+  it("use the poor recordings of one speaker only when there is little else, at the end of a word too", () => {
+    const poor = { source: "lingualibre", speaker: "葵心" }, speakers = (k: string) => heardWords(db, k).words.map((w) => w.audio.speaker);
+    rec("パン", poor);
+    expect([readings("ン"), readings("パ")]).toEqual([["パン"], ["パン"]]); // nothing else: still a real word
+    db = fixtureDb(); // the words are worked out once per database
+    rec("パン", poor);
+    for (const r of ["ほん", "さん"]) rec(r, { common: false });
+    expect([readings("ン").at(-1), readings("ん").at(-1)]).toEqual(["パン", "パン"]); // last, after rarer words
+    db = fixtureDb();
+    rec("パン", poor);
+    for (const r of ["ほん", "さん", "ペン", "パス", "パイ", "パリ"]) rec(r, { common: false });
+    const id = rec("カメラ", poor); rec("カメラ", { id }); rec("カード"); rec("カレー");
+    expect(["ン", "ん", "パ", "ぱ"].flatMap(speakers)).not.toContain("葵心");
+    // Another speaker's take of the same word is still used.
+    expect([readings("カ").sort(), speakers("カ")]).toEqual([["カメラ", "カレー", "カード"].sort(), ["S", "S", "S"]]);
+    for (const k of ["ン", "パ", "カ"]) addItem(db, "kana", k);
+    const kept = new Set(wantedWordAudio(db).map((w) => w.key));
+    expect(db.prepare("SELECT audio_key FROM word_audio WHERE speaker = '葵心'").all().filter((r) => kept.has((r as { audio_key: string }).audio_key))).toEqual([]);
   });
 
   it("are served, and a few per studied kana are kept for offline use", async () => {

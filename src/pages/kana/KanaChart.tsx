@@ -9,7 +9,7 @@ import { KanaExamples, type KanaProgress } from "../../components/kana/KanaExamp
 import {
   BASIC_ROWS, COMBO_ROWS, GROUPS, VOICED_ROWS, comboRow, describePicked, drillQuery, gridRow, kanaOf, lookalikesOf, readPicked, togglePicked,
 } from "../../components/kana/logic.ts";
-import { KANA, kanaInfo, type Kana, type KanaGroup, type KanaScript } from "../../../shared/kana.ts";
+import { KANA, NO_LISTENING, SOUNDS_LIKE, kanaInfo, type Kana, type KanaGroup, type KanaScript } from "../../../shared/kana.ts";
 
 const GROUP_LABEL: Record<KanaGroup, string> = { basic: "Basic", voiced: "Voiced (゛゜)", combo: "Combinations", extended: "Extended katakana" };
 const GROUP_NOUN: Record<KanaGroup, string> = { basic: "basic", voiced: "voiced", combo: "combination", extended: "extended" };
@@ -30,11 +30,12 @@ export function KanaChart() {
   const { data: progress, error, reload } = useApi<KanaProgress>("/kana/progress");
 
   const study = async (list: Kana[], label: string) => {
+    const readingOnly = list.map((k) => k.kana).filter((k) => NO_LISTENING.includes(k));
     setBusy(true);
     try {
       const r = await api<{ added: number; total: number }>("/kana/study", { body: { kana: list.map((k) => k.kana) } });
       setNote(r.added
-        ? `Added ${label}: ${r.added} kana, each with a reading and a listening card. New cards arrive with your daily new-card allowance.`
+        ? `Added ${label}: ${r.added} kana, each with a reading and a listening card${readingOnly.length ? ` (${readingOnly.join(" ")}: reading only)` : ""}. New cards arrive with your daily new-card allowance.`
         : `Already studying ${label}.`);
       await reload();
     } catch (e) {
@@ -50,6 +51,7 @@ export function KanaChart() {
   };
   const studying = (list: Kana[]) => list.every((k) => progress?.kana[k.kana]?.reading);
   const groups: KanaGroup[] = script === "hiragana" ? ["basic", "voiced", "combo"] : ["basic", "voiced", "combo", "extended"];
+  const twins = NO_LISTENING.filter((k) => kanaInfo(k)!.script === script);
   const scriptName = script === "hiragana" ? "hiragana" : "katakana";
 
   const cell = (k: Kana | null, i: number) => {
@@ -71,7 +73,7 @@ export function KanaChart() {
         {k.kana !== "ー" && (
           <span className="absolute top-1 right-1 flex gap-0.5">
             <MasteryDot m={p?.reading} title={`Reading: ${MASTERY_LABEL[p?.reading ?? "none"]}`} />
-            <MasteryDot m={p?.listening} title={`Listening: ${MASTERY_LABEL[p?.listening ?? "none"]}`} />
+            {!progress?.unasked.includes(k.kana) && <MasteryDot m={p?.listening} title={`Listening: ${MASTERY_LABEL[p?.listening ?? "none"]}`} />}
           </span>
         )}
       </button>
@@ -180,6 +182,8 @@ export function KanaChart() {
             Suggested order: hiragana basic → voiced → combinations, then katakana the same way, then extended katakana.
             Each kana gets a <b className="font-medium text-ink">reading</b> card (see it, type the romaji) and a{" "}
             <b className="font-medium text-ink">listening</b> card (hear it, pick the kana) once you have read it once.
+            {" "}<span lang="ja" className="jp">{twins.join(", ")}</span> only get a reading card: they sound the same as{" "}
+            <span lang="ja" className="jp">{twins.map((k) => SOUNDS_LIKE[k]).join(", ")}</span>.
           </p>
           <p className="text-xs">
             Look-alikes are mixed into practice on purpose: <span className="jp">シ/ツ, ソ/ン, ク/ケ/タ, ぬ/め, わ/れ/ね</span> appear as each other's
@@ -253,7 +257,9 @@ function Detail({ kana, progress, busy, onClose, onStudy, hideRomaji }: {
       {kana !== "ー" && (
         <dl className="mt-3 grid grid-cols-[auto_1fr] gap-x-3 gap-y-0.5 text-xs">
           <dt className="text-ink-faint">Reading</dt><dd className="flex items-center gap-1.5"><MasteryDot m={p?.reading} />{MASTERY_LABEL[p?.reading ?? "none"]}</dd>
-          <dt className="text-ink-faint">Listening</dt><dd className="flex items-center gap-1.5"><MasteryDot m={p?.listening} />{MASTERY_LABEL[p?.listening ?? "none"]}</dd>
+          <dt className="text-ink-faint">Listening</dt>{progress?.unasked.includes(kana)
+            ? <dd className="text-ink-faint">Not asked{SOUNDS_LIKE[kana] && <>: same sound as <span lang="ja" className="jp">{SOUNDS_LIKE[kana]}</span></>}</dd>
+            : <dd className="flex items-center gap-1.5"><MasteryDot m={p?.listening} />{MASTERY_LABEL[p?.listening ?? "none"]}</dd>}
           <dt className="text-ink-faint">Drill (30 days)</dt>
           <dd>{p?.drill ? `${p.drill.correct}/${p.drill.n} right${p.drill.avgMs ? ` · ${(p.drill.avgMs / 1000).toFixed(1)} s` : ""}` : "—"}</dd>
         </dl>

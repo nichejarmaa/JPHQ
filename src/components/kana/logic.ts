@@ -1,7 +1,7 @@
 // Pure kana logic used by the chart, review cards and drills (no React, no server): chart layout,
 // look-alike / sound-alike distractors and checking a typed romaji reading of a whole word.
 import { toKatakana, toRomaji, isKana } from "wanakana";
-import { KANA, kanaInfo, type Kana, type KanaGroup, type KanaScript } from "../../../shared/kana.ts";
+import { KANA, PARTICLE_OPTIONS, kanaInfo, type Kana, type KanaGroup, type KanaScript } from "../../../shared/kana.ts";
 
 // ---------- Chart layout ----------
 
@@ -103,7 +103,9 @@ export function shuffle<T>(list: T[], rng: () => number = Math.random): T[] {
   return a;
 }
 
+// を is heard as a particle in a phrase, so it stands beside other particles.
 export function listeningOptions(kana: string, rng: () => number = Math.random): string[] {
+  if (kana === "を") return shuffle([kana, ...shuffle([...PARTICLE_OPTIONS], rng).slice(0, 3)], rng);
   return shuffle([kana, ...distractors(kana, 3, rng)], rng);
 }
 

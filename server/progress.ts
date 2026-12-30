@@ -6,6 +6,7 @@ import { json, tx, type DB } from "./core/db.ts";
 import { DIMENSIONS, MATURE_STABILITY_DAYS, type Dimension, type ItemKind } from "../shared/model.ts";
 import { HttpError, type CardRow } from "./srs.ts";
 import { getSettings } from "./settings.ts";
+import { askedSql } from "./kanaAsked.ts";
 import { studyStats } from "./study.ts";
 import { dayGrid, studyDays, toMinutes, type DayGrid } from "./studyTime.ts";
 import { itemLabels } from "./labels.ts";
@@ -23,7 +24,7 @@ interface CardLite { id: number; dimension: Dimension; status: CardRow["status"]
 // The state after a review is the next review's state_before; for the last review it is the card's
 // current state, or inferred from the scheduled interval if the card was reset since.
 export function cardTimelines(db: DB) {
-  const cards = db.prepare(`SELECT id, dimension, status, state, updated_at FROM cards`).all() as unknown as CardLite[];
+  const cards = db.prepare(`SELECT id, dimension, status, state, updated_at FROM cards WHERE ${askedSql(db)}`).all() as unknown as CardLite[];
   const logs = db.prepare(
     `SELECT card_id, reviewed_at, state_before, stability_after, due_after, rating FROM review_logs WHERE mode = 'scheduled' ORDER BY card_id, reviewed_at, created_at`,
   ).all() as unknown as LogRow[];
@@ -171,7 +172,7 @@ export function leeches(db: DB, perDimension = 5) {
     `SELECT c.id, c.dimension, c.status, i.kind, i.ref, count(*) reviews, sum(r.rating = 1) agains,
             sum(r.rating = 1 AND r.state_before = 2) lapses, max(r.reviewed_at) last
      FROM review_logs r JOIN cards c ON c.id = r.card_id JOIN items i ON i.id = c.item_id
-     WHERE r.mode = 'scheduled' GROUP BY c.id HAVING agains >= 2`,
+     WHERE r.mode = 'scheduled' AND ${askedSql(db, "c")} GROUP BY c.id HAVING agains >= 2`,
   ).all() as { id: number; dimension: Dimension; status: string; kind: ItemKind; ref: string; reviews: number; agains: number; lapses: number; last: number }[];
   const byDim = new Map<Dimension, typeof rows>();
   for (const r of rows.sort((a, b) => b.lapses - a.lapses || b.agains / b.reviews - a.agains / a.reviews || b.agains - a.agains)) {

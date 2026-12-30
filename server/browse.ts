@@ -1,5 +1,6 @@
 // The card browser: every card, searchable and filterable, with bulk changes (like Anki's Browse).
 import { json, type DB } from "./core/db.ts";
+import { askedSql } from "./kanaAsked.ts";
 import { itemLabels } from "./labels.ts";
 import { buryCards, HttpError, sectionSql, setCardStatus } from "./srs.ts";
 import { rescheduleCard, resetCard } from "./progress.ts";
@@ -21,7 +22,7 @@ export interface BrowseOptions {
 export function browseCards(db: DB, o: BrowseOptions = {}) {
   const now = o.now ?? Date.now();
   const sec = sectionSql(o.section);
-  const filters = sec.sql ? [sec.sql] : [];
+  const filters = [askedSql(db, "c"), ...(sec.sql ? [sec.sql] : [])];
   const params: (string | number)[] = [...sec.params];
   switch (o.state ?? "all") {
     case "due": filters.push("c.status = 'active' AND c.state != 0 AND c.due_at <= ?"); params.push(now); break;
@@ -36,7 +37,7 @@ export function browseCards(db: DB, o: BrowseOptions = {}) {
     `SELECT c.id, c.dimension, c.status, c.state, c.due_at, c.buried_until, c.fsrs, c.created_at, i.kind, i.ref,
             count(r.id) reviews, coalesce(sum(r.rating = 1 AND r.state_before = 2), 0) lapses, max(r.reviewed_at) last
      FROM cards c JOIN items i ON i.id = c.item_id LEFT JOIN review_logs r ON r.card_id = c.id AND r.mode = 'scheduled'
-     ${filters.length ? `WHERE ${filters.join(" AND ")}` : ""} GROUP BY c.id`,
+     WHERE ${filters.join(" AND ")} GROUP BY c.id`,
   ).all(...params) as { id: number; dimension: Dimension; status: string; state: number; due_at: number; buried_until: number | null; fsrs: string;
     created_at: number; kind: ItemKind; ref: string; reviews: number; lapses: number; last: number | null }[];
 

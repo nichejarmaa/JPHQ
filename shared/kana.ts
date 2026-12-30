@@ -71,6 +71,14 @@ export const KANA: Kana[] = [
   ...EXTENDED_KATA.map(([k, romaji, alt, row]) => ({ kana: k, romaji, alt, script: "katakana" as const, group: "extended" as const, row })),
 ];
 
+// Reading cards only: these sound exactly like a much more common kana, so there is nothing to ask by
+// ear. (を does too, but as a particle it can be heard in a phrase.)
+export const SOUNDS_LIKE: Readonly<Record<string, string>> = { ぢ: "じ", づ: "ず", ヂ: "ジ", ヅ: "ズ", ヲ: "オ" };
+export const NO_LISTENING: readonly string[] = Object.keys(SOUNDS_LIKE);
+// を's listening card asks which particle is in a phrase, beside these. None of them sounds like
+// any part of the phrases it plays (server/kanaAsked.ts), so が, は and へ aren't here.
+export const PARTICLE_OPTIONS: readonly string[] = ["に", "で", "と", "も", "の"];
+
 const BY_KANA = new Map(KANA.map((k) => [k.kana, k]));
 export function kanaInfo(kana: string): Kana | undefined {
   return BY_KANA.get(kana);

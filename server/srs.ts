@@ -5,6 +5,8 @@ import {
   AFTER_MEANING, DEFAULT_RETENTION, DIMENSIONS, MEANING_DIMENSIONS, MATURE_STABILITY_DAYS, dimensionsFor,
   type Dimension, type ItemKind, type Mastery, type ReviewSubmission, type Section,
 } from "../shared/model.ts";
+import { NO_LISTENING, SOUNDS_LIKE } from "../shared/kana.ts";
+import { askedSql } from "./kanaAsked.ts";
 import { getSettings } from "./settings.ts";
 
 // FSRS-6 keeps short learning steps for new and lapsed cards (FSRS-7 in ts-fsrs v6 ignores them).
@@ -102,8 +104,10 @@ export function addItem(
   opts: { dimensions?: Dimension[]; origin?: string; now?: number; skip?: Dimension[] } = {},
 ) {
   const now = opts.now ?? Date.now();
+  const readingOnly = kind === "kana" && NO_LISTENING.includes(ref);
+  if (readingOnly && opts.dimensions?.includes("kana_listening")) throw new HttpError(400, `${ref} has no listening card: it sounds the same as ${SOUNDS_LIKE[ref]}.`);
   const dims = (opts.dimensions ?? dimensionsFor(kind).filter((d) => DIMENSIONS[d].defaultOn))
-    .filter((d) => DIMENSIONS[d].kind === kind && !opts.skip?.includes(d));
+    .filter((d) => DIMENSIONS[d].kind === kind && !opts.skip?.includes(d) && !(readingOnly && d === "kana_listening"));
   return tx(db, () => {
     db.prepare(`INSERT OR IGNORE INTO items (kind, ref, origin, created_at) VALUES (?,?,?,?)`)
       .run(kind, ref, opts.origin ?? "app", now);
@@ -302,6 +306,7 @@ export function queue(db: DB, o: QueueOptions = {}) {
   if (sec.sql) { filters.push(sec.sql); params.push(...sec.params); }
   if (o.dimensions?.length) { filters.push(`c.dimension IN (${o.dimensions.map(() => "?").join(",")})`); params.push(...o.dimensions); }
   filters.push("(c.buried_until IS NULL OR c.buried_until <= ?)"); params.push(now);
+  filters.push(askedSql(db, "c"));
   const where = `AND ${filters.join(" AND ")}`;
 
   const reviewedToday = (db.prepare(
@@ -354,7 +359,7 @@ export function knownCards(db: DB, o: { kind?: Section; limit?: number; rng?: ()
   const sec = sectionSql(o.kind);
   const cards = db.prepare(
     `SELECT c.*, i.kind, i.ref FROM cards c JOIN items i ON i.id = c.item_id
-     WHERE c.status = 'active' AND c.state != 0 ${sec.sql ? `AND ${sec.sql}` : ""}
+     WHERE c.status = 'active' AND c.state != 0 AND ${askedSql(db, "c")} ${sec.sql ? `AND ${sec.sql}` : ""}
      ORDER BY (SELECT max(r.reviewed_at) FROM review_logs r WHERE r.card_id = c.id), c.id LIMIT ?`,
   ).all(...sec.params, Math.min(o.limit ?? 30, 200)) as unknown as QueueCard[];
   shuffleNew(cards, o.rng ?? Math.random);
@@ -368,7 +373,7 @@ export function weakCards(db: DB, limit = 30) {
             (SELECT count(*) FROM review_logs r WHERE r.card_id = c.id AND r.rating = 1 AND r.mode = 'scheduled') AS agains,
             (SELECT count(*) FROM review_logs r WHERE r.card_id = c.id AND r.mode = 'scheduled') AS reviews
      FROM cards c JOIN items i ON i.id = c.item_id
-     WHERE c.status = 'active' AND c.state != 0
+     WHERE c.status = 'active' AND c.state != 0 AND ${askedSql(db, "c")}
      ORDER BY (agains * 1.0 / max(reviews, 1)) DESC, agains DESC LIMIT ?`,
   ).all(limit).filter((r) => (r as { agains: number }).agains > 0) as unknown as (QueueCard & { agains: number; reviews: number })[];
 }

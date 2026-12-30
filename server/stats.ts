@@ -3,6 +3,7 @@ import type { DB } from "./core/db.ts";
 import { DIMENSIONS, MATURE_STABILITY_DAYS, type Dimension } from "../shared/model.ts";
 import { dayStart, newIntroducedToday } from "./srs.ts";
 import { getSettings } from "./settings.ts";
+import { askedSql } from "./kanaAsked.ts";
 import { dayGrid, studyDays, toMinutes } from "./studyTime.ts";
 
 export function dashboard(db: DB, now = Date.now()) {
@@ -18,7 +19,7 @@ export function dashboard(db: DB, now = Date.now()) {
        sum(status = 'active' AND state IN (1, 3)) learning,
        sum(status = 'active' AND state = 0) unseen,
        sum(status = 'active' AND state != 0 AND due_at <= ?) due
-     FROM cards GROUP BY dimension`,
+     FROM cards WHERE ${askedSql(db)} GROUP BY dimension`,
   ).all(now) as { dimension: Dimension; known: number; mature: number; young: number; learning: number; unseen: number; due: number }[];
 
   const todayLog = db.prepare(
@@ -37,7 +38,7 @@ export function dashboard(db: DB, now = Date.now()) {
   const forecast = Array.from({ length: 14 }, (_, i) => {
     const end = today + (i + 1) * 86_400_000;
     const start = i === 0 ? 0 : today + i * 86_400_000;
-    return (db.prepare(`SELECT count(*) n FROM cards WHERE status = 'active' AND state != 0 AND due_at >= ? AND due_at < ?`)
+    return (db.prepare(`SELECT count(*) n FROM cards WHERE status = 'active' AND state != 0 AND due_at >= ? AND due_at < ? AND ${askedSql(db)}`)
       .get(start, end) as { n: number }).n;
   });
 
