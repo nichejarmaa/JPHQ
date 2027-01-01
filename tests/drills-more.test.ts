@@ -2,7 +2,7 @@
 // sentence, phrase chunking for unscramble, and stroke checking for writing.
 import { describe, expect, it } from "vitest";
 import { variants } from "../server/basics/sounds.ts";
-import { matches } from "../server/basics/loanwords.ts";
+import { matches } from "../shared/meanings.ts";
 import { findForm } from "../server/basics/verbpairs.ts";
 import { chunk } from "../server/basics/unscramble.ts";
 import { judge, matchesLater, resample, type Pt } from "../src/lib/strokes.ts";

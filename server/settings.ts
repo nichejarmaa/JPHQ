@@ -10,12 +10,13 @@ export interface Settings {
   newInOrder: boolean;        // show today's new cards in the order they were added (default: shuffled)
   dictionaryProfile: "assisted" | "monolingual" | "immersion";
   furigana: "always" | "unknown" | "never";  // reader/review furigana: always, only on words you don't know, or never
+  typeMeanings: boolean;      // kanji and word meaning cards have a box to type the English in
   desiredRetention: number;   // target chance of remembering a card when it's due (RETENTIONS)
 }
 
 export const DEFAULT_SETTINGS: Settings = {
   newPerDay: 20, maxReviewsPerDay: 400, rolloverHour: 4, kanjiReadingCards: false, autoAddKanji: true, newInOrder: false,
-  dictionaryProfile: "assisted", furigana: "unknown", desiredRetention: DEFAULT_RETENTION,
+  dictionaryProfile: "assisted", furigana: "unknown", typeMeanings: true, desiredRetention: DEFAULT_RETENTION,
 };
 const CHOICES: Partial<Record<keyof Settings, readonly string[]>> = {
   dictionaryProfile: ["assisted", "monolingual", "immersion"],

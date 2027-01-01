@@ -12,7 +12,7 @@ import { RETENTIONS } from "../../shared/model.ts";
 
 interface SettingsData {
   newPerDay: number; maxReviewsPerDay: number; rolloverHour: number;
-  kanjiReadingCards: boolean; autoAddKanji: boolean; newInOrder: boolean;
+  kanjiReadingCards: boolean; autoAddKanji: boolean; newInOrder: boolean; typeMeanings: boolean;
   dictionaryProfile: "assisted" | "monolingual" | "immersion"; furigana: "always" | "unknown" | "never";
   desiredRetention: number;
 }
@@ -65,6 +65,8 @@ export function Settings() {
                 checked={data.kanjiReadingCards} onChange={(v) => void save({ kanjiReadingCards: v })} />
               <Toggle label="Show new cards in the order they were added" help="Off (recommended): today's new cards are shuffled, so a kana row doesn't come up as a i u e o. Which cards are new still follows the order you added them."
                 checked={data.newInOrder} onChange={(v) => void save({ newInOrder: v })} />
+              <Toggle label="Type the meaning on meaning cards" help="Kanji and word cards get a box for the English meaning. It tells you whether what you typed is listed; you still choose the grade. Leave it empty to just show the answer."
+                checked={data.typeMeanings} onChange={(v) => void save({ typeMeanings: v })} />
               <div className="flex flex-wrap items-center gap-2">
                 <Button className="h-7 text-xs" onClick={async () => {
                   if (!confirm("Add on'yomi and kun'yomi cards to every kanji you're studying? They're introduced gradually under the daily new-card limit.")) return;

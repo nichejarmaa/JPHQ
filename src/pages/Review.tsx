@@ -2,7 +2,10 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Tags } from "../components/WordType.tsx";
 import { Link, useSearchParams } from "react-router-dom";
 import { toHiragana, toKatakana } from "wanakana";
-import { api, sendReview, undoAnswer } from "../lib/api.ts";
+import { api, sendReview, undoAnswer, useApi } from "../lib/api.ts";
+import { cardKey, cardMeanings, keysAreText, suggested } from "../lib/cardKeys.ts";
+import { hasKeyboard } from "../components/Continue.tsx";
+import { matchMeaning } from "../../shared/meanings.ts";
 import { interval } from "../lib/format.ts";
 import type { NoteCard, Queue, ReviewCard } from "../lib/types.ts";
 import { Button, ErrorNote, Loading, cx } from "../components/ui.tsx";
@@ -21,6 +24,8 @@ const LEARN_AHEAD_MS = 20 * 60_000;   // short learning steps come back within t
 const MAX_COUNTED_MS = 90_000;        // cap per-card time so a pause doesn't inflate study time
 
 type Pending = ReviewCard & { showAt: number };
+// The box a key was pressed in, if any (see keysAreText).
+const boxOf = (t: EventTarget | null) => (t instanceof HTMLInputElement ? { meaning: "meaning" in t.dataset, value: t.value } : null);
 const LESSON_NAMES: Record<string, string> = {
   all: "Everything", kana: "Kana", hiragana: "Hiragana", katakana: "Katakana", vocab: "Words", kanji: "Kanji", grammar: "Grammar", radical: "Radicals", convo: "Conversation", note: "My cards",
 };
@@ -45,6 +50,8 @@ export function Review() {
   // Answers given this session, newest last, so they can be undone in turn.
   const [answered, setAnswered] = useState<{ card: Pending; reviewId: string; rating: number; dueCounted: boolean }[]>([]);
   const [notice, setNotice] = useState<string | null>(null);
+  const settings = useApi<{ typeMeanings?: boolean }>("/settings");
+  const typeMeanings = settings.data ? settings.data.typeMeanings !== false : settings.error !== null;
 
   const load = useCallback(async () => {
     setCards(null);
@@ -147,7 +154,7 @@ export function Review() {
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      if (e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement) return;
+      if (e.target instanceof HTMLTextAreaElement || keysAreText(boxOf(e.target))) return;
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "z") { e.preventDefault(); void undo(); }
       else if (e.key === "-" && current && !practice) { e.preventDefault(); void bury(current); }
     };
@@ -267,7 +274,7 @@ export function Review() {
         ? <KanaReviewCard key={`${current.id}-${done.count}`} card={current} practice={practice} onGrade={(r, ms) => void grade(current, r, ms)} onCantListen={cantListen} />
         : current.kind === "convo"
         ? <ConvoReviewCard key={`${current.id}-${done.count}`} card={current} practice={practice} onGrade={(r, ms) => void grade(current, r, ms)} />
-        : <CardView key={`${current.id}-${done.count}`} card={current} practice={practice} onGrade={(r, ms) => void grade(current, r, ms)} onCantListen={cantListen} />}
+        : <CardView key={`${current.id}-${done.count}`} card={current} practice={practice} typeMeanings={typeMeanings} onGrade={(r, ms) => void grade(current, r, ms)} onCantListen={cantListen} />}
     </div>
   );
 }
@@ -286,12 +293,15 @@ function acceptedAnswers(card: ReviewCard): { answers: string[]; script: "hiraga
   return null;
 }
 
-function CardView({ card, practice, onGrade, onCantListen }: { card: ReviewCard; practice: boolean; onGrade: (r: 1 | 2 | 3 | 4, ms: number) => void; onCantListen: () => void }) {
+function CardView({ card, practice, typeMeanings, onGrade, onCantListen }: { card: ReviewCard; practice: boolean; typeMeanings: boolean; onGrade: (r: 1 | 2 | 3 | 4, ms: number) => void; onCantListen: () => void }) {
   const [revealed, setRevealed] = useState(false);
   const [verdict, setVerdict] = useState<boolean | null>(null);
   const started = useRef(Date.now());
   const input = useRef<HTMLInputElement>(null);
   const typed = acceptedAnswers(card);
+  const meanings = useMemo(() => (typeMeanings ? cardMeanings(card) : null), [card, typeMeanings]);
+  const [matched, setMatched] = useState<string | null>(null);
+  const [meaningTyped, setMeaningTyped] = useState(false);
   const cloze = useMemo(() => (card.dimension === "vocab_cloze" || card.dimension === "vocab_context" ? pickCloze(card) : null), [card]);
   const [voice, setVoice] = useState(true);
   const listenText = saidAs(card.word?.word.kana[0]?.text ?? card.word?.headword ?? "", card.word?.word.sense[0]?.partOfSpeech);
@@ -313,8 +323,17 @@ function CardView({ card, practice, onGrade, onCantListen }: { card: ReviewCard;
     if (typed) input.current?.focus();
   }, [card.id]); // eslint-disable-line react-hooks/exhaustive-deps
 
+  // On a phone this would open the keyboard over a card that's usually just flipped.
+  useEffect(() => { if (meanings && hasKeyboard()) input.current?.focus(); }, [card.id, !meanings]); // eslint-disable-line react-hooks/exhaustive-deps
+
   const reveal = () => {
     if (revealed) return;
+    if (meanings && input.current?.value.trim()) {
+      const hit = matchMeaning(input.current.value, meanings);
+      setMatched(hit);
+      setVerdict(hit !== null);
+      input.current.blur(); // closes the phone's keyboard, so the answer has room
+    }
     if (typed && input.current) {
       const v = input.current.value.trim();
       if (v) {
@@ -330,12 +349,10 @@ function CardView({ card, practice, onGrade, onCantListen }: { card: ReviewCard;
     const onKey = (e: KeyboardEvent) => {
       if (e.target instanceof HTMLTextAreaElement) return;
       if ((e.key === "r" || e.key === "R") && !(e.target instanceof HTMLInputElement) && card.word) { e.preventDefault(); speakWord(listenText, card.word.wordAudio, listenAccent); return; }
-      if (!revealed && (e.key === "Enter" || (e.key === " " && !(e.target instanceof HTMLInputElement)))) { e.preventDefault(); reveal(); return; }
-      if (revealed) {
-        const r = RATINGS.find((x) => x.key === e.key);
-        if (r) { e.preventDefault(); submit(r.value); }
-        else if (e.key === "Enter" || e.key === " ") { e.preventDefault(); submit(verdict === false ? 1 : 3); }
-      }
+      const act = cardKey(e.key, { revealed, text: keysAreText(boxOf(e.target)), meaning: !!meanings, verdict });
+      if (act === null) return;
+      e.preventDefault();
+      if (act === "reveal") reveal(); else submit(act);
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
@@ -380,6 +397,35 @@ function CardView({ card, practice, onGrade, onCantListen }: { card: ReviewCard;
             </div>
           )}
 
+          {meanings && (!revealed || verdict !== null) && (
+            <div className="mt-8 max-w-xs mx-auto">
+              <input
+                ref={input}
+                data-meaning
+                lang="en"
+                autoComplete="off"
+                autoCapitalize="off"
+                spellCheck={false}
+                enterKeyHint="go"
+                disabled={revealed}
+                placeholder="type the meaning (optional)"
+                aria-label="The meaning in English (optional)"
+                // A space alone shows the answer. Phone keyboards and a Japanese IME type it without a usable key event.
+                onChange={(e) => {
+                  setMeaningTyped(!!e.target.value.trim());
+                  if (e.target.value && !e.target.value.trim()) { e.target.value = ""; reveal(); }
+                }}
+                className={cx("w-full h-11 rounded-md border bg-panel px-3 text-center text-lg outline-none",
+                  verdict ? "border-m-mature" : "border-line focus:border-ink-faint")}
+              />
+              {verdict !== null && (
+                <p className={cx("mt-1 text-center text-sm", verdict ? "text-m-mature" : "text-ink-soft")}>
+                  {verdict ? `Matches “${matched}”` : "Not one of the listed meanings. Pick a grade."}
+                </p>
+              )}
+            </div>
+          )}
+
           {revealed && <Answer card={card} cloze={cloze} />}
         </div>
       </div>
@@ -390,7 +436,7 @@ function CardView({ card, practice, onGrade, onCantListen }: { card: ReviewCard;
             <div className="flex gap-2">
               {needsListening(card) && <Button className="h-12 shrink-0" onClick={onCantListen} title="Set listening cards aside for an hour; they stay due">Can't listen now</Button>}
               <Button variant="primary" className="flex-1 h-12 text-base" onClick={reveal}>
-                Show answer <kbd className="!text-white/70 !border-white/30 ml-2">Space</kbd>
+                Show answer <kbd className="!text-white/70 !border-white/30 ml-2">{meaningTyped ? "Enter" : "Space"}</kbd>
               </Button>
             </div>
           ) : (
@@ -401,7 +447,7 @@ function CardView({ card, practice, onGrade, onCantListen }: { card: ReviewCard;
                   onClick={() => submit(r.value)}
                   className={cx(
                     "h-14 rounded-md border flex flex-col items-center justify-center text-sm font-medium",
-                    (verdict === false ? r.value === 1 : r.value === 3) ? "border-ink bg-ink text-paper" : "border-line hover:bg-paper",
+                    suggested({ meaning: !!meanings, verdict }) === r.value ? "border-ink bg-ink text-paper" : "border-line hover:bg-paper",
                   )}
                 >
                   {r.label}

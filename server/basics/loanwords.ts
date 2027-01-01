@@ -7,6 +7,7 @@ import type { DB } from "../core/db.ts";
 import { HttpError } from "../srs.ts";
 import { wordAudioFor } from "../audio.ts";
 import { logPractice, rng, shuffle } from "./log.ts";
+import { matches } from "../../shared/meanings.ts";
 
 interface Sense { partOfSpeech: string[]; misc: string[]; gloss: { text: string }[] }
 interface Loan { id: number; text: string; glosses: string[]; jlpt: number | null; level: number | null }
@@ -36,32 +37,6 @@ export function loanwords(db: DB): Loan[] {
   }
   cache.set(db, out);
   return out;
-}
-
-// Lowercase letters and digits only, without "to " / "a " / "the " in front: "The Internet" → "internet".
-export const normalize = (s: string) =>
-  s.toLowerCase().replace(/^(to|a|an|the) /, "").replace(/[^a-z0-9]/g, "");
-
-function distance(a: string, b: string) {
-  const d = Array.from({ length: b.length + 1 }, (_, j) => j);
-  for (let i = 1; i <= a.length; i++) {
-    let prev = d[0];
-    d[0] = i;
-    for (let j = 1; j <= b.length; j++) {
-      const t = d[j];
-      d[j] = Math.min(d[j] + 1, d[j - 1] + 1, prev + (a[i - 1] === b[j - 1] ? 0 : 1));
-      prev = t;
-    }
-  }
-  return d[b.length];
-}
-
-// A typed answer counts if it is one of the glosses (spaces, case and "to"/"the" in front don't
-// matter), allowing one typo in words of five letters or more.
-export function matches(typed: string, glosses: string[]) {
-  const t = normalize(typed);
-  if (!t) return false;
-  return glosses.map(normalize).filter(Boolean).some((g) => g === t || (t.length >= 5 && distance(g, t) <= 1));
 }
 
 export function loanQuestion(db: DB, o: { seed?: number; level?: number; mode?: "choose" | "type"; now?: number } = {}) {
